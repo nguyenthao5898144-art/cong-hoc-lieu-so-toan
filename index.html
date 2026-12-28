@@ -128,6 +128,17 @@ section[id],article[id]{scroll-margin-top:96px}
 a.lecture-card:hover{border-color:var(--cyan);filter:brightness(1.12)}
 .lecture-card[aria-disabled="true"]{opacity:.72}
 @media(max-width:720px){.lecture-grid{grid-template-columns:1fr}.lecture-card{min-height:104px}}
+
+/* ===== Chấm scan phiếu BGD 2025 ===== */
+.scan-wrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.scan-wrap canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.scan-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.scan-tools .btn.active{outline:3px solid var(--gold)}
+.scan-results{overflow:auto}
+.scan-results input{min-width:110px;padding:7px 8px}
+.scan-results td,.scan-results th{white-space:nowrap}
+.flag{color:var(--gold);font-weight:800}
+input[type=range]{padding:0}
 </style>
 </head>
 <body>
@@ -272,6 +283,7 @@ a.lecture-card:hover{border-color:var(--cyan);filter:brightness(1.12)}
 <button class="az-item" data-az="off-manual">✋ Nhập đáp án thủ công</button>
 <button class="az-item" data-az="off-text">T Nhập bằng văn bản</button>
 <button class="az-item" data-az="off-excel">📗 Từ file Excel</button>
+<button class="az-item" data-az="off-scan">🖨️ Chấm scan phiếu BGD 2025 <span class="tag">Mới</span></button>
 </aside>
 </div>
 </div>
@@ -355,7 +367,7 @@ a.lecture-card:hover{border-color:var(--cyan);filter:brightness(1.12)}
 <div id="az-analysis"></div>
 </div>
 
-<h3>🖨️ OFFLINE <small class="note">· in đề cho học sinh làm trên giấy, nhập đáp án bài làm để chấm tự động ở mục Chấm offline bên dưới. Scan/chụp ảnh phiếu trả lời để chấm tự động: đang phát triển</small></h3>
+<h3>🖨️ OFFLINE <small class="note">· in đề cho học sinh làm trên giấy, nhập đáp án bài làm để chấm tự động ở mục Chấm offline bên dưới. Chấm bằng file scan mẫu phiếu BGD 2025 ở mục Chấm scan bên dưới</small></h3>
 <div class="az-mode">
 <div class="form">
 <label>Chọn đề<select class="az-exam" id="az-offline-exam"></select></label>
@@ -432,6 +444,54 @@ a.lecture-card:hover{border-color:var(--cyan);filter:brightness(1.12)}
 </div>
 <div class="note" id="az-off-status"></div>
 <p class="note">File Excel/CSV mẫu: cột 1 Họ tên, cột 2 Đáp án (chuỗi ABCD…). Nếu lớp chưa có bài giao cho đề này, trang tự tạo bài giao “(chấm offline)” để lưu điểm.</p>
+</div>
+
+
+<div class="panel" id="az-scan-panel">
+<h3>🖨️ Chấm bài bằng file scan — mẫu phiếu trả lời trắc nghiệm Bộ Giáo dục 2025</h3>
+<p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả CSV/JSON.</p>
+<div class="warn"><b>Cách dùng:</b> 1) Chọn cấu trúc + nhập đáp án. 2) Tải ảnh/PDF scan (nhiều phiếu cùng lúc được). 3) <b>Căn chỉnh:</b> bấm chọn từng vùng (SBD, Mã đề, Phần I/II/III) rồi kéo chuột vẽ khung bao đúng vùng ô tô trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
+<div class="form" style="margin-top:12px">
+<label>Cấu trúc đề<select id="scan-preset"><option value="toan">Toán TN THPT 2025 — 12 · 4 · 6 (thang 10)</option><option value="full">Toàn phiếu BGD 2025 — 40 · 8 · 6</option><option value="custom">Tùy chỉnh số câu bên dưới</option></select></label>
+<label>Số câu Phần I<input id="scan-n1" type="number" min="0" max="40" value="12"></label>
+<label>Số câu Phần II<input id="scan-n2" type="number" min="0" max="8" value="4"></label>
+<label>Số câu Phần III<input id="scan-n3" type="number" min="0" max="6" value="6"></label>
+<label>Điểm mỗi câu Phần I<input id="scan-pt1" type="number" step="0.05" min="0" value="0.25"></label>
+<label>Điểm mỗi câu Phần III<input id="scan-pt3" type="number" step="0.05" min="0" value="0.5"></label>
+<label>Chọn đề (lấy đáp án Phần I)<select class="az-exam" id="scan-exam"></select></label>
+<label>Chọn lớp (để lưu điểm)<select class="az-class" id="scan-class"></select></label>
+<label class="wide">Đáp án Phần I (chuỗi ABCD…)<input id="scan-key1" placeholder="Ví dụ: ABCDABCDABCD"></label>
+<label class="wide">Đáp án Phần II — mỗi câu 4 ý Đ/S, ngăn cách bằng dấu ; (D = Đúng, S = Sai)<input id="scan-key2" placeholder="Ví dụ: DSDS; SSDD; DDDD; SDSD"></label>
+<label class="wide">Đáp án Phần III — trả lời ngắn, ngăn cách bằng dấu ;<input id="scan-key3" placeholder="Ví dụ: 2; -1,5; 0,25; 10; 3; -4"></label>
+<label>Kênh mực khi đọc ô tô<select id="scan-channel"><option value="r">Bút chì trên phiếu hồng (khuyên dùng)</option><option value="lum">Mực đen/xanh trên phiếu photocopy</option><option value="g">Bút đỏ trên phiếu photocopy</option></select></label>
+<label>Ngưỡng ô đã tô: <span id="scan-thr-val">45</span><input id="scan-thr" type="range" min="15" max="140" value="45"></label>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="btn alt" id="scan-key-from-exam" type="button">⬇ Lấy đáp án Phần I từ đề đã chọn</button>
+<label class="btn" style="cursor:pointer">📂 Tải ảnh/PDF scan phiếu<input id="scan-files" type="file" class="hidden" accept="image/*,.pdf" multiple></label>
+<button class="btn alt" id="scan-demo" type="button">🧪 Tạo phiếu mẫu thử</button>
+<button class="btn alt" id="scan-reset-boxes" type="button">↺ Đặt lại khung căn chỉnh</button>
+</div>
+<div class="note" id="scan-status" style="margin-top:8px">Chưa có phiếu scan. Thầy tải ảnh JPG/PNG hoặc PDF scan (mỗi trang PDF là một phiếu), hoặc bấm “Tạo phiếu mẫu thử” để xem cách chấm nghen.</div>
+<div class="scan-tools" id="scan-tools">
+<span class="note" style="align-self:center"><b>Căn chỉnh vùng:</b></span>
+<button class="btn small alt" type="button" data-scan-box="sbd">Số báo danh</button>
+<button class="btn small alt" type="button" data-scan-box="code">Mã đề</button>
+<button class="btn small alt" type="button" data-scan-box="p1">Phần I</button>
+<button class="btn small alt" type="button" data-scan-box="p2">Phần II</button>
+<button class="btn small alt" type="button" data-scan-box="p3">Phần III</button>
+<label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="scan-show-grid" checked style="width:auto"> Hiện lưới ô tô</label>
+<select id="scan-sheet-select" style="max-width:260px"></select>
+</div>
+<div class="scan-wrap"><canvas id="scan-canvas" width="900" height="1273"></canvas></div>
+<div class="row" style="margin-top:10px">
+<button class="btn" id="scan-grade" type="button">🔍 Nhận dạng ô tô &amp; chấm tất cả phiếu</button>
+<button class="btn alt" id="scan-save" type="button">💾 Lưu điểm vào danh sách đã thi</button>
+<button class="btn alt" id="scan-export-csv" type="button">⬇ Xuất kết quả CSV</button>
+<button class="btn alt" id="scan-export-json" type="button">⬇ Xuất kết quả JSON</button>
+</div>
+<div id="scan-results" class="scan-results"></div>
+<p class="note"><b>Giới hạn cần biết:</b> trang tĩnh chưa tự tìm 4 mốc góc/nắn méo phối cảnh như phần mềm chấm chuyên dụng, nên phiếu scan/chụp phải <b>thẳng, đủ 4 góc, không bị che</b> và thầy cần căn khung lưới khớp ô tô ở phiếu đầu tiên (các phiếu scan cùng máy, cùng tỉ lệ sẽ dùng chung khung). Ô tô quá nhạt, tô 2 ô hoặc lệch khung sẽ bị gắn cờ ⚠️ để thầy sửa tay trong bảng kết quả trước khi lưu. Phần III đọc theo lưới 4 cột ký tự (−, dấu phẩy, 0–9); đáp án ghi tay ngoài ô tô không đọc được. Muốn chấm hàng loạt không cần căn chỉnh, cần thêm máy chủ OMR chuyên dụng ở bước sau.</p>
 </div>
 
 <div class="panel" id="az-class-panel">
@@ -1006,5 +1066,260 @@ function ltStart(grade){
 document.querySelectorAll('[data-lt-quiz]').forEach(b=>b.onclick=()=>ltStart(b.dataset.ltQuiz));
 </script>
 
+
+<script>
+// ===== Chấm scan phiếu trả lời trắc nghiệm BGD 2025 (OMR trên trình duyệt) =====
+(function(){
+const SCAN_BOX_DEFAULT={sbd:{x:.565,y:.175,w:.215,h:.165},code:{x:.805,y:.175,w:.125,h:.165},p1:{x:.065,y:.395,w:.87,h:.225},p2:{x:.065,y:.645,w:.47,h:.175},p3:{x:.565,y:.645,w:.37,h:.245}};
+let scanBoxes=JSON.parse(JSON.stringify(SCAN_BOX_DEFAULT));
+try{const saved=JSON.parse(localStorage.getItem('scan-bgd2025-boxes')||'null');if(saved&&saved.p1)scanBoxes=saved;}catch(e){}
+let scanSheets=[]; // {name, canvas}
+let scanResults=[];
+let scanCurrent=0, scanActiveBox='', scanDrag=null;
+const sc=id=>document.getElementById(id);
+function scanCounts(){return[Math.min(40,Math.max(0,parseInt(sc('scan-n1').value)||0)),Math.min(8,Math.max(0,parseInt(sc('scan-n2').value)||0)),Math.min(6,Math.max(0,parseInt(sc('scan-n3').value)||0))];}
+function scanStatus(m){sc('scan-status').innerHTML=m;}
+// Lưới ô tô theo mẫu phiếu: trả về [{sec,q,sub,opt,x,y}] tọa độ chuẩn hoá 0..1
+function scanBubbles(){
+ const[n1,n2,n3]=scanCounts(),out=[],B=scanBoxes;
+ for(let c=0;c<8;c++)for(let d=0;d<10;d++)out.push({sec:'sbd',q:c,opt:d,x:B.sbd.x+(c+.5)/8*B.sbd.w,y:B.sbd.y+(d+.5)/10*B.sbd.h});
+ for(let c=0;c<4;c++)for(let d=0;d<10;d++)out.push({sec:'code',q:c,opt:d,x:B.code.x+(c+.5)/4*B.code.w,y:B.code.y+(d+.5)/10*B.code.h});
+ for(let q=0;q<40;q++){const block=Math.floor(q/10),row=q%10;for(let o=0;o<4;o++)out.push({sec:'p1',q,opt:o,x:B.p1.x+(block+.27+(o+.5)/4*.71)/4*B.p1.w,y:B.p1.y+(row+.5)/10*B.p1.h});}
+ for(let q=0;q<8;q++){const block=Math.floor(q/4),qi=q%4;for(let sub=0;sub<4;sub++)for(let o=0;o<2;o++)out.push({sec:'p2',q,sub,opt:o,x:B.p2.x+(block+.58+o*.24)/2*B.p2.w,y:B.p2.y+((qi*4+sub)+.5)/16*B.p2.h});}
+ const syms=['-',',','0','1','2','3','4','5','6','7','8','9'];
+ for(let q=0;q<6;q++){const bc=q%3,br=Math.floor(q/3);for(let ch=0;ch<4;ch++)syms.forEach((sy,si)=>out.push({sec:'p3',q,sub:ch,opt:si,sym:sy,x:B.p3.x+(bc+(ch+.5)/4)/3*B.p3.w,y:B.p3.y+(br+.06+(si+.5)/12*.92)/2*B.p3.h}));}
+ return out;
+}
+function scanDraw(){
+ const cv=sc('scan-canvas'),ctx=cv.getContext('2d'),sheet=scanSheets[scanCurrent];
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+ if(sheet){cv.width=sheet.canvas.width;cv.height=sheet.canvas.height;ctx.drawImage(sheet.canvas,0,0);}
+ else{cv.width=900;cv.height=1273;ctx.fillStyle='#eef2f8';ctx.fillRect(0,0,900,1273);ctx.fillStyle='#66738a';ctx.font='28px Arial';ctx.textAlign='center';ctx.fillText('Ảnh phiếu scan sẽ hiện ở đây',450,620);}
+ if(sc('scan-show-grid').checked){
+  const colors={sbd:'#7c3aed',code:'#db2777',p1:'#2563eb',p2:'#059669',p3:'#d97706'};
+  Object.entries(scanBoxes).forEach(([k,b])=>{ctx.strokeStyle=colors[k];ctx.lineWidth=Math.max(2,cv.width*.0025);ctx.setLineDash(k===scanActiveBox?[]:[8,6]);ctx.strokeRect(b.x*cv.width,b.y*cv.height,b.w*cv.width,b.h*cv.height);});
+  ctx.setLineDash([]);
+  scanBubbles().forEach(bb=>{ctx.beginPath();ctx.arc(bb.x*cv.width,bb.y*cv.height,Math.max(2.2,cv.width*.0035),0,7);ctx.fillStyle=colors[bb.sec]+'cc';ctx.fill();});
+ }
+ if(scanDrag){ctx.strokeStyle='#dc2626';ctx.lineWidth=3;ctx.strokeRect(scanDrag.x0*cv.width,scanDrag.y0*cv.height,(scanDrag.x1-scanDrag.x0)*cv.width,(scanDrag.y1-scanDrag.y0)*cv.height);}
+}
+function scanRefreshSelect(){
+ sc('scan-sheet-select').innerHTML=scanSheets.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('')||'<option value="">Chưa có phiếu</option>';
+ sc('scan-sheet-select').value=String(scanCurrent);
+}
+sc('scan-sheet-select').onchange=e=>{scanCurrent=parseInt(e.target.value)||0;scanDraw();};
+sc('scan-show-grid').onchange=scanDraw;
+document.querySelectorAll('[data-scan-box]').forEach(b=>b.onclick=()=>{
+ scanActiveBox=scanActiveBox===b.dataset.scanBox?'':b.dataset.scanBox;
+ document.querySelectorAll('[data-scan-box]').forEach(x=>x.classList.toggle('active',x.dataset.scanBox===scanActiveBox));
+ scanStatus(scanActiveBox?'Đang căn vùng <b>'+b.textContent+'</b>: kéo chuột vẽ khung bao đúng vùng ô tô trên ảnh nghen.':'Đã tắt căn chỉnh.');
+ scanDraw();
+});
+function scanPos(e){const r=sc('scan-canvas').getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:Math.min(1,Math.max(0,(t.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(t.clientY-r.top)/r.height))};}
+const scanCv=sc('scan-canvas');
+scanCv.addEventListener('pointerdown',e=>{if(!scanActiveBox||!scanSheets.length)return;const p=scanPos(e);scanDrag={x0:p.x,y0:p.y,x1:p.x,y1:p.y};scanCv.setPointerCapture(e.pointerId);});
+scanCv.addEventListener('pointermove',e=>{if(!scanDrag)return;const p=scanPos(e);scanDrag.x1=p.x;scanDrag.y1=p.y;scanDraw();});
+scanCv.addEventListener('pointerup',()=>{
+ if(!scanDrag)return;
+ const x=Math.min(scanDrag.x0,scanDrag.x1),y=Math.min(scanDrag.y0,scanDrag.y1),w=Math.abs(scanDrag.x1-scanDrag.x0),h=Math.abs(scanDrag.y1-scanDrag.y0);
+ scanDrag=null;
+ if(w>.02&&h>.02){scanBoxes[scanActiveBox]={x,y,w,h};try{localStorage.setItem('scan-bgd2025-boxes',JSON.stringify(scanBoxes));}catch(e){}
+  scanStatus('Đã căn vùng <b>'+scanActiveBox+'</b> và nhớ cho lần sau. Kiểm tra các chấm tròn đã nằm giữa ô tô chưa, rồi căn vùng tiếp theo hoặc bấm Nhận dạng & chấm.');}
+ scanDraw();
+});
+sc('scan-reset-boxes').onclick=()=>{scanBoxes=JSON.parse(JSON.stringify(SCAN_BOX_DEFAULT));try{localStorage.removeItem('scan-bgd2025-boxes');}catch(e){}scanDraw();scanStatus('Đã đặt lại khung căn chỉnh mặc định.');};
+sc('scan-thr').oninput=e=>sc('scan-thr-val').textContent=e.target.value;
+sc('scan-preset').onchange=e=>{
+ const v=e.target.value;
+ if(v==='toan'){sc('scan-n1').value=12;sc('scan-n2').value=4;sc('scan-n3').value=6;sc('scan-pt1').value=0.25;sc('scan-pt3').value=0.5;}
+ if(v==='full'){sc('scan-n1').value=40;sc('scan-n2').value=8;sc('scan-n3').value=6;sc('scan-pt1').value=0.25;sc('scan-pt3').value=0.25;}
+ scanDraw();
+};
+['scan-n1','scan-n2','scan-n3'].forEach(id=>sc(id).onchange=scanDraw);
+sc('scan-key-from-exam').onclick=()=>{
+ const exam=typeof examById==='function'?examById(sc('scan-exam').value):null;
+ if(!exam)return alert('Chưa có đề. Tạo đề ở mục 2 hoặc nhập đáp án Phần I bằng tay nghen.');
+ sc('scan-key1').value=exam.questions.map(q=>LETTERS[q.answer]).join('');
+ if(parseInt(sc('scan-n1').value)!==exam.questions.length&&exam.questions.length<=40)sc('scan-n1').value=exam.questions.length;
+ scanStatus('Đã lấy đáp án Phần I từ đề <b>'+esc(exam.title)+'</b>: '+exam.questions.length+' câu.');
+};
+// Tải ảnh / PDF
+function scanCanvasFromImage(img){
+ const max=2000,scale=Math.min(1,max/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c;
+}
+async function scanLoadPdf(file){
+ if(!window.pdfjsLib){
+  await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ }
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+ for(let i=1;i<=pdf.numPages;i++){
+  const page=await pdf.getPage(i),vp=page.getViewport({scale:2.2});
+  const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  out.push({name:file.name+' — trang '+i,canvas:c});
+ }
+ return out;
+}
+sc('scan-files').onchange=async e=>{
+ const files=[...e.target.files];if(!files.length)return;
+ scanStatus('Đang đọc '+files.length+' file scan…');
+ try{
+  for(const f of files){
+   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name))scanSheets.push(...await scanLoadPdf(f));
+   else{const url=URL.createObjectURL(f);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});
+    scanSheets.push({name:f.name,canvas:scanCanvasFromImage(img)});URL.revokeObjectURL(url);}
+  }
+  scanCurrent=scanSheets.length-1;scanRefreshSelect();scanDraw();
+  scanStatus('Đã tải <b>'+scanSheets.length+' phiếu</b>. Căn khung lưới khớp ô tô ở phiếu đầu tiên rồi bấm <b>Nhận dạng ô tô & chấm tất cả phiếu</b> nghen.');
+ }catch(err){scanStatus('⚠️ Không đọc được file scan: '+esc(err.message||err)+'. PDF cần Internet để tải thư viện đọc PDF; thầy thử xuất PDF thành ảnh JPG/PNG rồi tải lại nghen.');}
+ e.target.value='';
+};
+// Phiếu mẫu thử: vẽ phiếu + tô sẵn đáp án mẫu để kiểm tra bộ nhận dạng
+sc('scan-demo').onclick=()=>{
+ const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.fillStyle='#c2185b';x.font='bold 34px Arial';x.textAlign='center';
+ x.fillText('PHIẾU TRẢ LỜI TRẮC NGHIỆM — MẪU THỬ BGD 2025',620,70);
+ x.font='24px Arial';x.fillText('Số báo danh · Mã đề · Phần I · Phần II · Phần III',620,115);
+ const key1='ABCDABCDABCD',key2=['DSDS','SSDD','DDDD','SDSD'],key3=['2','-1,5','0,25','10','3','-4'];
+ sc('scan-preset').value='toan';sc('scan-preset').onchange({target:sc('scan-preset')});
+ sc('scan-key1').value=key1;sc('scan-key2').value=key2.join('; ');sc('scan-key3').value=key3.join('; ');
+ const filled=new Set();
+ '01234567'.split('').forEach((d,i)=>filled.add('sbd-'+i+'-'+d));
+ '0123'.split('').forEach((d,i)=>filled.add('code-'+i+'-'+d));
+ key1.split('').forEach((a,q)=>filled.add('p1-'+q+'-'+'ABCD'.indexOf(a)));
+ key2.forEach((row,q)=>row.split('').forEach((a,sub)=>filled.add('p2-'+q+'-'+sub+'-'+(a==='D'?0:1))));
+ const syms=['-',',','0','1','2','3','4','5','6','7','8','9'];
+ key3.forEach((ans,q)=>{const chars=ans.padStart(4,' ').split('');chars.forEach((ch,ci)=>{if(ch!==' ')filled.add('p3-'+q+'-'+ci+'-'+syms.indexOf(ch));});});
+ scanBubbles().forEach(bb=>{
+  const id=bb.sec+'-'+bb.q+(bb.sub!==undefined?'-'+bb.sub:'')+'-'+bb.opt;
+  x.beginPath();x.arc(bb.x*1240,bb.y*1754,11,0,7);x.strokeStyle='#e91e63';x.lineWidth=2;x.stroke();
+  if(filled.has(id)){x.beginPath();x.arc(bb.x*1240,bb.y*1754,10,0,7);x.fillStyle='#333';x.fill();}
+ });
+ scanSheets.push({name:'Phiếu mẫu thử (tô đúng đáp án mẫu)',canvas:c});
+ scanCurrent=scanSheets.length-1;scanRefreshSelect();scanDraw();
+ scanStatus('Đã tạo phiếu mẫu thử tô đúng đáp án mẫu (SBD 01234567, mã đề 0123). Bấm <b>Nhận dạng ô tô & chấm</b> — kết quả đúng phải là <b>10 điểm</b> nghen.');
+};
+// Nhận dạng ô tô
+function scanDarkness(data,W,H,cx,cy,r,channel){
+ let sum=0,n=0;
+ for(let yy=Math.max(0,cy-r);yy<=Math.min(H-1,cy+r);yy++)for(let xx=Math.max(0,cx-r);xx<=Math.min(W-1,cx+r);xx++){
+  if((xx-cx)*(xx-cx)+(yy-cy)*(yy-cy)>r*r)continue;
+  const i=(yy*W+xx)*4;let v;
+  if(channel==='r')v=255-data[i];else if(channel==='g')v=255-data[i+1];
+  else v=255-(0.299*data[i]+0.587*data[i+1]+0.114*data[i+2]);
+  sum+=v;n++;
+ }
+ return n?sum/n:0;
+}
+function scanDecide(vals,thr){
+ const sorted=vals.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+ if(sorted[0][0]<thr)return{idx:-1,flag:''};
+ if(sorted[1]&&sorted[1][0]>=thr&&sorted[0][0]-sorted[1][0]<14)return{idx:sorted[0][1],flag:'tô 2 ô/không rõ'};
+ if(sorted[0][0]<thr+18)return{idx:sorted[0][1],flag:'ô tô nhạt'};
+ return{idx:sorted[0][1],flag:''};
+}
+function scanReadSheet(sheet){
+ const cv=sheet.canvas,ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+ const data=ctx.getImageData(0,0,W,H).data;
+ const thr=parseInt(sc('scan-thr').value)||45,channel=sc('scan-channel').value;
+ const r=Math.max(2,Math.round(Math.min(W,H)*0.0055));
+ const vals={};
+ scanBubbles().forEach(bb=>{
+  const key=bb.sec+'-'+bb.q+(bb.sub!==undefined?'-'+bb.sub:'');
+  (vals[key]=vals[key]||[])[bb.opt]=scanDarkness(data,W,H,Math.round(bb.x*W),Math.round(bb.y*H),r,channel);
+ });
+ const flags=[];const[n1,n2,n3]=scanCounts();
+ const digits=(sec,n)=>{let s='';for(let i=0;i<n;i++){const d=scanDecide(vals[sec+'-'+i]||[],thr);s+=d.idx<0?'-':String(d.idx);if(d.flag)flags.push((sec==='sbd'?'SBD':'Mã đề')+' cột '+(i+1)+': '+d.flag);}return s;};
+ let p1='';for(let q=0;q<n1;q++){const d=scanDecide(vals['p1-'+q]||[],thr);p1+=d.idx<0?'-':'ABCD'[d.idx];if(d.flag)flags.push('Phần I câu '+(q+1)+': '+d.flag);}
+ const p2=[];for(let q=0;q<n2;q++){let row='';for(let sub=0;sub<4;sub++){const d=scanDecide(vals['p2-'+q+'-'+sub]||[],thr);row+=d.idx<0?'-':(d.idx===0?'D':'S');if(d.flag)flags.push('Phần II câu '+(q+1)+' ý '+'abcd'[sub]+': '+d.flag);}p2.push(row);}
+ const syms=['-',',','0','1','2','3','4','5','6','7','8','9'],p3=[];
+ for(let q=0;q<n3;q++){let s='';for(let ch=0;ch<4;ch++){const d=scanDecide(vals['p3-'+q+'-'+ch]||[],thr);s+=d.idx<0?'':syms[d.idx];if(d.flag)flags.push('Phần III câu '+(q+1)+': '+d.flag);}p3.push(s);}
+ return{name:sheet.name,sbd:digits('sbd',8),code:digits('code',4),p1,p2:p2.join(';'),p3:p3.join(';'),flags};
+}
+function scanKeys(){
+ const[n1,n2,n3]=scanCounts();
+ const k1=sc('scan-key1').value.toUpperCase().replace(/[^A-D-]/g,'');
+ let k2raw=sc('scan-key2').value.toUpperCase().replace(/Đ/g,'D').replace(/T/g,'D').replace(/F/g,'S');
+ let k2=k2raw.split(/[;\n]/).map(x=>x.replace(/[^DS-]/g,'')).filter(Boolean);
+ if(k2.length===1&&k2[0].length>4)k2=k2[0].match(/.{1,4}/g)||[];
+ const k3=sc('scan-key3').value.split(/[;\n]/).map(x=>x.trim()).filter(x=>x!=='');
+ return{k1,k2,k3,n1,n2,n3};
+}
+function scanScore(r){
+ const{k1,k2,k3,n1,n2,n3}=scanKeys();
+ const pt1=parseFloat(sc('scan-pt1').value)||0,pt3=parseFloat(sc('scan-pt3').value)||0;
+ let s1=0,c1=0;for(let i=0;i<n1;i++)if(k1[i]&&r.p1[i]===k1[i]){c1++;s1+=pt1;}
+ const scale=[0,0.1,0.25,0.5,1];let s2=0;const p2=r.p2.split(';');
+ for(let q=0;q<n2;q++){let ok=0;for(let sub=0;sub<4;sub++)if(k2[q]&&p2[q]&&p2[q][sub]===k2[q][sub])ok++;s2+=scale[ok];}
+ let s3=0,c3=0;const p3=r.p3.split(';');
+ const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;};
+ for(let q=0;q<n3;q++){const a=num(p3[q]),b=num(k3[q]);if(b!==null&&a!==null&&Math.abs(a-b)<1e-9){c3++;s3+=pt3;}}
+ const max=n1*pt1+n2*1+n3*pt3;
+ return{score:Math.round((s1+s2+s3)*100)/100,max:Math.round(max*100)/100,s1:Math.round(s1*100)/100,s2:Math.round(s2*100)/100,s3:Math.round(s3*100)/100,c1,c3};
+}
+function scanRenderResults(){
+ const box=sc('scan-results');
+ if(!scanResults.length){box.innerHTML='';return;}
+ box.innerHTML='<table class="tbl"><tr><th>Phiếu</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
+ +scanResults.map((r,i)=>{const scv=scanScore(r);return '<tr><td>'+esc(r.name)+'</td>'
+ +'<td><input data-scan-f="sbd" data-i="'+i+'" value="'+esc(r.sbd)+'"></td>'
+ +'<td><input data-scan-f="code" data-i="'+i+'" value="'+esc(r.code)+'" style="min-width:70px"></td>'
+ +'<td><input data-scan-f="p1" data-i="'+i+'" value="'+esc(r.p1)+'"></td>'
+ +'<td><input data-scan-f="p2" data-i="'+i+'" value="'+esc(r.p2)+'"></td>'
+ +'<td><input data-scan-f="p3" data-i="'+i+'" value="'+esc(r.p3)+'"></td>'
+ +'<td><b>'+fmtScore(scv.score)+'</b>/'+fmtScore(scv.max)+'<br><span class="note">I: '+fmtScore(scv.s1)+' · II: '+fmtScore(scv.s2)+' · III: '+fmtScore(scv.s3)+'</span></td>'
+ +'<td>'+(r.flags.length?'<span class="flag">⚠️ '+r.flags.map(esc).join('<br>')+'</span>':'—')+'</td></tr>';}).join('')
+ +'</table><p class="note">Thầy sửa trực tiếp SBD/mã đề/đáp án đọc được trong bảng nếu ô bị gắn cờ, điểm tự tính lại. Xong bấm <b>Lưu điểm</b> hoặc xuất CSV/JSON.</p>';
+ box.querySelectorAll('[data-scan-f]').forEach(inp=>inp.onchange=()=>{scanResults[+inp.dataset.i][inp.dataset.scanF]=inp.value.trim();scanRenderResults();});
+}
+sc('scan-grade').onclick=()=>{
+ if(!scanSheets.length)return alert('Tải ảnh/PDF scan phiếu trước, hoặc tạo phiếu mẫu thử nghen.');
+ const{k1,k2,k3,n1,n2,n3}=scanKeys();
+ if(n1&&k1.length<n1)return alert('Đáp án Phần I mới có '+k1.length+'/'+n1+' câu. Nhập đủ đáp án hoặc lấy từ đề đã chọn nghen.');
+ if(n2&&k2.length<n2)return alert('Đáp án Phần II mới có '+k2.length+'/'+n2+' câu nghen.');
+ if(n3&&k3.length<n3)return alert('Đáp án Phần III mới có '+k3.length+'/'+n3+' câu nghen.');
+ scanResults=scanSheets.map(scanReadSheet);
+ scanRenderResults();
+ const flagged=scanResults.filter(r=>r.flags.length).length;
+ scanStatus('✅ Đã nhận dạng & chấm <b>'+scanResults.length+' phiếu</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới nghen.');
+};
+sc('scan-export-csv').onclick=()=>{
+ if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
+ const rows=[['Phiếu','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
+ scanResults.forEach(r=>{const s=scanScore(r);rows.push([r.name,r.sbd,r.code,r.p1,r.p2,r.p3,s.s1,s.s2,s.s3,s.score,s.max,r.flags.join('; ')]);});
+ download('ket-qua-cham-scan-bgd2025.csv',csv(rows),'text/csv;charset=utf-8');
+};
+sc('scan-export-json').onclick=()=>{
+ if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
+ download('ket-qua-cham-scan-bgd2025.json',JSON.stringify(scanResults.map(r=>({...r,...scanScore(r)})),null,2),'application/json');
+};
+sc('scan-save').onclick=()=>{
+ if(!scanResults.length)return alert('Chấm phiếu trước rồi mới lưu điểm nghen.');
+ const c=typeof classById==='function'?classById(sc('scan-class').value):null;
+ if(!c)return alert('Chọn lớp để lưu điểm nghen. Học sinh được khớp theo Mã = Số báo danh trong danh sách lớp.');
+ const exam=typeof examById==='function'?examById(sc('scan-exam').value):null;
+ const title=(exam?exam.title:'Đề thi')+' (chấm scan BGD 2025)';
+ let a=gb.assignments.find(x=>x.classId===c.id&&x.title===title);
+ if(!a){a={id:uid(),classId:c.id,type:'exam',examId:exam?exam.id:'',title,mode:'class',studentIds:[],due:'',link:'',desc:'Chấm bằng file scan mẫu phiếu BGD 2025.',retake:true,review:true,createdAt:new Date().toISOString()};gb.assignments.push(a);}
+ let ok=0;const miss=[];
+ scanResults.forEach(r=>{
+  const st=c.students.find(x=>String(x.code||'').trim()===r.sbd.trim())||c.students.find(x=>x.name.toLowerCase()===r.sbd.trim().toLowerCase());
+  if(!st){miss.push(r.sbd||r.name);return;}
+  const s=scanScore(r);
+  const data={done:true,offline:true,scan:true,sbd:r.sbd,code:r.code,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:s.c1,total:scanCounts()[0],score:s.score,note:'Chấm scan BGD 2025 · Phần II: '+r.p2+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
+  const old=subOf(a.id,st.id);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:a.id,studentId:st.id,...data});
+  ok++;
+ });
+ gbSave();gbRender();
+ scanStatus('✅ Đã lưu điểm <b>'+ok+' học sinh</b> vào danh sách đã thi (lớp '+esc(c.name)+').'+(miss.length?' Chưa khớp học sinh theo SBD: '+miss.map(esc).join(', ')+' — thầy thêm Mã = SBD cho các em trong danh sách lớp rồi lưu lại nghen.':''));
+};
+document.querySelectorAll('[data-az="off-scan"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>sc('az-scan-panel').scrollIntoView({behavior:'smooth',block:'start'}),60)));
+if(typeof azRender==='function')azRender();
+scanRefreshSelect();scanDraw();
+})();
+</script>
 </body>
 </html>
