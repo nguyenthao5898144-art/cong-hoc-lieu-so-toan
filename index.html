@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cổng Học Liệu Số Toán — Thầy Tâm</title>
+<meta name="description" content="Cổng học liệu số Toán 10 và Toán 12: bài giảng, luyện tập, đề thi, mô phỏng tương tác.">
+<style>
+:root{--bg:#071224;--panel:#0d2244;--line:#1c3d6e;--ink:#eaf4ff;--mut:#9db9d9;--cyan:#57e6ff;--teal:#2ee6a8;--gold:#ffc857;--pink:#ff8fb2}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#0b3a75,transparent 60%),linear-gradient(180deg,#071224,#04070f);color:var(--ink);line-height:1.55}
+.wrap{max-width:1120px;margin:auto;padding:20px 16px 64px}
+.hero{padding:28px 4px 10px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 10px}.hl{color:var(--cyan)}.hero p{color:var(--mut);max-width:780px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.stat{background:rgba(13,34,68,.8);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:130px}.stat b{display:block;font-size:22px;color:var(--cyan)}.stat span{font-size:13px;color:var(--mut)}
+.search{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#081830;color:var(--ink);font-size:16px;margin:8px 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);background:#081830;color:var(--mut);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}.tab.on{background:linear-gradient(135deg,#0b6fd6,#2ea6ff);color:#fff;border-color:transparent}
+h2{margin:28px 0 12px;font-size:24px}h2 small{color:var(--mut);font-size:14px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--panel),#0a1a33);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.badge{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:rgba(87,230,255,.15);color:var(--cyan)}
+.badge.van{background:rgba(255,143,178,.16);color:var(--pink)}.badge.gold{background:rgba(255,200,87,.16);color:var(--gold)}.badge.green{background:rgba(46,230,168,.15);color:var(--teal)}
+.card h3{margin:0;font-size:19px;line-height:1.3}.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:13px;color:var(--mut)}
+.btn{display:inline-block;text-align:center;background:linear-gradient(135deg,#0b6fd6,#2ea6ff);color:#fff;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:12px}
+.btn:hover{filter:brightness(1.12)}.btn.alt{background:#12294d;border:1px solid var(--line)}
+footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+.hidden{display:none!important}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>Cổng Học Liệu Số <span class="hl">Toán</span></h1>
+<p>Thầy Tâm chào các em nghen! Đây là kho học liệu số Toán 10 và Toán 12: video bài giảng từng tiết, luyện tập 10 câu tương tác, đề thi làm bài trực tuyến và mô phỏng học bằng trải nghiệm. Chọn môn, tìm bài, bấm mở học liệu là học ngay.</p>
+<div class="stats">
+<div class="stat"><b>Toán 12</b><span>Bài 11–19 · 40 tiết</span></div>
+<div class="stat"><b>Toán 10</b><span>Bài 15–27 · 45 tiết</span></div>
+<div class="stat"><b>Mỗi ngày</b><span>Bài giảng + luyện tập</span></div>
+</div>
+<input class="search" id="q" type="search" placeholder="Tìm học liệu: nguyên hàm, hàm số, mô phỏng, đề thi…">
+<nav class="tabs" id="tabs">
+<button class="tab on" data-f="all">Tất cả</button>
+<button class="tab" data-f="toan12">Toán 12</button>
+<button class="tab" data-f="toan10">Toán 10</button>
+<button class="tab" data-f="de">Đề thi</button>
+<button class="tab" data-f="mophong">Mô phỏng</button>
+<button class="tab" data-f="video">Video TikTok</button>
+</nav>
+</header>
+
+<section data-sec>
+<h2>Toán 12 <small>· Kết nối tri thức · bài giảng đăng mỗi ngày khoảng 19h, luyện tập sáng hôm sau</small></h2>
+<div class="grid">
+<article class="card" data-cat="toan12 video" data-key="nguyên hàm bài 11 tiết 1 khái niệm">
+<span class="badge">TOÁN 12 · BÀI GIẢNG</span><h3>Bài 11 · Tiết 1 — Khái niệm nguyên hàm</h3>
+<p>Video bài giảng mở đầu chương Nguyên hàm – Tích phân. Học xong làm tiếp video luyện tập 10 câu bên dưới nghen.</p>
+<div class="meta">TikTok @quoctam103 · đã đăng 27/12/2026</div>
+<a class="btn" href="https://www.tiktok.com/@quoctam103/video/7723866146574716166" target="_blank" rel="noopener">▶ Xem bài giảng</a></article>
+
+<article class="card" data-cat="toan12 video" data-key="luyện tập nguyên hàm 10 câu tương tác tiết 1">
+<span class="badge gold">TOÁN 12 · LUYỆN TẬP 10 CÂU</span><h3>Luyện tập Tiết 1 Bài Nguyên hàm Toán 12</h3>
+<p>10 câu hỏi tương tác: comment đáp án A/B/C/D trước khi thầy chốt đáp án và giải thích ngắn.</p>
+<div class="meta">TikTok @quoctam103 · đã đăng 28/12/2026</div>
+<a class="btn" href="https://www.tiktok.com/@quoctam103/video/7724185603918646529" target="_blank" rel="noopener">▶ Làm 10 câu luyện tập</a></article>
+
+<article class="card" data-cat="toan12 mophong" data-key="mô phỏng toán 12 học kì 1 kntt ôn tập tương tác">
+<span class="badge green">TOÁN 12 · MÔ PHỎNG</span><h3>Mô phỏng Toán 12 Tập 1 (HK1 · KNTT)</h3>
+<p>Trang học và ôn tập tương tác học kì 1 Toán 12, mục lục 10 bài, học bằng mô phỏng trực quan.</p>
+<div class="meta">Trang web · mở trên điện thoại và máy tính</div>
+<a class="btn" href="https://nguyenthao5898144-art.github.io/mo-phong-toan-12-hk1-kntt/" target="_blank" rel="noopener">Mở mô phỏng Toán 12</a></article>
+
+<article class="card" data-cat="toan12 video" data-key="toán 12 bài 12 tích phân bài 13 ứng dụng bài 14 mặt phẳng bài 15 đường thẳng bài 16 góc bài 17 mặt cầu bài 18 xác suất điều kiện bài 19 bayes">
+<span class="badge">TOÁN 12 · CẢ LOẠT BÀI GIẢNG</span><h3>Bài 12–19 Toán 12 trên TikTok</h3>
+<p>Tích phân, ứng dụng hình học, mặt phẳng, đường thẳng, góc, mặt cầu, xác suất có điều kiện, xác suất toàn phần và Bayes — đăng 1 tiết mỗi ngày.</p>
+<div class="meta">Kênh TikTok Toán @quoctam103</div>
+<a class="btn alt" href="https://www.tiktok.com/@quoctam103" target="_blank" rel="noopener">Vào kênh Toán @quoctam103</a></article>
+</div>
+</section>
+
+<section data-sec>
+<h2>Toán 10 <small>· Kết nối tri thức · bài giảng đăng mỗi ngày khoảng 20h, luyện tập sáng hôm sau</small></h2>
+<div class="grid">
+<article class="card" data-cat="toan10 de" data-key="đề minh họa cuối kì 1 toán 10 kntt làm bài luyện tập trình chiếu">
+<span class="badge gold">TOÁN 10 · ĐỀ THI TRỰC TUYẾN</span><h3>Đề minh họa cuối kì 1 Toán 10 KNTT</h3>
+<p>Làm bài trực tuyến với 4 chế độ: Bài giảng, Luyện tập, Làm bài và Trình chiếu. Có lời giải để ôn tập.</p>
+<div class="meta">Trang web đề thi · 90 phút · không thu điểm</div>
+<a class="btn" href="https://nguyenthao5898144-art.github.io/de-toan-10-ck1/" target="_blank" rel="noopener">Mở đề Toán 10 CK1</a></article>
+
+<article class="card" data-cat="toan10 mophong" data-key="mô phỏng toán 10 tập 2 hàm số parabol đường tròn conic xác suất">
+<span class="badge green">TOÁN 10 · MÔ PHỎNG</span><h3>Mô phỏng Toán 10 — Tập 2</h3>
+<p>Học Toán 10 bằng mô phỏng tương tác theo chương/bài: kéo, thay đổi số liệu và quan sát kết quả ngay.</p>
+<div class="meta">Trang web · mở trên điện thoại và máy tính</div>
+<a class="btn" href="https://nguyenthao5898144-art.github.io/mo-phong-toan-10-tap-2/" target="_blank" rel="noopener">Mở mô phỏng Toán 10</a></article>
+
+<article class="card" data-cat="toan10 video" data-key="toán 10 bài 15 hàm số bài 16 bậc hai bài 17 dấu tam thức quy tắc đếm tổ hợp xác suất">
+<span class="badge">TOÁN 10 · CẢ LOẠT BÀI GIẢNG</span><h3>Bài 15–27 Toán 10 trên TikTok</h3>
+<p>Hàm số, hàm số bậc hai, dấu tam thức, đường thẳng, đường tròn, conic, quy tắc đếm, tổ hợp, nhị thức Newton và xác suất — đăng 1 tiết mỗi ngày từ Bài 15.</p>
+<div class="meta">Kênh TikTok Toán @quoctam103</div>
+<a class="btn alt" href="https://www.tiktok.com/@quoctam103" target="_blank" rel="noopener">Vào kênh Toán @quoctam103</a></article>
+</div>
+</section>
+
+<footer>
+Cổng Học Liệu Số Toán — Thầy Tâm. Học liệu được bổ sung theo lịch đăng bài giảng và luyện tập mỗi ngày. Chúc các em học tốt nghen!
+</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.card'),secs=document.querySelectorAll('[data-sec]'),q=document.getElementById('q');
+let f='all';
+function apply(){
+ const s=q.value.trim().toLowerCase();
+ cards.forEach(c=>{
+  const okF=f==='all'||c.dataset.cat.split(' ').includes(f);
+  const okQ=!s||(c.textContent+' '+c.dataset.key).toLowerCase().includes(s);
+  c.classList.toggle('hidden',!(okF&&okQ));
+ });
+ secs.forEach(sec=>{
+  const any=[...sec.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
+  sec.classList.toggle('hidden',!any);
+ });
+}
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');f=t.dataset.f;apply()});
+q.oninput=apply;
+</script>
+</body>
+</html>
