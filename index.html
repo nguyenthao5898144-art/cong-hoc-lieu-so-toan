@@ -157,6 +157,119 @@ a.lecture-card:hover{border-color:var(--cyan);filter:brightness(1.12)}
 .azclassform h3{margin:0 0 4px;color:#18233d}.azclassform p{margin:0 0 12px;color:#66738a;font-size:14px}
 .azclassform .form label{color:#47546e}.azclassform input,.azclassform select,.azclassform textarea{background:#fff;color:#18233d;border-color:#cfd7e8}
 @media(max-width:640px){.aztabs .azbtn{flex:1}.azcollapse{margin-left:0}}
+/* Menu Thêm trong quản lý lớp (giống Azota) */
+.az-add-wrap{position:relative}
+.az-add-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:90;width:min(350px,calc(100vw - 36px));background:#fff;border:1px solid #e2e7f2;border-radius:16px;box-shadow:0 18px 44px rgba(24,35,61,.20);padding:8px}
+.az-add-menu button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:0;padding:13px 14px;border-radius:10px;font:inherit;font-weight:600;color:#2b3852;cursor:pointer}
+.az-add-menu button:hover,.az-add-menu button:focus-visible{background:#f2f5ff;color:#202bb0;outline:none}
+.az-add-menu .ic{width:22px;text-align:center;font-size:19px;line-height:1;color:#47546e;flex:0 0 22px}
+.az-add-menu small{display:block;color:#7a8699;font-weight:500;font-size:12px;margin-top:2px}
+.az-group-panel{border:1px solid #c9d4ff;background:#fff;border-radius:16px;padding:16px;margin:14px 0}
+.az-group-panel h3{margin:0 0 4px;color:#18233d}.az-group-panel p{margin:0 0 12px;color:#66738a;font-size:14px}
+.az-group-panel .form label{color:#47546e}.az-group-panel input{background:#fff;color:#18233d;border-color:#cfd7e8}
+.az-checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:10px 0}
+.az-checklist label{display:flex;gap:8px;align-items:center;background:#f7f8fc;border:1px solid #e2e7f2;border-radius:10px;padding:10px 12px;color:#33415e;font-weight:700;cursor:pointer}
+.az-checklist input{width:auto;margin:0}
+.az-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:12px 0 4px}
+.az-group-card{background:#eef1ff;border:1px solid #c9d4ff;border-radius:14px;padding:16px;color:#18233d;text-align:left;font:inherit;cursor:pointer}
+.az-group-card:hover{border-color:#2636c9;box-shadow:0 8px 22px rgba(32,43,176,.12)}
+.az-group-card .top{display:flex;justify-content:space-between;gap:8px}.az-group-card .dots{border:0;background:transparent;font-size:18px;color:#7a8699;cursor:pointer}
+.az-group-card .meta2{color:#66738a;font-size:13px;margin-top:18px;line-height:1.5}
+/* Hộp Thêm lớp học + trang chi tiết lớp (giống Azota) */
+.az-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(24,35,61,.48);display:flex;align-items:center;justify-content:center;padding:18px}
+.az-modal{background:#fff;color:#18233d;width:min(660px,100%);max-height:calc(100vh - 36px);overflow:auto;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.az-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 28px 8px}
+.az-modal-head h3{margin:0;font-size:23px;color:#18233d}
+.az-modal-close{border:0;background:transparent;color:#66738a;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.az-modal-body{padding:12px 28px 24px}
+.az-modal-body label{display:block;color:#47546e;font-weight:700;margin:18px 0 8px}
+.az-modal-body label .req{color:#e03131}
+.az-modal-body input[type=text],.az-modal-body select{width:100%;background:#fff;color:#18233d;border:1px solid #cfd7e8;border-radius:12px;padding:14px 16px;font:inherit}
+.az-modal-body input[type=text]:focus,.az-modal-body select:focus{outline:3px solid rgba(32,43,176,.16);border-color:#202bb0}
+.az-group-picker{border:1px solid #dde3ef;border-radius:14px;padding:16px}
+.az-group-picker label{display:flex;align-items:center;gap:12px;margin:0;padding:7px 0;color:#33415e;cursor:pointer}
+.az-group-picker input[type=radio]{width:22px;height:22px;accent-color:#202bb0;margin:0}
+.az-add-group-link{border:0;background:transparent;color:#202bb0;font:inherit;font-weight:800;cursor:pointer;padding:12px 0 2px}
+.az-inline-group{display:flex;gap:8px;margin-top:12px}.az-inline-group input{flex:1}.az-inline-group .azbtn{white-space:nowrap}
+.az-modal-status{min-height:22px;color:#087f4d;font-weight:700;margin-top:14px}
+.az-modal-foot{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;border-top:1px solid #e2e7f2;padding:18px 28px 24px}
+.az-modal-foot .azbtn{min-width:118px;padding:13px 22px}
+
+.az-excel-modal{width:min(760px,100%)}
+.az-excel-head{padding-bottom:0}.az-excel-head h3{font-size:21px}.az-excel-class{color:#7a8699;margin-top:5px;font-size:15px}
+.az-excel-label-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 0 10px}
+.az-excel-label-row label{margin:0}.az-template-link{border:0;background:transparent;color:#202bb0;font:inherit;font-weight:800;cursor:pointer;padding:4px 0}
+.az-template-link:hover{text-decoration:underline}
+.az-excel-drop{border:1.5px dashed #7d8bd8;background:#f7f8ff;border-radius:14px;padding:34px 20px 30px;text-align:center;color:#18233d;cursor:pointer;transition:.18s;outline:none}
+.az-excel-drop:hover,.az-excel-drop:focus,.az-excel-drop.drag{border-color:#202bb0;background:#eef1ff;box-shadow:0 0 0 4px rgba(32,43,176,.10)}
+.az-excel-drop .file-ic{width:58px;height:58px;margin:0 auto 16px;border-radius:15px;background:#e7f8ee;color:#087f4d;display:flex;align-items:center;justify-content:center;font-size:31px;box-shadow:0 5px 16px rgba(8,127,77,.12)}
+.az-excel-drop b{font-size:17px}.az-excel-drop .choose{margin-top:9px;color:#47546e}.az-excel-drop .choose span{color:#202bb0;font-weight:800;text-decoration:underline dotted;text-underline-offset:3px}
+.az-excel-drop .ext{display:inline-block;margin-left:8px;background:#eef1f6;color:#66738a;border-radius:7px;padding:2px 7px;font-size:13px;font-weight:700}
+.az-excel-selected{margin-top:14px;color:#087f4d;font-weight:800;overflow-wrap:anywhere}
+.az-excel-status{min-height:24px;margin-top:12px;color:#47546e;font-weight:700;line-height:1.5}.az-excel-status.error{color:#c92a2a}.az-excel-status.ok{color:#087f4d}
+.az-excel-note{color:#7a8699;font-size:13px;line-height:1.55;margin-top:6px}
+.az-toast{position:fixed;z-index:1100;top:18px;left:50%;transform:translate(-50%,-16px);opacity:0;pointer-events:none;background:#087f4d;color:#fff;border-radius:12px;padding:14px 22px;font-weight:900;box-shadow:0 16px 40px rgba(0,0,0,.28);transition:.22s}
+.az-toast.show{opacity:1;transform:translate(-50%,0)}
+#az-class-view.az-detail-open>*:not(#az-class-detail){display:none!important}
+.az-detail-back{border:0;background:transparent;color:#33415e;font:inherit;font-weight:800;cursor:pointer;padding:4px 0 12px}
+.az-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;border-bottom:1px solid #dde3ef;padding-bottom:16px}
+.az-detail-head h3{margin:0;font-size:27px;color:#18233d}
+.az-detail-head .sub{color:#7a8699;margin-top:4px}
+.az-detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+.az-detail-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.az-detail-nav{background:#fff;border:1px solid #e2e7f2;border-radius:16px;padding:10px}
+.az-detail-nav button{display:flex;width:100%;align-items:center;gap:12px;border:0;border-left:4px solid transparent;background:transparent;color:#47546e;border-radius:10px;padding:14px 12px;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.az-detail-nav button:hover{background:#f2f5ff;color:#202bb0}
+.az-detail-nav button.active{background:#eef1ff;border-left-color:#202bb0;color:#202bb0}
+.az-detail-main{background:#fff;border:1px solid #e2e7f2;border-radius:16px;padding:20px;min-height:430px;color:#18233d}
+.az-detail-main h4{margin:0 0 6px;font-size:20px;color:#18233d}
+.az-detail-main .note{color:#66738a}
+.az-detail-toolbar{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.az-detail-empty{text-align:center;padding:72px 16px 54px;color:#33415e}
+.az-detail-empty .ic{font-size:64px;line-height:1;color:#7d9bff}
+.az-detail-empty h4{font-size:17px;margin:18px 0 22px}
+.az-detail-form{border:1px solid #dde3ef;background:#f7f8fc;border-radius:14px;padding:16px;margin:14px 0}
+.az-detail-form label{color:#47546e}.az-detail-form input,.az-detail-form textarea,.az-detail-form select{background:#fff;color:#18233d;border-color:#cfd7e8}
+.az-detail-table{width:100%;border-collapse:collapse;overflow:auto}
+.az-detail-table th,.az-detail-table td{border-bottom:1px solid #e2e7f2;padding:11px 10px;text-align:left;vertical-align:top}
+.az-detail-table th{color:#47546e;background:#f7f8fc}
+.az-detail-list{display:grid;gap:12px;margin-top:14px}
+.az-detail-item{border:1px solid #e2e7f2;border-radius:14px;padding:16px;background:#fff}
+.az-detail-item h5{margin:0 0 6px;font-size:16px;color:#18233d}
+.az-detail-item p{margin:6px 0;color:#47546e}
+/* Danh sách học sinh trong lớp (giống Azota) */
+.az-student-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.az-student-search{position:relative;flex:1 1 300px;min-width:min(300px,100%)}
+.az-student-search input{width:100%;background:#fff;color:#18233d;border:1px solid #cfd7e8;border-radius:12px;padding:13px 44px 13px 16px;font:inherit}
+.az-student-search input:focus{outline:3px solid rgba(32,43,176,.16);border-color:#202bb0}
+.az-student-search span{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#47546e;font-size:20px;pointer-events:none}
+.az-student-toolbar .azbtn{white-space:nowrap}
+.az-student-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#66738a;font-size:13px;margin:8px 2px 12px}
+.az-student-table-wrap{overflow:auto;border-top:1px solid #e2e7f2}
+.az-student-table{min-width:860px;width:100%;border-collapse:collapse}
+.az-student-table th,.az-student-table td{border-bottom:1px solid #e2e7f2;padding:13px 10px;text-align:left;vertical-align:middle}
+.az-student-table th{color:#47546e;background:#fff;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.az-student-table tbody tr:hover{background:#f7f9ff}
+.az-student-table input[type=checkbox]{width:19px;height:19px;accent-color:#202bb0;cursor:pointer}
+.az-student-person{display:flex;align-items:center;gap:12px;min-width:240px}
+.az-student-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#33415e;flex:0 0 auto;position:relative}
+.az-student-avatar:after{content:'';position:absolute;right:-1px;bottom:1px;width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:#12b76a}
+.az-student-name{font-weight:800;color:#18233d}
+.az-student-sub{color:#7a8699;font-size:13px;margin-top:3px}
+.az-student-count{text-align:center!important;white-space:nowrap;color:#7a8699}
+.az-student-count b{color:#18233d}
+.az-student-actions{display:flex;gap:7px;justify-content:flex-end}
+.az-icon-btn{width:38px;height:38px;border:1px solid #cfd7e8;background:#fff;color:#47546e;border-radius:10px;font:inherit;font-size:17px;cursor:pointer}
+.az-icon-btn:hover{border-color:#202bb0;color:#202bb0;background:#eef1ff}
+.az-icon-btn.danger:hover{border-color:#e03131;color:#c92a2a;background:#fff1f1}
+.az-student-empty-search{padding:34px 16px;text-align:center;color:#66738a}
+.az-edit-student{border:1px solid #c9d4ff;background:#f7f8ff;border-radius:14px;padding:16px;margin:14px 0}
+.az-edit-student h4{margin-bottom:12px}
+.az-edit-student label{color:#47546e}.az-edit-student input,.az-edit-student select{background:#fff;color:#18233d;border-color:#cfd7e8}
+@media(max-width:760px){.az-student-toolbar .azbtn{flex:1}.az-student-search{flex-basis:100%}}
+.az-share-box{border:1px solid #c9d4ff;background:#eef1ff;border-radius:14px;padding:16px;margin:14px 0;color:#33415e}
+.az-share-box input{width:100%;background:#fff;color:#18233d;border:1px solid #cfd7e8;border-radius:10px;padding:12px;margin:10px 0}
+@media(max-width:760px){.az-detail-layout{grid-template-columns:1fr}.az-detail-nav{display:flex;overflow:auto}.az-detail-nav button{white-space:nowrap;width:auto}.az-modal-head,.az-modal-body,.az-modal-foot{padding-left:18px;padding-right:18px}.az-modal-foot .azbtn{flex:1;min-width:96px}}
 
 /* ===== Chấm scan phiếu BGD 2025 ===== */
 .scan-wrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
@@ -334,6 +447,7 @@ section[id],article[id]{scroll-margin-top:24px}
 </div>
 
 <div id="az-class-view" class="hidden">
+<div id="az-class-detail" class="hidden" aria-live="polite"></div>
 <div class="azclasshead">
 <div><h3>Danh sách lớp</h3><div class="sub" id="az-class-count">0 lớp</div></div>
 <div class="row">
@@ -341,13 +455,22 @@ section[id],article[id]{scroll-margin-top:24px}
 <select id="az-class-filter" aria-label="Bộ lọc lớp" style="background:#fff;color:#18233d;border:1px solid #cfd7e8;border-radius:12px;padding:11px 12px;font:inherit;font-weight:700">
 <option value="">▽ Bộ lọc: Tất cả</option><option value="Toán 10">Toán 10</option><option value="Toán 11">Toán 11</option><option value="Toán 12">Toán 12</option><option value="Khác">Khác</option>
 </select>
-<button class="azbtn primary" type="button" id="az-add-class-btn">＋&nbsp; Thêm</button>
+<div class="az-add-wrap">
+<button class="azbtn primary" type="button" id="az-add-class-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="az-add-class-menu">＋&nbsp; Thêm</button>
+<div class="az-add-menu hidden" id="az-add-class-menu" role="menu" aria-label="Thêm lớp hoặc nhóm">
+<button type="button" role="menuitem" data-az-add-action="class"><span class="ic">＋</span><span>Tạo lớp học<small>Nhập tên lớp, khối, năm học và học sinh</small></span></button>
+<button type="button" role="menuitem" data-az-add-action="excel"><span class="ic">▤</span><span>Tạo danh sách lớp bằng Excel<small>Đọc file .xlsx, .xls hoặc .csv</small></span></button>
+<button type="button" role="menuitem" data-az-add-action="course"><span class="ic">▥</span><span>Tạo lớp cho khóa mới<small>Tạo lớp thuộc năm học/khóa tiếp theo</small></span></button>
+<button type="button" role="menuitem" data-az-add-action="group"><span class="ic">▱</span><span>Tạo nhóm<small>Gom nhiều lớp thành một nhóm quản lý</small></span></button>
+</div>
+<input class="hidden" id="az-class-excel-file" type="file" accept=".xlsx,.xls,.csv">
+</div>
 </div>
 </div>
 
 <div class="azclassform hidden" id="az-new-class-form">
-<h3>＋ Thêm lớp mới</h3>
-<p>Nhập tên lớp, khối, năm học và danh sách học sinh (mỗi dòng một em). Lớp tạo xong hiện ngay thành thẻ trong danh sách bên dưới.</p>
+<h3 id="az-nc-title">＋ Tạo lớp học</h3>
+<p id="az-nc-desc">Nhập tên lớp, khối, năm học và danh sách học sinh (mỗi dòng một em). Lớp tạo xong hiện ngay thành thẻ trong danh sách bên dưới.</p>
 <div class="form">
 <label>Tên lớp<input id="az-nc-name" placeholder="Ví dụ: 10A10"></label>
 <label>Khối<select id="az-nc-grade"><option>Toán 10</option><option>Toán 11</option><option>Toán 12</option><option>Khác</option></select></label>
@@ -358,10 +481,24 @@ section[id],article[id]{scroll-margin-top:24px}
 <div class="row" style="margin-top:12px">
 <button class="azbtn primary" type="button" id="az-nc-create">✓ Tạo lớp</button>
 <button class="azbtn" type="button" id="az-nc-sample">Tạo lớp mẫu</button>
+<button class="azbtn" type="button" id="az-class-excel-template">⬇ File Excel mẫu</button>
 <button class="azbtn" type="button" id="az-nc-close">Đóng</button>
 </div>
 <div class="note" id="az-nc-status" style="color:#47546e;margin-top:10px"></div>
 </div>
+
+<div class="az-group-panel hidden" id="az-new-group-form">
+<h3>▱ Tạo nhóm lớp</h3>
+<p>Đặt tên nhóm rồi chọn các lớp đưa vào nhóm. Nhóm giúp thầy quản lý nhiều lớp cùng khối, cùng khóa hoặc cùng mục đích.</p>
+<div class="form"><label>Tên nhóm<input id="az-ng-name" placeholder="Ví dụ: Khối 10 năm học 2026 - 2027"></label></div>
+<div class="az-checklist" id="az-ng-classes"></div>
+<div class="row" style="margin-top:12px">
+<button class="azbtn primary" type="button" id="az-ng-create">✓ Tạo nhóm</button>
+<button class="azbtn" type="button" id="az-ng-close">Đóng</button>
+</div>
+<div class="note" id="az-ng-status" style="color:#47546e;margin-top:10px"></div>
+</div>
+<div id="az-class-group-list"></div>
 
 <div class="azclass-tools">
 <div class="azsearch"><input id="az-class-q" type="search" placeholder="Tìm kiếm theo tên lớp"><i>⌕</i></div>
@@ -379,6 +516,53 @@ section[id],article[id]{scroll-margin-top:24px}
 </div>
 </div>
 </div>
+
+<div class="az-modal-backdrop hidden" id="az-add-class-modal" role="dialog" aria-modal="true" aria-labelledby="az-add-class-title">
+<div class="az-modal">
+<div class="az-modal-head"><h3 id="az-add-class-title">Thêm lớp học</h3><button class="az-modal-close" type="button" id="az-add-class-x" aria-label="Đóng">×</button></div>
+<div class="az-modal-body">
+<label for="az-modal-class-name">Tên lớp<span class="req">*</span></label>
+<input type="text" id="az-modal-class-name" placeholder="Ví dụ: 10A2" autocomplete="off">
+<label for="az-modal-school-year">Năm học<span class="req">*</span></label>
+<select id="az-modal-school-year"></select>
+<label>Chọn nhóm lớp</label>
+<div class="az-group-picker" id="az-modal-group-picker"></div>
+<div class="az-inline-group hidden" id="az-modal-new-group-row">
+<input type="text" id="az-modal-new-group" placeholder="Tên nhóm lớp mới">
+<button class="azbtn primary" type="button" id="az-modal-create-group">Thêm nhóm</button>
+</div>
+<div class="az-modal-status" id="az-modal-class-status" aria-live="polite"></div>
+</div>
+<div class="az-modal-foot">
+<button class="azbtn" type="button" id="az-add-class-cancel">Hủy</button>
+<button class="azbtn" type="button" id="az-add-class-save" title="Lưu lớp và giữ hộp thoại để thêm lớp tiếp theo">Lưu</button>
+<button class="azbtn primary" type="button" id="az-add-class-save-close">Lưu và đóng</button>
+</div>
+</div>
+</div>
+
+<div class="az-modal-backdrop hidden" id="az-excel-modal" role="dialog" aria-modal="true" aria-labelledby="az-excel-title">
+<div class="az-modal az-excel-modal">
+<div class="az-modal-head az-excel-head"><div><h3 id="az-excel-title">Thêm nhanh bằng file Excel</h3><div class="az-excel-class" id="az-excel-class-name">Lớp</div></div><button class="az-modal-close" type="button" id="az-excel-x" aria-label="Đóng">×</button></div>
+<div class="az-modal-body">
+<div class="az-excel-label-row"><label>File Excel<span class="req">*</span></label><button class="az-template-link" type="button" id="az-excel-template-download">⬇&nbsp; Tải file biểu mẫu</button></div>
+<div class="az-excel-drop" id="az-excel-drop" role="button" tabindex="0" aria-label="Kéo thả file Excel hoặc bấm để chọn file">
+<div class="file-ic" aria-hidden="true">▤</div>
+<b>Kéo thả file Excel</b>
+<div class="choose">hoặc <span>Click để chọn file</span><span class="ext">.xlsx · .xls</span></div>
+<div class="az-excel-selected hidden" id="az-excel-selected"></div>
+</div>
+<input class="hidden" id="az-excel-file" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+<div class="az-excel-status" id="az-excel-status" aria-live="polite"></div>
+<div class="az-excel-note">Biểu mẫu gồm các cột: STT, Họ và tên, Username(VIP), Số điện thoại, Số điện thoại phụ huynh, Email, Ngày sinh, Giới tính, Số báo danh, Mật khẩu, Lớp. Mật khẩu trong file chỉ được kiểm tra độ dài, không lưu vào trang.</div>
+</div>
+<div class="az-modal-foot">
+<button class="azbtn" type="button" id="az-excel-cancel">Hủy</button>
+<button class="azbtn primary" type="button" id="az-excel-confirm" disabled>Xác nhận</button>
+</div>
+</div>
+</div>
+<div class="az-toast" id="az-toast" role="status" aria-live="polite"></div>
 
 <div class="warn"><b>Lưu ý quan trọng về lưu trữ:</b> dữ liệu lớp, học sinh, đề, bài giao, bài làm và điểm chỉ lưu trong trình duyệt của máy/thiết bị này (localStorage), <b>không tự đồng bộ</b> sang máy khác, không có tài khoản/mật khẩu bảo vệ và học sinh cùng máy có thể xem đáp án trong dữ liệu trình duyệt. Muốn chuyển máy hoặc gửi cho người khác, hãy bấm <b>Xuất dữ liệu (JSON)</b> rồi nhập lại ở máy kia; xoá lịch sử trình duyệt có thể mất dữ liệu nên sao lưu thường xuyên. Muốn học sinh ở nhiều máy nộp bài và giáo viên xem điểm tập trung thật như Azota thì cần thêm máy chủ/cơ sở dữ liệu (Google Sheets/Apps Script hoặc backend) ở bước sau nghen.</div>
 
@@ -732,9 +916,9 @@ q.oninput=apply;
 showView(viewForHash(location.hash));
 // ===== Giao bài tập tương tác kiểu Azota (localStorage) =====
 const GB_KEY='congHocLieuGiaoBaiV1';
-let gb={classes:[],exams:[],assignments:[],submissions:[],folders:[]};
+let gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[]};
 try{const raw=localStorage.getItem(GB_KEY);if(raw)gb=Object.assign(gb,JSON.parse(raw));}catch(e){}
-['classes','exams','assignments','submissions','folders'].forEach(k=>{if(!Array.isArray(gb[k]))gb[k]=[];});
+['classes','exams','assignments','submissions','folders','groups'].forEach(k=>{if(!Array.isArray(gb[k]))gb[k]=[];});
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -774,7 +958,7 @@ function gbRender(){
  $('gb-exams').innerHTML=gb.exams.length?[...gb.exams].reverse().map(e=>`<div class="item"><h4>${esc(e.title)} <span class="pill">${esc(e.grade)}</span> <span class="pill">${e.questions.length} câu</span> <span class="pill">${e.duration?e.duration+' phút':'Không giới hạn giờ'}</span></h4><div class="note">Đáp án: ${e.questions.map((q,i)=>(i+1)+LETTERS[q.answer]).join(' · ')}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-use-exam="${e.id}">Giao đề này</button><button class="btn small danger" data-del-exam="${e.id}">Xoá đề</button></div></div>`).join(''):'<p class="note">Chưa có đề nào. Tạo đề trắc nghiệm ở trên nghen.</p>';
  gbRenderAssignStudents();gbRenderStudentNames();
  $('gb-assignments').innerHTML=gb.assignments.length?[...gb.assignments].reverse().map(a=>{const c=classById(a.classId),t=targets(a),done=t.filter(st=>subOf(a.id,st.id)?.done).length;const scores=t.map(st=>subOf(a.id,st.id)?.score).filter(x=>x!=null);const avg=scores.length?scores.reduce((s,x)=>s+x,0)/scores.length:null;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${done<t.length?'todo':''}">${done}/${t.length} đã nộp</span>${avg!=null?` <span class="pill">Điểm TB ${fmtScore(avg)}</span>`:''} <span class="pill">${a.type==='exam'?'Trắc nghiệm':'Qua link'}</span></h4><div class="note">Lớp ${esc(c?c.name:'(đã xoá)')} · ${a.mode==='students'?'Giao theo tên: '+t.map(st=>esc(st.name)).join(', '):'Giao cả lớp'}${a.due?' · Hạn: '+esc(new Date(a.due).toLocaleString('vi-VN')):''}</div>${a.desc?`<p>${esc(a.desc)}</p>`:''}<div class="note">${t.map(st=>{const x=subOf(a.id,st.id);return esc(st.name)+': '+(x?.done?'✅ đã nộp'+(x.score!=null?' · '+fmtScore(x.score)+' điểm ('+x.correct+'/'+x.total+' câu)':''):'⏳ chưa nộp');}).join('<br>')}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-stats="${a.id}">Thống kê</button><button class="btn small danger" data-del-assign="${a.id}">Xoá bài giao</button></div></div>`;}).join(''):'<p class="note">Chưa giao bài nào.</p>';
- document.querySelectorAll('[data-del-class]').forEach(b=>b.onclick=()=>{if(confirm('Xoá lớp này cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==b.dataset.delClass);gb.classes=gb.classes.filter(c=>c.id!==b.dataset.delClass);gbSave();gbRender();}});
+ document.querySelectorAll('[data-del-class]').forEach(b=>b.onclick=()=>{if(confirm('Xoá lớp này cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==b.dataset.delClass);gb.classes=gb.classes.filter(c=>c.id!==b.dataset.delClass);(gb.groups||[]).forEach(g=>g.classIds=(g.classIds||[]).filter(id=>id!==b.dataset.delClass));gbSave();gbRender();}});
  document.querySelectorAll('[data-add-students]').forEach(b=>b.onclick=()=>{const c=classById(b.dataset.addStudents),add=parseStudents($('gb-students').value);if(!add.length)return alert('Nhập danh sách học sinh vào ô ở mục 1 trước nghen.');c.students.push(...add);$('gb-students').value='';gbSave();gbRender();});
  document.querySelectorAll('[data-del-exam]').forEach(b=>b.onclick=()=>{if(confirm('Xoá đề này? Bài giao dùng đề này vẫn giữ nhưng học sinh không mở được đề.')){gb.exams=gb.exams.filter(e=>e.id!==b.dataset.delExam);gbSave();gbRender();}});
  document.querySelectorAll('[data-use-exam]').forEach(b=>b.onclick=()=>{$('gb-assign-type').value='exam';$('gb-assign-exam').value=b.dataset.useExam;document.getElementById('gb-assign-class').scrollIntoView({behavior:'smooth',block:'center'});});
@@ -857,9 +1041,9 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');}
 $('gb-export-scores').onclick=()=>{const a=gb.assignments.find(x=>x.id===$('gb-stats-assign').value);if(!a)return alert('Chưa có bài giao.');const c=classById(a.classId);const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Điểm','Số câu đúng','Tổng số câu','Thời gian nộp']];targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.score!=null?fmtScore(x.score):'',x?.correct??'',x?.total??'',x?.submittedAt||'']);});download('bang-diem.csv',csv(rows),'text/csv;charset=utf-8');};
 $('gb-export').onclick=()=>download('giao-bai-tap-du-lieu.json',JSON.stringify(gb,null,2),'application/json');
-$('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','exams','assignments','submissions','folders'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
+$('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','exams','assignments','submissions','folders','groups'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
 $('gb-export-csv').onclick=()=>{const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Điểm','Đúng/Tổng','Ghi chú/link nộp','Thời gian nộp']];gb.assignments.forEach(a=>{const c=classById(a.classId);targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.score!=null?fmtScore(x.score):'',x?.total?x.correct+'/'+x.total:'',x?.note||'',x?.submittedAt||'']);});});download('ket-qua-nop-bai.csv',csv(rows),'text/csv;charset=utf-8');};
-$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gb={classes:[],exams:[],assignments:[],submissions:[],folders:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
+$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
 gbRender();
 
 </script>
@@ -870,12 +1054,14 @@ gbRender();
 <script>
 // ===== Azota-like: tạo đề / online / offline / PowerPoint / quản lý lớp =====
 const azVisual=[];let azMatrix=[];
+let azDetailClassId='',azDetailTab='students',azDetailAddOpen=false,azDetailShareOpen=false,azToastTimer=null,azClassCollapsed=false;
+let azDetailStudentQuery='',azDetailEditStudentId='';const azDetailSelectedStudents=new Set();
 function azStatus(msg){const el=$('az-file-status');if(el)el.innerHTML=msg;}
 function azScroll(id){const el=$(id);if(el){el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'start'});}}
 function azFillExamText(text,title){$('gb-exam-questions').value=text;if(title&&!$('gb-exam-title').value)$('gb-exam-title').value=title;azScroll('gb-exam-questions');const{qs,errors}=parseQuestions(text);azStatus('Đã đưa nội dung vào ô soạn đề: đọc được <b>'+qs.length+' câu</b>'+(errors.length?', khối lỗi: '+errors.join(', '):'')+'. Kiểm tra rồi bấm <b>Tạo đề</b> ở mục 2 nghen.');}
 function azCsvRows(text){return text.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==='"'){if(l[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}else if(c==='"')q=true;else if(c===','||c===';'){out.push(cur.trim());cur='';}else cur+=c;}out.push(cur.trim());return out;});}
 async function azSheetRows(file){const ext=file.name.split('.').pop().toLowerCase();
- if((ext==='xlsx'||ext==='xls')&&window.XLSX){const wb=XLSX.read(await file.arrayBuffer());const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,defval:''}).map(r=>r.map(x=>String(x).trim()));}
+ if((ext==='xlsx'||ext==='xls')&&window.XLSX){const wb=XLSX.read(await file.arrayBuffer(),{cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true}).map(r=>r.map(x=>x instanceof Date?String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear():String(x??'').trim()));}
  if(ext==='xlsx'||ext==='xls')throw new Error('Chưa tải được thư viện đọc Excel (cần Internet). Thầy xuất file sang CSV rồi nhập lại nghen.');
  return azCsvRows(await file.text());}
 function azRowsToQuestions(rows){if(!rows.length)return'';
@@ -895,7 +1081,7 @@ async function azHandleFile(file){if(!file)return;const ext=file.name.split('.')
    const zip=await JSZip.loadAsync(file);const xml=await zip.file('word/document.xml').async('string');
    const text=xml.replace(/<\/w:p>/g,'\n').replace(/<w:tab[^>]*\/>/g,' ').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim();
    azFillExamText(text,title);return;}
-  if(ext==='json'){$('gb-import').files;const d=JSON.parse(await file.text());['classes','exams','assignments','submissions','folders'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();azStatus('Đã nhập dữ liệu JSON: lớp, đề, bài giao và bài nộp được gộp vào trang.');return;}
+  if(ext==='json'){$('gb-import').files;const d=JSON.parse(await file.text());['classes','exams','assignments','submissions','folders','groups'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();azStatus('Đã nhập dữ liệu JSON: lớp, đề, bài giao và bài nộp được gộp vào trang.');return;}
   if(ext==='pdf'){azStatus('<b>PDF: đang phát triển</b> — trang chưa trích xuất trực tiếp PDF. Thầy chuyển PDF sang Word/text/Excel hoặc copy nội dung dán vào ô soạn đề, trang tạo đề và chấm tự động ngay nghen.');return;}
   if(file.type.startsWith('image/')){azStatus('<b>Nhận dạng đề từ ảnh (OCR, cả viết tay): đang phát triển.</b> Hiện tại thầy gõ/dán nội dung câu hỏi vào ô soạn đề hoặc soạn trực quan, trang vẫn tạo đề và chấm tự động đầy đủ.');return;}
   if(['zip','azt'].includes(ext)){azStatus('<b>File .'+ext+': đang phát triển.</b> Thầy giải nén và chọn file .docx/.xlsx/.txt bên trong để tạo đề ngay nghen.');return;}
@@ -991,9 +1177,9 @@ azDashRender();azClassDashRender();
 
 
 // ===== Danh sách lớp (Azota) + tạo nhanh lớp/đề =====
-let azClassCollapsed=false;
-function azShowDashView(view){
+function azShowDashView(view,keepDetail){
  const exams=view!=='classes';
+ if(!keepDetail)azCloseClassDetail(false);
  $('az-exam-view').classList.toggle('hidden',!exams);
  $('az-class-view').classList.toggle('hidden',exams);
  $('az-tab-exams').classList.toggle('active',exams);
@@ -1003,11 +1189,227 @@ function azShowDashView(view){
  document.querySelectorAll('[data-azrail]').forEach(x=>x.classList.toggle('active',x.dataset.azrail===(exams?'folder':'class')));
  if(!exams)azClassDashRender();
 }
-function azOpenNewClass(){
+let azNewClassMode='class';
+function azCloseAddMenu(){
+ const menu=$('az-add-class-menu');if(menu)menu.classList.add('hidden');
+ const btn=$('az-add-class-btn');if(btn)btn.setAttribute('aria-expanded','false');
+}
+function azNextSchoolYear(){
+ const years=[...document.querySelectorAll('#az-class-groups .azclasscard .meta2')].map(x=>x.textContent).join(' ');
+ const found=[...years.matchAll(/(20\d{2})\s*-\s*(20\d{2})/g)].map(m=>+m[1]);
+ const start=found.length?Math.max(...found)+1:2027;
+ return start+' - '+(start+1);
+}
+function azToast(msg){
+ const el=$('az-toast');if(!el)return;
+ el.textContent='✓ '+msg;el.classList.add('show');
+ clearTimeout(azToastTimer);azToastTimer=setTimeout(()=>el.classList.remove('show'),3200);
+}
+function azSchoolYearOptions(selected){
+ const years=new Set(['2024 - 2025','2025 - 2026','2026 - 2027','2027 - 2028','2028 - 2029','2029 - 2030',selected]);
+ gb.classes.forEach(c=>{if(c.schoolYear)years.add(c.schoolYear);});
+ return [...years].filter(Boolean).sort().map(y=>`<option value="${esc(y)}" ${y===selected?'selected':''}>${esc(y)}</option>`).join('');
+}
+function azRenderModalGroups(selectedId){
+ const box=$('az-modal-group-picker');if(!box)return;
+ const selected=selectedId||'';
+ box.innerHTML=`<label><input type="radio" name="az-modal-group" value="" ${!selected?'checked':''}> <span>Khác</span></label>`+
+  (gb.groups||[]).map(g=>`<label><input type="radio" name="az-modal-group" value="${g.id}" ${selected===g.id?'checked':''}> <span>${esc(g.name)}</span></label>`).join('')+
+  '<button class="az-add-group-link" type="button" id="az-modal-add-group">＋&nbsp; Thêm nhóm</button>';
+ $('az-modal-add-group').onclick=()=>{
+  $('az-modal-new-group-row').classList.remove('hidden');
+  setTimeout(()=>$('az-modal-new-group').focus(),50);
+ };
+}
+function azCloseAddClassModal(){
+ $('az-add-class-modal').classList.add('hidden');
+ document.body.style.overflow='';
+}
+function azOpenNewClass(mode){
+ azNewClassMode=mode==='course'?'course':'class';
+ azCloseAddMenu();
  azShowDashView('classes');
- $('az-new-class-form').classList.remove('hidden');
+ $('az-new-group-form').classList.add('hidden');
+ $('az-new-class-form').classList.add('hidden');
+ const year=azNewClassMode==='course'?azNextSchoolYear():'2026 - 2027';
+ $('az-add-class-title').textContent=azNewClassMode==='course'?'Thêm lớp học cho khóa mới':'Thêm lớp học';
+ $('az-modal-class-name').value='';
+ $('az-modal-school-year').innerHTML=azSchoolYearOptions(year);
+ $('az-modal-new-group').value='';
+ $('az-modal-new-group-row').classList.add('hidden');
+ $('az-modal-class-status').textContent='';
+ azRenderModalGroups('');
+ $('az-add-class-modal').classList.remove('hidden');
+ document.body.style.overflow='hidden';
+ setTimeout(()=>$('az-modal-class-name').focus(),80);
+}
+function azSaveNewClass(closeAfter){
+ const name=$('az-modal-class-name').value.trim();
+ const year=$('az-modal-school-year').value||'2026 - 2027';
+ if(!name){$('az-modal-class-status').textContent='Thầy nhập tên lớp trước nghen.';$('az-modal-class-name').focus();return null;}
+ if(gb.classes.some(c=>c.name.toLowerCase()===name.toLowerCase()&&(c.schoolYear||'2026 - 2027')===year)&&!confirm('Đã có lớp '+name+' năm học '+year+'. Vẫn tạo thêm lớp trùng tên?'))return null;
+ const groupId=document.querySelector('input[name="az-modal-group"]:checked')?.value||'';
+ const c={id:uid(),name,grade:azInferGrade(name,'Khác'),schoolYear:year,course:azNewClassMode==='course',groupId,students:[],posts:[],courses:[],createdAt:new Date().toISOString()};
+ gb.classes.push(c);
+ const group=(gb.groups||[]).find(g=>g.id===groupId);
+ if(group){group.classIds=group.classIds||[];if(!group.classIds.includes(c.id))group.classIds.push(c.id);}
+ gbSave();gbRender();azShowDashView('classes',true);
+ azToast('Thêm lớp học thành công');
+ if(closeAfter){
+  azCloseAddClassModal();
+  azOpenClassDetail(c.id,'students');
+ }else{
+  $('az-modal-class-name').value='';
+  $('az-modal-class-status').textContent='Đã lưu lớp '+name+'. Thầy nhập tên lớp tiếp theo hoặc bấm Lưu và đóng để vào trang lớp.';
+  $('az-modal-class-name').focus();
+ }
+ return c;
+}
+function azRenderGroupForm(){
+ const box=$('az-ng-classes');if(!box)return;
+ box.innerHTML=gb.classes.length?gb.classes.map(c=>`<label><input type="checkbox" value="${c.id}"> <span>${esc(c.name)}<br><small>${esc(c.grade||'Khác')} · ${c.students.length} HS · ${esc(c.schoolYear||'2026 - 2027')}</small></span></label>`).join('')
+  :'<div class="azempty">Chưa có lớp nào để đưa vào nhóm. Thầy tạo lớp học trước, hoặc vẫn tạo nhóm trống rồi bổ sung lớp sau nghen.</div>';
+}
+function azRenderGroups(){
+ const box=$('az-class-group-list');if(!box)return;
+ const groups=gb.groups||[];
+ box.innerHTML=groups.length?'<div class="azgroup">▱ Nhóm lớp <span>· '+groups.length+' nhóm</span></div><div class="az-groups">'+groups.map(g=>{
+  const classes=(g.classIds||[]).map(classById).filter(Boolean);
+  const total=classes.reduce((n,c)=>n+c.students.length,0);
+  return `<article class="az-group-card" data-az-group-card="${g.id}" tabindex="0" role="button" aria-label="Nhóm ${esc(g.name)}">
+   <div class="top"><b>▱ ${esc(g.name)}</b><button class="dots" type="button" data-az-group-menu="${g.id}" title="Tuỳ chọn nhóm">···</button></div>
+   <div class="meta2">${classes.length} lớp · ${total} học sinh<br>${classes.length?classes.map(c=>esc(c.name)).join(' · '):'Chưa có lớp trong nhóm'}</div>
+  </article>`;}).join('')+'</div>':'';
+ box.querySelectorAll('[data-az-group-card]').forEach(card=>{
+  const open=e=>{
+   if(e.target.closest('[data-az-group-menu]'))return;
+   const g=(gb.groups||[]).find(x=>x.id===card.dataset.azGroupCard);if(!g)return;
+   const first=(g.classIds||[]).map(classById).filter(Boolean)[0];
+   if(first)azManageClass(first.id);
+   else alert('Nhóm “'+g.name+'” chưa có lớp. Bấm dấu ··· để sửa lớp trong nhóm nghen.');
+  };
+  card.onclick=open;
+  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e);}};
+ });
+ box.querySelectorAll('[data-az-group-menu]').forEach(btn=>btn.onclick=e=>{
+  e.stopPropagation();
+  const g=(gb.groups||[]).find(x=>x.id===btn.dataset.azGroupMenu);if(!g)return;
+  const choice=(prompt('Nhóm '+g.name+' — gõ số để chọn:\n1. Sửa tên nhóm\n2. Chọn lại lớp trong nhóm\n3. Xoá nhóm (không xoá lớp)','1')||'').trim();
+  if(choice==='1'){
+   const name=(prompt('Tên nhóm mới:',g.name)||'').trim();
+   if(name){g.name=name;gbSave();gbRender();}
+  }else if(choice==='2'){
+   azOpenNewGroup(g);
+  }else if(choice==='3'&&confirm('Xoá nhóm '+g.name+'? Các lớp trong nhóm vẫn giữ nguyên.')){
+   gb.groups=gb.groups.filter(x=>x.id!==g.id);gbSave();gbRender();
+  }
+ });
+}
+let azEditingGroupId='';
+function azOpenNewGroup(group){
+ azCloseAddMenu();
+ azShowDashView('classes');
+ $('az-new-class-form').classList.add('hidden');
+ $('az-new-group-form').classList.remove('hidden');
+ azEditingGroupId=group?group.id:'';
+ $('az-ng-name').value=group?group.name:'';
+ azRenderGroupForm();
+ if(group)document.querySelectorAll('#az-ng-classes input[type=checkbox]').forEach(x=>x.checked=(group.classIds||[]).includes(x.value));
+ $('az-ng-create').textContent=group?'✓ Lưu nhóm':'✓ Tạo nhóm';
+ $('az-ng-status').textContent=group?'Đang sửa nhóm “'+group.name+'”. Chọn lại các lớp rồi bấm Lưu nhóm.':'';
  $('az-dashboard').scrollIntoView({behavior:'smooth',block:'start'});
- setTimeout(()=>$('az-nc-name').focus(),250);
+ setTimeout(()=>$('az-ng-name').focus(),250);
+}
+function azNormHeader(x){
+ return String(x??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function azInferGrade(name,fallback){
+ const m=String(name||'').match(/(10|11|12)/);
+ return m?'Toán '+m[1]:(fallback||'Khác');
+}
+function azNormalizeGrade(value,className){
+ const v=String(value||'').trim();
+ if(/10/.test(v))return 'Toán 10';
+ if(/11/.test(v))return 'Toán 11';
+ if(/12/.test(v))return 'Toán 12';
+ return azInferGrade(className,'Khác');
+}
+async function azClassExcelSheets(file){
+ const ext=file.name.split('.').pop().toLowerCase();
+ if(ext==='csv')return[{name:file.name.replace(/\.[^.]+$/,''),rows:azCsvRows(await file.text())}];
+ if(!window.XLSX)throw new Error('Chưa tải được thư viện đọc Excel (cần Internet). Thầy xuất file sang CSV rồi nhập lại nghen.');
+ const wb=XLSX.read(await file.arrayBuffer());
+ return wb.SheetNames.map(name=>({name,rows:XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''}).map(r=>r.map(x=>String(x??'').trim()))}));
+}
+function azParseClassSheet(sheet,fileTitle){
+ const rows=(sheet.rows||[]).map(r=>r.map(x=>String(x??'').trim())).filter(r=>r.some(Boolean));
+ if(!rows.length)return[];
+ const head=rows[0].map(azNormHeader);
+ const find=(names)=>head.findIndex(h=>names.some(n=>h===n||h.includes(n)));
+ const idx={
+  className:find(['ten lop','lop hoc','lop','class']),
+  grade:find(['khoi','grade']),
+  year:find(['nam hoc','khoa hoc','khoa','school year']),
+  student:find(['ho va ten','ho ten','ten hoc sinh','hoc sinh','student','name']),
+  code:find(['ma hoc sinh','ma hs','ma','code','sbd','so bao danh'])
+ };
+ const hasHeader=idx.student>=0||idx.className>=0;
+ const out=new Map();
+ const add=(className,grade,year,studentName,code)=>{
+  className=String(className||'').trim();studentName=String(studentName||'').trim();
+  if(!className)return;
+  grade=azNormalizeGrade(grade,className);
+  year=String(year||'2026 - 2027').trim()||'2026 - 2027';
+  const key=(className+'|'+year).toLowerCase();
+  if(!out.has(key))out.set(key,{name:className,grade,schoolYear:year,students:[]});
+  if(studentName&&!/^(họ tên|ho ten|tên học sinh|học sinh)$/i.test(studentName))
+   out.get(key).students.push({id:uid(),name:studentName,code:String(code||'').trim()});
+ };
+ if(hasHeader){
+  const fallbackClass=/^(sheet\s*\d+|trang tính\s*\d+)$/i.test(sheet.name)?fileTitle:sheet.name;
+  rows.slice(1).forEach(r=>{
+   const className=idx.className>=0?r[idx.className]:fallbackClass;
+   add(className,idx.grade>=0?r[idx.grade]:'',idx.year>=0?r[idx.year]:'',idx.student>=0?r[idx.student]:'',idx.code>=0?r[idx.code]:'');
+  });
+ }else{
+  // Không có tiêu đề: 3 cột trở lên hiểu là Lớp | Họ tên | Mã; 1-2 cột là danh sách của một lớp.
+  const fallbackClass=/^(sheet\s*\d+|trang tính\s*\d+)$/i.test(sheet.name)?fileTitle:sheet.name;
+  rows.forEach(r=>{
+   if(r.length>=3&&r[0]&&r[1])add(r[0],'','',r[1],r[2]);
+   else if(r[0])add(fallbackClass,'','',r[0],r[1]||'');
+  });
+ }
+ return[...out.values()].filter(c=>c.name);
+}
+async function azImportClassesExcel(file){
+ if(!file)return;
+ azShowDashView('classes');
+ $('az-new-group-form').classList.add('hidden');
+ $('az-new-class-form').classList.remove('hidden');
+ $('az-nc-title').textContent='▤ Tạo danh sách lớp bằng Excel';
+ $('az-nc-desc').textContent='File nên có cột: Tên lớp, Khối, Năm học, Họ tên, Mã học sinh. Mỗi sheet cũng có thể là một lớp với cột Họ tên, Mã.';
+ $('az-nc-status').textContent='Đang đọc file '+file.name+'…';
+ try{
+  const sheets=await azClassExcelSheets(file);
+  const parsed=sheets.flatMap(sheet=>azParseClassSheet(sheet,file.name.replace(/\.[^.]+$/,'')));
+  if(!parsed.length)throw new Error('Không đọc được lớp/học sinh nào. Kiểm tra lại cột Tên lớp và Họ tên trong file nghen.');
+  let created=0,merged=0,addedStudents=0;
+  parsed.forEach(item=>{
+   let c=gb.classes.find(x=>x.name.toLowerCase()===item.name.toLowerCase()&&(x.schoolYear||'2026 - 2027')===item.schoolYear);
+   if(!c){
+    c={id:uid(),name:item.name,grade:item.grade,schoolYear:item.schoolYear,students:[],createdAt:new Date().toISOString(),source:'excel'};
+    gb.classes.push(c);created++;
+   }else merged++;
+   item.students.forEach(st=>{
+    const exists=c.students.some(x=>x.name.toLowerCase()===st.name.toLowerCase()&&String(x.code||'').toLowerCase()===String(st.code||'').toLowerCase());
+    if(!exists){c.students.push(st);addedStudents++;}
+   });
+  });
+  gbSave();gbRender();azShowDashView('classes');
+  $('az-nc-status').innerHTML='✅ Đã nhập Excel <b>'+esc(file.name)+'</b>: tạo mới '+created+' lớp, gộp vào '+merged+' lớp đã có, thêm '+addedStudents+' học sinh. Danh sách lớp ở bên dưới nghen.';
+ }catch(e){
+  $('az-nc-status').textContent='⚠️ '+(e.message||e);
+ }
 }
 function azOpenQuickExam(){
  azShowDashView('exams');
@@ -1022,9 +1424,10 @@ function azManageClass(id){
  if(typeof gbRenderAssignStudents==='function')gbRenderAssignStudents();
  if(typeof gbRenderStudentNames==='function')gbRenderStudentNames();
  if(typeof azClassManager==='function')azClassManager();
- azScroll('az-class-panel');
+ azOpenClassDetail(id,'students');
 }
 function azClassDashRender(){
+ azRenderGroups();
  const box=$('az-class-groups');if(!box)return;
  const total=gb.classes.length;
  $('az-class-count').textContent=total+' lớp';
@@ -1040,7 +1443,7 @@ function azClassDashRender(){
  else if(sort==='size-asc')list.sort((a,b)=>a.students.length-b.students.length||byName(a,b));
  else if(sort==='newest')list.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
  if(!total){
-  box.innerHTML='<div class="azempty"><b>Chưa có lớp nào.</b><br>Bấm <b>＋ Thêm</b> để tạo lớp đầu tiên, nhập danh sách học sinh và năm học 2026 - 2027 nghen.<div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-empty-add-class">＋ Thêm lớp đầu tiên</button><button class="azbtn" type="button" id="az-empty-sample-class">Tạo lớp mẫu</button></div></div>';
+  box.innerHTML='<div class="azempty"><b>Chưa có lớp nào.</b><br>Bấm <b>＋ Thêm</b> rồi chọn <b>Tạo lớp học</b> để tạo lớp đầu tiên, nhập danh sách học sinh và năm học 2026 - 2027 nghen.<div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-empty-add-class">＋ Thêm lớp đầu tiên</button><button class="azbtn" type="button" id="az-empty-sample-class">Tạo lớp mẫu</button></div></div>';
  }else if(!list.length){
   box.innerHTML='<div class="azempty">Không tìm thấy lớp phù hợp với tìm kiếm/bộ lọc hiện tại.</div>';
  }else{
@@ -1050,11 +1453,11 @@ function azClassDashRender(){
   box.innerHTML=order.map(g=>`<div class="azgroup">⌄ ${esc(g)} <span>· ${groups[g].length} lớp</span></div>`+
    (azClassCollapsed?'':`<div class="azclassgrid">${groups[g].map(c=>`<article class="azclasscard" data-az-class-card="${c.id}" tabindex="0" role="button" aria-label="Quản lý lớp ${esc(c.name)}">
     <div class="top"><b>${esc(c.name)}</b><button class="dots" type="button" data-az-class-menu="${c.id}" title="Tuỳ chọn lớp">···</button></div>
-    <span class="grade">${esc(c.grade||'Khác')}</span>
+    <span class="grade">${esc(c.grade||'Khác')}</span>${c.course?' <span class="grade">Khóa mới</span>':''}${(gb.groups||[]).filter(g=>(g.classIds||[]).includes(c.id)).map(g=>' <span class="grade">▱ '+esc(g.name)+'</span>').join('')}
     <div class="meta2"><span>Sĩ số: ${c.students.length}</span><span>Năm học: ${esc(c.schoolYear||'2026 - 2027')}</span></div>
    </article>`).join('')}</div>`)).join('');
  }
- const emptyAdd=$('az-empty-add-class');if(emptyAdd)emptyAdd.onclick=azOpenNewClass;
+ const emptyAdd=$('az-empty-add-class');if(emptyAdd)emptyAdd.onclick=()=>azOpenNewClass('class');
  const emptySample=$('az-empty-sample-class');if(emptySample)emptySample.onclick=()=>$('az-nc-sample').click();
  box.querySelectorAll('[data-az-class-card]').forEach(card=>{
   card.onclick=e=>{if(!e.target.closest('[data-az-class-menu]'))azManageClass(card.dataset.azClassCard);};
@@ -1066,15 +1469,772 @@ function azClassDashRender(){
   const choice=(prompt('Lớp '+c.name+' — gõ số để chọn:\n1. Quản lý học sinh\n2. Đổi tên lớp\n3. Thêm học sinh\n4. Xuất danh sách CSV\n5. Xoá lớp','1')||'').trim();
   if(choice==='1')azManageClass(c.id);
   else if(choice==='2'){const name=(prompt('Tên lớp mới:',c.name)||'').trim();if(name){c.name=name;gbSave();gbRender();}}
-  else if(choice==='3'){azManageClass(c.id);setTimeout(()=>$('az-cm-student').focus(),350);}
-  else if(choice==='4')download('danh-sach-lop-'+c.name+'.csv',csv([['Họ tên','Mã','Lớp','Khối','Năm học'],...c.students.map(st=>[st.name,st.code||'',c.name,c.grade||'',c.schoolYear||'2026 - 2027'])]),'text/csv;charset=utf-8');
-  else if(choice==='5'&&confirm('Xoá lớp '+c.name+' cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==c.id);gb.classes=gb.classes.filter(x=>x.id!==c.id);gbSave();gbRender();}
+  else if(choice==='3'){azOpenClassDetail(c.id,'students',true);}
+  else if(choice==='4')download('danh-sach-lop-'+c.name+'.csv',csv([['STT','Họ và tên','Username(VIP)','Số điện thoại','Số điện thoại phụ huynh','Email','Ngày sinh','Giới tính','Số báo danh','Lớp','Khối','Năm học'],...c.students.map((st,i)=>[i+1,st.name,st.username||'',st.phone||'',st.parentPhone||'',st.email||'',st.dob||'',st.gender||'',st.sbd||st.code||'',c.name,c.grade||'',c.schoolYear||'2026 - 2027'])]),'text/csv;charset=utf-8');
+  else if(choice==='5'&&confirm('Xoá lớp '+c.name+' cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==c.id);gb.classes=gb.classes.filter(x=>x.id!==c.id);(gb.groups||[]).forEach(g=>g.classIds=(g.classIds||[]).filter(id=>id!==c.id));gbSave();gbRender();}
+ });
+ if(azDetailClassId)azClassDetailRender();
+}
+function azCloseClassDetail(){
+ azDetailClassId='';azDetailAddOpen=false;azDetailShareOpen=false;azDetailStudentQuery='';azDetailEditStudentId='';azDetailSelectedStudents.clear();
+ const view=$('az-class-view'),detail=$('az-class-detail');
+ if(view)view.classList.remove('az-detail-open');
+ if(detail){detail.classList.add('hidden');detail.innerHTML='';}
+}
+function azOpenClassDetail(id,tab,openAdd){
+ const c=classById(id);if(!c)return;
+ ['az-cm-class','gb-assign-class','gb-student-class'].forEach(sel=>{const el=$(sel);if(el&&[...el.options].some(o=>o.value===id))el.value=id;});
+ if(typeof gbRenderAssignStudents==='function')gbRenderAssignStudents();
+ if(typeof gbRenderStudentNames==='function')gbRenderStudentNames();
+ azShowDashView('classes',true);
+ azDetailClassId=id;azDetailTab=tab||'students';azDetailAddOpen=!!openAdd;azDetailShareOpen=false;azDetailStudentQuery='';azDetailEditStudentId='';azDetailSelectedStudents.clear();
+ azClassDetailRender();
+ $('az-dashboard').scrollIntoView({behavior:'smooth',block:'start'});
+ if(openAdd)setTimeout(()=>{const el=$('az-detail-new-students');if(el)el.focus();},250);
+}
+function azDetailAssignments(c){return gb.assignments.filter(a=>a.classId===c.id).slice().reverse();}
+function azDetailShareUrl(){return location.href.split('#')[0]+'#giao-bai';}
+
+let azExcelClassId='',azExcelFile=null,azExcelParsed=null,azExcelBusy=false;
+const AZ_STUDENT_TEMPLATE_B64=
+ 'UEsDBBQAAAAAAAAAAACkAYS4tQIAALUCAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAi'+
+ 'IGVuY29kaW5nPSJVVEYtOCIgc3RhbmRhbG9uZT0ieWVzIj8+DQo8UmVsYXRpb25zaGlwcyB4bWxucz0iaHR0cDovL3NjaGVtYXMu'+
+ 'b3BlbnhtbGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9yZWxhdGlvbnNoaXBzIj48UmVsYXRpb25zaGlwIElkPSJySWQxIiBUeXBl'+
+ 'PSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzL3dvcmtz'+
+ 'aGVldCIgVGFyZ2V0PSJ3b3Jrc2hlZXRzL3NoZWV0MS54bWwiLz48UmVsYXRpb25zaGlwIElkPSJySWQyIiBUeXBlPSJodHRwOi8v'+
+ 'c2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzL3RoZW1lIiBUYXJnZXQ9'+
+ 'InRoZW1lL3RoZW1lMS54bWwiLz48UmVsYXRpb25zaGlwIElkPSJySWQzIiBUeXBlPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9y'+
+ 'bWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzL3N0eWxlcyIgVGFyZ2V0PSJzdHlsZXMueG1sIi8+PFJl'+
+ 'bGF0aW9uc2hpcCBJZD0icklkNCIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50'+
+ 'LzIwMDYvcmVsYXRpb25zaGlwcy9zaGVldE1ldGFkYXRhIiBUYXJnZXQ9Im1ldGFkYXRhLnhtbCIvPjwvUmVsYXRpb25zaGlwcz5Q'+
+ 'SwMEFAAAAAAAAAAAADAPiGveHQAA3h0AABMAAAB4bC90aGVtZS90aGVtZTEueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGlu'+
+ 'Zz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPGE6dGhlbWUgeG1sbnM6YT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1h'+
+ 'dHMub3JnL2RyYXdpbmdtbC8yMDA2L21haW4iIG5hbWU9Ik9mZmljZSBUaGVtZSI+PGE6dGhlbWVFbGVtZW50cz48YTpjbHJTY2hl'+
+ 'bWUgbmFtZT0iT2ZmaWNlIj48YTpkazE+PGE6c3lzQ2xyIHZhbD0id2luZG93VGV4dCIgbGFzdENscj0iMDAwMDAwIi8+PC9hOmRr'+
+ 'MT48YTpsdDE+PGE6c3lzQ2xyIHZhbD0id2luZG93IiBsYXN0Q2xyPSJGRkZGRkYiLz48L2E6bHQxPjxhOmRrMj48YTpzcmdiQ2xy'+
+ 'IHZhbD0iMUY0OTdEIi8+PC9hOmRrMj48YTpsdDI+PGE6c3JnYkNsciB2YWw9IkVFRUNFMSIvPjwvYTpsdDI+PGE6YWNjZW50MT48'+
+ 'YTpzcmdiQ2xyIHZhbD0iNEY4MUJEIi8+PC9hOmFjY2VudDE+PGE6YWNjZW50Mj48YTpzcmdiQ2xyIHZhbD0iQzA1MDREIi8+PC9h'+
+ 'OmFjY2VudDI+PGE6YWNjZW50Mz48YTpzcmdiQ2xyIHZhbD0iOUJCQjU5Ii8+PC9hOmFjY2VudDM+PGE6YWNjZW50ND48YTpzcmdi'+
+ 'Q2xyIHZhbD0iODA2NEEyIi8+PC9hOmFjY2VudDQ+PGE6YWNjZW50NT48YTpzcmdiQ2xyIHZhbD0iNEJBQ0M2Ii8+PC9hOmFjY2Vu'+
+ 'dDU+PGE6YWNjZW50Nj48YTpzcmdiQ2xyIHZhbD0iRjc5NjQ2Ii8+PC9hOmFjY2VudDY+PGE6aGxpbms+PGE6c3JnYkNsciB2YWw9'+
+ 'IjAwMDBGRiIvPjwvYTpobGluaz48YTpmb2xIbGluaz48YTpzcmdiQ2xyIHZhbD0iODAwMDgwIi8+PC9hOmZvbEhsaW5rPjwvYTpj'+
+ 'bHJTY2hlbWU+PGE6Zm9udFNjaGVtZSBuYW1lPSJPZmZpY2UiPjxhOm1ham9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iQ2FtYnJp'+
+ 'YSIvPjxhOmVhIHR5cGVmYWNlPSIiLz48YTpjcyB0eXBlZmFjZT0iIi8+PGE6Zm9udCBzY3JpcHQ9IkpwYW4iIHR5cGVmYWNlPSLv'+
+ 'vK3vvLMg77yw44K044K344OD44KvIi8+PGE6Zm9udCBzY3JpcHQ9IkhhbmciIHR5cGVmYWNlPSLrp5HsnYAg6rOg65SVIi8+PGE6'+
+ 'Zm9udCBzY3JpcHQ9IkhhbnMiIHR5cGVmYWNlPSLlrovkvZMiLz48YTpmb250IHNjcmlwdD0iSGFudCIgdHlwZWZhY2U9IuaWsOe0'+
+ 'sOaYjumrlCIvPjxhOmZvbnQgc2NyaXB0PSJBcmFiIiB0eXBlZmFjZT0iVGltZXMgTmV3IFJvbWFuIi8+PGE6Zm9udCBzY3JpcHQ9'+
+ 'IkhlYnIiIHR5cGVmYWNlPSJUaW1lcyBOZXcgUm9tYW4iLz48YTpmb250IHNjcmlwdD0iVGhhaSIgdHlwZWZhY2U9IlRhaG9tYSIv'+
+ 'PjxhOmZvbnQgc2NyaXB0PSJFdGhpIiB0eXBlZmFjZT0iTnlhbGEiLz48YTpmb250IHNjcmlwdD0iQmVuZyIgdHlwZWZhY2U9IlZy'+
+ 'aW5kYSIvPjxhOmZvbnQgc2NyaXB0PSJHdWpyIiB0eXBlZmFjZT0iU2hydXRpIi8+PGE6Zm9udCBzY3JpcHQ9IktobXIiIHR5cGVm'+
+ 'YWNlPSJNb29sQm9yYW4iLz48YTpmb250IHNjcmlwdD0iS25kYSIgdHlwZWZhY2U9IlR1bmdhIi8+PGE6Zm9udCBzY3JpcHQ9Ikd1'+
+ 'cnUiIHR5cGVmYWNlPSJSYWF2aSIvPjxhOmZvbnQgc2NyaXB0PSJDYW5zIiB0eXBlZmFjZT0iRXVwaGVtaWEiLz48YTpmb250IHNj'+
+ 'cmlwdD0iQ2hlciIgdHlwZWZhY2U9IlBsYW50YWdlbmV0IENoZXJva2VlIi8+PGE6Zm9udCBzY3JpcHQ9IllpaWkiIHR5cGVmYWNl'+
+ 'PSJNaWNyb3NvZnQgWWkgQmFpdGkiLz48YTpmb250IHNjcmlwdD0iVGlidCIgdHlwZWZhY2U9Ik1pY3Jvc29mdCBIaW1hbGF5YSIv'+
+ 'PjxhOmZvbnQgc2NyaXB0PSJUaGFhIiB0eXBlZmFjZT0iTVYgQm9saSIvPjxhOmZvbnQgc2NyaXB0PSJEZXZhIiB0eXBlZmFjZT0i'+
+ 'TWFuZ2FsIi8+PGE6Zm9udCBzY3JpcHQ9IlRlbHUiIHR5cGVmYWNlPSJHYXV0YW1pIi8+PGE6Zm9udCBzY3JpcHQ9IlRhbWwiIHR5'+
+ 'cGVmYWNlPSJMYXRoYSIvPjxhOmZvbnQgc2NyaXB0PSJTeXJjIiB0eXBlZmFjZT0iRXN0cmFuZ2VsbyBFZGVzc2EiLz48YTpmb250'+
+ 'IHNjcmlwdD0iT3J5YSIgdHlwZWZhY2U9IkthbGluZ2EiLz48YTpmb250IHNjcmlwdD0iTWx5bSIgdHlwZWZhY2U9IkthcnRpa2Ei'+
+ 'Lz48YTpmb250IHNjcmlwdD0iTGFvbyIgdHlwZWZhY2U9IkRva0NoYW1wYSIvPjxhOmZvbnQgc2NyaXB0PSJTaW5oIiB0eXBlZmFj'+
+ 'ZT0iSXNrb29sYSBQb3RhIi8+PGE6Zm9udCBzY3JpcHQ9Ik1vbmciIHR5cGVmYWNlPSJNb25nb2xpYW4gQmFpdGkiLz48YTpmb250'+
+ 'IHNjcmlwdD0iVmlldCIgdHlwZWZhY2U9IlRpbWVzIE5ldyBSb21hbiIvPjxhOmZvbnQgc2NyaXB0PSJVaWdoIiB0eXBlZmFjZT0i'+
+ 'TWljcm9zb2Z0IFVpZ2h1ciIvPjxhOmZvbnQgc2NyaXB0PSJHZW9yIiB0eXBlZmFjZT0iU3lsZmFlbiIvPjwvYTptYWpvckZvbnQ+'+
+ 'PGE6bWlub3JGb250PjxhOmxhdGluIHR5cGVmYWNlPSJDYWxpYnJpIi8+PGE6ZWEgdHlwZWZhY2U9IiIvPjxhOmNzIHR5cGVmYWNl'+
+ 'PSIiLz48YTpmb250IHNjcmlwdD0iSnBhbiIgdHlwZWZhY2U9Iu+8re+8syDvvLDjgrTjgrfjg4Pjgq8iLz48YTpmb250IHNjcmlw'+
+ 'dD0iSGFuZyIgdHlwZWZhY2U9IuunkeydgCDqs6DrlJUiLz48YTpmb250IHNjcmlwdD0iSGFucyIgdHlwZWZhY2U9IuWui+S9kyIv'+
+ 'PjxhOmZvbnQgc2NyaXB0PSJIYW50IiB0eXBlZmFjZT0i5paw57Sw5piO6auUIi8+PGE6Zm9udCBzY3JpcHQ9IkFyYWIiIHR5cGVm'+
+ 'YWNlPSJBcmlhbCIvPjxhOmZvbnQgc2NyaXB0PSJIZWJyIiB0eXBlZmFjZT0iQXJpYWwiLz48YTpmb250IHNjcmlwdD0iVGhhaSIg'+
+ 'dHlwZWZhY2U9IlRhaG9tYSIvPjxhOmZvbnQgc2NyaXB0PSJFdGhpIiB0eXBlZmFjZT0iTnlhbGEiLz48YTpmb250IHNjcmlwdD0i'+
+ 'QmVuZyIgdHlwZWZhY2U9IlZyaW5kYSIvPjxhOmZvbnQgc2NyaXB0PSJHdWpyIiB0eXBlZmFjZT0iU2hydXRpIi8+PGE6Zm9udCBz'+
+ 'Y3JpcHQ9IktobXIiIHR5cGVmYWNlPSJEYXVuUGVuaCIvPjxhOmZvbnQgc2NyaXB0PSJLbmRhIiB0eXBlZmFjZT0iVHVuZ2EiLz48'+
+ 'YTpmb250IHNjcmlwdD0iR3VydSIgdHlwZWZhY2U9IlJhYXZpIi8+PGE6Zm9udCBzY3JpcHQ9IkNhbnMiIHR5cGVmYWNlPSJFdXBo'+
+ 'ZW1pYSIvPjxhOmZvbnQgc2NyaXB0PSJDaGVyIiB0eXBlZmFjZT0iUGxhbnRhZ2VuZXQgQ2hlcm9rZWUiLz48YTpmb250IHNjcmlw'+
+ 'dD0iWWlpaSIgdHlwZWZhY2U9Ik1pY3Jvc29mdCBZaSBCYWl0aSIvPjxhOmZvbnQgc2NyaXB0PSJUaWJ0IiB0eXBlZmFjZT0iTWlj'+
+ 'cm9zb2Z0IEhpbWFsYXlhIi8+PGE6Zm9udCBzY3JpcHQ9IlRoYWEiIHR5cGVmYWNlPSJNViBCb2xpIi8+PGE6Zm9udCBzY3JpcHQ9'+
+ 'IkRldmEiIHR5cGVmYWNlPSJNYW5nYWwiLz48YTpmb250IHNjcmlwdD0iVGVsdSIgdHlwZWZhY2U9IkdhdXRhbWkiLz48YTpmb250'+
+ 'IHNjcmlwdD0iVGFtbCIgdHlwZWZhY2U9IkxhdGhhIi8+PGE6Zm9udCBzY3JpcHQ9IlN5cmMiIHR5cGVmYWNlPSJFc3RyYW5nZWxv'+
+ 'IEVkZXNzYSIvPjxhOmZvbnQgc2NyaXB0PSJPcnlhIiB0eXBlZmFjZT0iS2FsaW5nYSIvPjxhOmZvbnQgc2NyaXB0PSJNbHltIiB0'+
+ 'eXBlZmFjZT0iS2FydGlrYSIvPjxhOmZvbnQgc2NyaXB0PSJMYW9vIiB0eXBlZmFjZT0iRG9rQ2hhbXBhIi8+PGE6Zm9udCBzY3Jp'+
+ 'cHQ9IlNpbmgiIHR5cGVmYWNlPSJJc2tvb2xhIFBvdGEiLz48YTpmb250IHNjcmlwdD0iTW9uZyIgdHlwZWZhY2U9Ik1vbmdvbGlh'+
+ 'biBCYWl0aSIvPjxhOmZvbnQgc2NyaXB0PSJWaWV0IiB0eXBlZmFjZT0iQXJpYWwiLz48YTpmb250IHNjcmlwdD0iVWlnaCIgdHlw'+
+ 'ZWZhY2U9Ik1pY3Jvc29mdCBVaWdodXIiLz48YTpmb250IHNjcmlwdD0iR2VvciIgdHlwZWZhY2U9IlN5bGZhZW4iLz48L2E6bWlu'+
+ 'b3JGb250PjwvYTpmb250U2NoZW1lPjxhOmZtdFNjaGVtZSBuYW1lPSJPZmZpY2UiPjxhOmZpbGxTdHlsZUxzdD48YTpzb2xpZEZp'+
+ 'bGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOmdyYWRGaWxsIHJvdFdpdGhTaGFwZT0iMSI+PGE6'+
+ 'Z3NMc3Q+PGE6Z3MgcG9zPSIwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjUwMDAwIi8+PGE6c2F0TW9k'+
+ 'IHZhbD0iMzAwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSIzNTAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhD'+
+ 'bHIiPjxhOnRpbnQgdmFsPSIzNzAwMCIvPjxhOnNhdE1vZCB2YWw9IjMwMDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdz'+
+ 'IHBvcz0iMTAwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjE1MDAwIi8+PGE6c2F0TW9kIHZhbD0i'+
+ 'MzUwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOmxpbiBhbmc9IjE2MjAwMDAwIiBzY2FsZWQ9IjEiLz48'+
+ 'L2E6Z3JhZEZpbGw+PGE6Z3JhZEZpbGwgcm90V2l0aFNoYXBlPSIxIj48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNs'+
+ 'ciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iMTAwMDAwIi8+PGE6c2hhZGUgdmFsPSIxMDAwMDAiLz48YTpzYXRNb2QgdmFsPSIx'+
+ 'MzAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxh'+
+ 'OnRpbnQgdmFsPSI1MDAwMCIvPjxhOnNoYWRlIHZhbD0iMTAwMDAwIi8+PGE6c2F0TW9kIHZhbD0iMzUwMDAwIi8+PC9hOnNjaGVt'+
+ 'ZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOmxpbiBhbmc9IjE2MjAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PC9hOmZp'+
+ 'bGxTdHlsZUxzdD48YTpsblN0eWxlTHN0PjxhOmxuIHc9Ijk1MjUiIGNhcD0iZmxhdCIgY21wZD0ic25nIiBhbGduPSJjdHIiPjxh'+
+ 'OnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6c2hhZGUgdmFsPSI5NTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEw'+
+ 'NTAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOnNvbGlkRmlsbD48YTpwcnN0RGFzaCB2YWw9InNvbGlkIi8+PC9hOmxuPjxhOmxuIHc9'+
+ 'IjI1NDAwIiBjYXA9ImZsYXQiIGNtcGQ9InNuZyIgYWxnbj0iY3RyIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhD'+
+ 'bHIiLz48L2E6c29saWRGaWxsPjxhOnByc3REYXNoIHZhbD0ic29saWQiLz48L2E6bG4+PGE6bG4gdz0iMzgxMDAiIGNhcD0iZmxh'+
+ 'dCIgY21wZD0ic25nIiBhbGduPSJjdHIiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZp'+
+ 'bGw+PGE6cHJzdERhc2ggdmFsPSJzb2xpZCIvPjwvYTpsbj48L2E6bG5TdHlsZUxzdD48YTplZmZlY3RTdHlsZUxzdD48YTplZmZl'+
+ 'Y3RTdHlsZT48YTplZmZlY3RMc3Q+PGE6b3V0ZXJTaGR3IGJsdXJSYWQ9IjQwMDAwIiBkaXN0PSIyMDAwMCIgZGlyPSI1NDAwMDAw'+
+ 'IiByb3RXaXRoU2hhcGU9IjAiPjxhOnNyZ2JDbHIgdmFsPSIwMDAwMDAiPjxhOmFscGhhIHZhbD0iMzgwMDAiLz48L2E6c3JnYkNs'+
+ 'cj48L2E6b3V0ZXJTaGR3PjwvYTplZmZlY3RMc3Q+PC9hOmVmZmVjdFN0eWxlPjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdD48'+
+ 'YTpvdXRlclNoZHcgYmx1clJhZD0iNDAwMDAiIGRpc3Q9IjIzMDAwIiBkaXI9IjU0MDAwMDAiIHJvdFdpdGhTaGFwZT0iMCI+PGE6'+
+ 'c3JnYkNsciB2YWw9IjAwMDAwMCI+PGE6YWxwaGEgdmFsPSIzNTAwMCIvPjwvYTpzcmdiQ2xyPjwvYTpvdXRlclNoZHc+PC9hOmVm'+
+ 'ZmVjdExzdD48L2E6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0THN0PjxhOm91dGVyU2hkdyBibHVyUmFkPSI0'+
+ 'MDAwMCIgZGlzdD0iMjMwMDAiIGRpcj0iNTQwMDAwMCIgcm90V2l0aFNoYXBlPSIwIj48YTpzcmdiQ2xyIHZhbD0iMDAwMDAwIj48'+
+ 'YTphbHBoYSB2YWw9IjM1MDAwIi8+PC9hOnNyZ2JDbHI+PC9hOm91dGVyU2hkdz48L2E6ZWZmZWN0THN0PjxhOnNjZW5lM2Q+PGE6'+
+ 'Y2FtZXJhIHByc3Q9Im9ydGhvZ3JhcGhpY0Zyb250Ij48YTpyb3QgbGF0PSIwIiBsb249IjAiIHJldj0iMCIvPjwvYTpjYW1lcmE+'+
+ 'PGE6bGlnaHRSaWcgcmlnPSJ0aHJlZVB0IiBkaXI9InQiPjxhOnJvdCBsYXQ9IjAiIGxvbj0iMCIgcmV2PSIxMjAwMDAwIi8+PC9h'+
+ 'OmxpZ2h0UmlnPjwvYTpzY2VuZTNkPjxhOnNwM2Q+PGE6YmV2ZWxUIHc9IjYzNTAwIiBoPSIyNTQwMCIvPjwvYTpzcDNkPjwvYTpl'+
+ 'ZmZlY3RTdHlsZT48L2E6ZWZmZWN0U3R5bGVMc3Q+PGE6YmdGaWxsU3R5bGVMc3Q+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2'+
+ 'YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpncmFkRmlsbCByb3RXaXRoU2hhcGU9IjEiPjxhOmdzTHN0PjxhOmdzIHBvcz0i'+
+ 'MCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI0MDAwMCIvPjxhOnNhdE1vZCB2YWw9IjM1MDAwMCIvPjwv'+
+ 'YTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iNDAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0i'+
+ 'NDUwMDAiLz48YTpzaGFkZSB2YWw9Ijk5MDAwIi8+PGE6c2F0TW9kIHZhbD0iMzUwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+'+
+ 'PGE6Z3MgcG9zPSIxMDAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTpzaGFkZSB2YWw9IjIwMDAwIi8+PGE6c2F0TW9k'+
+ 'IHZhbD0iMjU1MDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOnBhdGggcGF0aD0iY2lyY2xlIj48YTpmaWxs'+
+ 'VG9SZWN0IGw9IjUwMDAwIiB0PSItODAwMDAiIHI9IjUwMDAwIiBiPSIxODAwMDAiLz48L2E6cGF0aD48L2E6Z3JhZEZpbGw+PGE6'+
+ 'Z3JhZEZpbGwgcm90V2l0aFNoYXBlPSIxIj48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48'+
+ 'YTp0aW50IHZhbD0iODAwMDAiLz48YTpzYXRNb2QgdmFsPSIzMDAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9'+
+ 'IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iMzAwMDAiLz48YTpzYXRNb2QgdmFsPSIyMDAw'+
+ 'MDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48L2E6Z3NMc3Q+PGE6cGF0aCBwYXRoPSJjaXJjbGUiPjxhOmZpbGxUb1JlY3QgbD0i'+
+ 'NTAwMDAiIHQ9IjUwMDAwIiByPSI1MDAwMCIgYj0iNTAwMDAiLz48L2E6cGF0aD48L2E6Z3JhZEZpbGw+PC9hOmJnRmlsbFN0eWxl'+
+ 'THN0PjwvYTpmbXRTY2hlbWU+PC9hOnRoZW1lRWxlbWVudHM+PGE6b2JqZWN0RGVmYXVsdHM+PGE6c3BEZWY+PGE6c3BQci8+PGE6'+
+ 'Ym9keVByLz48YTpsc3RTdHlsZS8+PGE6c3R5bGU+PGE6bG5SZWYgaWR4PSIxIj48YTpzY2hlbWVDbHIgdmFsPSJhY2NlbnQxIi8+'+
+ 'PC9hOmxuUmVmPjxhOmZpbGxSZWYgaWR4PSIzIj48YTpzY2hlbWVDbHIgdmFsPSJhY2NlbnQxIi8+PC9hOmZpbGxSZWY+PGE6ZWZm'+
+ 'ZWN0UmVmIGlkeD0iMiI+PGE6c2NoZW1lQ2xyIHZhbD0iYWNjZW50MSIvPjwvYTplZmZlY3RSZWY+PGE6Zm9udFJlZiBpZHg9Im1p'+
+ 'bm9yIj48YTpzY2hlbWVDbHIgdmFsPSJsdDEiLz48L2E6Zm9udFJlZj48L2E6c3R5bGU+PC9hOnNwRGVmPjxhOmxuRGVmPjxhOnNw'+
+ 'UHIvPjxhOmJvZHlQci8+PGE6bHN0U3R5bGUvPjxhOnN0eWxlPjxhOmxuUmVmIGlkeD0iMiI+PGE6c2NoZW1lQ2xyIHZhbD0iYWNj'+
+ 'ZW50MSIvPjwvYTpsblJlZj48YTpmaWxsUmVmIGlkeD0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0iYWNjZW50MSIvPjwvYTpmaWxsUmVm'+
+ 'PjxhOmVmZmVjdFJlZiBpZHg9IjEiPjxhOnNjaGVtZUNsciB2YWw9ImFjY2VudDEiLz48L2E6ZWZmZWN0UmVmPjxhOmZvbnRSZWYg'+
+ 'aWR4PSJtaW5vciI+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIi8+PC9hOmZvbnRSZWY+PC9hOnN0eWxlPjwvYTpsbkRlZj48L2E6b2Jq'+
+ 'ZWN0RGVmYXVsdHM+PGE6ZXh0cmFDbHJTY2hlbWVMc3QvPjwvYTp0aGVtZT5QSwMEFAAAAAAAAAAAAF5VeBFVCQAAVQkAAA0AAAB4'+
+ 'bC9zdHlsZXMueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/PjxzdHlsZVNo'+
+ 'ZWV0IHhtbG5zOm1jPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvbWFya3VwLWNvbXBhdGliaWxpdHkvMjAwNiIg'+
+ 'eG1sbnM6eDE0YWM9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAwOS85L2FjIiB4'+
+ 'bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiBtYzpJZ25vcmFi'+
+ 'bGU9IngxNGFjIj48bnVtRm10cyBjb3VudD0iMCIvPjxmb250cyBjb3VudD0iNiIgeDE0YWM6a25vd25Gb250cz0iMSI+PGZvbnQ+'+
+ 'PHN6IHZhbD0iMTEiLz48bmFtZSB2YWw9IkNhbGlicmkiLz48L2ZvbnQ+PGZvbnQ+PHN6IHZhbD0iMTEiLz48bmFtZSB2YWw9IkNh'+
+ 'bGlicmkiLz48L2ZvbnQ+PGZvbnQ+PHN6IHZhbD0iMTEiLz48bmFtZSB2YWw9IkNhbGlicmkiLz48Yi8+PGNvbG9yIHJnYj0iZmZm'+
+ 'ZmZmZmYiLz48L2ZvbnQ+PGZvbnQ+PHN6IHZhbD0iMTEiLz48bmFtZSB2YWw9IkNhbGlicmkiLz48Y29sb3IgcmdiPSIwMDAwMDAi'+
+ 'Lz48L2ZvbnQ+PGZvbnQ+PHN6IHZhbD0iMTEiLz48bmFtZSB2YWw9IkNhbGlicmkiLz48Y29sb3IgcmdiPSIwMDAwMDAiLz48L2Zv'+
+ 'bnQ+PGZvbnQ+PHN6IHZhbD0iMTEiLz48bmFtZSB2YWw9IkNhbGlicmkiLz48Y29sb3IgcmdiPSIwMDAwMDAiLz48L2ZvbnQ+PC9m'+
+ 'b250cz48ZmlsbHMgY291bnQ9IjMiPjxmaWxsPjxwYXR0ZXJuRmlsbCBwYXR0ZXJuVHlwZT0ibm9uZSI+PGJnQ29sb3IvPjwvcGF0'+
+ 'dGVybkZpbGw+PC9maWxsPjxmaWxsPjxwYXR0ZXJuRmlsbCBwYXR0ZXJuVHlwZT0iZ3JheTEyNSI+PGJnQ29sb3IvPjwvcGF0dGVy'+
+ 'bkZpbGw+PC9maWxsPjxmaWxsPjxwYXR0ZXJuRmlsbCBwYXR0ZXJuVHlwZT0ic29saWQiPjxmZ0NvbG9yIHJnYj0iRkYyMzYxYWUi'+
+ 'Lz48YmdDb2xvci8+PC9wYXR0ZXJuRmlsbD48L2ZpbGw+PC9maWxscz48Ym9yZGVycyBjb3VudD0iMiI+PGJvcmRlcj48bGVmdC8+'+
+ 'PHJpZ2h0Lz48dG9wLz48Ym90dG9tLz48ZGlhZ29uYWwvPjwvYm9yZGVyPjxib3JkZXI+PGxlZnQvPjxyaWdodC8+PHRvcC8+PGJv'+
+ 'dHRvbS8+PGRpYWdvbmFsLz48L2JvcmRlcj48L2JvcmRlcnM+PGNlbGxTdHlsZVhmcz48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0i'+
+ 'MCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMCIvPjwvY2VsbFN0eWxlWGZzPjxjZWxsWGZzIGNvdW50PSI3Ij48eGYgbnVtRm10SWQ9'+
+ 'IjAiIGZvbnRJZD0iMCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMCIgeGZJZD0iMCIvPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSIx'+
+ 'IiBmaWxsSWQ9IjEiIGJvcmRlcklkPSIxIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5RmlsbD0iMSIgYXBwbHlCb3JkZXI9'+
+ 'IjEiLz48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iMCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMCIgeGZJZD0iMCIvPjx4ZiBudW1G'+
+ 'bXRJZD0iMCIgZm9udElkPSIyIiBmaWxsSWQ9IjIiIGJvcmRlcklkPSIwIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Rmls'+
+ 'bD0iMSIgYXBwbHlBbGlnbm1lbnQ9IjEiPjxhbGlnbm1lbnQgaG9yaXpvbnRhbD0iY2VudGVyIiB2ZXJ0aWNhbD0iY2VudGVyIiB3'+
+ 'cmFwVGV4dD0idHJ1ZSIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjMiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjAiIHhm'+
+ 'SWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlBbGlnbm1lbnQ9IjEiPjxhbGlnbm1lbnQgaG9yaXpvbnRhbD0iY2VudGVyIiB2ZXJ0'+
+ 'aWNhbD0iY2VudGVyIiB3cmFwVGV4dD0idHJ1ZSIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIg'+
+ 'Ym9yZGVySWQ9IjAiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlBbGlnbm1lbnQ9IjEiPjxhbGlnbm1lbnQgaG9yaXpvbnRh'+
+ 'bD0ibGVmdCIgdmVydGljYWw9ImNlbnRlciIgd3JhcFRleHQ9InRydWUiLz48L3hmPjx4ZiBudW1GbXRJZD0iNDkiIGZvbnRJZD0i'+
+ 'NSIgZmlsbElkPSIwIiBib3JkZXJJZD0iMCIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseU51bWJlckZvcm1hdD0iMSIgYXBw'+
+ 'bHlBbGlnbm1lbnQ9IjEiPjxhbGlnbm1lbnQgaG9yaXpvbnRhbD0iY2VudGVyIiB2ZXJ0aWNhbD0iY2VudGVyIiB3cmFwVGV4dD0i'+
+ 'dHJ1ZSIvPjwveGY+PC9jZWxsWGZzPjxjZWxsU3R5bGVzPjxjZWxsU3R5bGUgbmFtZT0iTm9ybWFsIiB4ZklkPSIwIiBidWlsdGlu'+
+ 'SWQ9IjAiLz48L2NlbGxTdHlsZXM+PGR4ZnMgY291bnQ9IjAiLz48dGFibGVTdHlsZXMgY291bnQ9IjAiIGRlZmF1bHRUYWJsZVN0'+
+ 'eWxlPSJUYWJsZVN0eWxlTWVkaXVtOSIgZGVmYXVsdFBpdm90U3R5bGU9IlBpdm90U3R5bGVNZWRpdW00Ii8+PC9zdHlsZVNoZWV0'+
+ 'PlBLAwQUAAAAAAAAAAAAQSs8/4gRAACIEQAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbDw/eG1sIHZlcnNpb249IjEuMCIg'+
+ 'ZW5jb2Rpbmc9IlVURi04IiBzdGFuZGFsb25lPSJ5ZXMiPz4NCjx3b3Jrc2hlZXQgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54'+
+ 'bWxmb3JtYXRzLm9yZy9zcHJlYWRzaGVldG1sLzIwMDYvbWFpbiIgeG1sbnM6cj0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1h'+
+ 'dHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcyI+PGRpbWVuc2lvbiByZWY9IkExOk45Ii8+PHNoZWV0Vmll'+
+ 'd3M+PHNoZWV0VmlldyB3b3JrYm9va1ZpZXdJZD0iMCIvPjwvc2hlZXRWaWV3cz48Y29scz48Y29sIG1pbj0iMSIgbWF4PSIxIiBj'+
+ 'dXN0b21XaWR0aD0iMSIgd2lkdGg9IjEwIi8+PGNvbCBtaW49IjIiIG1heD0iMiIgY3VzdG9tV2lkdGg9IjEiIHdpZHRoPSIzMCIv'+
+ 'Pjxjb2wgbWluPSIzIiBtYXg9IjMiIGN1c3RvbVdpZHRoPSIxIiB3aWR0aD0iMzAiLz48Y29sIG1pbj0iNCIgbWF4PSI0IiBjdXN0'+
+ 'b21XaWR0aD0iMSIgd2lkdGg9IjIwIi8+PGNvbCBtaW49IjUiIG1heD0iNSIgY3VzdG9tV2lkdGg9IjEiIHdpZHRoPSIyMCIvPjxj'+
+ 'b2wgbWluPSI2IiBtYXg9IjYiIGN1c3RvbVdpZHRoPSIxIiB3aWR0aD0iMjAiLz48Y29sIG1pbj0iNyIgbWF4PSI3IiBjdXN0b21X'+
+ 'aWR0aD0iMSIgd2lkdGg9IjIwIi8+PGNvbCBtaW49IjgiIG1heD0iOCIgY3VzdG9tV2lkdGg9IjEiIHdpZHRoPSIyMCIvPjxjb2wg'+
+ 'bWluPSI5IiBtYXg9IjkiIGN1c3RvbVdpZHRoPSIxIiB3aWR0aD0iMjAiLz48Y29sIG1pbj0iMTAiIG1heD0iMTAiIGN1c3RvbVdp'+
+ 'ZHRoPSIxIiB3aWR0aD0iMjAiLz48Y29sIG1pbj0iMTEiIG1heD0iMTEiIGN1c3RvbVdpZHRoPSIxIiB3aWR0aD0iMjAiLz48Y29s'+
+ 'IG1pbj0iMTIiIG1heD0iMTIiIGN1c3RvbVdpZHRoPSIxIiB3aWR0aD0iMzAiLz48Y29sIG1pbj0iMTMiIG1heD0iMTMiIGN1c3Rv'+
+ 'bVdpZHRoPSIxIiB3aWR0aD0iMzAiLz48Y29sIG1pbj0iMTQiIG1heD0iMTQiIGN1c3RvbVdpZHRoPSIxIiB3aWR0aD0iMTAwIi8+'+
+ 'PC9jb2xzPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgcz0iMyIgdD0ic3RyIj48dj5TVFQ8L3Y+PC9jPjxjIHI9IkIx'+
+ 'IiBzPSIzIiB0PSJzdHIiPjx2Pkjhu40gdsOgIHTDqm48L3Y+PC9jPjxjIHI9IkMxIiBzPSIzIiB0PSJzdHIiPjx2PlVzZXJuYW1l'+
+ 'KFZJUCk8L3Y+PC9jPjxjIHI9IkQxIiBzPSIzIiB0PSJzdHIiPjx2PlPhu5EgxJFp4buHbiB0aG/huqFpPC92PjwvYz48YyByPSJF'+
+ 'MSIgcz0iMyIgdD0ic3RyIj48dj5T4buRIMSRaeG7h24gdGhv4bqhaSBwaOG7pSBodXluaDwvdj48L2M+PGMgcj0iRjEiIHM9IjMi'+
+ 'IHQ9InN0ciI+PHY+RW1haWw8L3Y+PC9jPjxjIHI9IkcxIiBzPSIzIiB0PSJzdHIiPjx2Pk5nw6B5IHNpbmg8L3Y+PC9jPjxjIHI9'+
+ 'IkgxIiBzPSIzIiB0PSJzdHIiPjx2Pkdp4bubaSB0w61uaDwvdj48L2M+PGMgcj0iSTEiIHM9IjMiIHQ9InN0ciI+PHY+U+G7kSBi'+
+ 'w6FvIGRhbmg8L3Y+PC9jPjxjIHI9IkoxIiBzPSIzIiB0PSJzdHIiPjx2Pk3huq10IGto4bqpdTwvdj48L2M+PGMgcj0iSzEiIHM9'+
+ 'IjMiIHQ9InN0ciI+PHY+TOG7m3A8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMiI+PGMgcj0iQTIiIHM9IjQiIHQ9InN0ciI+PHY+MTwv'+
+ 'dj48L2M+PGMgcj0iQjIiIHM9IjUiIHQ9InN0ciI+PHY+Tmd1eeG7hW4gVsSDbiBBPC92PjwvYz48YyByPSJDMiIgcz0iNSIgdD0i'+
+ 'c3RyIj48dj5uZ3ZhbkEyMTkzPC92PjwvYz48YyByPSJEMiIgcz0iNiIgdD0ic3RyIj48dj4wMTIzNDU2Nzg5PC92PjwvYz48YyBy'+
+ 'PSJFMiIgcz0iNiIgdD0ic3RyIj48dj4wOTg3NjU0MzIxPC92PjwvYz48YyByPSJGMiIgcz0iNCIgdD0ic3RyIj48dj5uZ3V5ZW52'+
+ 'YW5hQGdtYWlsLmNvbTwvdj48L2M+PGMgcj0iRzIiIHM9IjQiIHQ9InN0ciI+PHY+MjMvMDIvMjAwMTwvdj48L2M+PGMgcj0iSDIi'+
+ 'IHM9IjQiIHQ9InN0ciI+PHY+TmFtPC92PjwvYz48YyByPSJJMiIgcz0iNiIgdD0ic3RyIj48dj4wMDAwMDAwMTwvdj48L2M+PGMg'+
+ 'cj0iSzIiIHM9IjQiIHQ9InN0ciI+PHY+TOG7m3AgMTJBPC92PjwvYz48YyByPSJOMiIgcz0iMiIgdD0ic3RyIj48dj4qTmfDoHkg'+
+ 'c2luaDogQ8OzIHRo4buDIMSR4buDIHRy4buRbmc8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMyI+PGMgcj0iQTMiIHM9IjQiIHQ9InN0'+
+ 'ciI+PHY+Mjwvdj48L2M+PGMgcj0iQjMiIHM9IjUiIHQ9InN0ciI+PHY+UGjhuqFtIFRo4buLIEI8L3Y+PC9jPjxjIHI9IkMzIiBz'+
+ 'PSI1IiB0PSJzdHIiPjx2PnBodGhpQjEyMDI8L3Y+PC9jPjxjIHI9IkQzIiBzPSI2IiB0PSJzdHIiPjx2PjAxMjM0NTY3OTA8L3Y+'+
+ 'PC9jPjxjIHI9IkUzIiBzPSI2IiB0PSJzdHIiPjx2PjA5ODc2NTQzMjI8L3Y+PC9jPjxjIHI9IkYzIiBzPSI0IiB0PSJzdHIiPjx2'+
+ 'PnBoYW10aGliQGdtYWlsLmNvbTwvdj48L2M+PGMgcj0iRzMiIHM9IjQiIHQ9InN0ciI+PHY+MjUvMDYvMjAwMTwvdj48L2M+PGMg'+
+ 'cj0iSDMiIHM9IjQiIHQ9InN0ciI+PHY+TuG7rzwvdj48L2M+PGMgcj0iSTMiIHM9IjYiIHQ9InN0ciI+PHY+MDAwMDAwMDI8L3Y+'+
+ 'PC9jPjxjIHI9IkszIiBzPSI0IiB0PSJzdHIiPjx2Pkzhu5twIDEyQTwvdj48L2M+PGMgcj0iTjMiIHM9IjIiIHQ9InN0ciI+PHY+'+
+ 'KlPhu5EgYsOhbyBkYW5oOiBDw7MgdGjhu4MgxJHhu4MgdHLhu5FuZywgY2jhu4kgbMOgIHPhu5EsIGtow7RuZyBjw7Mga2hv4bqj'+
+ 'bmcgY8OhY2gsIGzhu5tuIGjGoW4gMCB2w6AgdOG7kWkgxJFhIDggY2jhu68gc+G7kTwvdj48L2M+PC9yb3c+PHJvdyByPSI0Ij48'+
+ 'YyByPSJBNCIgcz0iNCIgdD0ic3RyIj48dj4zPC92PjwvYz48YyByPSJCNCIgcz0iNSIgdD0ic3RyIj48dj5I4buTIFbEg24gRTE8'+
+ 'L3Y+PC9jPjxjIHI9IkM0IiBzPSI1IiB0PSJzdHIiPjx2PmhvdmFuRTE8L3Y+PC9jPjxjIHI9IkQ0IiBzPSI2IiB0PSJzdHIiPjx2'+
+ 'PjAxMjM0NTY3OTM8L3Y+PC9jPjxjIHI9IkU0IiBzPSI2IiB0PSJzdHIiPjx2Pjwvdj48L2M+PGMgcj0iSDQiIHM9IjQiIHQ9InN0'+
+ 'ciI+PHY+TuG7rzwvdj48L2M+PGMgcj0iSTQiIHM9IjYiIHQ9InN0ciI+PHY+PC92PjwvYz48YyByPSJLNCIgcz0iNCIgdD0ic3Ry'+
+ 'Ij48dj5M4bubcCAxMkQ8L3Y+PC9jPjxjIHI9Ik40IiBzPSIyIiB0PSJzdHIiPjx2PipHaeG7m2kgdMOtbmg6IE5hbSAtIDEgLCBO'+
+ '4buvIC0gMCwgaG/hurdjIGPDsyB0aOG7gyBi4buPIHRy4buRbmc8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iNSI+PGMgcj0iRDUiIHM9'+
+ 'IjYiIHQ9InN0ciI+PHY+PC92PjwvYz48YyByPSJFNSIgcz0iNiIgdD0ic3RyIj48dj48L3Y+PC9jPjxjIHI9Ikk1IiBzPSI2IiB0'+
+ 'PSJzdHIiPjx2Pjwvdj48L2M+PGMgcj0iTjUiIHM9IjIiIHQ9InN0ciI+PHY+Kkjhu40gdsOgIHTDqm46IFnDqnUgY+G6p3Ugbmjh'+
+ 'uq1wIMSR4bqneSDEkeG7pzwvdj48L2M+PC9yb3c+PHJvdyByPSI2Ij48YyByPSJENiIgcz0iNiIgdD0ic3RyIj48dj48L3Y+PC9j'+
+ 'PjxjIHI9IkU2IiBzPSI2IiB0PSJzdHIiPjx2Pjwvdj48L2M+PGMgcj0iSTYiIHM9IjYiIHQ9InN0ciI+PHY+PC92PjwvYz48YyBy'+
+ 'PSJONiIgcz0iMiIgdD0ic3RyIj48dj4qU+G7kSDEkWnhu4duIHRob+G6oWk6IENo4buJIGzDoCBz4buRIHbDoCBraMO0bmcgY8Oz'+
+ 'IGtob+G6o25nIGPDoWNoIGhv4bq3YyBjw7MgdGjhu4MgxJHhu4MgdHLhu5FuZzwvdj48L2M+PC9yb3c+PHJvdyByPSI3Ij48YyBy'+
+ 'PSJENyIgcz0iNiIgdD0ic3RyIj48dj48L3Y+PC9jPjxjIHI9IkU3IiBzPSI2IiB0PSJzdHIiPjx2Pjwvdj48L2M+PGMgcj0iSTci'+
+ 'IHM9IjYiIHQ9InN0ciI+PHY+PC92PjwvYz48YyByPSJONyIgcz0iMiIgdD0ic3RyIj48dj4qRW1haWw6IFBo4bqjaSDEkcO6bmcg'+
+ 'xJHhu4tuaCBk4bqhbmcsIGtow7RuZyBjw7Mga2hv4bqjbmcgY8OhY2ggaG/hurdjIGPDsyB0aOG7gyDEkeG7gyB0cuG7kW5nPC92'+
+ 'PjwvYz48L3Jvdz48cm93IHI9IjgiPjxjIHI9IkQ4IiBzPSI2IiB0PSJzdHIiPjx2Pjwvdj48L2M+PGMgcj0iRTgiIHM9IjYiIHQ9'+
+ 'InN0ciI+PHY+PC92PjwvYz48YyByPSJJOCIgcz0iNiIgdD0ic3RyIj48dj48L3Y+PC9jPjxjIHI9Ik44IiBzPSIyIiB0PSJzdHIi'+
+ 'Pjx2PipN4bqtdCBraOG6qXUgcGjhuqNpIGTDoGkgdOG7kWkgdGhp4buDdSA2IGvDrSB04buxPC92PjwvYz48L3Jvdz48cm93IHI9'+
+ 'IjkiPjxjIHI9IkQ5IiBzPSI2IiB0PSJzdHIiPjx2Pjwvdj48L2M+PGMgcj0iRTkiIHM9IjYiIHQ9InN0ciI+PHY+PC92PjwvYz48'+
+ 'YyByPSJJOSIgcz0iNiIgdD0ic3RyIj48dj48L3Y+PC9jPjxjIHI9Ik45IiBzPSIyIiB0PSJzdHIiPjx2PipVc2VybmFtZSB2aeG6'+
+ 'v3QgbGnhu4FuIHbDoCBjaOG7iSBjaOG7qWEgY8OhYyBrw70gdOG7sSBo4bujcCBs4buHIGzDoCBjaOG7rywgc+G7kSwgZ+G6oWNo'+
+ 'IGNow6JuLCBn4bqhY2ggbmdhbmcsIGThuqV1IGNo4bqlbSB2w6Agw610IG5o4bqldCBt4buZdCBjaOG7ryBjw6FpIChWSVApPC92'+
+ 'PjwvYz48L3Jvdz48L3NoZWV0RGF0YT48aWdub3JlZEVycm9ycz48aWdub3JlZEVycm9yIG51bWJlclN0b3JlZEFzVGV4dD0iMSIg'+
+ 'c3FyZWY9IkExOk45Ii8+PC9pZ25vcmVkRXJyb3JzPjwvd29ya3NoZWV0PlBLAwQUAAAAAAAAAAAAYIAAgYgDAACIAwAADwAAAHhs'+
+ 'L21ldGFkYXRhLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04IiBzdGFuZGFsb25lPSJ5ZXMiPz4NCjxtZXRh'+
+ 'ZGF0YSB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiB4bWxu'+
+ 'czp4bHJkPSJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL29mZmljZS9zcHJlYWRzaGVldG1sLzIwMTcvcmljaGRhdGEiIHht'+
+ 'bG5zOnhkYT0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDE3L2R5bmFtaWNhcnJh'+
+ 'eSI+CiAgPG1ldGFkYXRhVHlwZXMgY291bnQ9IjEiPgogICAgPG1ldGFkYXRhVHlwZSBuYW1lPSJYTERBUFIiIG1pblN1cHBvcnRl'+
+ 'ZFZlcnNpb249IjEyMDAwMCIgY29weT0iMSIgcGFzdGVBbGw9IjEiIHBhc3RlVmFsdWVzPSIxIiBtZXJnZT0iMSIgc3BsaXRGaXJz'+
+ 'dD0iMSIgcm93Q29sU2hpZnQ9IjEiIGNsZWFyRm9ybWF0cz0iMSIgY2xlYXJDb21tZW50cz0iMSIgYXNzaWduPSIxIiBjb2VyY2U9'+
+ 'IjEiIGNlbGxNZXRhPSIxIi8+CiAgPC9tZXRhZGF0YVR5cGVzPgogIDxmdXR1cmVNZXRhZGF0YSBuYW1lPSJYTERBUFIiIGNvdW50'+
+ 'PSIxIj4KICAgIDxiaz4KICAgICAgPGV4dExzdD4KICAgICAgICA8ZXh0IHVyaT0ie2JkYmI4Y2RjLWZhMWUtNDk2ZS1hODU3LTNj'+
+ 'M2YzMGMwMjljM30iPgogICAgICAgICAgPHhkYTpkeW5hbWljQXJyYXlQcm9wZXJ0aWVzIGZEeW5hbWljPSIxIiBmQ29sbGFwc2Vk'+
+ 'PSIwIi8+CiAgICAgICAgPC9leHQ+CiAgICAgIDwvZXh0THN0PgogICAgPC9iaz4KICA8L2Z1dHVyZU1ldGFkYXRhPgogIDxjZWxs'+
+ 'TWV0YWRhdGEgY291bnQ9IjEiPgogICAgPGJrPgogICAgICA8cmMgdD0iMSIgdj0iMCIvPgogICAgPC9iaz4KICA8L2NlbGxNZXRh'+
+ 'ZGF0YT4KPC9tZXRhZGF0YT5QSwMEFAAAAAAAAAAAAGe6ajBCAQAAQgEAAA8AAAB4bC93b3JrYm9vay54bWw8P3htbCB2ZXJzaW9u'+
+ 'PSIxLjAiIGVuY29kaW5nPSJVVEYtOCIgc3RhbmRhbG9uZT0ieWVzIj8+DQo8d29ya2Jvb2sgeG1sbnM9Imh0dHA6Ly9zY2hlbWFz'+
+ 'Lm9wZW54bWxmb3JtYXRzLm9yZy9zcHJlYWRzaGVldG1sLzIwMDYvbWFpbiIgeG1sbnM6cj0iaHR0cDovL3NjaGVtYXMub3Blbnht'+
+ 'bGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcyI+PHdvcmtib29rUHIgY29kZU5hbWU9IlRoaXNX'+
+ 'b3JrYm9vayIvPjxzaGVldHM+PHNoZWV0IG5hbWU9IlNoZWV0MSIgc2hlZXRJZD0iMSIgcjppZD0icklkMSIvPjwvc2hlZXRzPjwv'+
+ 'd29ya2Jvb2s+UEsDBBQAAAAAAAAAAABKahH5TAIAAEwCAAALAAAAX3JlbHMvLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29k'+
+ 'aW5nPSJVVEYtOCIgc3RhbmRhbG9uZT0ieWVzIj8+DQo8UmVsYXRpb25zaGlwcyB4bWxucz0iaHR0cDovL3NjaGVtYXMub3Blbnht'+
+ 'bGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9yZWxhdGlvbnNoaXBzIj48UmVsYXRpb25zaGlwIElkPSJySWQyIiBUeXBlPSJodHRw'+
+ 'Oi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMvbWV0YWRhdGEvY29yZS1wcm9w'+
+ 'ZXJ0aWVzIiBUYXJnZXQ9ImRvY1Byb3BzL2NvcmUueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkMyIgVHlwZT0iaHR0cDovL3Nj'+
+ 'aGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy9leHRlbmRlZC1wcm9wZXJ0'+
+ 'aWVzIiBUYXJnZXQ9ImRvY1Byb3BzL2FwcC54bWwiLz48UmVsYXRpb25zaGlwIElkPSJySWQxIiBUeXBlPSJodHRwOi8vc2NoZW1h'+
+ 'cy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzL29mZmljZURvY3VtZW50IiBUYXJn'+
+ 'ZXQ9InhsL3dvcmtib29rLnhtbCIvPjwvUmVsYXRpb25zaGlwcz5QSwMEFAAAAAAAAAAAAIsTSBgyAgAAMgIAABAAAABkb2NQcm9w'+
+ 'cy9hcHAueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPFByb3BlcnRp'+
+ 'ZXMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L2V4dGVuZGVkLXBy'+
+ 'b3BlcnRpZXMiIHhtbG5zOnZ0PSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9k'+
+ 'b2NQcm9wc1ZUeXBlcyI+PEFwcGxpY2F0aW9uPlNoZWV0SlM8L0FwcGxpY2F0aW9uPjxIZWFkaW5nUGFpcnM+PHZ0OnZlY3RvciBz'+
+ 'aXplPSIyIiBiYXNlVHlwZT0idmFyaWFudCI+PHZ0OnZhcmlhbnQ+PHZ0Omxwc3RyPldvcmtzaGVldHM8L3Z0Omxwc3RyPjwvdnQ6'+
+ 'dmFyaWFudD48dnQ6dmFyaWFudD48dnQ6aTQ+MTwvdnQ6aTQ+PC92dDp2YXJpYW50PjwvdnQ6dmVjdG9yPjwvSGVhZGluZ1BhaXJz'+
+ 'PjxUaXRsZXNPZlBhcnRzPjx2dDp2ZWN0b3Igc2l6ZT0iMSIgYmFzZVR5cGU9Imxwc3RyIj48dnQ6bHBzdHI+U2hlZXQxPC92dDps'+
+ 'cHN0cj48L3Z0OnZlY3Rvcj48L1RpdGxlc09mUGFydHM+PC9Qcm9wZXJ0aWVzPlBLAwQUAAAAAAAAAAAA1pJ8EVoBAABaAQAAEQAA'+
+ 'AGRvY1Byb3BzL2NvcmUueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0K'+
+ 'PGNwOmNvcmVQcm9wZXJ0aWVzIHhtbG5zOmNwPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2'+
+ 'L21ldGFkYXRhL2NvcmUtcHJvcGVydGllcyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxu'+
+ 'czpkY3Rlcm1zPSJodHRwOi8vcHVybC5vcmcvZGMvdGVybXMvIiB4bWxuczpkY21pdHlwZT0iaHR0cDovL3B1cmwub3JnL2RjL2Rj'+
+ 'bWl0eXBlLyIgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIvPlBLAwQUAAAAAAAA'+
+ 'AAAAqNdqgBUIAAAVCAAAEwAAAFtDb250ZW50X1R5cGVzXS54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCIg'+
+ 'c3RhbmRhbG9uZT0ieWVzIj8+DQo8VHlwZXMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdl'+
+ 'LzIwMDYvY29udGVudC10eXBlcyIgeG1sbnM6eHNkPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYSIgeG1sbnM6eHNp'+
+ 'PSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSI+PERlZmF1bHQgRXh0ZW5zaW9uPSJ4bWwiIENvbnRl'+
+ 'bnRUeXBlPSJhcHBsaWNhdGlvbi94bWwiLz48RGVmYXVsdCBFeHRlbnNpb249ImJpbiIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9u'+
+ 'L3ZuZC5tcy1leGNlbC5zaGVldC5iaW5hcnkubWFjcm9FbmFibGVkLm1haW4iLz48RGVmYXVsdCBFeHRlbnNpb249InZtbCIgQ29u'+
+ 'dGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC52bWxEcmF3aW5nIi8+PERlZmF1'+
+ 'bHQgRXh0ZW5zaW9uPSJkYXRhIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3Vt'+
+ 'ZW50Lm1vZGVsK2RhdGEiLz48RGVmYXVsdCBFeHRlbnNpb249ImJtcCIgQ29udGVudFR5cGU9ImltYWdlL2JtcCIvPjxEZWZhdWx0'+
+ 'IEV4dGVuc2lvbj0icG5nIiBDb250ZW50VHlwZT0iaW1hZ2UvcG5nIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJnaWYiIENvbnRlbnRU'+
+ 'eXBlPSJpbWFnZS9naWYiLz48RGVmYXVsdCBFeHRlbnNpb249ImVtZiIgQ29udGVudFR5cGU9ImltYWdlL3gtZW1mIi8+PERlZmF1'+
+ 'bHQgRXh0ZW5zaW9uPSJ3bWYiIENvbnRlbnRUeXBlPSJpbWFnZS94LXdtZiIvPjxEZWZhdWx0IEV4dGVuc2lvbj0ianBnIiBDb250'+
+ 'ZW50VHlwZT0iaW1hZ2UvanBlZyIvPjxEZWZhdWx0IEV4dGVuc2lvbj0ianBlZyIgQ29udGVudFR5cGU9ImltYWdlL2pwZWciLz48'+
+ 'RGVmYXVsdCBFeHRlbnNpb249InRpZiIgQ29udGVudFR5cGU9ImltYWdlL3RpZmYiLz48RGVmYXVsdCBFeHRlbnNpb249InRpZmYi'+
+ 'IENvbnRlbnRUeXBlPSJpbWFnZS90aWZmIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJwZGYiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlv'+
+ 'bi9wZGYiLz48RGVmYXVsdCBFeHRlbnNpb249InJlbHMiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1h'+
+ 'dHMtcGFja2FnZS5yZWxhdGlvbnNoaXBzK3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL3hsL3dvcmtib29rLnhtbCIgQ29udGVu'+
+ 'dFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnNoZWV0Lm1h'+
+ 'aW4reG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvd29ya3NoZWV0cy9zaGVldDEueG1sIiBDb250ZW50VHlwZT0iYXBwbGlj'+
+ 'YXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnNwcmVhZHNoZWV0bWwud29ya3NoZWV0K3htbCIvPjxPdmVy'+
+ 'cmlkZSBQYXJ0TmFtZT0iL3hsL3RoZW1lL3RoZW1lMS54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZv'+
+ 'cm1hdHMtb2ZmaWNlZG9jdW1lbnQudGhlbWUreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvc3R5bGVzLnhtbCIgQ29udGVu'+
+ 'dFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnN0eWxlcyt4'+
+ 'bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii9kb2NQcm9wcy9jb3JlLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5v'+
+ 'cGVueG1sZm9ybWF0cy1wYWNrYWdlLmNvcmUtcHJvcGVydGllcyt4bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii9kb2NQcm9wcy9h'+
+ 'cHAueG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LmV4dGVuZGVk'+
+ 'LXByb3BlcnRpZXMreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvbWV0YWRhdGEueG1sIiBDb250ZW50VHlwZT0iYXBwbGlj'+
+ 'YXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnNwcmVhZHNoZWV0bWwuc2hlZXRNZXRhZGF0YSt4bWwiLz48'+
+ 'L1R5cGVzPlBLAQIAABQAAAAAAAAAAACkAYS4tQIAALUCAAAaAAAAAAAAAAAAAAAAAAAAAAB4bC9fcmVscy93b3JrYm9vay54bWwu'+
+ 'cmVsc1BLAQIAABQAAAAAAAAAAAAwD4hr3h0AAN4dAAATAAAAAAAAAAAAAAAAAO0CAAB4bC90aGVtZS90aGVtZTEueG1sUEsBAgAA'+
+ 'FAAAAAAAAAAAAF5VeBFVCQAAVQkAAA0AAAAAAAAAAAAAAAAA/CAAAHhsL3N0eWxlcy54bWxQSwECAAAUAAAAAAAAAAAAQSs8/4gR'+
+ 'AACIEQAAGAAAAAAAAAAAAAAAAAB8KgAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAgAAFAAAAAAAAAAAAGCAAIGIAwAAiAMA'+
+ 'AA8AAAAAAAAAAAAAAAAAOjwAAHhsL21ldGFkYXRhLnhtbFBLAQIAABQAAAAAAAAAAABnumowQgEAAEIBAAAPAAAAAAAAAAAAAAAA'+
+ 'AO8/AAB4bC93b3JrYm9vay54bWxQSwECAAAUAAAAAAAAAAAASmoR+UwCAABMAgAACwAAAAAAAAAAAAAAAABeQQAAX3JlbHMvLnJl'+
+ 'bHNQSwECAAAUAAAAAAAAAAAAixNIGDICAAAyAgAAEAAAAAAAAAAAAAAAAADTQwAAZG9jUHJvcHMvYXBwLnhtbFBLAQIAABQAAAAA'+
+ 'AAAAAADWknwRWgEAAFoBAAARAAAAAAAAAAAAAAAAADNGAABkb2NQcm9wcy9jb3JlLnhtbFBLAQIAABQAAAAAAAAAAACo12qAFQgA'+
+ 'ABUIAAATAAAAAAAAAAAAAAAAALxHAABbQ29udGVudF9UeXBlc10ueG1sUEsFBgAAAAAKAAoAewIAAAJQAAAAAA==';
+function azExcelSetStatus(msg,kind){
+ const el=$('az-excel-status');if(!el)return;
+ el.innerHTML=msg||'';el.className='az-excel-status'+(kind?' '+kind:'');
+}
+function azOpenExcelModal(classId){
+ const c=classById(classId||azDetailClassId);if(!c)return;
+ azExcelClassId=c.id;azExcelFile=null;azExcelParsed=null;azExcelBusy=false;
+ $('az-excel-class-name').textContent=c.name;
+ $('az-excel-file').value='';
+ $('az-excel-selected').classList.add('hidden');$('az-excel-selected').textContent='';
+ $('az-excel-confirm').disabled=true;$('az-excel-confirm').textContent='Xác nhận';
+ azExcelSetStatus('');
+ $('az-excel-modal').classList.remove('hidden');
+ document.body.style.overflow='hidden';
+ setTimeout(()=>$('az-excel-drop').focus(),60);
+}
+function azCloseExcelModal(){
+ if(azExcelBusy)return;
+ $('az-excel-modal').classList.add('hidden');
+ document.body.style.overflow='';
+ azExcelFile=null;azExcelParsed=null;
+}
+function azDownloadStudentTemplate(){
+ const c=classById(azExcelClassId||azDetailClassId);
+ const bin=atob(AZ_STUDENT_TEMPLATE_B64),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const now=new Date(),date=String(now.getDate()).padStart(2,'0')+'_'+String(now.getMonth()+1).padStart(2,'0')+'_'+now.getFullYear();
+ const className=String(c?.name||'lop').replace(/[\\/:*?"<>|]/g,'-');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+ a.download='list-student_'+className+'_'+date+'.xlsx';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ azExcelSetStatus('Đã tải file biểu mẫu đúng cấu trúc. Thầy điền danh sách rồi kéo thả file vào khung trên nghen.','ok');
+}
+function azExcelCell(row,idx){return idx>=0?String(row[idx]??'').trim():'';}
+function azExcelPhone(value){
+ let v=String(value||'').trim().replace(/\.0$/,'');
+ if(/^[35789]\d{8}$/.test(v))v='0'+v;
+ return v;
+}
+function azParseStudentTemplate(rows){
+ const clean=(rows||[]).map(r=>r.map(x=>String(x??'').trim()));
+ const headerRow=clean.findIndex(r=>r.map(azNormHeader).some(h=>h==='ho va ten'||h==='ho ten'));
+ if(headerRow<0)throw new Error('Không tìm thấy cột “Họ và tên”. Thầy tải file biểu mẫu, giữ nguyên hàng tiêu đề rồi nhập lại nghen.');
+ const head=clean[headerRow].map(azNormHeader);
+ const find=(...names)=>head.findIndex(h=>names.includes(h));
+ const idx={
+  name:find('ho va ten','ho ten'),username:find('username vip','username'),
+  phone:find('so dien thoai'),parentPhone:find('so dien thoai phu huynh'),
+  email:find('email'),dob:find('ngay sinh'),gender:find('gioi tinh'),
+  sbd:find('so bao danh','sbd'),password:find('mat khau'),className:find('lop')
+ };
+ const students=[],errors=[];
+ clean.slice(headerRow+1).forEach((r,i)=>{
+  const rowNo=headerRow+i+2;
+  const name=azExcelCell(r,idx.name);
+  const dataCells=[idx.username,idx.phone,idx.parentPhone,idx.email,idx.dob,idx.gender,idx.sbd,idx.className].map(j=>azExcelCell(r,j));
+  if(!name&&!dataCells.some(Boolean))return; // bỏ dòng trống/ghi chú ở cột N
+  const rowErrors=[];
+  if(!name)rowErrors.push('thiếu Họ và tên');
+  const username=azExcelCell(r,idx.username);
+  if(username&&!/^(?=.*[A-Za-z])[A-Za-z0-9_.\-]+$/.test(username))rowErrors.push('Username không hợp lệ');
+  const phone=azExcelPhone(azExcelCell(r,idx.phone));
+  const parentPhone=azExcelPhone(azExcelCell(r,idx.parentPhone));
+  if(phone&&!/^\d+$/.test(phone))rowErrors.push('Số điện thoại chỉ gồm chữ số, không khoảng cách');
+  if(parentPhone&&!/^\d+$/.test(parentPhone))rowErrors.push('Số điện thoại phụ huynh chỉ gồm chữ số, không khoảng cách');
+  const email=azExcelCell(r,idx.email);
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))rowErrors.push('Email chưa đúng định dạng');
+  let dob=azExcelCell(r,idx.dob);
+  if(dob){
+   const m=dob.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+   if(!m)rowErrors.push('Ngày sinh cần dạng ngày/tháng/năm');
+   else dob=String(+m[1]).padStart(2,'0')+'/'+String(+m[2]).padStart(2,'0')+'/'+m[3];
+  }
+  let gender=azExcelCell(r,idx.gender);
+  if(gender==='1'||/^nam$/i.test(gender))gender='Nam';
+  else if(gender==='0'||/^(nữ|nu)$/i.test(gender))gender='Nữ';
+  else if(gender)rowErrors.push('Giới tính chỉ nhập Nam, Nữ, 1, 0 hoặc để trống');
+  let sbd=azExcelCell(r,idx.sbd).replace(/\.0$/,'');
+  if(sbd&&(!/^\d{1,8}$/.test(sbd)||+sbd<=0))rowErrors.push('Số báo danh chỉ là số lớn hơn 0, tối đa 8 chữ số');
+  else if(sbd)sbd=sbd.padStart(8,'0');
+  const password=azExcelCell(r,idx.password);
+  if(password&&password.length<6)rowErrors.push('Mật khẩu phải dài tối thiểu 6 kí tự');
+  if(rowErrors.length){errors.push('Dòng '+rowNo+': '+rowErrors.join('; '));return;}
+  students.push({id:uid(),name,code:sbd||username||'',username,phone,parentPhone,email,dob,gender,sbd,sourceClass:azExcelCell(r,idx.className)});
+ });
+ return{students,errors};
+}
+async function azExcelChooseFile(file){
+ if(!file||azExcelBusy)return;
+ const ext=file.name.split('.').pop().toLowerCase();
+ azExcelFile=null;azExcelParsed=null;$('az-excel-confirm').disabled=true;
+ if(!['xlsx','xls'].includes(ext)){
+  $('az-excel-selected').classList.add('hidden');
+  azExcelSetStatus('⚠️ Chỉ nhận file Excel .xlsx hoặc .xls nghen.','error');return;
+ }
+ azExcelBusy=true;
+ $('az-excel-selected').textContent='▤ '+file.name+' ('+Math.max(1,Math.round(file.size/1024))+' KB)';
+ $('az-excel-selected').classList.remove('hidden');
+ azExcelSetStatus('Đang đọc file…');
+ try{
+  const rows=await azSheetRows(file);
+  const parsed=azParseStudentTemplate(rows);
+  if(!parsed.students.length)throw new Error('Chưa đọc được học sinh hợp lệ nào.'+(parsed.errors.length?' '+parsed.errors.slice(0,3).join(' · '):' Kiểm tra lại cột Họ và tên nghen.'));
+  azExcelFile=file;azExcelParsed=parsed;
+  $('az-excel-confirm').disabled=false;
+  azExcelSetStatus('Đọc được <b>'+parsed.students.length+' học sinh</b>'+(parsed.errors.length?', bỏ qua <b>'+parsed.errors.length+' dòng lỗi</b>: '+esc(parsed.errors.slice(0,3).join(' · '))+(parsed.errors.length>3?'…':''):'')+'. Bấm <b>Xác nhận</b> để thêm vào lớp.','ok');
+ }catch(e){
+  azExcelSetStatus('⚠️ '+esc(e.message||e),'error');
+ }finally{azExcelBusy=false;}
+}
+function azExcelConfirm(){
+ const c=classById(azExcelClassId);
+ if(!c||!azExcelParsed||azExcelBusy)return;
+ let added=0,updated=0,skipped=0;
+ azExcelParsed.students.forEach(st=>{
+  const sameIdentity=x=>(st.sbd&&x.sbd===st.sbd)||(st.username&&String(x.username||'').toLowerCase()===st.username.toLowerCase())||(x.name.toLowerCase()===st.name.toLowerCase()&&String(x.code||'').toLowerCase()===String(st.code||'').toLowerCase());
+  const existing=c.students.find(sameIdentity);
+  if(existing){
+   const before=JSON.stringify(existing);
+   ['name','code','username','phone','parentPhone','email','dob','gender','sbd','sourceClass'].forEach(k=>{if(st[k])existing[k]=st[k];});
+   if(JSON.stringify(existing)!==before)updated++;else skipped++;
+  }else{c.students.push(st);added++;}
+ });
+ azExcelBusy=false;
+ $('az-excel-modal').classList.add('hidden');document.body.style.overflow='';
+ azDetailAddOpen=false;gbSave();gbRender();
+ azToast('Thêm nhanh bằng Excel: '+added+' học sinh mới'+(updated?', cập nhật '+updated:'')+(skipped?', bỏ qua '+skipped+' trùng':''));
+}
+function azBindExcelModal(){
+ const drop=$('az-excel-drop'),input=$('az-excel-file');
+ if(!drop||drop.dataset.bound)return;drop.dataset.bound='1';
+ drop.onclick=()=>{input.value='';input.click();};
+ drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drop.click();}};
+ ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();drop.classList.add('drag');}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();drop.classList.remove('drag');}));
+ drop.addEventListener('drop',e=>azExcelChooseFile(e.dataTransfer.files&&e.dataTransfer.files[0]));
+ input.onchange=e=>azExcelChooseFile(e.target.files[0]);
+ $('az-excel-template-download').onclick=azDownloadStudentTemplate;
+ $('az-excel-x').onclick=azCloseExcelModal;
+ $('az-excel-cancel').onclick=azCloseExcelModal;
+ $('az-excel-confirm').onclick=azExcelConfirm;
+ $('az-excel-modal').addEventListener('click',e=>{if(e.target.id==='az-excel-modal')azCloseExcelModal();});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('az-excel-modal').classList.contains('hidden'))azCloseExcelModal();
  });
 }
+
+function azStudentNorm(x){return String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();}
+function azStudentInitials(name){const w=String(name||'').trim().split(/\s+/).filter(Boolean);if(!w.length)return '?';const a=w[0][0]||'',b=w.length>1?w[w.length-1][0]:'';return (a+b).toUpperCase();}
+function azStudentAvatarColor(name){const colors=['#e9e7ff','#e3f2fd','#e7f8ee','#fff3d6','#ffe7ef','#e0f7f4','#f3e8ff'];let n=0;for(const ch of String(name||''))n+=ch.charCodeAt(0);return colors[n%colors.length];}
+function azStudentJoined(st){const raw=st.joinedAt||st.createdAt||st.addedAt||'';if(!raw)return '';const d=new Date(raw);return isNaN(d)?String(raw):d.toLocaleDateString('vi-VN');}
+function azStudentCounts(st,assignments){
+ const mine=assignments.filter(a=>a.mode==='class'||(a.studentIds||[]).includes(st.id));
+ const count=list=>({done:list.filter(a=>subOf(a.id,st.id)?.done).length,total:list.length});
+ return{homework:count(mine.filter(a=>a.type!=='exam')),exams:count(mine.filter(a=>a.type==='exam'))};
+}
+function azStudentCountText(x){return x.total?`<b>${x.done}</b>/${x.total}`:'—';}
+function azExportClassStudents(c,assignments){
+ if(!c.students.length)return alert('Lớp chưa có học sinh để xuất nghen.');
+ download('danh-sach-hoc-sinh-lop-'+c.name+'.csv',csv([['STT','Họ và tên','ID','Username(VIP)','Số điện thoại','Số điện thoại phụ huynh','Email','Ngày sinh','Giới tính','Số báo danh','Bài tập đã làm','Đề thi đã làm','Lớp','Khối','Năm học'],...c.students.map((st,i)=>{const n=azStudentCounts(st,assignments);return[i+1,st.name,st.username||st.code||'',st.username||'',st.phone||'',st.parentPhone||'',st.email||'',st.dob||'',st.gender||'',st.sbd||'',n.homework.done+'/'+n.homework.total,n.exams.done+'/'+n.exams.total,c.name,c.grade||'',c.schoolYear||'2026 - 2027'];})]),'text/csv;charset=utf-8');
+}
+function azExportClassGrades(c,assignments){
+ if(!c.students.length)return alert('Lớp chưa có học sinh để xuất bảng điểm nghen.');
+ const rows=[['STT','Họ và tên','ID','Số báo danh',...assignments.map(a=>a.title),'Điểm trung bình']];
+ c.students.forEach((st,i)=>{const vals=assignments.map(a=>subOf(a.id,st.id));const scores=vals.map(x=>x?.score).filter(x=>x!=null);rows.push([i+1,st.name,st.username||st.code||'',st.sbd||'',...vals.map(x=>x?.done?(x.score!=null?fmtScore(x.score):'Đã nộp'):'Chưa nộp'),scores.length?fmtScore(scores.reduce((s,x)=>s+x,0)/scores.length):'']);});
+ download('bang-diem-lop-'+c.name+'.csv',csv(rows),'text/csv;charset=utf-8');
+}
+
+function azClassDetailRender(){
+ const box=$('az-class-detail'),view=$('az-class-view');
+ if(!box||!view||!azDetailClassId)return;
+ const c=classById(azDetailClassId);
+ if(!c){azCloseClassDetail();return;}
+ if(!Array.isArray(c.posts))c.posts=[];
+ if(!Array.isArray(c.courses))c.courses=[];
+ const assignments=azDetailAssignments(c);
+ const nav=[['students','♟','Danh sách học sinh'],['assignments','▤','Bài tập, đề thi'],['news','▦','Bảng tin'],['grades','▥','Bảng điểm'],['courses','▧','Khóa học trong lớp']];
+ let main='';
+ if(azDetailTab==='students'){
+  const editing=c.students.find(st=>st.id===azDetailEditStudentId);
+  main=`<div class="az-student-toolbar">
+   <div class="az-student-search"><input id="az-detail-student-search" type="search" value="${esc(azDetailStudentQuery)}" placeholder="Tìm theo ID, tên, SĐT, email, SBD" aria-label="Tìm học sinh theo ID, tên, số điện thoại, email, số báo danh"><span aria-hidden="true">⌕</span></div>
+   <button class="azbtn" type="button" id="az-detail-export-students">⬇&nbsp; Xuất danh sách HS</button>
+   <button class="azbtn" type="button" id="az-detail-export-grades-top">▥&nbsp; Xuất bảng điểm</button>
+   <button class="azbtn primary" type="button" id="az-detail-add-btn">＋&nbsp; Thêm</button>
+   <button class="azbtn" type="button" id="az-detail-settings" title="Cài đặt lớp" aria-label="Cài đặt lớp">⚙</button>
+  </div>
+  <input class="hidden" id="az-detail-student-file" type="file" accept=".xlsx,.xls">
+  ${azDetailAddOpen?`<div class="az-detail-form"><h4>Thêm học sinh</h4><p class="note">Nhập mỗi dòng một em, có thể kèm mã học sinh sau dấu chấm phẩy.</p><div class="form"><label class="wide">Danh sách học sinh<textarea id="az-detail-new-students" placeholder="Nguyễn Văn A; HS01&#10;Trần Thị B; HS02"></textarea></label></div><div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-detail-save-students">＋ Thêm học sinh</button><button class="azbtn" type="button" id="az-detail-excel-btn">▤ Thêm học sinh bằng Excel</button><button class="azbtn" type="button" id="az-detail-cancel-add">Hủy</button></div></div>`:''}
+  ${editing?`<div class="az-edit-student" id="az-edit-student-form"><h4>Sửa học sinh — ${esc(editing.name)}</h4><div class="form">
+   <label>Họ và tên *<input id="az-edit-st-name" value="${esc(editing.name)}"></label>
+   <label>ID / Username<input id="az-edit-st-username" value="${esc(editing.username||editing.code||'')}"></label>
+   <label>Số báo danh<input id="az-edit-st-sbd" value="${esc(editing.sbd||'')}"></label>
+   <label>Số điện thoại<input id="az-edit-st-phone" value="${esc(editing.phone||'')}"></label>
+   <label>Số điện thoại phụ huynh<input id="az-edit-st-parent-phone" value="${esc(editing.parentPhone||'')}"></label>
+   <label>Email<input id="az-edit-st-email" type="email" value="${esc(editing.email||'')}"></label>
+   <label>Ngày sinh<input id="az-edit-st-dob" value="${esc(editing.dob||'')}" placeholder="dd/mm/yyyy"></label>
+   <label>Giới tính<select id="az-edit-st-gender"><option value="" ${!editing.gender?'selected':''}>Chưa chọn</option><option value="Nam" ${editing.gender==='Nam'?'selected':''}>Nam</option><option value="Nữ" ${editing.gender==='Nữ'?'selected':''}>Nữ</option><option value="Khác" ${editing.gender==='Khác'?'selected':''}>Khác</option></select></label>
+  </div><div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-edit-st-save">Lưu học sinh</button><button class="azbtn" type="button" id="az-edit-st-cancel">Hủy</button></div></div>`:''}
+  ${c.students.length?`<div class="az-student-meta"><span id="az-detail-student-count">Hiển thị ${c.students.length}/${c.students.length} học sinh · ${esc(c.grade||'Khác')} · Năm học ${esc(c.schoolYear||'2026 - 2027')}</span><span id="az-detail-selected-wrap" class="${azDetailSelectedStudents.size?'':'hidden'}"><b id="az-detail-selected-count">${azDetailSelectedStudents.size}</b> học sinh đã chọn <button class="btn small danger" type="button" id="az-detail-delete-selected">Xoá đã chọn</button></span></div>
+  <div class="az-student-table-wrap"><table class="az-student-table"><thead><tr><th><input type="checkbox" id="az-detail-select-all" aria-label="Chọn tất cả học sinh đang hiển thị"></th><th>STT</th><th>HỌ VÀ TÊN</th><th>SỐ BÁO DANH</th><th class="az-student-count">BÀI TẬP ĐÃ LÀM</th><th class="az-student-count">ĐỀ THI ĐÃ LÀM</th><th></th></tr></thead><tbody>${c.students.map((st,i)=>{
+   const counts=azStudentCounts(st,assignments);
+   const searchText=azStudentNorm([st.id,st.username,st.code,st.name,st.phone,st.parentPhone,st.email,st.sbd].filter(Boolean).join(' '));
+   const joined=azStudentJoined(st);
+   const genderIcon=st.gender==='Nam'?' ♂':st.gender==='Nữ'?' ♀':'';
+   return `<tr data-az-student-row="${st.id}" data-search="${esc(searchText)}"><td><input type="checkbox" data-az-detail-select-student="${st.id}" ${azDetailSelectedStudents.has(st.id)?'checked':''} aria-label="Chọn ${esc(st.name)}"></td><td><span style="color:#98a2b3">⋮⋮</span>&nbsp; ${i+1}</td><td><div class="az-student-person"><span class="az-student-avatar" style="background:${azStudentAvatarColor(st.name)}">${esc(azStudentInitials(st.name))}</span><span><span class="az-student-name">${esc(st.name)}${genderIcon}</span><span class="az-student-sub" style="display:block">ID ${esc(st.username||st.code||'—')}${joined?'&nbsp; ♟ '+esc(joined):''}${st.phone?'&nbsp; · '+esc(st.phone):''}${st.email?'&nbsp; · '+esc(st.email):''}</span></span></div></td><td>${esc(st.sbd||'—')}</td><td class="az-student-count">${azStudentCountText(counts.homework)}</td><td class="az-student-count">${azStudentCountText(counts.exams)}</td><td><div class="az-student-actions"><button class="az-icon-btn" type="button" data-az-detail-edit-student="${st.id}" title="Sửa học sinh" aria-label="Sửa ${esc(st.name)}">✎</button><button class="az-icon-btn danger" type="button" data-az-detail-del-student="${st.id}" title="Xoá học sinh" aria-label="Xoá ${esc(st.name)}">🗑</button></div></td></tr>`;
+  }).join('')}</tbody></table><div class="az-student-empty-search hidden" id="az-detail-no-student">Không tìm thấy học sinh phù hợp. Thầy kiểm tra lại ID, tên, SĐT, email hoặc SBD nghen.</div></div>`
+  :`<div class="az-detail-empty"><div class="ic">▱</div><h4>Chưa có dữ liệu học sinh</h4><div class="row" style="justify-content:center"><button class="azbtn primary" type="button" id="az-detail-empty-add">♟＋&nbsp; Thêm học sinh</button><button class="azbtn" type="button" id="az-detail-empty-excel">▤&nbsp; Thêm học sinh bằng Excel</button></div></div>`}`;
+ }else if(azDetailTab==='assignments'){
+  main=`<div class="az-detail-toolbar"><button class="azbtn" type="button" id="az-detail-create-exam">＋ Tạo đề thi</button><button class="azbtn primary" type="button" id="az-detail-assign-btn">＋ Giao bài mới</button></div>
+  <h4>Bài tập, đề thi</h4><p class="note">Các bài đã giao cho lớp ${esc(c.name)}, kèm số học sinh đã nộp.</p>
+  ${assignments.length?`<div class="az-detail-list">${assignments.map(a=>{const t=targets(a),done=t.filter(st=>subOf(a.id,st.id)?.done).length,scores=t.map(st=>subOf(a.id,st.id)?.score).filter(x=>x!=null),avg=scores.length?scores.reduce((s,x)=>s+x,0)/scores.length:null;return `<article class="az-detail-item"><h5>${esc(a.title)}</h5><p>${a.type==='exam'?'Đề trắc nghiệm trực tuyến':'Bài tập qua link'} · ${a.mode==='students'?'Giao theo tên':'Giao cả lớp'}${a.due?' · Hạn nộp '+esc(new Date(a.due).toLocaleString('vi-VN')):''}</p><p><b>${done}/${t.length}</b> học sinh đã nộp${avg!=null?' · Điểm trung bình <b>'+fmtScore(avg)+'</b>':''}</p>${a.desc?`<p>${esc(a.desc)}</p>`:''}<div class="row"><button class="azbtn" type="button" data-az-detail-stats="${a.id}">Xem thống kê</button></div></article>`;}).join('')}</div>`
+  :`<div class="az-detail-empty"><div class="ic">▤</div><h4>Chưa có bài tập, đề thi nào</h4><button class="azbtn primary" type="button" id="az-detail-empty-assign">＋ Giao bài đầu tiên</button></div>`}`;
+ }else if(azDetailTab==='news'){
+  main=`<h4>Bảng tin</h4><p class="note">Đăng thông báo cho lớp ${esc(c.name)}. Bảng tin lưu trên trình duyệt này cùng dữ liệu lớp.</p>
+  <div class="az-detail-form"><div class="form"><label class="wide">Thông báo mới<textarea id="az-detail-post-text" placeholder="Ví dụ: Các em ôn Bài 15, tiết sau kiểm tra 15 phút nghen."></textarea></label></div><div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-detail-post-btn">Đăng thông báo</button></div></div>
+  ${c.posts.length?`<div class="az-detail-list">${c.posts.slice().reverse().map(p=>`<article class="az-detail-item"><h5>Thầy Tâm</h5><p>${esc(p.text).replace(/\n/g,'<br>')}</p><p class="note">${esc(new Date(p.createdAt).toLocaleString('vi-VN'))}</p><button class="btn small danger" type="button" data-az-detail-del-post="${p.id}">Xoá thông báo</button></article>`).join('')}</div>`:'<div class="az-detail-empty"><div class="ic">▦</div><h4>Chưa có thông báo nào</h4></div>'}`;
+ }else if(azDetailTab==='grades'){
+  const head=assignments.map(a=>`<th>${esc(a.title)}</th>`).join('');
+  main=`<div class="az-detail-toolbar"><button class="azbtn" type="button" id="az-detail-export-grades">⬇ Xuất bảng điểm CSV</button></div>
+  <h4>Bảng điểm</h4><p class="note">Điểm lấy từ bài nộp online, chấm offline và chấm scan đã lưu cho lớp này.</p>
+  ${c.students.length&&assignments.length?`<div style="overflow:auto"><table class="az-detail-table"><thead><tr><th>#</th><th>Họ tên</th><th>Mã</th>${head}<th>Điểm TB</th></tr></thead><tbody>${c.students.map((st,i)=>{const vals=assignments.map(a=>subOf(a.id,st.id));const scores=vals.map(x=>x?.score).filter(x=>x!=null);const avg=scores.length?scores.reduce((s,x)=>s+x,0)/scores.length:null;return `<tr><td>${i+1}</td><td><b>${esc(st.name)}</b></td><td>${esc(st.code||'—')}</td>${vals.map(x=>`<td>${x?.done?(x.score!=null?'<b>'+fmtScore(x.score)+'</b>':'✅ Đã nộp'):'—'}</td>`).join('')}<td>${avg!=null?'<b>'+fmtScore(avg)+'</b>':'—'}</td></tr>`;}).join('')}</tbody></table></div>`
+  :`<div class="az-detail-empty"><div class="ic">▥</div><h4>${c.students.length?'Chưa có bài tập, đề thi để tính điểm':'Chưa có dữ liệu học sinh'}</h4></div>`}`;
+ }else{
+  main=`<h4>Khóa học trong lớp</h4><p class="note">Gắn bài giảng, quiz, mô phỏng hoặc khóa học ngoài vào lớp ${esc(c.name)}.</p>
+  <div class="az-detail-list">
+  <article class="az-detail-item"><h5>Bài giảng ${esc(c.grade||'Toán')}</h5><p>Xem video bài giảng theo khối của lớp trên Cổng Học Liệu Số Toán.</p><a class="azbtn" href="#bai-giang">Mở bài giảng</a></article>
+  <article class="az-detail-item"><h5>Luyện tập quiz ${esc(c.grade||'Toán')}</h5><p>Làm quiz trực tuyến, chấm điểm tự động.</p><a class="azbtn" href="#luyen-tap">Mở luyện tập</a></article>
+  ${c.courses.map(course=>`<article class="az-detail-item"><h5>${esc(course.title)}</h5>${course.desc?`<p>${esc(course.desc)}</p>`:''}<div class="row">${course.link?`<a class="azbtn primary" href="${esc(course.link)}" target="_blank" rel="noopener">Mở khóa học</a>`:''}<button class="btn small danger" type="button" data-az-detail-del-course="${course.id}">Xoá</button></div></article>`).join('')}
+  </div>
+  <div class="az-detail-form"><h4>Thêm khóa học</h4><div class="form"><label>Tên khóa học<input id="az-detail-course-title" placeholder="Ví dụ: Ôn tập cuối kì 1"></label><label>Link khóa học<input id="az-detail-course-link" placeholder="https://..."></label><label class="wide">Mô tả<textarea id="az-detail-course-desc" placeholder="Nội dung, yêu cầu học tập..."></textarea></label></div><div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-detail-add-course">＋ Thêm khóa học</button></div></div>`;
+ }
+ const shareUrl=azDetailShareUrl();
+ box.innerHTML=`<button class="az-detail-back" type="button" id="az-detail-back">‹&nbsp; Quay lại danh sách lớp</button>
+ <div class="az-detail-head"><div><h3>${esc(c.name)}</h3><div class="sub">${c.students.length} học sinh · ${esc(c.schoolYear||'2026 - 2027')}${c.grade?' · '+esc(c.grade):''}</div></div>
+ <div class="az-detail-actions"><button class="azbtn" type="button" id="az-detail-share">⌘&nbsp; Chia sẻ</button><button class="azbtn" type="button" id="az-detail-qr" title="Mã chia sẻ lớp">▦</button></div></div>
+ ${azDetailShareOpen?`<div class="az-share-box"><b>Chia sẻ lớp ${esc(c.name)}</b><div>Liên kết mở Cổng Học Liệu Số Toán tới mục Đề thi · Giao bài. Dữ liệu lớp hiện lưu trên trình duyệt này; muốn chuyển lớp sang máy khác, thầy xuất JSON ở mục Sao lưu rồi nhập lại ở máy kia nghen.</div><input id="az-detail-share-link" readonly value="${esc(shareUrl)}"><div class="row"><button class="azbtn primary" type="button" id="az-detail-copy-share">Sao chép liên kết</button><button class="azbtn" type="button" id="az-detail-native-share">Chia sẻ…</button></div><div class="note" id="az-detail-share-status"></div></div>`:''}
+ <div class="az-detail-layout"><nav class="az-detail-nav" aria-label="Menu lớp học">${nav.map(([key,icon,label])=>`<button type="button" data-az-detail-tab="${key}" class="${azDetailTab===key?'active':''}"><span>${icon}</span><span>${label}</span></button>`).join('')}</nav>
+ <main class="az-detail-main">${main}</main></div>`;
+ view.classList.add('az-detail-open');box.classList.remove('hidden');
+ $('az-detail-back').onclick=()=>{azCloseClassDetail();azShowDashView('classes');};
+ box.querySelectorAll('[data-az-detail-tab]').forEach(btn=>btn.onclick=()=>{azDetailTab=btn.dataset.azDetailTab;azDetailAddOpen=false;azClassDetailRender();});
+ $('az-detail-share').onclick=()=>{azDetailShareOpen=!azDetailShareOpen;azClassDetailRender();};
+ $('az-detail-qr').onclick=()=>{azDetailShareOpen=true;azClassDetailRender();const el=$('az-detail-share-link');if(el){el.focus();el.select();}};
+ const copyBtn=$('az-detail-copy-share');
+ if(copyBtn)copyBtn.onclick=async()=>{
+  const text='Lớp '+c.name+' · '+c.students.length+' học sinh · Năm học '+(c.schoolYear||'2026 - 2027')+'\n'+shareUrl;
+  try{await navigator.clipboard.writeText(text);$('az-detail-share-status').textContent='Đã sao chép liên kết chia sẻ lớp.';azToast('Đã sao chép liên kết lớp');}
+  catch(e){const el=$('az-detail-share-link');el.focus();el.select();$('az-detail-share-status').textContent='Thầy bấm Ctrl+C để sao chép liên kết đang chọn nghen.';}
+ };
+ const nativeBtn=$('az-detail-native-share');
+ if(nativeBtn)nativeBtn.onclick=async()=>{
+  const data={title:'Lớp '+c.name,text:'Lớp '+c.name+' trên Cổng Học Liệu Số Toán',url:shareUrl};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else if(copyBtn)copyBtn.click();
+ };
+ const openAdd=()=>{azDetailAddOpen=true;azClassDetailRender();setTimeout(()=>{const el=$('az-detail-new-students');if(el)el.focus();},50);};
+ const openExcel=()=>azOpenExcelModal(c.id);
+ ['az-detail-add-btn','az-detail-empty-add'].forEach(id=>{const el=$(id);if(el)el.onclick=openAdd;});
+ ['az-detail-excel-btn','az-detail-empty-excel'].forEach(id=>{const el=$(id);if(el)el.onclick=openExcel;});
+ const cancelAdd=$('az-detail-cancel-add');if(cancelAdd)cancelAdd.onclick=()=>{azDetailAddOpen=false;azClassDetailRender();};
+ const saveStudents=$('az-detail-save-students');
+ if(saveStudents)saveStudents.onclick=()=>{
+  const add=parseStudents($('az-detail-new-students').value);
+  if(!add.length)return alert('Nhập họ tên học sinh trước nghen.');
+  let added=0;
+  add.forEach(st=>{if(!c.students.some(x=>x.name.toLowerCase()===st.name.toLowerCase()&&String(x.code||'').toLowerCase()===String(st.code||'').toLowerCase())){c.students.push(st);added++;}});
+  azDetailAddOpen=false;gbSave();gbRender();azToast('Đã thêm '+added+' học sinh vào lớp '+c.name);
+ };
+ const exportStudentsBtn=$('az-detail-export-students');if(exportStudentsBtn)exportStudentsBtn.onclick=()=>azExportClassStudents(c,assignments);
+ const exportGradesTop=$('az-detail-export-grades-top');if(exportGradesTop)exportGradesTop.onclick=()=>azExportClassGrades(c,assignments);
+ const studentSearch=$('az-detail-student-search');
+ const applyStudentSearch=()=>{
+  const q=azStudentNorm(azDetailStudentQuery);let shown=0;
+  box.querySelectorAll('[data-az-student-row]').forEach(row=>{
+   const match=!q||row.dataset.search.includes(q);
+   row.classList.toggle('hidden',!match);if(match)shown++;
+  });
+  const countEl=$('az-detail-student-count');
+  if(countEl)countEl.textContent='Hiển thị '+shown+'/'+c.students.length+' học sinh · '+(c.grade||'Khác')+' · Năm học '+(c.schoolYear||'2026 - 2027');
+  const emptyEl=$('az-detail-no-student');if(emptyEl)emptyEl.classList.toggle('hidden',shown!==0);
+  const selectAll=$('az-detail-select-all');
+  if(selectAll){
+   const visible=[...box.querySelectorAll('[data-az-student-row]:not(.hidden) [data-az-detail-select-student]')];
+   selectAll.checked=visible.length>0&&visible.every(x=>x.checked);
+   selectAll.indeterminate=visible.some(x=>x.checked)&&!selectAll.checked;
+  }
+ };
+ if(studentSearch){studentSearch.oninput=()=>{azDetailStudentQuery=studentSearch.value;applyStudentSearch();};applyStudentSearch();}
+ const updateSelectedUi=()=>{
+  const wrap=$('az-detail-selected-wrap'),count=$('az-detail-selected-count');
+  if(wrap)wrap.classList.toggle('hidden',azDetailSelectedStudents.size===0);
+  if(count)count.textContent=azDetailSelectedStudents.size;
+  applyStudentSearch();
+ };
+ box.querySelectorAll('[data-az-detail-select-student]').forEach(chk=>chk.onchange=()=>{
+  if(chk.checked)azDetailSelectedStudents.add(chk.dataset.azDetailSelectStudent);else azDetailSelectedStudents.delete(chk.dataset.azDetailSelectStudent);
+  updateSelectedUi();
+ });
+ const selectAllStudents=$('az-detail-select-all');
+ if(selectAllStudents)selectAllStudents.onchange=()=>{
+  box.querySelectorAll('[data-az-student-row]:not(.hidden) [data-az-detail-select-student]').forEach(chk=>{
+   chk.checked=selectAllStudents.checked;
+   if(chk.checked)azDetailSelectedStudents.add(chk.dataset.azDetailSelectStudent);else azDetailSelectedStudents.delete(chk.dataset.azDetailSelectStudent);
+  });
+  updateSelectedUi();
+ };
+ const deleteSelected=$('az-detail-delete-selected');
+ if(deleteSelected)deleteSelected.onclick=()=>{
+  const ids=[...azDetailSelectedStudents].filter(id=>c.students.some(st=>st.id===id));
+  if(ids.length&&confirm('Xoá '+ids.length+' học sinh đã chọn khỏi lớp '+c.name+'?')){
+   c.students=c.students.filter(st=>!ids.includes(st.id));
+   gb.submissions=gb.submissions.filter(x=>!ids.includes(x.studentId));
+   azDetailSelectedStudents.clear();if(ids.includes(azDetailEditStudentId))azDetailEditStudentId='';
+   gbSave();gbRender();azToast('Đã xoá '+ids.length+' học sinh khỏi lớp '+c.name);
+  }
+ };
+ box.querySelectorAll('[data-az-detail-edit-student]').forEach(btn=>btn.onclick=()=>{
+  azDetailEditStudentId=btn.dataset.azDetailEditStudent;azDetailAddOpen=false;azClassDetailRender();
+  setTimeout(()=>{const el=$('az-edit-st-name');if(el){el.focus();el.select();}const form=$('az-edit-student-form');if(form)form.scrollIntoView({behavior:'smooth',block:'center'});},50);
+ });
+ const cancelEditStudent=$('az-edit-st-cancel');if(cancelEditStudent)cancelEditStudent.onclick=()=>{azDetailEditStudentId='';azClassDetailRender();};
+ const saveEditStudent=$('az-edit-st-save');
+ if(saveEditStudent)saveEditStudent.onclick=()=>{
+  const st=c.students.find(x=>x.id===azDetailEditStudentId);if(!st)return;
+  const name=$('az-edit-st-name').value.trim(),username=$('az-edit-st-username').value.trim(),sbd=$('az-edit-st-sbd').value.trim(),email=$('az-edit-st-email').value.trim();
+  if(!name)return alert('Nhập họ và tên học sinh trước nghen.');
+  const dup=c.students.find(x=>x.id!==st.id&&((username&&String(x.username||x.code||'').toLowerCase()===username.toLowerCase())||(sbd&&String(x.sbd||'').toLowerCase()===sbd.toLowerCase())||(email&&String(x.email||'').toLowerCase()===email.toLowerCase())));
+  if(dup)return alert('ID, số báo danh hoặc email này đang trùng với học sinh '+dup.name+' trong lớp nghen.');
+  Object.assign(st,{name,username,sbd,code:sbd||username||st.code||'',phone:$('az-edit-st-phone').value.trim(),parentPhone:$('az-edit-st-parent-phone').value.trim(),email,dob:$('az-edit-st-dob').value.trim(),gender:$('az-edit-st-gender').value});
+  azDetailEditStudentId='';gbSave();gbRender();azToast('Đã lưu học sinh '+name);
+ };
+ box.querySelectorAll('[data-az-detail-del-student]').forEach(btn=>btn.onclick=()=>{
+  const st=c.students.find(x=>x.id===btn.dataset.azDetailDelStudent);
+  if(st&&confirm('Xoá học sinh '+st.name+' khỏi lớp '+c.name+'?')){
+   c.students=c.students.filter(x=>x.id!==st.id);
+   gb.submissions=gb.submissions.filter(x=>x.studentId!==st.id);
+   azDetailSelectedStudents.delete(st.id);if(azDetailEditStudentId===st.id)azDetailEditStudentId='';
+   gbSave();gbRender();azToast('Đã xoá học sinh '+st.name);
+  }
+ });
+ const settings=$('az-detail-settings');
+ if(settings)settings.onclick=()=>{
+  const choice=(prompt('Cài đặt lớp '+c.name+' — gõ số để chọn:\n1. Đổi tên lớp\n2. Xuất danh sách học sinh CSV\n3. Xoá lớp','1')||'').trim();
+  if(choice==='1'){const name=(prompt('Tên lớp mới:',c.name)||'').trim();if(name){c.name=name;c.grade=azInferGrade(name,c.grade||'Khác');gbSave();gbRender();}}
+  else if(choice==='2')azExportClassStudents(c,assignments);
+  else if(choice==='3'&&confirm('Xoá lớp '+c.name+' cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==c.id);gb.classes=gb.classes.filter(x=>x.id!==c.id);(gb.groups||[]).forEach(g=>g.classIds=(g.classIds||[]).filter(id=>id!==c.id));azCloseClassDetail();gbSave();gbRender();azShowDashView('classes');}
+ };
+ const goAssign=()=>{
+  azCloseClassDetail();azShowDashView('classes');
+  if($('gb-assign-class'))$('gb-assign-class').value=c.id;
+  gbRenderAssignStudents();
+  $('gb-assign-class').scrollIntoView({behavior:'smooth',block:'center'});
+ };
+ ['az-detail-assign-btn','az-detail-empty-assign'].forEach(id=>{const el=$(id);if(el)el.onclick=goAssign;});
+ const createExam=$('az-detail-create-exam');if(createExam)createExam.onclick=()=>{azCloseClassDetail();azOpenQuickExam();};
+ box.querySelectorAll('[data-az-detail-stats]').forEach(btn=>btn.onclick=()=>{$('gb-stats-assign').value=btn.dataset.azDetailStats;gbShowStats();$('gb-stats').scrollIntoView({behavior:'smooth',block:'start'});});
+ const postBtn=$('az-detail-post-btn');
+ if(postBtn)postBtn.onclick=()=>{
+  const text=$('az-detail-post-text').value.trim();
+  if(!text)return alert('Nhập nội dung thông báo trước nghen.');
+  c.posts.push({id:uid(),text,createdAt:new Date().toISOString()});gbSave();gbRender();azToast('Đã đăng thông báo cho lớp '+c.name);
+ };
+ box.querySelectorAll('[data-az-detail-del-post]').forEach(btn=>btn.onclick=()=>{if(confirm('Xoá thông báo này?')){c.posts=c.posts.filter(p=>p.id!==btn.dataset.azDetailDelPost);gbSave();gbRender();}});
+ const exportGrades=$('az-detail-export-grades');
+ if(exportGrades)exportGrades.onclick=()=>azExportClassGrades(c,assignments);
+ const addCourse=$('az-detail-add-course');
+ if(addCourse)addCourse.onclick=()=>{
+  const title=$('az-detail-course-title').value.trim();
+  if(!title)return alert('Nhập tên khóa học trước nghen.');
+  c.courses.push({id:uid(),title,link:$('az-detail-course-link').value.trim(),desc:$('az-detail-course-desc').value.trim(),createdAt:new Date().toISOString()});
+  gbSave();gbRender();azToast('Đã thêm khóa học vào lớp '+c.name);
+ };
+ box.querySelectorAll('[data-az-detail-del-course]').forEach(btn=>btn.onclick=()=>{if(confirm('Xoá khóa học này khỏi lớp?')){c.courses=c.courses.filter(x=>x.id!==btn.dataset.azDetailDelCourse);gbSave();gbRender();}});
+}
+// Hộp Thêm lớp học
+$('az-add-class-x').onclick=azCloseAddClassModal;
+azBindExcelModal();
+$('az-add-class-cancel').onclick=azCloseAddClassModal;
+$('az-add-class-save').onclick=()=>azSaveNewClass(false);
+$('az-add-class-save-close').onclick=()=>azSaveNewClass(true);
+$('az-add-class-modal').addEventListener('click',e=>{if(e.target===$('az-add-class-modal'))azCloseAddClassModal();});
+$('az-modal-class-name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();azSaveNewClass(true);}});
+$('az-modal-new-group').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('az-modal-create-group').click();}});
+$('az-modal-create-group').onclick=()=>{
+ const name=$('az-modal-new-group').value.trim();
+ if(!name)return alert('Nhập tên nhóm lớp trước nghen.');
+ if((gb.groups||[]).some(g=>g.name.toLowerCase()===name.toLowerCase()))return alert('Đã có nhóm trùng tên rồi nghen.');
+ const group={id:uid(),name,classIds:[],createdAt:new Date().toISOString()};
+ gb.groups.push(group);gbSave();gbRender();
+ $('az-modal-new-group').value='';$('az-modal-new-group-row').classList.add('hidden');
+ azRenderModalGroups(group.id);
+ $('az-modal-class-status').textContent='Đã thêm nhóm '+name+' và chọn nhóm này cho lớp mới.';
+ azToast('Thêm nhóm lớp thành công');
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('az-add-class-modal').classList.contains('hidden'))azCloseAddClassModal();
+});
+
 $('az-tab-exams').onclick=()=>azShowDashView('exams');
 $('az-tab-classes').onclick=()=>azShowDashView('classes');
-$('az-quick-add-class').onclick=azOpenNewClass;
-$('az-add-class-btn').onclick=azOpenNewClass;
+$('az-quick-add-class').onclick=()=>azOpenNewClass('class');
+$('az-add-class-btn').onclick=e=>{
+ e.stopPropagation();
+ const menu=$('az-add-class-menu');
+ const willOpen=menu.classList.contains('hidden');
+ menu.classList.toggle('hidden',!willOpen);
+ $('az-add-class-btn').setAttribute('aria-expanded',willOpen);
+};
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.az-add-wrap'))azCloseAddMenu();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')azCloseAddMenu();});
+document.querySelectorAll('[data-az-add-action]').forEach(btn=>btn.onclick=()=>{
+ const action=btn.dataset.azAddAction;
+ azCloseAddMenu();
+ if(action==='class')azOpenNewClass('class');
+ else if(action==='course')azOpenNewClass('course');
+ else if(action==='group')azOpenNewGroup();
+ else if(action==='excel'){
+  azShowDashView('classes');
+  $('az-class-excel-file').value='';
+  $('az-class-excel-file').click();
+ }
+});
+$('az-class-excel-file').onchange=e=>azImportClassesExcel(e.target.files[0]);
+$('az-class-excel-template').onclick=()=>{
+ download('mau-danh-sach-lop.csv',csv([
+  ['Tên lớp','Khối','Năm học','Họ tên','Mã học sinh'],
+  ['10A10','Toán 10','2026 - 2027','Nguyễn Văn A','HS01'],
+  ['10A10','Toán 10','2026 - 2027','Trần Thị B','HS02'],
+  ['12A6','Toán 12','2026 - 2027','Lê Văn C','HS01']
+ ]),'text/csv;charset=utf-8');
+ $('az-nc-status').textContent='Đã tải file mẫu danh sách lớp. Thầy điền theo mẫu, lưu Excel/CSV rồi bấm ＋ Thêm → Tạo danh sách lớp bằng Excel nghen.';
+};
+$('az-ng-close').onclick=()=>$('az-new-group-form').classList.add('hidden');
+$('az-ng-create').onclick=()=>{
+ const name=$('az-ng-name').value.trim();
+ if(!name)return alert('Nhập tên nhóm trước nghen.');
+ const classIds=[...document.querySelectorAll('#az-ng-classes input[type=checkbox]:checked')].map(x=>x.value);
+ if(azEditingGroupId){
+  const g=(gb.groups||[]).find(x=>x.id===azEditingGroupId);
+  if(!g)return alert('Không tìm thấy nhóm cần sửa.');
+  if(gb.groups.some(x=>x.id!==g.id&&x.name.toLowerCase()===name.toLowerCase()))return alert('Đã có nhóm trùng tên rồi nghen.');
+  g.name=name;g.classIds=classIds;
+  gbSave();gbRender();azShowDashView('classes');
+  $('az-ng-status').innerHTML='✅ Đã lưu nhóm <b>'+esc(name)+'</b> gồm '+classIds.length+' lớp.';
+  return;
+ }
+ if((gb.groups||[]).some(g=>g.name.toLowerCase()===name.toLowerCase()))return alert('Đã có nhóm trùng tên rồi nghen.');
+ gb.groups.push({id:uid(),name,classIds,createdAt:new Date().toISOString()});
+ $('az-ng-name').value='';
+ gbSave();gbRender();azShowDashView('classes');
+ $('az-ng-status').innerHTML='✅ Đã tạo nhóm <b>'+esc(name)+'</b> gồm '+classIds.length+' lớp. Nhóm hiện ở danh sách bên dưới nghen.';
+};
 $('az-quick-create-exam').onclick=azOpenQuickExam;
 $('az-class-q').oninput=azClassDashRender;
 $('az-class-filter').onchange=azClassDashRender;
@@ -1091,10 +2251,10 @@ $('az-nc-create').onclick=()=>{
  const year=$('az-nc-year').value.trim()||'2026 - 2027';
  if(gb.classes.some(c=>c.name.toLowerCase()===name.toLowerCase()&&(c.schoolYear||'2026 - 2027')===year)&&!confirm('Đã có lớp '+name+' năm học '+year+'. Vẫn tạo thêm lớp trùng tên?'))return;
  const students=parseStudents($('az-nc-students').value);
- gb.classes.push({id:uid(),name,grade:$('az-nc-grade').value,schoolYear:year,students,createdAt:new Date().toISOString()});
+ gb.classes.push({id:uid(),name,grade:$('az-nc-grade').value,schoolYear:year,course:azNewClassMode==='course',students,createdAt:new Date().toISOString()});
  $('az-nc-name').value='';$('az-nc-students').value='';$('az-nc-file').value='';
  gbSave();gbRender();azShowDashView('classes');
- $('az-nc-status').innerHTML='✅ Đã tạo lớp <b>'+esc(name)+'</b> · sĩ số '+students.length+' · năm học '+esc(year)+'. Bấm thẻ lớp để quản lý học sinh nghen.';
+ $('az-nc-status').innerHTML='✅ Đã tạo '+(azNewClassMode==='course'?'lớp cho khóa mới ':'lớp ')+'<b>'+esc(name)+'</b> · sĩ số '+students.length+' · năm học '+esc(year)+'. Bấm thẻ lớp để quản lý học sinh nghen.';azNewClassMode='class';$('az-nc-title').textContent='＋ Tạo lớp học';$('az-nc-create').textContent='✓ Tạo lớp';
 };
 $('az-nc-sample').onclick=()=>{
  gb.classes.push({id:uid(),name:'Lớp mẫu 10A',grade:'Toán 10',schoolYear:'2026 - 2027',createdAt:new Date().toISOString(),students:parseStudents('Học sinh 1; HS01\nHọc sinh 2; HS02\nHọc sinh 3; HS03')});
