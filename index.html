@@ -46,6 +46,20 @@ button.btn{border:0;cursor:pointer;font:inherit}.btn.danger{background:#5b1f2d}.
 footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 .hidden{display:none!important}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
+.quiz-q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:rgba(8,24,48,.65)}
+.quiz-q h4{margin:0 0 10px;font-size:17px}
+.opt{display:flex;flex-direction:row;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink);cursor:pointer;background:#081830}
+.opt:hover{border-color:var(--cyan)}
+.opt input{margin-top:4px}
+.opt.correct{border-color:var(--teal);background:rgba(46,230,168,.12)}
+.opt.wrong{border-color:#ff6b7a;background:rgba(255,107,122,.12)}
+.timer{position:sticky;top:76px;z-index:20;display:inline-block;background:#5b1f2d;border:1px solid #ff6b7a;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;margin:8px 0}
+.score-big{font-size:34px;font-weight:900;color:var(--cyan)}
+table.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:8px;text-align:left}
+table.tbl th{background:#12294d;color:var(--cyan)}
+.bar{height:10px;background:#12294d;border-radius:999px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0b6fd6,#2ee6a8)}
 </style>
 </head>
 <body>
@@ -82,7 +96,7 @@ footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(
 <a href="#de-thi">📝 Đề thi<span class="sub">Làm bài trực tuyến</span></a>
 <a href="#mo-phong">🧪 Mô phỏng<span class="sub">Học bằng trải nghiệm</span></a>
 <a href="#stem">🔬 STEM<span class="sub">Khoa học · Công nghệ</span></a>
-<a href="#giao-bai">📌 Giao bài tập<span class="sub">Lớp học · học sinh</span></a>
+<a href="#giao-bai">📌 Giao bài tập<span class="sub">Trắc nghiệm · chấm tự động</span></a>
 <a href="#muc-khac">📂 Mục khác<span class="sub">Học liệu bổ sung</span></a>
 </nav>
 <input class="search" id="q" type="search" placeholder="Tìm học liệu: nguyên hàm, hàm số, mô phỏng, đề thi…">
@@ -282,8 +296,8 @@ footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(
 
 
 <section id="giao-bai">
-<h2>📌 Giao bài tập tương tác <small>· tạo lớp, nhập danh sách học sinh, giao bài theo lớp hoặc theo tên học sinh — ai cũng dùng được, không cần tài khoản</small></h2>
-<div class="warn"><b>Lưu ý quan trọng:</b> dữ liệu lớp, học sinh, bài giao và bài nộp chỉ lưu trong trình duyệt của máy/thiết bị này (localStorage), <b>không tự đồng bộ</b> sang máy khác và không có mật khẩu bảo vệ. Muốn chuyển máy hoặc gửi cho người khác, hãy bấm <b>Xuất dữ liệu (JSON)</b> rồi nhập lại ở máy kia. Xoá lịch sử trình duyệt có thể làm mất dữ liệu, nên xuất file sao lưu thường xuyên nghen.</div>
+<h2>📌 Giao bài tập tương tác <small>· kiểu Azota: tạo đề trắc nghiệm, giao theo lớp hoặc theo tên học sinh, làm bài trực tuyến, chấm điểm tự động, xem kết quả và thống kê từng em</small></h2>
+<div class="warn"><b>Lưu ý quan trọng về lưu trữ:</b> dữ liệu lớp, học sinh, đề, bài giao, bài làm và điểm chỉ lưu trong trình duyệt của máy/thiết bị này (localStorage), <b>không tự đồng bộ</b> sang máy khác, không có tài khoản/mật khẩu bảo vệ và học sinh cùng máy có thể xem đáp án trong dữ liệu trình duyệt. Muốn chuyển máy hoặc gửi cho người khác, hãy bấm <b>Xuất dữ liệu (JSON)</b> rồi nhập lại ở máy kia; xoá lịch sử trình duyệt có thể mất dữ liệu nên sao lưu thường xuyên. Muốn học sinh ở nhiều máy nộp bài và giáo viên xem điểm tập trung thật như Azota thì cần thêm máy chủ/cơ sở dữ liệu (Google Sheets/Apps Script hoặc backend) ở bước sau nghen.</div>
 
 <div class="panel">
 <h3>1) Tạo lớp học &amp; nhập danh sách học sinh</h3>
@@ -298,14 +312,31 @@ footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(
 </div>
 
 <div class="panel">
-<h3>2) Giao bài tập</h3>
+<h3>2) Tạo đề / bài tập trắc nghiệm</h3>
+<div class="form">
+<label>Tên đề<input id="gb-exam-title" placeholder="Ví dụ: Kiểm tra 15 phút — Hàm số"></label>
+<label>Khối<select id="gb-exam-grade"><option>Toán 10</option><option>Toán 11</option><option>Toán 12</option><option>Khác</option></select></label>
+<label>Thời gian làm bài (phút, 0 = không giới hạn)<input id="gb-exam-duration" type="number" min="0" value="15"></label>
+<label class="wide">Nhập câu hỏi — mỗi câu theo mẫu dưới đây, cách nhau một dòng trống. Đánh dấu đáp án đúng bằng dòng “Đáp án: B” hoặc thêm dấu * trước phương án đúng.
+<textarea id="gb-exam-questions" style="min-height:220px" placeholder="Câu 1: Hàm số nào sau đây là hàm số bậc hai?&#10;A. y = 2x + 1&#10;B. y = x² - 3x + 2&#10;C. y = 1/x&#10;D. y = √x&#10;Đáp án: B&#10;&#10;Câu 2: Tập xác định của hàm số y = √(x - 1) là:&#10;A. x &lt; 1&#10;B. x ≤ 1&#10;*C. x ≥ 1&#10;D. Mọi x"></textarea></label>
+<div class="row"><button class="btn" id="gb-create-exam">Tạo đề</button><button class="btn alt" id="gb-exam-sample">Tạo đề mẫu 5 câu</button><button class="btn alt" id="gb-exam-preview-btn">Xem trước số câu</button></div>
+</div>
+<div class="list" id="gb-exams"></div>
+</div>
+
+<div class="panel">
+<h3>3) Giao bài theo lớp / theo học sinh</h3>
 <div class="form">
 <label>Chọn lớp<select id="gb-assign-class"></select></label>
-<label>Tiêu đề bài tập<input id="gb-assign-title" placeholder="Ví dụ: Luyện tập Tiết 1 Bài Hàm số"></label>
+<label>Loại bài<select id="gb-assign-type"><option value="exam">Đề trắc nghiệm trực tuyến (chấm tự động)</option><option value="link">Bài tập qua link / nộp ghi chú</option></select></label>
+<label>Chọn đề trắc nghiệm<select id="gb-assign-exam"></select></label>
+<label>Tiêu đề bài giao<input id="gb-assign-title" placeholder="Để trống sẽ lấy tên đề"></label>
 <label>Hạn nộp<input id="gb-assign-due" type="datetime-local"></label>
-<label>Link bài tập / video / đề<input id="gb-assign-link" placeholder="https://..."></label>
-<label class="wide">Nội dung, yêu cầu<textarea id="gb-assign-desc" placeholder="Làm 10 câu, comment đáp án, chụp bài làm gửi thầy..."></textarea></label>
-<label class="wide">Giao cho<select id="gb-assign-mode"><option value="class">Cả lớp</option><option value="students">Chỉ học sinh được chọn bên dưới</option></select></label>
+<label>Link bài tập / video / đề (nếu giao qua link)<input id="gb-assign-link" placeholder="https://..."></label>
+<label class="wide">Nội dung, yêu cầu<textarea id="gb-assign-desc" placeholder="Làm bài nghiêm túc, nộp trước hạn nghen..."></textarea></label>
+<label>Giao cho<select id="gb-assign-mode"><option value="class">Cả lớp</option><option value="students">Chỉ học sinh được chọn bên dưới</option></select></label>
+<label>Cho làm lại?<select id="gb-assign-retake"><option value="no">Không — nộp 1 lần</option><option value="yes">Có — được làm lại, lấy lần cuối</option></select></label>
+<label>Xem đáp án sau khi nộp?<select id="gb-assign-review"><option value="yes">Có — xem câu đúng/sai</option><option value="no">Không — chỉ xem điểm</option></select></label>
 <div class="wide"><div class="note">Chọn học sinh (khi giao theo tên):</div><div class="checks" id="gb-assign-students"></div></div>
 <div class="row"><button class="btn" id="gb-create-assign">Giao bài</button></div>
 </div>
@@ -313,24 +344,34 @@ footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(
 </div>
 
 <div class="panel">
-<h3>3) Học sinh xem bài &amp; nộp bài</h3>
+<h3>4) Học sinh vào làm bài trực tuyến</h3>
 <div class="form">
 <label>Chọn lớp<select id="gb-student-class"></select></label>
 <label>Tên học sinh<input id="gb-student-name" list="gb-student-names" placeholder="Gõ đúng tên trong danh sách lớp"><datalist id="gb-student-names"></datalist></label>
 <div class="row"><button class="btn" id="gb-student-view">Xem bài của em</button></div>
 </div>
 <div class="list" id="gb-student-tasks"></div>
+<div id="gb-quiz"></div>
 </div>
 
 <div class="panel">
-<h3>4) Sao lưu, chuyển máy &amp; xuất kết quả</h3>
+<h3>5) Kết quả &amp; thống kê</h3>
+<div class="form">
+<label>Chọn bài đã giao<select id="gb-stats-assign"></select></label>
+<div class="row"><button class="btn" id="gb-stats-view">Xem thống kê</button><button class="btn alt" id="gb-export-scores">⬇ Xuất bảng điểm (CSV)</button></div>
+</div>
+<div id="gb-stats"></div>
+</div>
+
+<div class="panel">
+<h3>6) Sao lưu, chuyển máy &amp; xuất kết quả</h3>
 <div class="row">
 <button class="btn alt" id="gb-export">⬇ Xuất dữ liệu (JSON)</button>
 <label class="btn alt" style="cursor:pointer">⬆ Nhập dữ liệu (JSON)<input id="gb-import" type="file" accept=".json" class="hidden"></label>
 <button class="btn alt" id="gb-export-csv">⬇ Xuất kết quả nộp bài (CSV)</button>
 <button class="btn danger" id="gb-clear">Xoá toàn bộ dữ liệu giao bài</button>
 </div>
-<p class="note">Nhập JSON sẽ gộp lớp/bài chưa có vào dữ liệu hiện tại. File CSV mở bằng Excel/Google Sheets để xem ai đã nộp, ai chưa nộp.</p>
+<p class="note">Nhập JSON sẽ gộp lớp/đề/bài chưa có vào dữ liệu hiện tại. File CSV mở bằng Excel/Google Sheets để xem điểm, ai đã nộp, ai chưa nộp.</p>
 </div>
 </section>
 
@@ -356,27 +397,56 @@ function apply(){
 tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');f=t.dataset.f;apply()});
 q.oninput=apply;
 const gbSec=document.getElementById('giao-bai');const _apply=apply;apply=function(){_apply();gbSec.classList.toggle('hidden',!(f==='all'||f==='giaobai'));};tabs.forEach(t=>t.addEventListener('click',apply));q.oninput=apply;apply();
-// ===== Giao bài tập tương tác (localStorage) =====
+// ===== Giao bài tập tương tác kiểu Azota (localStorage) =====
 const GB_KEY='congHocLieuGiaoBaiV1';
-let gb={classes:[],assignments:[],submissions:[]};
+let gb={classes:[],exams:[],assignments:[],submissions:[]};
 try{const raw=localStorage.getItem(GB_KEY);if(raw)gb=Object.assign(gb,JSON.parse(raw));}catch(e){}
+['classes','exams','assignments','submissions'].forEach(k=>{if(!Array.isArray(gb[k]))gb[k]=[];});
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const LETTERS=['A','B','C','D','E','F'];
 function gbSave(){localStorage.setItem(GB_KEY,JSON.stringify(gb));}
 function parseStudents(text){return text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/[;,]/).map(x=>x.trim());return{id:uid(),name:p[0],code:p[1]||''};}).filter(x=>x.name);}
 function classById(id){return gb.classes.find(c=>c.id===id);}
-function targets(a){const c=classById(a.classId);if(!c)return[];return a.mode==='students'?c.students.filter(st=>a.studentIds.includes(st.id)):c.students;}
+function examById(id){return gb.exams.find(e=>e.id===id);}
+function targets(a){const c=classById(a.classId);if(!c)return[];return a.mode==='students'?c.students.filter(st=>(a.studentIds||[]).includes(st.id)):c.students;}
 function subOf(aid,sid){return gb.submissions.find(x=>x.assignmentId===aid&&x.studentId===sid);}
+function fmtScore(x){return x==null?'—':(Math.round(x*100)/100).toString().replace('.',',');}
+function parseQuestions(text){
+ const blocks=text.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);const qs=[];const errors=[];
+ blocks.forEach((block,bi)=>{
+  const lines=block.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  let qtext='',options=[],answer=-1;
+  lines.forEach(line=>{
+   let m=line.match(/^(?:đáp án|dap an|answer)\s*[:：]?\s*([A-Fa-f])/i);
+   if(m){answer=LETTERS.indexOf(m[1].toUpperCase());return;}
+   m=line.match(/^(\*?)\s*([A-Fa-f])\s*[.)]\s*(.+)$/);
+   if(m&&options.length<6){if(m[1]==='*')answer=options.length;options.push(m[3].trim());return;}
+   qtext+=(qtext?' ':'')+line.replace(/^câu\s*\d+\s*[:.)]\s*/i,'');
+  });
+  if(!qtext||options.length<2||answer<0||answer>=options.length){errors.push(bi+1);return;}
+  qs.push({id:uid(),text:qtext,options,answer});
+ });
+ return{qs,errors};
+}
 function gbRender(){
  const opts=gb.classes.map(c=>`<option value="${c.id}">${esc(c.name)} (${esc(c.grade)}) · ${c.students.length} HS</option>`).join('')||'<option value="">Chưa có lớp</option>';
  ['gb-assign-class','gb-student-class'].forEach(id=>{const el=$(id),v=el.value;el.innerHTML=opts;if([...el.options].some(o=>o.value===v))el.value=v;});
+ const eopts=gb.exams.map(e=>`<option value="${e.id}">${esc(e.title)} · ${e.questions.length} câu${e.duration?' · '+e.duration+' phút':''}</option>`).join('')||'<option value="">Chưa có đề — tạo đề ở mục 2</option>';
+ const ee=$('gb-assign-exam'),ev=ee.value;ee.innerHTML=eopts;if([...ee.options].some(o=>o.value===ev))ee.value=ev;
+ const sopts=[...gb.assignments].reverse().map(a=>`<option value="${a.id}">${esc(a.title)} — lớp ${esc(classById(a.classId)?.name||'?')}</option>`).join('')||'<option value="">Chưa có bài giao</option>';
+ const se=$('gb-stats-assign'),sv=se.value;se.innerHTML=sopts;if([...se.options].some(o=>o.value===sv))se.value=sv;
  $('gb-classes').innerHTML=gb.classes.length?gb.classes.map(c=>`<div class="item"><h4>${esc(c.name)} <span class="pill">${esc(c.grade)}</span> <span class="pill">${c.students.length} học sinh</span></h4><div class="note">${c.students.map(st=>esc(st.name)+(st.code?' ('+esc(st.code)+')':'')).join(' · ')||'Chưa có học sinh'}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-add-students="${c.id}">Thêm học sinh từ ô nhập</button><button class="btn small danger" data-del-class="${c.id}">Xoá lớp</button></div></div>`).join(''):'<p class="note">Chưa có lớp nào. Tạo lớp đầu tiên ở trên nghen.</p>';
+ $('gb-exams').innerHTML=gb.exams.length?[...gb.exams].reverse().map(e=>`<div class="item"><h4>${esc(e.title)} <span class="pill">${esc(e.grade)}</span> <span class="pill">${e.questions.length} câu</span> <span class="pill">${e.duration?e.duration+' phút':'Không giới hạn giờ'}</span></h4><div class="note">Đáp án: ${e.questions.map((q,i)=>(i+1)+LETTERS[q.answer]).join(' · ')}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-use-exam="${e.id}">Giao đề này</button><button class="btn small danger" data-del-exam="${e.id}">Xoá đề</button></div></div>`).join(''):'<p class="note">Chưa có đề nào. Tạo đề trắc nghiệm ở trên nghen.</p>';
  gbRenderAssignStudents();gbRenderStudentNames();
- $('gb-assignments').innerHTML=gb.assignments.length?[...gb.assignments].reverse().map(a=>{const c=classById(a.classId),t=targets(a),done=t.filter(st=>subOf(a.id,st.id)?.done).length;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${done<t.length?'todo':''}">${done}/${t.length} đã nộp</span></h4><div class="note">Lớp ${esc(c?c.name:'(đã xoá)')} · ${a.mode==='students'?'Giao theo tên: '+t.map(st=>esc(st.name)).join(', '):'Giao cả lớp'}${a.due?' · Hạn: '+esc(new Date(a.due).toLocaleString('vi-VN')):''}</div>${a.desc?`<p>${esc(a.desc)}</p>`:''}${a.link?`<p><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.link)}</a></p>`:''}<div class="note">${t.map(st=>{const x=subOf(a.id,st.id);return esc(st.name)+': '+(x?.done?'✅ đã nộp'+(x.note?' ('+esc(x.note)+')':''):'⏳ chưa nộp');}).join('<br>')}</div><div class="row" style="margin-top:8px"><button class="btn small danger" data-del-assign="${a.id}">Xoá bài giao</button></div></div>`;}).join(''):'<p class="note">Chưa giao bài nào.</p>';
+ $('gb-assignments').innerHTML=gb.assignments.length?[...gb.assignments].reverse().map(a=>{const c=classById(a.classId),t=targets(a),done=t.filter(st=>subOf(a.id,st.id)?.done).length;const scores=t.map(st=>subOf(a.id,st.id)?.score).filter(x=>x!=null);const avg=scores.length?scores.reduce((s,x)=>s+x,0)/scores.length:null;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${done<t.length?'todo':''}">${done}/${t.length} đã nộp</span>${avg!=null?` <span class="pill">Điểm TB ${fmtScore(avg)}</span>`:''} <span class="pill">${a.type==='exam'?'Trắc nghiệm':'Qua link'}</span></h4><div class="note">Lớp ${esc(c?c.name:'(đã xoá)')} · ${a.mode==='students'?'Giao theo tên: '+t.map(st=>esc(st.name)).join(', '):'Giao cả lớp'}${a.due?' · Hạn: '+esc(new Date(a.due).toLocaleString('vi-VN')):''}</div>${a.desc?`<p>${esc(a.desc)}</p>`:''}<div class="note">${t.map(st=>{const x=subOf(a.id,st.id);return esc(st.name)+': '+(x?.done?'✅ đã nộp'+(x.score!=null?' · '+fmtScore(x.score)+' điểm ('+x.correct+'/'+x.total+' câu)':''):'⏳ chưa nộp');}).join('<br>')}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-stats="${a.id}">Thống kê</button><button class="btn small danger" data-del-assign="${a.id}">Xoá bài giao</button></div></div>`;}).join(''):'<p class="note">Chưa giao bài nào.</p>';
  document.querySelectorAll('[data-del-class]').forEach(b=>b.onclick=()=>{if(confirm('Xoá lớp này cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==b.dataset.delClass);gb.classes=gb.classes.filter(c=>c.id!==b.dataset.delClass);gbSave();gbRender();}});
  document.querySelectorAll('[data-add-students]').forEach(b=>b.onclick=()=>{const c=classById(b.dataset.addStudents),add=parseStudents($('gb-students').value);if(!add.length)return alert('Nhập danh sách học sinh vào ô ở mục 1 trước nghen.');c.students.push(...add);$('gb-students').value='';gbSave();gbRender();});
+ document.querySelectorAll('[data-del-exam]').forEach(b=>b.onclick=()=>{if(confirm('Xoá đề này? Bài giao dùng đề này vẫn giữ nhưng học sinh không mở được đề.')){gb.exams=gb.exams.filter(e=>e.id!==b.dataset.delExam);gbSave();gbRender();}});
+ document.querySelectorAll('[data-use-exam]').forEach(b=>b.onclick=()=>{$('gb-assign-type').value='exam';$('gb-assign-exam').value=b.dataset.useExam;document.getElementById('gb-assign-class').scrollIntoView({behavior:'smooth',block:'center'});});
  document.querySelectorAll('[data-del-assign]').forEach(b=>b.onclick=()=>{if(confirm('Xoá bài giao này?')){gb.assignments=gb.assignments.filter(a=>a.id!==b.dataset.delAssign);gb.submissions=gb.submissions.filter(x=>x.assignmentId!==b.dataset.delAssign);gbSave();gbRender();}});
+ document.querySelectorAll('[data-stats]').forEach(b=>b.onclick=()=>{$('gb-stats-assign').value=b.dataset.stats;gbShowStats();document.getElementById('gb-stats').scrollIntoView({behavior:'smooth'});});
 }
 function gbRenderAssignStudents(){const c=classById($('gb-assign-class').value);$('gb-assign-students').innerHTML=c&&c.students.length?c.students.map(st=>`<label><input type="checkbox" value="${st.id}"> ${esc(st.name)}</label>`).join(''):'<span class="note">Chưa có học sinh trong lớp đã chọn.</span>';}
 function gbRenderStudentNames(){const c=classById($('gb-student-class').value);$('gb-student-names').innerHTML=c?c.students.map(st=>`<option value="${esc(st.name)}">`).join(''):'';}
@@ -384,13 +454,79 @@ $('gb-assign-class').onchange=gbRenderAssignStudents;$('gb-student-class').oncha
 $('gb-student-file').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{$('gb-students').value=t;});};
 $('gb-create-class').onclick=()=>{const name=$('gb-class-name').value.trim();if(!name)return alert('Nhập tên lớp trước nghen.');gb.classes.push({id:uid(),name,grade:$('gb-class-grade').value,students:parseStudents($('gb-students').value)});$('gb-class-name').value='';$('gb-students').value='';gbSave();gbRender();alert('Đã tạo lớp '+name);};
 $('gb-sample').onclick=()=>{gb.classes.push({id:uid(),name:'Lớp mẫu 10A',grade:'Toán 10',students:parseStudents('Học sinh 1; HS01\nHọc sinh 2; HS02\nHọc sinh 3; HS03')});gbSave();gbRender();};
-$('gb-create-assign').onclick=()=>{const classId=$('gb-assign-class').value,title=$('gb-assign-title').value.trim(),mode=$('gb-assign-mode').value;if(!classId)return alert('Tạo lớp trước nghen.');if(!title)return alert('Nhập tiêu đề bài tập trước nghen.');const studentIds=[...document.querySelectorAll('#gb-assign-students input:checked')].map(x=>x.value);if(mode==='students'&&!studentIds.length)return alert('Chọn ít nhất một học sinh để giao theo tên nghen.');gb.assignments.push({id:uid(),classId,title,mode,studentIds,due:$('gb-assign-due').value,link:$('gb-assign-link').value.trim(),desc:$('gb-assign-desc').value.trim(),createdAt:new Date().toISOString()});gbSave();gbRender();alert('Đã giao bài: '+title);};
-$('gb-student-view').onclick=()=>{const c=classById($('gb-student-class').value),name=$('gb-student-name').value.trim().toLowerCase();if(!c)return alert('Chưa có lớp.');const st=c.students.find(x=>x.name.toLowerCase()===name);if(!st)return alert('Không tìm thấy tên này trong lớp. Kiểm tra lại họ tên nghen.');const tasks=gb.assignments.filter(a=>a.classId===c.id&&(a.mode==='class'||a.studentIds.includes(st.id)));$('gb-student-tasks').innerHTML=tasks.length?tasks.map(a=>{const x=subOf(a.id,st.id);return `<div class="item"><h4>${esc(a.title)} <span class="pill ${x?.done?'':'todo'}">${x?.done?'Đã nộp':'Chưa nộp'}</span></h4>${a.due?`<div class="note">Hạn nộp: ${esc(new Date(a.due).toLocaleString('vi-VN'))}</div>`:''}${a.desc?`<p>${esc(a.desc)}</p>`:''}${a.link?`<p><a class="btn small" href="${esc(a.link)}" target="_blank" rel="noopener">Mở bài tập</a></p>`:''}<div class="form"><label class="wide">Bài làm / ghi chú / link nộp bài<textarea id="note-${a.id}" placeholder="Dán link bài làm hoặc ghi chú cho thầy...">${esc(x?.note||'')}</textarea></label></div><div class="row" style="margin-top:8px"><button class="btn small" data-submit="${a.id}" data-student="${st.id}">${x?.done?'Cập nhật bài nộp':'Nộp bài'}</button></div></div>`;}).join(''):'<p class="note">Em chưa có bài tập nào được giao.</p>';document.querySelectorAll('[data-submit]').forEach(b=>b.onclick=()=>{const note=$('note-'+b.dataset.submit).value.trim();const old=subOf(b.dataset.submit,b.dataset.student);if(old){old.done=true;old.note=note;old.submittedAt=new Date().toISOString();}else gb.submissions.push({id:uid(),assignmentId:b.dataset.submit,studentId:b.dataset.student,done:true,note,submittedAt:new Date().toISOString()});gbSave();gbRender();$('gb-student-view').click();alert('Đã nộp bài. Giỏi lắm nghen!');});};
+$('gb-exam-preview-btn').onclick=()=>{const{qs,errors}=parseQuestions($('gb-exam-questions').value);alert('Đọc được '+qs.length+' câu hợp lệ'+(errors.length?'. Câu lỗi (thiếu phương án/đáp án): khối '+errors.join(', '):'.')+(qs.length?' Đáp án: '+qs.map((q,i)=>(i+1)+LETTERS[q.answer]).join(' '):''));};
+$('gb-create-exam').onclick=()=>{const title=$('gb-exam-title').value.trim();if(!title)return alert('Nhập tên đề trước nghen.');const{qs,errors}=parseQuestions($('gb-exam-questions').value);if(!qs.length)return alert('Chưa đọc được câu nào. Kiểm tra mẫu nhập câu hỏi nghen.');if(errors.length&&!confirm('Có '+errors.length+' khối câu lỗi sẽ bị bỏ qua. Vẫn tạo đề với '+qs.length+' câu?'))return;gb.exams.push({id:uid(),title,grade:$('gb-exam-grade').value,duration:Math.max(0,parseInt($('gb-exam-duration').value)||0),questions:qs,createdAt:new Date().toISOString()});$('gb-exam-title').value='';$('gb-exam-questions').value='';gbSave();gbRender();alert('Đã tạo đề: '+title+' ('+qs.length+' câu)');};
+$('gb-exam-sample').onclick=()=>{const text=`Câu 1: Hàm số nào sau đây là hàm số bậc hai?\nA. y = 2x + 1\nB. y = x² - 3x + 2\nC. y = 1/x\nD. y = √x\nĐáp án: B\n\nCâu 2: Tập xác định của hàm số y = √(x - 1) là:\nA. x < 1\nB. x ≤ 1\n*C. x ≥ 1\nD. Mọi x\n\nCâu 3: Đỉnh của parabol y = x² - 4x + 3 là:\nA. (1; 0)\nB. (2; -1)\nC. (2; 1)\nD. (-2; -1)\nĐáp án: B\n\nCâu 4: Nguyên hàm của f(x) = 2x là:\nA. x² + C\nB. 2x² + C\nC. x + C\nD. 2 + C\nĐáp án: A\n\nCâu 5: 2³ bằng:\nA. 6\nB. 8\nC. 9\nD. 5\nĐáp án: B`;const{qs}=parseQuestions(text);gb.exams.push({id:uid(),title:'Đề mẫu 5 câu — Hàm số',grade:'Toán 10',duration:10,questions:qs,createdAt:new Date().toISOString()});gbSave();gbRender();alert('Đã tạo đề mẫu 5 câu. Sang mục 3 giao cho lớp nghen.');};
+$('gb-create-assign').onclick=()=>{const classId=$('gb-assign-class').value,type=$('gb-assign-type').value,mode=$('gb-assign-mode').value;if(!classId)return alert('Tạo lớp trước nghen.');let examId='',title=$('gb-assign-title').value.trim();if(type==='exam'){examId=$('gb-assign-exam').value;if(!examId)return alert('Tạo đề ở mục 2 trước nghen.');if(!title)title=examById(examId).title;}if(!title)return alert('Nhập tiêu đề bài tập trước nghen.');const studentIds=[...document.querySelectorAll('#gb-assign-students input:checked')].map(x=>x.value);if(mode==='students'&&!studentIds.length)return alert('Chọn ít nhất một học sinh để giao theo tên nghen.');gb.assignments.push({id:uid(),classId,type,examId,title,mode,studentIds,due:$('gb-assign-due').value,link:$('gb-assign-link').value.trim(),desc:$('gb-assign-desc').value.trim(),retake:$('gb-assign-retake').value==='yes',review:$('gb-assign-review').value==='yes',createdAt:new Date().toISOString()});gbSave();gbRender();alert('Đã giao bài: '+title);};
+let quizTimer=null,quizState=null;
+function stopTimer(){if(quizTimer){clearInterval(quizTimer);quizTimer=null;}}
+function gbStudent(){const c=classById($('gb-student-class').value),name=$('gb-student-name').value.trim().toLowerCase();if(!c){alert('Chưa có lớp.');return null;}const st=c.students.find(x=>x.name.toLowerCase()===name);if(!st){alert('Không tìm thấy tên này trong lớp. Kiểm tra lại họ tên nghen.');return null;}return{c,st};}
+$('gb-student-view').onclick=()=>{const who=gbStudent();if(!who)return;const{c,st}=who;stopTimer();$('gb-quiz').innerHTML='';const tasks=gb.assignments.filter(a=>a.classId===c.id&&(a.mode==='class'||(a.studentIds||[]).includes(st.id)));$('gb-student-tasks').innerHTML=tasks.length?tasks.map(a=>{const x=subOf(a.id,st.id);const exam=a.type==='exam'?examById(a.examId):null;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${x?.done?'':'todo'}">${x?.done?'Đã nộp'+(x.score!=null?' · '+fmtScore(x.score)+' điểm':''):'Chưa nộp'}</span></h4>${a.due?`<div class="note">Hạn nộp: ${esc(new Date(a.due).toLocaleString('vi-VN'))}</div>`:''}${exam?`<div class="note">${exam.questions.length} câu trắc nghiệm${exam.duration?' · '+exam.duration+' phút':''} · chấm điểm tự động</div>`:''}${a.desc?`<p>${esc(a.desc)}</p>`:''}${a.type==='exam'?`<div class="row" style="margin-top:8px"><button class="btn small" data-start-quiz="${a.id}" data-student="${st.id}" ${x?.done&&!a.retake?'disabled style="opacity:.5"':''}>${x?.done?(a.retake?'Làm lại bài':'Đã nộp — không làm lại'):'▶ Vào làm bài'}</button>${x?.done?`<button class="btn small alt" data-review="${a.id}" data-student="${st.id}">Xem kết quả</button>`:''}</div>`:`${a.link?`<p><a class="btn small" href="${esc(a.link)}" target="_blank" rel="noopener">Mở bài tập</a></p>`:''}<div class="form"><label class="wide">Bài làm / ghi chú / link nộp bài<textarea id="note-${a.id}" placeholder="Dán link bài làm hoặc ghi chú cho thầy...">${esc(x?.note||'')}</textarea></label></div><div class="row" style="margin-top:8px"><button class="btn small" data-submit="${a.id}" data-student="${st.id}">${x?.done?'Cập nhật bài nộp':'Nộp bài'}</button></div>`}</div>`;}).join(''):'<p class="note">Em chưa có bài tập nào được giao.</p>';
+ document.querySelectorAll('[data-submit]').forEach(b=>b.onclick=()=>{const note=$('note-'+b.dataset.submit).value.trim();const old=subOf(b.dataset.submit,b.dataset.student);if(old){Object.assign(old,{done:true,note,submittedAt:new Date().toISOString()});}else gb.submissions.push({id:uid(),assignmentId:b.dataset.submit,studentId:b.dataset.student,done:true,note,submittedAt:new Date().toISOString()});gbSave();gbRender();$('gb-student-view').click();alert('Đã nộp bài. Giỏi lắm nghen!');});
+ document.querySelectorAll('[data-start-quiz]').forEach(b=>b.onclick=()=>gbStartQuiz(b.dataset.startQuiz,b.dataset.student));
+ document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>gbReview(b.dataset.review,b.dataset.student));
+};
+function gbStartQuiz(aid,sid){
+ const a=gb.assignments.find(x=>x.id===aid),exam=a?examById(a.examId):null;
+ if(!a||!exam)return alert('Đề không còn tồn tại. Báo thầy nghen.');
+ if(a.due&&new Date(a.due)<new Date()&&!confirm('Đã quá hạn nộp. Em vẫn vào làm bài?'))return;
+ stopTimer();quizState={aid,sid,startedAt:Date.now(),deadline:exam.duration?Date.now()+exam.duration*60000:null};
+ $('gb-quiz').innerHTML=`<div class="panel"><h3>📝 ${esc(a.title)}</h3><div class="note">${exam.questions.length} câu · thang điểm 10${exam.duration?' · thời gian '+exam.duration+' phút, hết giờ tự nộp':''}</div>${exam.duration?'<div class="timer" id="gb-timer"></div>':''}<div id="gb-quiz-body">${exam.questions.map((q,i)=>`<div class="quiz-q"><h4>Câu ${i+1}. ${esc(q.text)}</h4>${q.options.map((op,j)=>`<label class="opt"><input type="radio" name="q-${i}" value="${j}"><span><b>${LETTERS[j]}.</b> ${esc(op)}</span></label>`).join('')}</div>`).join('')}</div><div class="row"><button class="btn" id="gb-submit-quiz">Nộp bài &amp; chấm điểm</button><span class="note" id="gb-quiz-progress"></span></div></div>`;
+ $('gb-quiz').scrollIntoView({behavior:'smooth'});
+ const upd=()=>{const n=exam.questions.filter((q,i)=>document.querySelector(`input[name="q-${i}"]:checked`)).length;$('gb-quiz-progress').textContent='Đã làm '+n+'/'+exam.questions.length+' câu';};
+ document.querySelectorAll('#gb-quiz input[type=radio]').forEach(r=>r.onchange=upd);upd();
+ $('gb-submit-quiz').onclick=()=>gbSubmitQuiz(false);
+ if(quizState.deadline){const tick=()=>{const left=quizState.deadline-Date.now();const el=$('gb-timer');if(!el){stopTimer();return;}if(left<=0){stopTimer();alert('Hết giờ rồi, hệ thống tự nộp bài nghen.');gbSubmitQuiz(true);return;}const s=Math.ceil(left/1000);el.textContent='⏰ Còn '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};tick();quizTimer=setInterval(tick,1000);}
+}
+function gbSubmitQuiz(auto){
+ if(!quizState)return;const{aid,sid,startedAt}=quizState;const a=gb.assignments.find(x=>x.id===aid),exam=a?examById(a.examId):null;if(!a||!exam)return;
+ const answers=exam.questions.map((q,i)=>{const r=document.querySelector(`input[name="q-${i}"]:checked`);return r?parseInt(r.value):-1;});
+ const blank=answers.filter(x=>x<0).length;
+ if(!auto&&blank&&!confirm('Em còn '+blank+' câu chưa làm. Vẫn nộp bài?'))return;
+ stopTimer();
+ const correct=exam.questions.filter((q,i)=>answers[i]===q.answer).length;
+ const total=exam.questions.length,score=total?correct/total*10:0;
+ const data={done:true,answers,correct,total,score,note:'',startedAt:new Date(startedAt).toISOString(),submittedAt:new Date().toISOString(),durationSec:Math.round((Date.now()-startedAt)/1000)};
+ const old=subOf(aid,sid);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:aid,studentId:sid,...data});
+ quizState=null;gbSave();gbRender();
+ $('gb-quiz').innerHTML=`<div class="panel"><h3>🎉 Đã nộp bài!</h3><div class="score-big">${fmtScore(score)} điểm</div><p>Đúng ${correct}/${total} câu. ${score>=8?'Giỏi lắm nghen!':score>=5?'Khá rồi, ôn thêm chút nữa nghen!':'Cố lên, xem lại bài giảng rồi luyện tiếp nghen!'}</p><div class="row"><button class="btn alt" id="gb-back-tasks">Về danh sách bài của em</button></div><div id="gb-review-body"></div></div>`;
+ $('gb-back-tasks').onclick=()=>$('gb-student-view').click();
+ if(a.review!==false)$('gb-review-body').innerHTML=gbReviewHtml(a,exam,answers);
+ $('gb-quiz').scrollIntoView({behavior:'smooth'});
+}
+function gbReviewHtml(a,exam,answers){
+ return '<h3>Xem lại từng câu</h3>'+exam.questions.map((q,i)=>`<div class="quiz-q"><h4>Câu ${i+1}. ${esc(q.text)} ${answers[i]===q.answer?'<span class="pill">Đúng</span>':'<span class="pill todo">Sai</span>'}</h4>${q.options.map((op,j)=>`<div class="opt ${j===q.answer?'correct':(j===answers[i]?'wrong':'')}"><span><b>${LETTERS[j]}.</b> ${esc(op)}${j===q.answer?' ✅ đáp án đúng':''}${j===answers[i]&&j!==q.answer?' ❌ em chọn':''}</span></div>`).join('')}${answers[i]<0?'<div class="note">Em chưa làm câu này.</div>':''}</div>`).join('');
+}
+function gbReview(aid,sid){
+ const a=gb.assignments.find(x=>x.id===aid),exam=a?examById(a.examId):null,x=subOf(aid,sid);
+ if(!a||!exam||!x)return;
+ $('gb-quiz').innerHTML=`<div class="panel"><h3>Kết quả: ${esc(a.title)}</h3><div class="score-big">${fmtScore(x.score)} điểm</div><p>Đúng ${x.correct}/${x.total} câu · nộp lúc ${esc(new Date(x.submittedAt).toLocaleString('vi-VN'))}</p>${a.review!==false?gbReviewHtml(a,exam,x.answers||[]):'<p class="note">Thầy chưa mở xem đáp án cho bài này.</p>'}</div>`;
+ $('gb-quiz').scrollIntoView({behavior:'smooth'});
+}
+function gbShowStats(){
+ const a=gb.assignments.find(x=>x.id===$('gb-stats-assign').value);
+ if(!a){$('gb-stats').innerHTML='<p class="note">Chưa có bài giao nào.</p>';return;}
+ const t=targets(a),exam=a.type==='exam'?examById(a.examId):null;
+ const rows=t.map(st=>({st,x:subOf(a.id,st.id)}));
+ const done=rows.filter(r=>r.x?.done),scores=done.map(r=>r.x.score).filter(v=>v!=null);
+ const avg=scores.length?scores.reduce((s,v)=>s+v,0)/scores.length:null;
+ const dist=[0,0,0,0];scores.forEach(s=>{dist[s<5?0:s<6.5?1:s<8?2:3]++;});
+ let html=`<div class="stats"><div class="stat"><b>${done.length}/${t.length}</b><span>Đã nộp</span></div><div class="stat"><b>${avg!=null?fmtScore(avg):'—'}</b><span>Điểm trung bình</span></div><div class="stat"><b>${scores.length?fmtScore(Math.max(...scores)):'—'}</b><span>Điểm cao nhất</span></div><div class="stat"><b>${scores.length?fmtScore(Math.min(...scores)):'—'}</b><span>Điểm thấp nhất</span></div></div>`;
+ if(scores.length)html+=`<p class="note">Phổ điểm: dưới 5: <b>${dist[0]}</b> em · 5–&lt;6,5: <b>${dist[1]}</b> em · 6,5–&lt;8: <b>${dist[2]}</b> em · 8–10: <b>${dist[3]}</b> em</p>`;
+ html+=`<table class="tbl"><tr><th>Học sinh</th><th>Mã</th><th>Trạng thái</th><th>Điểm</th><th>Đúng</th><th>Thời gian nộp</th></tr>${rows.map(r=>`<tr><td>${esc(r.st.name)}</td><td>${esc(r.st.code||'')}</td><td>${r.x?.done?'✅ Đã nộp':'⏳ Chưa nộp'}</td><td>${r.x?.score!=null?fmtScore(r.x.score):'—'}</td><td>${r.x?.total?r.x.correct+'/'+r.x.total:'—'}</td><td>${r.x?.submittedAt?esc(new Date(r.x.submittedAt).toLocaleString('vi-VN')):'—'}</td></tr>`).join('')}</table>`;
+ if(exam&&done.length){
+  html+='<h3>Thống kê từng câu</h3><table class="tbl"><tr><th>Câu</th><th>Đáp án</th><th>Số em đúng</th><th>Tỉ lệ đúng</th><th></th></tr>'+exam.questions.map((q,i)=>{const n=done.filter(r=>(r.x.answers||[])[i]===q.answer).length;const pct=done.length?Math.round(n/done.length*100):0;return `<tr><td>Câu ${i+1}</td><td>${LETTERS[q.answer]}</td><td>${n}/${done.length}</td><td>${pct}%</td><td><div class="bar"><i style="width:${pct}%"></i></div></td></tr>`;}).join('')+'</table>';
+ }
+ $('gb-stats').innerHTML=html;
+}
+$('gb-stats-view').onclick=gbShowStats;
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');}
+$('gb-export-scores').onclick=()=>{const a=gb.assignments.find(x=>x.id===$('gb-stats-assign').value);if(!a)return alert('Chưa có bài giao.');const c=classById(a.classId);const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Điểm','Số câu đúng','Tổng số câu','Thời gian nộp']];targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.score!=null?fmtScore(x.score):'',x?.correct??'',x?.total??'',x?.submittedAt||'']);});download('bang-diem.csv',csv(rows),'text/csv;charset=utf-8');};
 $('gb-export').onclick=()=>download('giao-bai-tap-du-lieu.json',JSON.stringify(gb,null,2),'application/json');
-$('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','assignments','submissions'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
-$('gb-export-csv').onclick=()=>{const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Ghi chú/link nộp','Thời gian nộp']];gb.assignments.forEach(a=>{const c=classById(a.classId);targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.note||'',x?.submittedAt||'']);});});download('ket-qua-nop-bai.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
-$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, bài giao và bài nộp trên trình duyệt này?')){gb={classes:[],assignments:[],submissions:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';}};
+$('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','exams','assignments','submissions'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
+$('gb-export-csv').onclick=()=>{const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Điểm','Đúng/Tổng','Ghi chú/link nộp','Thời gian nộp']];gb.assignments.forEach(a=>{const c=classById(a.classId);targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.score!=null?fmtScore(x.score):'',x?.total?x.correct+'/'+x.total:'',x?.note||'',x?.submittedAt||'']);});});download('ket-qua-nop-bai.csv',csv(rows),'text/csv;charset=utf-8');};
+$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gb={classes:[],exams:[],assignments:[],submissions:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
 gbRender();
 
 </script>
