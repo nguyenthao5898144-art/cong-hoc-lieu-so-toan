@@ -311,6 +311,22 @@ section[id],article[id]{scroll-margin-top:24px}
  .menu a{padding:7px 6px;font-size:12.5px}
  .menu .sub{display:none}
 }
+
+/* ===== Mở mục nào chỉ hiện mục đó; làm quiz chỉ hiện bài quiz ===== */
+.hero p,footer{display:none!important}
+.hero{padding-bottom:2px}
+.menu .search{grid-column:1/-1;width:100%;margin:2px 0 0;padding:9px 11px;border-radius:10px;font-size:13px}
+h2{margin-top:14px}
+.view-back{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#081830;color:var(--cyan);border-radius:999px;padding:8px 16px 8px 12px;font:inherit;font-weight:800;cursor:pointer;margin:6px 0 2px}
+.view-back:hover{border-color:var(--cyan);filter:brightness(1.25)}
+.view-back .arrow{font-size:19px;line-height:1}
+body.quiz-open{overflow:hidden}
+.quiz-focus-screen{position:fixed!important;inset:0;z-index:900;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(1000px 500px at 85% -10%,#0b3a75,transparent 60%),linear-gradient(180deg,#071224,#04070f);padding:14px 16px 48px}
+.quiz-focus-inner{max-width:920px;margin:0 auto}
+.quiz-focus-inner>.panel{margin-top:10px}
+.quiz-back{position:sticky;top:0;z-index:5;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.quiz-focus-screen .timer{top:58px}
+@media(max-width:720px){.quiz-focus-screen{padding:10px 10px 40px}.quiz-focus-inner>.panel{padding:14px}}
 </style>
 </head>
 <body>
@@ -333,8 +349,8 @@ section[id],article[id]{scroll-margin-top:24px}
 <div class="drop"><a href="#giao-bai-toan-10">📘 Toán 10</a><a href="#giao-bai-toan-11">📗 Toán 11</a><a href="#giao-bai-toan-12">📙 Toán 12</a></div></div>
 <div class="group"><a href="#muc-khac">📂 Mục khác<span class="sub">Toán 10 · 11 · 12</span></a>
 <div class="drop"><a href="#muc-khac-toan-10">📘 Toán 10</a><a href="#muc-khac-toan-11">📗 Toán 11</a><a href="#muc-khac-toan-12">📙 Toán 12</a></div></div>
+<input class="search" id="q" type="search" placeholder="🔎 Tìm trong mục này…" aria-label="Tìm trong mục đang mở">
 </nav>
-<input class="search" id="q" type="search" placeholder="Tìm học liệu: nguyên hàm, hàm số, mô phỏng, đề thi…">
 </header>
 <section data-sec id="bai-giang" data-view-section>
 <h2>📚 Bài giảng</h2>
@@ -346,6 +362,7 @@ section[id],article[id]{scroll-margin-top:24px}
 </section>
 
 <section data-sec id="luyen-tap" data-view-section>
+<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
 <h2>✏️ Luyện tập <small>· quiz trắc nghiệm làm trực tuyến, chấm điểm tự động — không đăng video luyện tập</small></h2>
 <div class="grid">
 <article class="card" id="luyen-tap-toan-10" data-cat="toan10 luyentap quiz" data-key="quiz luyện tập toán 10 hàm số bậc hai tam thức đường thẳng đường tròn đếm xác suất"><span class="badge gold">TOÁN 10 · QUIZ LUYỆN TẬP</span><h3>Quiz Toán 10 — 10 câu</h3><p>Hàm số, hàm số bậc hai, dấu tam thức, đường thẳng, đường tròn, quy tắc đếm và xác suất. Làm trực tuyến, nộp bài chấm điểm ngay.</p><div class="meta">10 câu · thang điểm 10 · làm lại được</div><button class="btn" type="button" data-lt-quiz="10">▶ Làm quiz Toán 10</button></article>
@@ -356,6 +373,7 @@ section[id],article[id]{scroll-margin-top:24px}
 </section>
 
 <section data-sec id="de-kiem-tra" data-view-section>
+<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
 <h2>📝 Đề kiểm tra định kỳ <small>· đề giữa kì, cuối kì làm bài trực tuyến</small></h2>
 <div class="grid">
 <article class="card" id="de-kiem-tra-toan-10" data-cat="toan10 dekiemtra de" data-key="đề kiểm tra định kỳ toán 10 cuối kì 1 minh họa kntt"><span class="badge gold">TOÁN 10 · ĐỀ KIỂM TRA ĐỊNH KỲ</span><h3>Đề minh họa cuối kì 1 Toán 10 KNTT</h3><p>Làm bài trực tuyến với 4 chế độ: Bài giảng, Luyện tập, Làm bài và Trình chiếu. Có lời giải để ôn tập.</p><div class="meta">Trang web đề thi · 90 phút · không thu điểm</div><a class="btn" href="https://nguyenthao5898144-art.github.io/de-toan-10-ck1/" target="_blank" rel="noopener">Mở đề Toán 10 CK1</a></article>
@@ -365,6 +383,7 @@ section[id],article[id]{scroll-margin-top:24px}
 </section>
 
 <section data-sec id="on-tn-thpt" data-view-section>
+<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
 <h2>🎓 Ôn TN THPT <small>· ôn thi tốt nghiệp THPT môn Toán</small></h2>
 <div class="grid">
 <article class="card" id="on-tn-toan-10" data-cat="toan10 ontnthpt" data-key="ôn tn thpt toán 10 nền tảng ôn tập đang cập nhật"><span class="badge ">TOÁN 10 · ÔN TN THPT</span><h3>Ôn nền tảng Toán 10 — đang cập nhật</h3><p>Chuyên đề nền tảng Toán 10 phục vụ ôn thi tốt nghiệp cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
@@ -374,6 +393,7 @@ section[id],article[id]{scroll-margin-top:24px}
 </section>
 
 <section data-sec id="stem" data-view-section>
+<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
 <h2>🔬 STEM <small>· mô phỏng, thí nghiệm ảo và học bằng trải nghiệm</small></h2>
 <div class="grid">
 <article class="card" id="stem-toan-10" data-cat="toan10 stem mophong" data-key="stem mô phỏng toán 10 tập 2 hàm số parabol đường tròn conic xác suất"><span class="badge green">TOÁN 10 · STEM · MÔ PHỎNG</span><h3>Mô phỏng Toán 10 — Tập 2</h3><p>Học Toán 10 bằng mô phỏng tương tác theo chương/bài: kéo, thay đổi số liệu và quan sát kết quả ngay.</p><div class="meta">Trang web · điện thoại và máy tính</div><a class="btn" href="https://nguyenthao5898144-art.github.io/mo-phong-toan-10-tap-2/" target="_blank" rel="noopener">Mở mô phỏng Toán 10</a></article>
@@ -383,6 +403,7 @@ section[id],article[id]{scroll-margin-top:24px}
 </section>
 
 <section id="giao-bai" data-view-section>
+<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
 <span id="giao-bai-toan-10"></span><span id="giao-bai-toan-11"></span><span id="giao-bai-toan-12"></span>
 <h2>📌 Đề thi · Giao bài <small>· quản lý đề thi, thư mục, lớp học và bài nộp giống Azota</small></h2>
 
@@ -846,6 +867,7 @@ section[id],article[id]{scroll-margin-top:24px}
 
 
 <section data-sec id="muc-khac" data-view-section>
+<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
 <h2>📂 Mục khác <small>· học liệu bổ sung</small></h2>
 <div class="grid">
 <article class="card" id="muc-khac-toan-10" data-cat="toan10 muckhac" data-key="mục khác toán 10 học liệu bổ sung đang cập nhật"><span class="badge ">TOÁN 10 · MỤC KHÁC</span><h3>Học liệu bổ sung Toán 10 — đang cập nhật</h3><p>Học liệu bổ sung Toán 10 cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
@@ -877,11 +899,14 @@ function showView(view,scrollTarget){
   const main=group.querySelector(':scope > a');
   group.classList.toggle('active',!!main&&main.getAttribute('href')==='#'+currentView);
  });
+ // Mở mục nào chỉ hiện mục đó: ẩn đoạn giới thiệu và chân trang ở mọi mục.
  const footer=document.querySelector('footer');
- if(footer)footer.classList.toggle('view-hidden',currentView==='bai-giang');
+ if(footer)footer.classList.add('view-hidden');
  const heroText=document.querySelector('.hero p');
- if(heroText)heroText.classList.toggle('view-hidden',currentView==='bai-giang');
- q.classList.toggle('view-hidden',currentView==='bai-giang');
+ if(heroText)heroText.classList.add('view-hidden');
+ // Đổi mục thì thoát màn hình quiz tập trung (nếu đang mở).
+ document.body.classList.remove('quiz-open');
+ ['lt-quiz','gb-quiz'].forEach(id=>{const box=document.getElementById(id);if(box){box.classList.remove('quiz-focus-screen');if(!box.closest('[data-view-section]')||box.closest('[data-view-section]').id!==currentView)box.innerHTML='';}});
  if(scrollTarget){
   const target=document.getElementById(scrollTarget);
   if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),0);
@@ -889,15 +914,13 @@ function showView(view,scrollTarget){
 }
 function apply(){
  const s=q.value.trim().toLowerCase();
- cards.forEach(c=>{c.classList.toggle('hidden',!!s&&!(c.textContent+' '+(c.dataset.key||'')).toLowerCase().includes(s));});
- if(s){
-  viewSections.forEach(sec=>{
-   const hasMatch=[...sec.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
-   sec.classList.toggle('view-hidden',!hasMatch);
-  });
- }else{
-  showView(currentView);
- }
+ // Tìm kiếm chỉ lọc thẻ trong mục đang mở, các mục khác vẫn ẩn.
+ viewSections.forEach(sec=>sec.classList.toggle('view-hidden',sec.id!==currentView));
+ cards.forEach(c=>{
+  const owner=c.closest('[data-view-section]');
+  const inView=owner&&owner.id===currentView;
+  c.classList.toggle('hidden',!!s&&(!inView||!(c.textContent+' '+(c.dataset.key||'')).toLowerCase().includes(s)));
+ });
 }
 document.querySelectorAll('.menu a[href^="#"]').forEach(link=>{
  link.addEventListener('click',event=>{
@@ -911,6 +934,12 @@ document.querySelectorAll('.menu a[href^="#"]').forEach(link=>{
   if(id===view)window.scrollTo({top:0,behavior:'smooth'});
  });
 });
+document.querySelectorAll('[data-back-home]').forEach(btn=>btn.addEventListener('click',()=>{
+ q.value='';cards.forEach(c=>c.classList.remove('hidden'));
+ history.pushState(null,'','#bai-giang');
+ showView('bai-giang');
+ window.scrollTo({top:0,behavior:'smooth'});
+}));
 window.addEventListener('hashchange',()=>{q.value='';cards.forEach(c=>c.classList.remove('hidden'));showView(viewForHash(location.hash));});
 q.oninput=apply;
 showView(viewForHash(location.hash));
@@ -977,8 +1006,19 @@ $('gb-exam-sample').onclick=()=>{const text=`Câu 1: Hàm số nào sau đây l�
 $('gb-create-assign').onclick=()=>{const classId=$('gb-assign-class').value,type=$('gb-assign-type').value,mode=$('gb-assign-mode').value;if(!classId)return alert('Tạo lớp trước nghen.');let examId='',title=$('gb-assign-title').value.trim();if(type==='exam'){examId=$('gb-assign-exam').value;if(!examId)return alert('Tạo đề ở mục 2 trước nghen.');if(!title)title=examById(examId).title;}if(!title)return alert('Nhập tiêu đề bài tập trước nghen.');const studentIds=[...document.querySelectorAll('#gb-assign-students input:checked')].map(x=>x.value);if(mode==='students'&&!studentIds.length)return alert('Chọn ít nhất một học sinh để giao theo tên nghen.');gb.assignments.push({id:uid(),classId,type,examId,title,mode,studentIds,due:$('gb-assign-due').value,link:$('gb-assign-link').value.trim(),desc:$('gb-assign-desc').value.trim(),retake:$('gb-assign-retake').value==='yes',review:$('gb-assign-review').value==='yes',createdAt:new Date().toISOString()});gbSave();gbRender();alert('Đã giao bài: '+title);};
 let quizTimer=null,quizState=null;
 function stopTimer(){if(quizTimer){clearInterval(quizTimer);quizTimer=null;}}
+function gbQuizFocusOpen(){const box=$('gb-quiz');box.classList.add('quiz-focus-screen');document.body.classList.add('quiz-open');box.scrollTop=0;}
+function gbQuizFocusClose(){const box=$('gb-quiz');box.classList.remove('quiz-focus-screen');document.body.classList.remove('quiz-open');}
+function gbQuizBackHtml(){return '<button class="view-back quiz-back" type="button" id="gb-quiz-back" aria-label="Trở về danh sách bài của em"><span class="arrow">←</span> Trở về</button>';}
+function gbQuizBindBack(confirmLeave){
+ const btn=$('gb-quiz-back');if(!btn)return;
+ btn.onclick=()=>{
+  if(confirmLeave&&quizState&&!confirm('Em chưa nộp bài. Trở về sẽ mất bài đang làm nghen. Vẫn trở về?'))return;
+  stopTimer();quizState=null;gbQuizFocusClose();
+  $('gb-student-view').click();
+ };
+}
 function gbStudent(){const c=classById($('gb-student-class').value),name=$('gb-student-name').value.trim().toLowerCase();if(!c){alert('Chưa có lớp.');return null;}const st=c.students.find(x=>x.name.toLowerCase()===name);if(!st){alert('Không tìm thấy tên này trong lớp. Kiểm tra lại họ tên nghen.');return null;}return{c,st};}
-$('gb-student-view').onclick=()=>{const who=gbStudent();if(!who)return;const{c,st}=who;stopTimer();$('gb-quiz').innerHTML='';const tasks=gb.assignments.filter(a=>a.classId===c.id&&(a.mode==='class'||(a.studentIds||[]).includes(st.id)));$('gb-student-tasks').innerHTML=tasks.length?tasks.map(a=>{const x=subOf(a.id,st.id);const exam=a.type==='exam'?examById(a.examId):null;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${x?.done?'':'todo'}">${x?.done?'Đã nộp'+(x.score!=null?' · '+fmtScore(x.score)+' điểm':''):'Chưa nộp'}</span></h4>${a.due?`<div class="note">Hạn nộp: ${esc(new Date(a.due).toLocaleString('vi-VN'))}</div>`:''}${exam?`<div class="note">${exam.questions.length} câu trắc nghiệm${exam.duration?' · '+exam.duration+' phút':''} · chấm điểm tự động</div>`:''}${a.desc?`<p>${esc(a.desc)}</p>`:''}${a.type==='exam'?`<div class="row" style="margin-top:8px"><button class="btn small" data-start-quiz="${a.id}" data-student="${st.id}" ${x?.done&&!a.retake?'disabled style="opacity:.5"':''}>${x?.done?(a.retake?'Làm lại bài':'Đã nộp — không làm lại'):'▶ Vào làm bài'}</button>${x?.done?`<button class="btn small alt" data-review="${a.id}" data-student="${st.id}">Xem kết quả</button>`:''}</div>`:`${a.link?`<p><a class="btn small" href="${esc(a.link)}" target="_blank" rel="noopener">Mở bài tập</a></p>`:''}<div class="form"><label class="wide">Bài làm / ghi chú / link nộp bài<textarea id="note-${a.id}" placeholder="Dán link bài làm hoặc ghi chú cho thầy...">${esc(x?.note||'')}</textarea></label></div><div class="row" style="margin-top:8px"><button class="btn small" data-submit="${a.id}" data-student="${st.id}">${x?.done?'Cập nhật bài nộp':'Nộp bài'}</button></div>`}</div>`;}).join(''):'<p class="note">Em chưa có bài tập nào được giao.</p>';
+$('gb-student-view').onclick=()=>{const who=gbStudent();if(!who)return;const{c,st}=who;stopTimer();gbQuizFocusClose();$('gb-quiz').innerHTML='';const tasks=gb.assignments.filter(a=>a.classId===c.id&&(a.mode==='class'||(a.studentIds||[]).includes(st.id)));$('gb-student-tasks').innerHTML=tasks.length?tasks.map(a=>{const x=subOf(a.id,st.id);const exam=a.type==='exam'?examById(a.examId):null;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${x?.done?'':'todo'}">${x?.done?'Đã nộp'+(x.score!=null?' · '+fmtScore(x.score)+' điểm':''):'Chưa nộp'}</span></h4>${a.due?`<div class="note">Hạn nộp: ${esc(new Date(a.due).toLocaleString('vi-VN'))}</div>`:''}${exam?`<div class="note">${exam.questions.length} câu trắc nghiệm${exam.duration?' · '+exam.duration+' phút':''} · chấm điểm tự động</div>`:''}${a.desc?`<p>${esc(a.desc)}</p>`:''}${a.type==='exam'?`<div class="row" style="margin-top:8px"><button class="btn small" data-start-quiz="${a.id}" data-student="${st.id}" ${x?.done&&!a.retake?'disabled style="opacity:.5"':''}>${x?.done?(a.retake?'Làm lại bài':'Đã nộp — không làm lại'):'▶ Vào làm bài'}</button>${x?.done?`<button class="btn small alt" data-review="${a.id}" data-student="${st.id}">Xem kết quả</button>`:''}</div>`:`${a.link?`<p><a class="btn small" href="${esc(a.link)}" target="_blank" rel="noopener">Mở bài tập</a></p>`:''}<div class="form"><label class="wide">Bài làm / ghi chú / link nộp bài<textarea id="note-${a.id}" placeholder="Dán link bài làm hoặc ghi chú cho thầy...">${esc(x?.note||'')}</textarea></label></div><div class="row" style="margin-top:8px"><button class="btn small" data-submit="${a.id}" data-student="${st.id}">${x?.done?'Cập nhật bài nộp':'Nộp bài'}</button></div>`}</div>`;}).join(''):'<p class="note">Em chưa có bài tập nào được giao.</p>';
  document.querySelectorAll('[data-submit]').forEach(b=>b.onclick=()=>{const note=$('note-'+b.dataset.submit).value.trim();const old=subOf(b.dataset.submit,b.dataset.student);if(old){Object.assign(old,{done:true,note,submittedAt:new Date().toISOString()});}else gb.submissions.push({id:uid(),assignmentId:b.dataset.submit,studentId:b.dataset.student,done:true,note,submittedAt:new Date().toISOString()});gbSave();gbRender();$('gb-student-view').click();alert('Đã nộp bài. Giỏi lắm nghen!');});
  document.querySelectorAll('[data-start-quiz]').forEach(b=>b.onclick=()=>gbStartQuiz(b.dataset.startQuiz,b.dataset.student));
  document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>gbReview(b.dataset.review,b.dataset.student));
@@ -988,8 +1028,8 @@ function gbStartQuiz(aid,sid){
  if(!a||!exam)return alert('Đề không còn tồn tại. Báo thầy nghen.');
  if(a.due&&new Date(a.due)<new Date()&&!confirm('Đã quá hạn nộp. Em vẫn vào làm bài?'))return;
  stopTimer();quizState={aid,sid,startedAt:Date.now(),deadline:exam.duration?Date.now()+exam.duration*60000:null};
- $('gb-quiz').innerHTML=`<div class="panel"><h3>📝 ${esc(a.title)}</h3><div class="note">${exam.questions.length} câu · thang điểm 10${exam.duration?' · thời gian '+exam.duration+' phút, hết giờ tự nộp':''}</div>${exam.duration?'<div class="timer" id="gb-timer"></div>':''}<div id="gb-quiz-body">${exam.questions.map((q,i)=>`<div class="quiz-q"><h4>Câu ${i+1}. ${esc(q.text)}</h4>${q.options.map((op,j)=>`<label class="opt"><input type="radio" name="q-${i}" value="${j}"><span><b>${LETTERS[j]}.</b> ${esc(op)}</span></label>`).join('')}</div>`).join('')}</div><div class="row"><button class="btn" id="gb-submit-quiz">Nộp bài &amp; chấm điểm</button><span class="note" id="gb-quiz-progress"></span></div></div>`;
- $('gb-quiz').scrollIntoView({behavior:'smooth'});
+ $('gb-quiz').innerHTML=`<div class="quiz-focus-inner">${gbQuizBackHtml()}<div class="panel"><h3>📝 ${esc(a.title)}</h3><div class="note">${exam.questions.length} câu · thang điểm 10${exam.duration?' · thời gian '+exam.duration+' phút, hết giờ tự nộp':''}</div>${exam.duration?'<div class="timer" id="gb-timer"></div>':''}<div id="gb-quiz-body">${exam.questions.map((q,i)=>`<div class="quiz-q"><h4>Câu ${i+1}. ${esc(q.text)}</h4>${q.options.map((op,j)=>`<label class="opt"><input type="radio" name="q-${i}" value="${j}"><span><b>${LETTERS[j]}.</b> ${esc(op)}</span></label>`).join('')}</div>`).join('')}</div><div class="row"><button class="btn" id="gb-submit-quiz">Nộp bài &amp; chấm điểm</button><span class="note" id="gb-quiz-progress"></span></div></div></div>`;
+ gbQuizFocusOpen();gbQuizBindBack(true);
  const upd=()=>{const n=exam.questions.filter((q,i)=>document.querySelector(`input[name="q-${i}"]:checked`)).length;$('gb-quiz-progress').textContent='Đã làm '+n+'/'+exam.questions.length+' câu';};
  document.querySelectorAll('#gb-quiz input[type=radio]').forEach(r=>r.onchange=upd);upd();
  $('gb-submit-quiz').onclick=()=>gbSubmitQuiz(false);
@@ -1006,10 +1046,10 @@ function gbSubmitQuiz(auto){
  const data={done:true,answers,correct,total,score,note:'',startedAt:new Date(startedAt).toISOString(),submittedAt:new Date().toISOString(),durationSec:Math.round((Date.now()-startedAt)/1000)};
  const old=subOf(aid,sid);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:aid,studentId:sid,...data});
  quizState=null;gbSave();gbRender();
- $('gb-quiz').innerHTML=`<div class="panel"><h3>🎉 Đã nộp bài!</h3><div class="score-big">${fmtScore(score)} điểm</div><p>Đúng ${correct}/${total} câu. ${score>=8?'Giỏi lắm nghen!':score>=5?'Khá rồi, ôn thêm chút nữa nghen!':'Cố lên, xem lại bài giảng rồi luyện tiếp nghen!'}</p><div class="row"><button class="btn alt" id="gb-back-tasks">Về danh sách bài của em</button></div><div id="gb-review-body"></div></div>`;
- $('gb-back-tasks').onclick=()=>$('gb-student-view').click();
+ $('gb-quiz').innerHTML=`<div class="quiz-focus-inner">${gbQuizBackHtml()}<div class="panel"><h3>🎉 Đã nộp bài!</h3><div class="score-big">${fmtScore(score)} điểm</div><p>Đúng ${correct}/${total} câu. ${score>=8?'Giỏi lắm nghen!':score>=5?'Khá rồi, ôn thêm chút nữa nghen!':'Cố lên, xem lại bài giảng rồi luyện tiếp nghen!'}</p><div class="row"><button class="btn alt" id="gb-back-tasks">Về danh sách bài của em</button></div><div id="gb-review-body"></div></div></div>`;
+ gbQuizFocusOpen();gbQuizBindBack(false);
+ $('gb-back-tasks').onclick=()=>{gbQuizFocusClose();$('gb-student-view').click();};
  if(a.review!==false)$('gb-review-body').innerHTML=gbReviewHtml(a,exam,answers);
- $('gb-quiz').scrollIntoView({behavior:'smooth'});
 }
 function gbReviewHtml(a,exam,answers){
  return '<h3>Xem lại từng câu</h3>'+exam.questions.map((q,i)=>`<div class="quiz-q"><h4>Câu ${i+1}. ${esc(q.text)} ${answers[i]===q.answer?'<span class="pill">Đúng</span>':'<span class="pill todo">Sai</span>'}</h4>${q.options.map((op,j)=>`<div class="opt ${j===q.answer?'correct':(j===answers[i]?'wrong':'')}"><span><b>${LETTERS[j]}.</b> ${esc(op)}${j===q.answer?' ✅ đáp án đúng':''}${j===answers[i]&&j!==q.answer?' ❌ em chọn':''}</span></div>`).join('')}${answers[i]<0?'<div class="note">Em chưa làm câu này.</div>':''}</div>`).join('');
@@ -1017,8 +1057,8 @@ function gbReviewHtml(a,exam,answers){
 function gbReview(aid,sid){
  const a=gb.assignments.find(x=>x.id===aid),exam=a?examById(a.examId):null,x=subOf(aid,sid);
  if(!a||!exam||!x)return;
- $('gb-quiz').innerHTML=`<div class="panel"><h3>Kết quả: ${esc(a.title)}</h3><div class="score-big">${fmtScore(x.score)} điểm</div><p>Đúng ${x.correct}/${x.total} câu · nộp lúc ${esc(new Date(x.submittedAt).toLocaleString('vi-VN'))}</p>${a.review!==false?gbReviewHtml(a,exam,x.answers||[]):'<p class="note">Thầy chưa mở xem đáp án cho bài này.</p>'}</div>`;
- $('gb-quiz').scrollIntoView({behavior:'smooth'});
+ $('gb-quiz').innerHTML=`<div class="quiz-focus-inner">${gbQuizBackHtml()}<div class="panel"><h3>Kết quả: ${esc(a.title)}</h3><div class="score-big">${fmtScore(x.score)} điểm</div><p>Đúng ${x.correct}/${x.total} câu · nộp lúc ${esc(new Date(x.submittedAt).toLocaleString('vi-VN'))}</p>${a.review!==false?gbReviewHtml(a,exam,x.answers||[]):'<p class="note">Thầy chưa mở xem đáp án cho bài này.</p>'}</div></div>`;
+ gbQuizFocusOpen();gbQuizBindBack(false);
 }
 function gbShowStats(){
  const a=gb.assignments.find(x=>x.id===$('gb-stats-assign').value);
@@ -1043,7 +1083,7 @@ $('gb-export-scores').onclick=()=>{const a=gb.assignments.find(x=>x.id===$('gb-s
 $('gb-export').onclick=()=>download('giao-bai-tap-du-lieu.json',JSON.stringify(gb,null,2),'application/json');
 $('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','exams','assignments','submissions','folders','groups'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
 $('gb-export-csv').onclick=()=>{const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Điểm','Đúng/Tổng','Ghi chú/link nộp','Thời gian nộp']];gb.assignments.forEach(a=>{const c=classById(a.classId);targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.score!=null?fmtScore(x.score):'',x?.total?x.correct+'/'+x.total:'',x?.note||'',x?.submittedAt||'']);});});download('ket-qua-nop-bai.csv',csv(rows),'text/csv;charset=utf-8');};
-$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
+$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gbQuizFocusClose();gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
 gbRender();
 
 </script>
@@ -2465,13 +2505,24 @@ const LT_QUIZ={
 };
 const LT_LETTERS=['A','B','C','D'];
 function ltEsc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function ltExit(){
+ const box=document.getElementById('lt-quiz');
+ box.innerHTML='';box.classList.remove('quiz-focus-screen');
+ document.body.classList.remove('quiz-open');
+ const sec=document.getElementById('luyen-tap');
+ if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function ltStart(grade){
  const quiz=LT_QUIZ[grade];if(!quiz)return;
  const box=document.getElementById('lt-quiz');
- box.innerHTML='<div class="panel"><h3>✏️ '+ltEsc(quiz.title)+'</h3><div class="note">'+quiz.qs.length+' câu · thang điểm 10 · chọn đáp án rồi nộp bài để chấm điểm ngay nghen.</div>'
+ // Làm quiz: màn hình chỉ có bài quiz và mũi tên trở về.
+ box.classList.add('quiz-focus-screen');
+ document.body.classList.add('quiz-open');
+ box.innerHTML='<div class="quiz-focus-inner"><button class="view-back quiz-back" type="button" id="lt-back" aria-label="Trở về danh sách luyện tập"><span class="arrow">←</span> Trở về</button><div class="panel"><h3>✏️ '+ltEsc(quiz.title)+'</h3><div class="note">'+quiz.qs.length+' câu · thang điểm 10 · chọn đáp án rồi nộp bài để chấm điểm ngay nghen.</div>'
  +quiz.qs.map((q,i)=>'<div class="quiz-q"><h4>Câu '+(i+1)+'. '+ltEsc(q[0])+'</h4>'+q[1].map((op,j)=>'<label class="opt"><input type="radio" name="lt-q-'+i+'" value="'+j+'"><span><b>'+LT_LETTERS[j]+'.</b> '+ltEsc(op)+'</span></label>').join('')+'</div>').join('')
- +'<div class="row"><button class="btn" type="button" id="lt-submit">Nộp bài &amp; chấm điểm</button><span class="note" id="lt-progress"></span></div><div id="lt-result"></div></div>';
- box.scrollIntoView({behavior:'smooth'});
+ +'<div class="row"><button class="btn" type="button" id="lt-submit">Nộp bài &amp; chấm điểm</button><span class="note" id="lt-progress"></span></div><div id="lt-result"></div></div></div>';
+ box.scrollTop=0;
+ document.getElementById('lt-back').onclick=ltExit;
  const upd=()=>{const n=quiz.qs.filter((q,i)=>document.querySelector('input[name="lt-q-'+i+'"]:checked')).length;document.getElementById('lt-progress').textContent='Đã làm '+n+'/'+quiz.qs.length+' câu';};
  box.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=upd);upd();
  document.getElementById('lt-submit').onclick=()=>{
@@ -2485,7 +2536,7 @@ function ltStart(grade){
    +q[1].map((op,j)=>'<div class="opt '+(j===q[2]?'correct':(j===ans[i]?'wrong':''))+'"><span><b>'+LT_LETTERS[j]+'.</b> '+ltEsc(op)+(j===q[2]?' ✅ đáp án đúng':'')+(j===ans[i]&&j!==q[2]?' ❌ em chọn':'')+'</span></div>').join('')
    +(ans[i]<0?'<div class="note">Em chưa làm câu này.</div>':'')+'<div class="note">Giải thích: '+ltEsc(q[3])+'</div></div>').join('')
   +'<div class="row"><button class="btn alt" type="button" id="lt-retry">Làm lại quiz</button></div></div>';
-  document.getElementById('lt-result').scrollIntoView({behavior:'smooth'});
+  box.scrollTo({top:document.getElementById('lt-result').offsetTop-70,behavior:'smooth'});
   document.getElementById('lt-retry').onclick=()=>ltStart(grade);
  };
 }
