@@ -129,6 +129,35 @@ a.lecture-card:hover{border-color:var(--cyan);filter:brightness(1.12)}
 .lecture-card[aria-disabled="true"]{opacity:.72}
 @media(max-width:720px){.lecture-grid{grid-template-columns:1fr}.lecture-card{min-height:104px}}
 
+
+/* ===== Danh sách lớp + tạo nhanh (Azota) ===== */
+.aztabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #dde3ef;padding-bottom:12px;margin-bottom:14px}
+.aztab{border:1px solid #cfd7e8;background:#fff;color:#33415e;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}
+.aztab.active{background:#202bb0;border-color:#202bb0;color:#fff}
+.aztab .cnt{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 8px;font-size:12px}
+.aztabs .sp{flex:1}
+.azquick{border:1px solid #c9d4ff;background:#eef1ff;border-radius:16px;padding:16px;margin:14px 0}
+.azquick h3{margin:0 0 4px;color:#18233d;font-size:19px}.azquick p{margin:0 0 12px;color:#66738a;font-size:14px}
+.azquick .form label{color:#47546e}.azquick input,.azquick select,.azquick textarea{background:#fff;color:#18233d;border-color:#cfd7e8}
+.azclasshead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.azclasshead h3{margin:0;font-size:24px;color:#18233d}.azclasshead .sub{color:#7a8699;font-size:14px;margin-top:2px}
+.azclass-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 8px}
+.azclass-tools .azsearch{max-width:360px}
+.azclass-tools select{background:#fff;color:#18233d;border:1px solid #cfd7e8;border-radius:12px;padding:11px 12px;font:inherit;font-weight:700}
+.azcollapse{margin-left:auto;border:0;background:transparent;color:#47546e;font:inherit;font-weight:700;cursor:pointer}
+.azgroup{margin:18px 0 10px;color:#18233d;font-weight:900}.azgroup span{color:#7a8699;font-weight:600}
+.azclassgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.azclasscard{background:#fff;border:1px solid #e2e7f2;border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:#18233d;min-height:104px}
+.azclasscard:hover{border-color:#2636c9;box-shadow:0 8px 22px rgba(32,43,176,.12)}
+.azclasscard .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.azclasscard b{font-size:16px;overflow-wrap:anywhere}.azclasscard .dots{border:0;background:transparent;font-size:18px;color:#7a8699;cursor:pointer;padding:0 2px}
+.azclasscard .meta2{display:flex;justify-content:space-between;gap:8px;color:#7a8699;font-size:13px;margin-top:28px;flex-wrap:wrap}
+.azclasscard .grade{display:inline-block;margin-top:8px;background:#eef1ff;color:#202bb0;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+.azclassform{border:1px solid #c9d4ff;background:#fff;border-radius:16px;padding:16px;margin:14px 0}
+.azclassform h3{margin:0 0 4px;color:#18233d}.azclassform p{margin:0 0 12px;color:#66738a;font-size:14px}
+.azclassform .form label{color:#47546e}.azclassform input,.azclassform select,.azclassform textarea{background:#fff;color:#18233d;border-color:#cfd7e8}
+@media(max-width:640px){.aztabs .azbtn{flex:1}.azcollapse{margin-left:0}}
+
 /* ===== Chấm scan phiếu BGD 2025 ===== */
 .scan-wrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .scan-wrap canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
@@ -139,6 +168,36 @@ a.lecture-card:hover{border-color:var(--cyan);filter:brightness(1.12)}
 .scan-results td,.scan-results th{white-space:nowrap}
 .flag{color:var(--gold);font-weight:800}
 input[type=range]{padding:0}
+
+/* ===== Menu chính nhỏ gọn bên phải màn hình ===== */
+.wrap{max-width:1320px;padding:14px 20px 56px}
+.hero{padding:16px 4px 6px}
+.hero h1{font-size:clamp(26px,4vw,38px)}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0}
+.menu .group{flex:none;min-width:0}
+.menu a{flex:none;min-width:0;height:100%;padding:8px 9px;border-radius:10px;font-size:14px;line-height:1.3}
+.menu .sub{font-size:11px;margin-top:1px}
+.menu .drop{left:0;right:auto;min-width:150px;padding:5px;border-radius:10px}
+.menu .group:nth-child(n+5) .drop{left:auto;right:0}
+.menu .drop a{height:auto;padding:8px 9px}
+section[id],article[id]{scroll-margin-top:24px}
+.timer{top:16px}
+@media(min-width:1025px){
+ .wrap{padding-right:228px}
+ .menu{position:fixed;top:76px;right:max(16px,calc((100vw - 1320px)/2 + 16px));z-index:60;width:192px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(8,24,48,.94);box-shadow:0 16px 38px rgba(0,0,0,.32)}
+ .menu::before{content:"MENU";font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--mut);padding:2px 4px 4px}
+ .menu .group{width:100%}
+ .menu a{display:block;text-align:left;padding:7px 10px;font-size:13.5px}
+ .menu .sub{font-size:10.5px}
+ .menu .drop,.menu .group:nth-child(n+5) .drop{left:auto;right:calc(100% + 8px);top:0;min-width:140px}
+ .menu .drop a{text-align:left}
+}
+@media(max-width:720px){
+ .wrap{padding:12px 12px 44px}
+ .menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .menu a{padding:7px 6px;font-size:12.5px}
+ .menu .sub{display:none}
+}
 </style>
 </head>
 <body>
@@ -233,11 +292,36 @@ input[type=range]{padding:0}
 <div class="azuser"><button class="bell" type="button" id="az-bell" title="Thông báo">🔔</button>
 <div class="azchip"><span class="ava">TT</span><span><b>Thầy Tâm</b><span>Giáo viên</span></span><span>⌄</span></div></div>
 </div>
+<div class="aztabs" role="tablist" aria-label="Đề thi và danh sách lớp">
+<button class="aztab active" type="button" id="az-tab-exams" role="tab" aria-selected="true">📄 Đề thi</button>
+<button class="aztab" type="button" id="az-tab-classes" role="tab" aria-selected="false">👥 Danh sách lớp <span class="cnt" id="az-class-count-badge">0</span></button>
+<span class="sp"></span>
+<button class="azbtn" type="button" id="az-quick-add-class">＋&nbsp; Thêm lớp</button>
+<button class="azbtn primary" type="button" id="az-quick-create-exam">＋&nbsp; Tạo đề thi</button>
+</div>
+<div id="az-exam-view">
 <div class="aztools">
 <div class="azsearch"><input id="az-dash-q" type="search" placeholder="Tìm đề thi, thư mục"><i>⌕</i></div>
 <button class="azbtn" type="button" id="az-bank-btn">♜&nbsp; Tạo đề từ ngân hàng chung</button>
 <button class="azbtn" type="button" id="az-folder-btn">▱&nbsp; Tạo thư mục&nbsp; ⌄</button>
 <button class="azbtn primary" type="button" id="az-create-btn">＋&nbsp; Tạo đề thi</button>
+</div>
+<div class="azquick hidden" id="az-quick-exam-form">
+<h3>＋ Tạo đề thi mới</h3>
+<p>Nhập tên đề và câu hỏi theo mẫu Câu… A/B/C/D, Đáp án:… rồi bấm Tạo đề. Muốn tạo từ file, ma trận, Excel hoặc soạn trực quan thì bấm “Cách tạo nâng cao”.</p>
+<div class="form">
+<label>Tên đề thi<input id="az-qe-title" placeholder="Ví dụ: TO10-TEST-CK1"></label>
+<label>Khối<select id="az-qe-grade"><option>Toán 10</option><option>Toán 11</option><option>Toán 12</option></select></label>
+<label>Thời gian làm bài (phút)<input id="az-qe-duration" type="number" min="0" value="45"></label>
+<label class="wide">Câu hỏi<textarea id="az-qe-questions" style="min-height:170px" placeholder="Câu 1: Hàm số nào là hàm số bậc hai?&#10;A. y = 2x + 1&#10;B. y = x² - 3x + 2&#10;C. y = 1/x&#10;D. y = √x&#10;Đáp án: B"></textarea></label>
+</div>
+<div class="row" style="margin-top:12px">
+<button class="azbtn primary" type="button" id="az-qe-create">✓ Tạo đề thi</button>
+<button class="azbtn" type="button" id="az-qe-sample">Tạo đề mẫu 5 câu</button>
+<button class="azbtn" type="button" id="az-qe-advanced">Cách tạo nâng cao: file · ma trận · Excel</button>
+<button class="azbtn" type="button" id="az-qe-close">Đóng</button>
+</div>
+<div class="note" id="az-qe-status" style="color:#47546e;margin-top:10px"></div>
 </div>
 <h3 class="azh">Mới tạo gần đây</h3>
 <div class="azrecent" id="az-recent"></div>
@@ -247,6 +331,52 @@ input[type=range]{padding:0}
 <thead><tr><th><input type="checkbox" id="az-check-all" aria-label="Chọn tất cả"></th><th>Tên ⇅</th><th>Số bài đã nộp ⇅</th><th>Trạng thái</th><th>Đã giao cho</th><th>Thời gian giao đề ⇅</th><th>Thời gian tạo</th><th>Giá đề thi</th></tr></thead>
 <tbody id="az-table-body"></tbody></table></div>
 <p class="note" id="az-dash-status" style="color:#66738a;margin-top:10px">Bấm thư mục để lọc đề, bấm tên đề để giao đề đó cho lớp. Dữ liệu lấy từ đề, lớp và bài nộp đã lưu trên trình duyệt này.</p>
+</div>
+
+<div id="az-class-view" class="hidden">
+<div class="azclasshead">
+<div><h3>Danh sách lớp</h3><div class="sub" id="az-class-count">0 lớp</div></div>
+<div class="row">
+<button class="azbtn" type="button" id="az-class-tools-btn">🔧&nbsp; Công cụ</button>
+<select id="az-class-filter" aria-label="Bộ lọc lớp" style="background:#fff;color:#18233d;border:1px solid #cfd7e8;border-radius:12px;padding:11px 12px;font:inherit;font-weight:700">
+<option value="">▽ Bộ lọc: Tất cả</option><option value="Toán 10">Toán 10</option><option value="Toán 11">Toán 11</option><option value="Toán 12">Toán 12</option><option value="Khác">Khác</option>
+</select>
+<button class="azbtn primary" type="button" id="az-add-class-btn">＋&nbsp; Thêm</button>
+</div>
+</div>
+
+<div class="azclassform hidden" id="az-new-class-form">
+<h3>＋ Thêm lớp mới</h3>
+<p>Nhập tên lớp, khối, năm học và danh sách học sinh (mỗi dòng một em). Lớp tạo xong hiện ngay thành thẻ trong danh sách bên dưới.</p>
+<div class="form">
+<label>Tên lớp<input id="az-nc-name" placeholder="Ví dụ: 10A10"></label>
+<label>Khối<select id="az-nc-grade"><option>Toán 10</option><option>Toán 11</option><option>Toán 12</option><option>Khác</option></select></label>
+<label>Năm học<input id="az-nc-year" value="2026 - 2027"></label>
+<label class="wide">Danh sách học sinh (mỗi dòng một em, có thể kèm mã: Nguyễn Văn A; HS01)<textarea id="az-nc-students" placeholder="Nguyễn Văn A; HS01&#10;Trần Thị B; HS02&#10;Lê Văn C"></textarea></label>
+<label>Hoặc nhập danh sách từ file .txt/.csv<input id="az-nc-file" type="file" accept=".txt,.csv"></label>
+</div>
+<div class="row" style="margin-top:12px">
+<button class="azbtn primary" type="button" id="az-nc-create">✓ Tạo lớp</button>
+<button class="azbtn" type="button" id="az-nc-sample">Tạo lớp mẫu</button>
+<button class="azbtn" type="button" id="az-nc-close">Đóng</button>
+</div>
+<div class="note" id="az-nc-status" style="color:#47546e;margin-top:10px"></div>
+</div>
+
+<div class="azclass-tools">
+<div class="azsearch"><input id="az-class-q" type="search" placeholder="Tìm kiếm theo tên lớp"><i>⌕</i></div>
+<select id="az-class-sort" aria-label="Sắp xếp lớp">
+<option value="name-asc">⇅ Sắp xếp theo tên</option>
+<option value="name-desc">Tên Z → A</option>
+<option value="size-desc">Sĩ số nhiều → ít</option>
+<option value="size-asc">Sĩ số ít → nhiều</option>
+<option value="newest">Mới tạo trước</option>
+</select>
+<button class="azcollapse" type="button" id="az-class-collapse">✦ Thu gọn tất cả</button>
+</div>
+<div id="az-class-groups"></div>
+<p class="note" style="color:#66738a;margin-top:12px">Bấm vào thẻ lớp để quản lý học sinh, đổi tên, nhập/xuất danh sách. Bấm dấu <b>···</b> trên thẻ để đổi tên, thêm học sinh, xuất CSV hoặc xoá lớp.</p>
+</div>
 </div>
 </div>
 
@@ -655,8 +785,8 @@ function gbRenderAssignStudents(){const c=classById($('gb-assign-class').value);
 function gbRenderStudentNames(){const c=classById($('gb-student-class').value);$('gb-student-names').innerHTML=c?c.students.map(st=>`<option value="${esc(st.name)}">`).join(''):'';}
 $('gb-assign-class').onchange=gbRenderAssignStudents;$('gb-student-class').onchange=gbRenderStudentNames;
 $('gb-student-file').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{$('gb-students').value=t;});};
-$('gb-create-class').onclick=()=>{const name=$('gb-class-name').value.trim();if(!name)return alert('Nhập tên lớp trước nghen.');gb.classes.push({id:uid(),name,grade:$('gb-class-grade').value,students:parseStudents($('gb-students').value)});$('gb-class-name').value='';$('gb-students').value='';gbSave();gbRender();alert('Đã tạo lớp '+name);};
-$('gb-sample').onclick=()=>{gb.classes.push({id:uid(),name:'Lớp mẫu 10A',grade:'Toán 10',students:parseStudents('Học sinh 1; HS01\nHọc sinh 2; HS02\nHọc sinh 3; HS03')});gbSave();gbRender();};
+$('gb-create-class').onclick=()=>{const name=$('gb-class-name').value.trim();if(!name)return alert('Nhập tên lớp trước nghen.');gb.classes.push({id:uid(),name,grade:$('gb-class-grade').value,schoolYear:'2026 - 2027',students:parseStudents($('gb-students').value),createdAt:new Date().toISOString()});$('gb-class-name').value='';$('gb-students').value='';gbSave();gbRender();alert('Đã tạo lớp '+name);};
+$('gb-sample').onclick=()=>{gb.classes.push({id:uid(),name:'Lớp mẫu 10A',grade:'Toán 10',schoolYear:'2026 - 2027',createdAt:new Date().toISOString(),students:parseStudents('Học sinh 1; HS01\nHọc sinh 2; HS02\nHọc sinh 3; HS03')});gbSave();gbRender();};
 $('gb-exam-preview-btn').onclick=()=>{const{qs,errors}=parseQuestions($('gb-exam-questions').value);alert('Đọc được '+qs.length+' câu hợp lệ'+(errors.length?'. Câu lỗi (thiếu phương án/đáp án): khối '+errors.join(', '):'.')+(qs.length?' Đáp án: '+qs.map((q,i)=>(i+1)+LETTERS[q.answer]).join(' '):''));};
 $('gb-create-exam').onclick=()=>{const title=$('gb-exam-title').value.trim();if(!title)return alert('Nhập tên đề trước nghen.');const{qs,errors}=parseQuestions($('gb-exam-questions').value);if(!qs.length)return alert('Chưa đọc được câu nào. Kiểm tra mẫu nhập câu hỏi nghen.');if(errors.length&&!confirm('Có '+errors.length+' khối câu lỗi sẽ bị bỏ qua. Vẫn tạo đề với '+qs.length+' câu?'))return;gb.exams.push({id:uid(),title,grade:$('gb-exam-grade').value,duration:Math.max(0,parseInt($('gb-exam-duration').value)||0),questions:qs,createdAt:new Date().toISOString()});$('gb-exam-title').value='';$('gb-exam-questions').value='';gbSave();gbRender();alert('Đã tạo đề: '+title+' ('+qs.length+' câu)');};
 $('gb-exam-sample').onclick=()=>{const text=`Câu 1: Hàm số nào sau đây là hàm số bậc hai?\nA. y = 2x + 1\nB. y = x² - 3x + 2\nC. y = 1/x\nD. y = √x\nĐáp án: B\n\nCâu 2: Tập xác định của hàm số y = √(x - 1) là:\nA. x < 1\nB. x ≤ 1\n*C. x ≥ 1\nD. Mọi x\n\nCâu 3: Đỉnh của parabol y = x² - 4x + 3 là:\nA. (1; 0)\nB. (2; -1)\nC. (2; 1)\nD. (-2; -1)\nĐáp án: B\n\nCâu 4: Nguyên hàm của f(x) = 2x là:\nA. x² + C\nB. 2x² + C\nC. x + C\nD. 2 + C\nĐáp án: A\n\nCâu 5: 2³ bằng:\nA. 6\nB. 8\nC. 9\nD. 5\nĐáp án: B`;const{qs}=parseQuestions(text);gb.exams.push({id:uid(),title:'Đề mẫu 5 câu — Hàm số',grade:'Toán 10',duration:10,questions:qs,createdAt:new Date().toISOString()});gbSave();gbRender();alert('Đã tạo đề mẫu 5 câu. Sang mục 3 giao cho lớp nghen.');};
@@ -832,7 +962,7 @@ function azDashRender(){
   document.getElementById('gb-assign-class').scrollIntoView({behavior:'smooth',block:'center'});});
 }
 $('az-dash-q').oninput=azDashRender;
-$('az-create-btn').onclick=()=>azScroll('az-hub');
+$('az-create-btn').onclick=()=>azOpenQuickExam();
 $('az-bank-btn').onclick=()=>{azDashFolder='folder-kho-chung';azDashRender();azScroll('az-hub');azStatus('Ngân hàng chung: chọn file đề, soạn trực quan, theo ma trận hoặc từ Excel để tạo đề mới nghen.');};
 $('az-folder-btn').onclick=()=>{const name=(prompt('Tên thư mục mới:')||'').trim();if(!name)return;
  if(azFolders().some(f=>f.name.toLowerCase()===name.toLowerCase()))return alert('Thư mục này đã có rồi nghen.');
@@ -847,16 +977,152 @@ document.querySelectorAll('[data-azrail]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-azrail]').forEach(x=>x.classList.toggle('active',x===b));
  const k=b.dataset.azrail;
  if(k==='home')location.hash='#bai-giang';
- else if(k==='create'||k==='bank')azScroll('az-hub');
- else if(k==='folder')$('az-dashboard').scrollIntoView({behavior:'smooth'});
- else if(k==='class')azScroll('az-class-panel');
+ else if(k==='create')azOpenQuickExam();
+ else if(k==='bank')azScroll('az-hub');
+ else if(k==='folder'){azShowDashView('exams');$('az-dashboard').scrollIntoView({behavior:'smooth'});}
+ else if(k==='class'){azShowDashView('classes');$('az-dashboard').scrollIntoView({behavior:'smooth'});}
  else if(k==='book')location.hash='#stem';
  else if(k==='exam')azScroll('az-history-panel');
  else if(k==='saved')azScroll('gb-exams');
 });
 const azGbRenderBase=gbRender;
-gbRender=function(){azGbRenderBase();azDashRender();};
-azDashRender();
+gbRender=function(){azGbRenderBase();azDashRender();azClassDashRender();};
+azDashRender();azClassDashRender();
+
+
+// ===== Danh sách lớp (Azota) + tạo nhanh lớp/đề =====
+let azClassCollapsed=false;
+function azShowDashView(view){
+ const exams=view!=='classes';
+ $('az-exam-view').classList.toggle('hidden',!exams);
+ $('az-class-view').classList.toggle('hidden',exams);
+ $('az-tab-exams').classList.toggle('active',exams);
+ $('az-tab-classes').classList.toggle('active',!exams);
+ $('az-tab-exams').setAttribute('aria-selected',exams);
+ $('az-tab-classes').setAttribute('aria-selected',!exams);
+ document.querySelectorAll('[data-azrail]').forEach(x=>x.classList.toggle('active',x.dataset.azrail===(exams?'folder':'class')));
+ if(!exams)azClassDashRender();
+}
+function azOpenNewClass(){
+ azShowDashView('classes');
+ $('az-new-class-form').classList.remove('hidden');
+ $('az-dashboard').scrollIntoView({behavior:'smooth',block:'start'});
+ setTimeout(()=>$('az-nc-name').focus(),250);
+}
+function azOpenQuickExam(){
+ azShowDashView('exams');
+ $('az-quick-exam-form').classList.remove('hidden');
+ $('az-dashboard').scrollIntoView({behavior:'smooth',block:'start'});
+ setTimeout(()=>$('az-qe-title').focus(),250);
+}
+function azClassGroup(c){return ['Toán 10','Toán 11','Toán 12'].includes(c.grade)?c.grade:'Khác';}
+function azManageClass(id){
+ const c=classById(id);if(!c)return;
+ ['az-cm-class','gb-assign-class','gb-student-class'].forEach(sel=>{const el=$(sel);if(el&&[...el.options].some(o=>o.value===id))el.value=id;});
+ if(typeof gbRenderAssignStudents==='function')gbRenderAssignStudents();
+ if(typeof gbRenderStudentNames==='function')gbRenderStudentNames();
+ if(typeof azClassManager==='function')azClassManager();
+ azScroll('az-class-panel');
+}
+function azClassDashRender(){
+ const box=$('az-class-groups');if(!box)return;
+ const total=gb.classes.length;
+ $('az-class-count').textContent=total+' lớp';
+ $('az-class-count-badge').textContent=total;
+ const q=($('az-class-q').value||'').trim().toLowerCase();
+ const filter=$('az-class-filter').value;
+ const sort=$('az-class-sort').value;
+ let list=gb.classes.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!filter||azClassGroup(c)===filter));
+ const byName=(a,b)=>a.name.localeCompare(b.name,'vi',{numeric:true});
+ if(sort==='name-asc')list.sort(byName);
+ else if(sort==='name-desc')list.sort((a,b)=>byName(b,a));
+ else if(sort==='size-desc')list.sort((a,b)=>b.students.length-a.students.length||byName(a,b));
+ else if(sort==='size-asc')list.sort((a,b)=>a.students.length-b.students.length||byName(a,b));
+ else if(sort==='newest')list.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+ if(!total){
+  box.innerHTML='<div class="azempty"><b>Chưa có lớp nào.</b><br>Bấm <b>＋ Thêm</b> để tạo lớp đầu tiên, nhập danh sách học sinh và năm học 2026 - 2027 nghen.<div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-empty-add-class">＋ Thêm lớp đầu tiên</button><button class="azbtn" type="button" id="az-empty-sample-class">Tạo lớp mẫu</button></div></div>';
+ }else if(!list.length){
+  box.innerHTML='<div class="azempty">Không tìm thấy lớp phù hợp với tìm kiếm/bộ lọc hiện tại.</div>';
+ }else{
+  const groups={};
+  list.forEach(c=>{const g=azClassGroup(c);(groups[g]=groups[g]||[]).push(c);});
+  const order=['Toán 10','Toán 11','Toán 12','Khác'].filter(g=>groups[g]);
+  box.innerHTML=order.map(g=>`<div class="azgroup">⌄ ${esc(g)} <span>· ${groups[g].length} lớp</span></div>`+
+   (azClassCollapsed?'':`<div class="azclassgrid">${groups[g].map(c=>`<article class="azclasscard" data-az-class-card="${c.id}" tabindex="0" role="button" aria-label="Quản lý lớp ${esc(c.name)}">
+    <div class="top"><b>${esc(c.name)}</b><button class="dots" type="button" data-az-class-menu="${c.id}" title="Tuỳ chọn lớp">···</button></div>
+    <span class="grade">${esc(c.grade||'Khác')}</span>
+    <div class="meta2"><span>Sĩ số: ${c.students.length}</span><span>Năm học: ${esc(c.schoolYear||'2026 - 2027')}</span></div>
+   </article>`).join('')}</div>`)).join('');
+ }
+ const emptyAdd=$('az-empty-add-class');if(emptyAdd)emptyAdd.onclick=azOpenNewClass;
+ const emptySample=$('az-empty-sample-class');if(emptySample)emptySample.onclick=()=>$('az-nc-sample').click();
+ box.querySelectorAll('[data-az-class-card]').forEach(card=>{
+  card.onclick=e=>{if(!e.target.closest('[data-az-class-menu]'))azManageClass(card.dataset.azClassCard);};
+  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();azManageClass(card.dataset.azClassCard);}};
+ });
+ box.querySelectorAll('[data-az-class-menu]').forEach(btn=>btn.onclick=e=>{
+  e.stopPropagation();
+  const c=classById(btn.dataset.azClassMenu);if(!c)return;
+  const choice=(prompt('Lớp '+c.name+' — gõ số để chọn:\n1. Quản lý học sinh\n2. Đổi tên lớp\n3. Thêm học sinh\n4. Xuất danh sách CSV\n5. Xoá lớp','1')||'').trim();
+  if(choice==='1')azManageClass(c.id);
+  else if(choice==='2'){const name=(prompt('Tên lớp mới:',c.name)||'').trim();if(name){c.name=name;gbSave();gbRender();}}
+  else if(choice==='3'){azManageClass(c.id);setTimeout(()=>$('az-cm-student').focus(),350);}
+  else if(choice==='4')download('danh-sach-lop-'+c.name+'.csv',csv([['Họ tên','Mã','Lớp','Khối','Năm học'],...c.students.map(st=>[st.name,st.code||'',c.name,c.grade||'',c.schoolYear||'2026 - 2027'])]),'text/csv;charset=utf-8');
+  else if(choice==='5'&&confirm('Xoá lớp '+c.name+' cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==c.id);gb.classes=gb.classes.filter(x=>x.id!==c.id);gbSave();gbRender();}
+ });
+}
+$('az-tab-exams').onclick=()=>azShowDashView('exams');
+$('az-tab-classes').onclick=()=>azShowDashView('classes');
+$('az-quick-add-class').onclick=azOpenNewClass;
+$('az-add-class-btn').onclick=azOpenNewClass;
+$('az-quick-create-exam').onclick=azOpenQuickExam;
+$('az-class-q').oninput=azClassDashRender;
+$('az-class-filter').onchange=azClassDashRender;
+$('az-class-sort').onchange=azClassDashRender;
+$('az-class-collapse').onclick=()=>{azClassCollapsed=!azClassCollapsed;$('az-class-collapse').textContent=azClassCollapsed?'✦ Mở rộng tất cả':'✦ Thu gọn tất cả';azClassDashRender();};
+$('az-class-tools-btn').onclick=()=>{
+ if(!gb.classes.length)return alert('Chưa có lớp nào. Bấm ＋ Thêm để tạo lớp trước nghen.');
+ download('danh-sach-lop.csv',csv([['Tên lớp','Khối','Năm học','Sĩ số','Danh sách học sinh'],...gb.classes.map(c=>[c.name,c.grade||'',c.schoolYear||'2026 - 2027',c.students.length,c.students.map(st=>st.name+(st.code?' ('+st.code+')':'')).join('; ')])]),'text/csv;charset=utf-8');
+};
+$('az-nc-file').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$('az-nc-students').value=t;$('az-nc-status').textContent='Đã đọc danh sách từ file '+f.name+'. Kiểm tra rồi bấm Tạo lớp nghen.';});};
+$('az-nc-create').onclick=()=>{
+ const name=$('az-nc-name').value.trim();
+ if(!name)return alert('Nhập tên lớp trước nghen.');
+ const year=$('az-nc-year').value.trim()||'2026 - 2027';
+ if(gb.classes.some(c=>c.name.toLowerCase()===name.toLowerCase()&&(c.schoolYear||'2026 - 2027')===year)&&!confirm('Đã có lớp '+name+' năm học '+year+'. Vẫn tạo thêm lớp trùng tên?'))return;
+ const students=parseStudents($('az-nc-students').value);
+ gb.classes.push({id:uid(),name,grade:$('az-nc-grade').value,schoolYear:year,students,createdAt:new Date().toISOString()});
+ $('az-nc-name').value='';$('az-nc-students').value='';$('az-nc-file').value='';
+ gbSave();gbRender();azShowDashView('classes');
+ $('az-nc-status').innerHTML='✅ Đã tạo lớp <b>'+esc(name)+'</b> · sĩ số '+students.length+' · năm học '+esc(year)+'. Bấm thẻ lớp để quản lý học sinh nghen.';
+};
+$('az-nc-sample').onclick=()=>{
+ gb.classes.push({id:uid(),name:'Lớp mẫu 10A',grade:'Toán 10',schoolYear:'2026 - 2027',createdAt:new Date().toISOString(),students:parseStudents('Học sinh 1; HS01\nHọc sinh 2; HS02\nHọc sinh 3; HS03')});
+ gbSave();gbRender();azShowDashView('classes');
+ $('az-nc-status').textContent='Đã tạo lớp mẫu 10A (3 học sinh). Thầy đổi tên/thêm học sinh thật trong thẻ lớp nghen.';
+};
+$('az-nc-close').onclick=()=>$('az-new-class-form').classList.add('hidden');
+$('az-qe-close').onclick=()=>$('az-quick-exam-form').classList.add('hidden');
+$('az-qe-advanced').onclick=()=>azScroll('az-hub');
+$('az-qe-sample').onclick=()=>{
+ $('az-qe-title').value=$('az-qe-title').value||'Đề mẫu 5 câu — Hàm số';
+ $('az-qe-questions').value='Câu 1: Hàm số nào sau đây là hàm số bậc hai?\nA. y = 2x + 1\nB. y = x² - 3x + 2\nC. y = 1/x\nD. y = √x\nĐáp án: B\n\nCâu 2: Tập xác định của hàm số y = √(x - 1) là:\nA. x < 1\nB. x ≤ 1\n*C. x ≥ 1\nD. Mọi x\n\nCâu 3: Đỉnh của parabol y = x² - 4x + 3 là:\nA. (1; 0)\nB. (2; -1)\nC. (2; 1)\nD. (-2; -1)\nĐáp án: B\n\nCâu 4: Nguyên hàm của f(x) = 2x là:\nA. x² + C\nB. 2x² + C\nC. x + C\nD. 2 + C\nĐáp án: A\n\nCâu 5: 2³ bằng:\nA. 6\nB. 8\nC. 9\nD. 5\nĐáp án: B';
+ $('az-qe-status').textContent='Đã điền đề mẫu 5 câu. Bấm “Tạo đề thi” để lưu đề nghen.';
+};
+$('az-qe-create').onclick=()=>{
+ const title=$('az-qe-title').value.trim();
+ if(!title)return alert('Nhập tên đề thi trước nghen.');
+ const parsed=parseQuestions($('az-qe-questions').value);
+ if(!parsed.qs.length)return alert('Chưa đọc được câu nào. Kiểm tra mẫu nhập câu hỏi nghen.');
+ if(parsed.errors.length&&!confirm('Có '+parsed.errors.length+' khối câu lỗi sẽ bị bỏ qua. Vẫn tạo đề với '+parsed.qs.length+' câu?'))return;
+ const exam={id:uid(),title,grade:$('az-qe-grade').value,duration:Math.max(0,parseInt($('az-qe-duration').value)||0),questions:parsed.qs,createdAt:new Date().toISOString()};
+ gb.exams.push(exam);
+ $('az-qe-title').value='';$('az-qe-questions').value='';
+ gbSave();gbRender();azShowDashView('exams');
+ if($('gb-assign-exam'))$('gb-assign-exam').value=exam.id;
+ $('az-qe-status').innerHTML='✅ Đã tạo đề <b>'+esc(title)+'</b> ('+parsed.qs.length+' câu). Đề đã hiện ở “Mới tạo gần đây”; bấm tên đề để giao cho lớp nghen.';
+ $('az-dash-status').textContent='Đã tạo đề “'+title+'”. Bấm tên đề trong bảng để giao cho lớp.';
+};
 
 // Soạn trực quan
 function azVisualRender(){$('az-v-list').innerHTML=azVisual.length?azVisual.map((q,i)=>`<div class="item"><h4>Câu ${i+1}. ${esc(q.text)}</h4><div class="note">${q.options.map((o,j)=>LETTERS[j]+'. '+esc(o)).join(' · ')} — Đáp án: <b>${LETTERS[q.answer]}</b></div><div class="row" style="margin-top:6px"><button class="btn small danger" data-az-v-del="${i}">Xoá câu</button></div></div>`).join(''):'<p class="note">Chưa có câu nào. Nhập câu hỏi và 4 phương án ở trên nghen.</p>';
