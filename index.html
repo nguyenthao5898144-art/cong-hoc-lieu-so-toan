@@ -31,6 +31,18 @@ h2{margin:28px 0 12px;font-size:24px}h2 small{color:var(--mut);font-size:14px;fo
 .meta{font-size:13px;color:var(--mut)}
 .btn{display:inline-block;text-align:center;background:linear-gradient(135deg,#0b6fd6,#2ea6ff);color:#fff;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:12px}
 .btn:hover{filter:brightness(1.12)}.btn.alt{background:#12294d;border:1px solid var(--line)}
+
+.panel{background:linear-gradient(180deg,var(--panel),#0a1a33);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.panel h3{margin:0 0 10px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:6px}
+input,select,textarea{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#081830;color:var(--ink);font:inherit}
+textarea{min-height:96px;resize:vertical}.wide{grid-column:1/-1}
+button.btn{border:0;cursor:pointer;font:inherit}.btn.danger{background:#5b1f2d}.btn.small{padding:8px 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.note{color:var(--mut);font-size:14px}.warn{border:1px solid rgba(255,200,87,.5);background:rgba(255,200,87,.08);border-radius:12px;padding:12px 14px;color:#ffe1a1}
+.list{display:grid;gap:10px;margin-top:12px}.item{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(8,24,48,.65)}
+.item h4{margin:0 0 6px}.checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{flex-direction:row;align-items:center;border:1px solid var(--line);padding:8px 10px;border-radius:999px;color:var(--ink)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(46,230,168,.15);color:var(--teal);font-size:12px;font-weight:800}
+.pill.todo{background:rgba(255,200,87,.16);color:var(--gold)}
 footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 .hidden{display:none!important}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
@@ -70,6 +82,7 @@ footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(
 <a href="#de-thi">📝 Đề thi<span class="sub">Làm bài trực tuyến</span></a>
 <a href="#mo-phong">🧪 Mô phỏng<span class="sub">Học bằng trải nghiệm</span></a>
 <a href="#stem">🔬 STEM<span class="sub">Khoa học · Công nghệ</span></a>
+<a href="#giao-bai">📌 Giao bài tập<span class="sub">Lớp học · học sinh</span></a>
 <a href="#muc-khac">📂 Mục khác<span class="sub">Học liệu bổ sung</span></a>
 </nav>
 <input class="search" id="q" type="search" placeholder="Tìm học liệu: nguyên hàm, hàm số, mô phỏng, đề thi…">
@@ -86,6 +99,7 @@ footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(
 <button class="tab" data-f="mophong">Mô phỏng</button>
 <button class="tab" data-f="video">Video TikTok</button>
 <button class="tab" data-f="stem">STEM</button>
+<button class="tab" data-f="giaobai">Giao bài tập</button>
 <button class="tab" data-f="muckhac">Mục khác</button>
 </nav>
 </header>
@@ -266,6 +280,60 @@ footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(
 </div>
 </section>
 
+
+<section id="giao-bai">
+<h2>📌 Giao bài tập tương tác <small>· tạo lớp, nhập danh sách học sinh, giao bài theo lớp hoặc theo tên học sinh — ai cũng dùng được, không cần tài khoản</small></h2>
+<div class="warn"><b>Lưu ý quan trọng:</b> dữ liệu lớp, học sinh, bài giao và bài nộp chỉ lưu trong trình duyệt của máy/thiết bị này (localStorage), <b>không tự đồng bộ</b> sang máy khác và không có mật khẩu bảo vệ. Muốn chuyển máy hoặc gửi cho người khác, hãy bấm <b>Xuất dữ liệu (JSON)</b> rồi nhập lại ở máy kia. Xoá lịch sử trình duyệt có thể làm mất dữ liệu, nên xuất file sao lưu thường xuyên nghen.</div>
+
+<div class="panel">
+<h3>1) Tạo lớp học &amp; nhập danh sách học sinh</h3>
+<div class="form">
+<label>Tên lớp<input id="gb-class-name" placeholder="Ví dụ: 10A10"></label>
+<label>Khối<select id="gb-class-grade"><option>Toán 10</option><option>Toán 11</option><option>Toán 12</option><option>Khác</option></select></label>
+<label class="wide">Danh sách học sinh (mỗi dòng một em, có thể kèm mã: Nguyễn Văn A; HS01)<textarea id="gb-students" placeholder="Nguyễn Văn A; HS01&#10;Trần Thị B; HS02&#10;Lê Văn C"></textarea></label>
+<label>Hoặc nhập từ file .txt/.csv<input id="gb-student-file" type="file" accept=".txt,.csv"></label>
+<div class="row"><button class="btn" id="gb-create-class">Tạo lớp</button><button class="btn alt" id="gb-sample">Tạo lớp mẫu</button></div>
+</div>
+<div class="list" id="gb-classes"></div>
+</div>
+
+<div class="panel">
+<h3>2) Giao bài tập</h3>
+<div class="form">
+<label>Chọn lớp<select id="gb-assign-class"></select></label>
+<label>Tiêu đề bài tập<input id="gb-assign-title" placeholder="Ví dụ: Luyện tập Tiết 1 Bài Hàm số"></label>
+<label>Hạn nộp<input id="gb-assign-due" type="datetime-local"></label>
+<label>Link bài tập / video / đề<input id="gb-assign-link" placeholder="https://..."></label>
+<label class="wide">Nội dung, yêu cầu<textarea id="gb-assign-desc" placeholder="Làm 10 câu, comment đáp án, chụp bài làm gửi thầy..."></textarea></label>
+<label class="wide">Giao cho<select id="gb-assign-mode"><option value="class">Cả lớp</option><option value="students">Chỉ học sinh được chọn bên dưới</option></select></label>
+<div class="wide"><div class="note">Chọn học sinh (khi giao theo tên):</div><div class="checks" id="gb-assign-students"></div></div>
+<div class="row"><button class="btn" id="gb-create-assign">Giao bài</button></div>
+</div>
+<div class="list" id="gb-assignments"></div>
+</div>
+
+<div class="panel">
+<h3>3) Học sinh xem bài &amp; nộp bài</h3>
+<div class="form">
+<label>Chọn lớp<select id="gb-student-class"></select></label>
+<label>Tên học sinh<input id="gb-student-name" list="gb-student-names" placeholder="Gõ đúng tên trong danh sách lớp"><datalist id="gb-student-names"></datalist></label>
+<div class="row"><button class="btn" id="gb-student-view">Xem bài của em</button></div>
+</div>
+<div class="list" id="gb-student-tasks"></div>
+</div>
+
+<div class="panel">
+<h3>4) Sao lưu, chuyển máy &amp; xuất kết quả</h3>
+<div class="row">
+<button class="btn alt" id="gb-export">⬇ Xuất dữ liệu (JSON)</button>
+<label class="btn alt" style="cursor:pointer">⬆ Nhập dữ liệu (JSON)<input id="gb-import" type="file" accept=".json" class="hidden"></label>
+<button class="btn alt" id="gb-export-csv">⬇ Xuất kết quả nộp bài (CSV)</button>
+<button class="btn danger" id="gb-clear">Xoá toàn bộ dữ liệu giao bài</button>
+</div>
+<p class="note">Nhập JSON sẽ gộp lớp/bài chưa có vào dữ liệu hiện tại. File CSV mở bằng Excel/Google Sheets để xem ai đã nộp, ai chưa nộp.</p>
+</div>
+</section>
+
 <footer>
 Cổng Học Liệu Số Toán — Thầy Tâm. Học liệu được bổ sung theo lịch đăng bài giảng và luyện tập mỗi ngày. Chúc các em học tốt nghen!
 </footer>
@@ -287,6 +355,44 @@ function apply(){
 }
 tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');f=t.dataset.f;apply()});
 q.oninput=apply;
+const gbSec=document.getElementById('giao-bai');const _apply=apply;apply=function(){_apply();gbSec.classList.toggle('hidden',!(f==='all'||f==='giaobai'));};tabs.forEach(t=>t.addEventListener('click',apply));q.oninput=apply;apply();
+// ===== Giao bài tập tương tác (localStorage) =====
+const GB_KEY='congHocLieuGiaoBaiV1';
+let gb={classes:[],assignments:[],submissions:[]};
+try{const raw=localStorage.getItem(GB_KEY);if(raw)gb=Object.assign(gb,JSON.parse(raw));}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function gbSave(){localStorage.setItem(GB_KEY,JSON.stringify(gb));}
+function parseStudents(text){return text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/[;,]/).map(x=>x.trim());return{id:uid(),name:p[0],code:p[1]||''};}).filter(x=>x.name);}
+function classById(id){return gb.classes.find(c=>c.id===id);}
+function targets(a){const c=classById(a.classId);if(!c)return[];return a.mode==='students'?c.students.filter(st=>a.studentIds.includes(st.id)):c.students;}
+function subOf(aid,sid){return gb.submissions.find(x=>x.assignmentId===aid&&x.studentId===sid);}
+function gbRender(){
+ const opts=gb.classes.map(c=>`<option value="${c.id}">${esc(c.name)} (${esc(c.grade)}) · ${c.students.length} HS</option>`).join('')||'<option value="">Chưa có lớp</option>';
+ ['gb-assign-class','gb-student-class'].forEach(id=>{const el=$(id),v=el.value;el.innerHTML=opts;if([...el.options].some(o=>o.value===v))el.value=v;});
+ $('gb-classes').innerHTML=gb.classes.length?gb.classes.map(c=>`<div class="item"><h4>${esc(c.name)} <span class="pill">${esc(c.grade)}</span> <span class="pill">${c.students.length} học sinh</span></h4><div class="note">${c.students.map(st=>esc(st.name)+(st.code?' ('+esc(st.code)+')':'')).join(' · ')||'Chưa có học sinh'}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-add-students="${c.id}">Thêm học sinh từ ô nhập</button><button class="btn small danger" data-del-class="${c.id}">Xoá lớp</button></div></div>`).join(''):'<p class="note">Chưa có lớp nào. Tạo lớp đầu tiên ở trên nghen.</p>';
+ gbRenderAssignStudents();gbRenderStudentNames();
+ $('gb-assignments').innerHTML=gb.assignments.length?[...gb.assignments].reverse().map(a=>{const c=classById(a.classId),t=targets(a),done=t.filter(st=>subOf(a.id,st.id)?.done).length;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${done<t.length?'todo':''}">${done}/${t.length} đã nộp</span></h4><div class="note">Lớp ${esc(c?c.name:'(đã xoá)')} · ${a.mode==='students'?'Giao theo tên: '+t.map(st=>esc(st.name)).join(', '):'Giao cả lớp'}${a.due?' · Hạn: '+esc(new Date(a.due).toLocaleString('vi-VN')):''}</div>${a.desc?`<p>${esc(a.desc)}</p>`:''}${a.link?`<p><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.link)}</a></p>`:''}<div class="note">${t.map(st=>{const x=subOf(a.id,st.id);return esc(st.name)+': '+(x?.done?'✅ đã nộp'+(x.note?' ('+esc(x.note)+')':''):'⏳ chưa nộp');}).join('<br>')}</div><div class="row" style="margin-top:8px"><button class="btn small danger" data-del-assign="${a.id}">Xoá bài giao</button></div></div>`;}).join(''):'<p class="note">Chưa giao bài nào.</p>';
+ document.querySelectorAll('[data-del-class]').forEach(b=>b.onclick=()=>{if(confirm('Xoá lớp này cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==b.dataset.delClass);gb.classes=gb.classes.filter(c=>c.id!==b.dataset.delClass);gbSave();gbRender();}});
+ document.querySelectorAll('[data-add-students]').forEach(b=>b.onclick=()=>{const c=classById(b.dataset.addStudents),add=parseStudents($('gb-students').value);if(!add.length)return alert('Nhập danh sách học sinh vào ô ở mục 1 trước nghen.');c.students.push(...add);$('gb-students').value='';gbSave();gbRender();});
+ document.querySelectorAll('[data-del-assign]').forEach(b=>b.onclick=()=>{if(confirm('Xoá bài giao này?')){gb.assignments=gb.assignments.filter(a=>a.id!==b.dataset.delAssign);gb.submissions=gb.submissions.filter(x=>x.assignmentId!==b.dataset.delAssign);gbSave();gbRender();}});
+}
+function gbRenderAssignStudents(){const c=classById($('gb-assign-class').value);$('gb-assign-students').innerHTML=c&&c.students.length?c.students.map(st=>`<label><input type="checkbox" value="${st.id}"> ${esc(st.name)}</label>`).join(''):'<span class="note">Chưa có học sinh trong lớp đã chọn.</span>';}
+function gbRenderStudentNames(){const c=classById($('gb-student-class').value);$('gb-student-names').innerHTML=c?c.students.map(st=>`<option value="${esc(st.name)}">`).join(''):'';}
+$('gb-assign-class').onchange=gbRenderAssignStudents;$('gb-student-class').onchange=gbRenderStudentNames;
+$('gb-student-file').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{$('gb-students').value=t;});};
+$('gb-create-class').onclick=()=>{const name=$('gb-class-name').value.trim();if(!name)return alert('Nhập tên lớp trước nghen.');gb.classes.push({id:uid(),name,grade:$('gb-class-grade').value,students:parseStudents($('gb-students').value)});$('gb-class-name').value='';$('gb-students').value='';gbSave();gbRender();alert('Đã tạo lớp '+name);};
+$('gb-sample').onclick=()=>{gb.classes.push({id:uid(),name:'Lớp mẫu 10A',grade:'Toán 10',students:parseStudents('Học sinh 1; HS01\nHọc sinh 2; HS02\nHọc sinh 3; HS03')});gbSave();gbRender();};
+$('gb-create-assign').onclick=()=>{const classId=$('gb-assign-class').value,title=$('gb-assign-title').value.trim(),mode=$('gb-assign-mode').value;if(!classId)return alert('Tạo lớp trước nghen.');if(!title)return alert('Nhập tiêu đề bài tập trước nghen.');const studentIds=[...document.querySelectorAll('#gb-assign-students input:checked')].map(x=>x.value);if(mode==='students'&&!studentIds.length)return alert('Chọn ít nhất một học sinh để giao theo tên nghen.');gb.assignments.push({id:uid(),classId,title,mode,studentIds,due:$('gb-assign-due').value,link:$('gb-assign-link').value.trim(),desc:$('gb-assign-desc').value.trim(),createdAt:new Date().toISOString()});gbSave();gbRender();alert('Đã giao bài: '+title);};
+$('gb-student-view').onclick=()=>{const c=classById($('gb-student-class').value),name=$('gb-student-name').value.trim().toLowerCase();if(!c)return alert('Chưa có lớp.');const st=c.students.find(x=>x.name.toLowerCase()===name);if(!st)return alert('Không tìm thấy tên này trong lớp. Kiểm tra lại họ tên nghen.');const tasks=gb.assignments.filter(a=>a.classId===c.id&&(a.mode==='class'||a.studentIds.includes(st.id)));$('gb-student-tasks').innerHTML=tasks.length?tasks.map(a=>{const x=subOf(a.id,st.id);return `<div class="item"><h4>${esc(a.title)} <span class="pill ${x?.done?'':'todo'}">${x?.done?'Đã nộp':'Chưa nộp'}</span></h4>${a.due?`<div class="note">Hạn nộp: ${esc(new Date(a.due).toLocaleString('vi-VN'))}</div>`:''}${a.desc?`<p>${esc(a.desc)}</p>`:''}${a.link?`<p><a class="btn small" href="${esc(a.link)}" target="_blank" rel="noopener">Mở bài tập</a></p>`:''}<div class="form"><label class="wide">Bài làm / ghi chú / link nộp bài<textarea id="note-${a.id}" placeholder="Dán link bài làm hoặc ghi chú cho thầy...">${esc(x?.note||'')}</textarea></label></div><div class="row" style="margin-top:8px"><button class="btn small" data-submit="${a.id}" data-student="${st.id}">${x?.done?'Cập nhật bài nộp':'Nộp bài'}</button></div></div>`;}).join(''):'<p class="note">Em chưa có bài tập nào được giao.</p>';document.querySelectorAll('[data-submit]').forEach(b=>b.onclick=()=>{const note=$('note-'+b.dataset.submit).value.trim();const old=subOf(b.dataset.submit,b.dataset.student);if(old){old.done=true;old.note=note;old.submittedAt=new Date().toISOString();}else gb.submissions.push({id:uid(),assignmentId:b.dataset.submit,studentId:b.dataset.student,done:true,note,submittedAt:new Date().toISOString()});gbSave();gbRender();$('gb-student-view').click();alert('Đã nộp bài. Giỏi lắm nghen!');});};
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+$('gb-export').onclick=()=>download('giao-bai-tap-du-lieu.json',JSON.stringify(gb,null,2),'application/json');
+$('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','assignments','submissions'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
+$('gb-export-csv').onclick=()=>{const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Ghi chú/link nộp','Thời gian nộp']];gb.assignments.forEach(a=>{const c=classById(a.classId);targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.note||'',x?.submittedAt||'']);});});download('ket-qua-nop-bai.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
+$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, bài giao và bài nộp trên trình duyệt này?')){gb={classes:[],assignments:[],submissions:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';}};
+gbRender();
+
 </script>
 </body>
 </html>
