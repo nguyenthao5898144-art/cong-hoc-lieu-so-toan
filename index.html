@@ -60,6 +60,22 @@ table.tbl th,table.tbl td{border:1px solid var(--line);padding:8px;text-align:le
 table.tbl th{background:#12294d;color:var(--cyan)}
 .bar{height:10px;background:#12294d;border-radius:999px;overflow:hidden;min-width:90px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#0b6fd6,#2ee6a8)}
+
+/* ===== Azota-like exam & class manager ===== */
+.az-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media(max-width:860px){.az-grid{grid-template-columns:1fr}}
+.az-drop{border:2px dashed var(--line);border-radius:18px;padding:34px 18px;text-align:center;background:rgba(8,24,48,.55);transition:.2s}
+.az-drop.drag{border-color:var(--cyan);background:rgba(87,230,255,.10)}
+.az-drop .ic{font-size:42px}.az-drop h3{font-size:21px;margin:8px 0}
+.az-side h4{letter-spacing:.06em;color:var(--mut);margin:14px 0 8px}
+.az-item{width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:#081830;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;margin:6px 0;cursor:pointer;font:inherit;font-weight:700}
+.az-item:hover{border-color:var(--cyan)}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,107,122,.18);color:#ffb3bc}
+.tag.old{background:rgba(157,185,217,.18);color:var(--mut)}
+.az-mode{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:rgba(8,24,48,.45)}
+.az-mode>h3{letter-spacing:.05em}
+.dev{opacity:.75}.dev .pill{background:rgba(255,200,87,.16);color:var(--gold)}
+@media print{body{background:#fff;color:#000}.menu,.tabs,.search{display:none}}
 </style>
 </head>
 <body>
@@ -96,7 +112,7 @@ table.tbl th{background:#12294d;color:var(--cyan)}
 <a href="#de-thi">📝 Đề thi<span class="sub">Làm bài trực tuyến</span></a>
 <a href="#mo-phong">🧪 Mô phỏng<span class="sub">Học bằng trải nghiệm</span></a>
 <a href="#stem">🔬 STEM<span class="sub">Khoa học · Công nghệ</span></a>
-<a href="#giao-bai">📌 Giao bài tập<span class="sub">Trắc nghiệm · chấm tự động</span></a>
+<a href="#giao-bai">📌 Đề thi · Giao bài<span class="sub">Quản lý lớp · chấm tự động</span></a>
 <a href="#muc-khac">📂 Mục khác<span class="sub">Học liệu bổ sung</span></a>
 </nav>
 <input class="search" id="q" type="search" placeholder="Tìm học liệu: nguyên hàm, hàm số, mô phỏng, đề thi…">
@@ -296,8 +312,72 @@ table.tbl th{background:#12294d;color:var(--cyan)}
 
 
 <section id="giao-bai">
-<h2>📌 Giao bài tập tương tác <small>· kiểu Azota: tạo đề trắc nghiệm, giao theo lớp hoặc theo tên học sinh, làm bài trực tuyến, chấm điểm tự động, xem kết quả và thống kê từng em</small></h2>
+<h2>📌 Đề thi &amp; quản lý lớp <small>· mô phỏng Azota: tạo đề từ file/soạn trực quan/ma trận/Excel, giao online theo lớp hoặc theo tên học sinh, in đề offline, trộn đề, chấm offline, quản lý danh sách đã thi</small></h2>
 <div class="warn"><b>Lưu ý quan trọng về lưu trữ:</b> dữ liệu lớp, học sinh, đề, bài giao, bài làm và điểm chỉ lưu trong trình duyệt của máy/thiết bị này (localStorage), <b>không tự đồng bộ</b> sang máy khác, không có tài khoản/mật khẩu bảo vệ và học sinh cùng máy có thể xem đáp án trong dữ liệu trình duyệt. Muốn chuyển máy hoặc gửi cho người khác, hãy bấm <b>Xuất dữ liệu (JSON)</b> rồi nhập lại ở máy kia; xoá lịch sử trình duyệt có thể mất dữ liệu nên sao lưu thường xuyên. Muốn học sinh ở nhiều máy nộp bài và giáo viên xem điểm tập trung thật như Azota thì cần thêm máy chủ/cơ sở dữ liệu (Google Sheets/Apps Script hoặc backend) ở bước sau nghen.</div>
+
+
+<div class="panel" id="az-hub">
+<h3>🧾 Tạo đề thi / bài tập</h3>
+<div class="az-grid">
+<div>
+<div class="az-drop" id="az-drop">
+<div class="ic">⬆️</div>
+<h3>Kéo thả file vào đây hoặc chọn từ máy</h3>
+<p class="note">.pdf · .docx · .xlsx · .csv · .txt · .tex · .json · .zip · Ảnh — Bài tập, Đề thi hoặc Bảng đáp án để chấm offline</p>
+<p class="note">✨ Nhận dạng đề từ ảnh chụp, cả viết tay <span class="pill todo">đang phát triển</span> (ảnh chỉ hỗ trợ số hoá; hiện tại thầy dán nội dung câu hỏi vào ô soạn đề bên dưới)</p>
+<div class="row" style="justify-content:center">
+<button class="btn alt" id="az-template">⬇ File mẫu</button>
+<label class="btn" style="cursor:pointer">⬆ Chọn file<input id="az-file" type="file" class="hidden" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.tex,.json,.zip,.azt,image/*"></label>
+</div>
+<div class="note" id="az-file-status" style="margin-top:10px"></div>
+</div>
+<p class="note">Đọc thật trên trình duyệt: <b>.txt/.tex</b> (mẫu Câu… A/B/C/D, Đáp án:), <b>.csv/.xlsx</b> (cột Câu hỏi, A, B, C, D, Đáp án), <b>.docx</b> (trích văn bản), <b>.json</b> (nhập dữ liệu sao lưu). <b>PDF, ảnh/OCR, .zip/.azt</b>: đang phát triển — trang sẽ báo rõ và thầy chuyển nội dung sang Word/text/Excel để tạo đề ngay.</p>
+</div>
+<aside class="az-side">
+<h4>TẠO TRỰC TUYẾN</h4>
+<button class="az-item" data-az="visual">✏️ Soạn đề trực quan <span class="tag">Mới</span></button>
+<button class="az-item" data-az="manual">📝 Tự soạn Đề thi / Bài tập <span class="tag old">Cũ</span></button>
+<button class="az-item" data-az="matrix-so">🏛️ Theo ma trận của Sở <span class="tag">Mới</span></button>
+<button class="az-item" data-az="interactive">🎮 Đề thi tương tác</button>
+<button class="az-item" data-az="dgnl">📊 Đề thi đánh giá năng lực</button>
+<button class="az-item" data-az="matrix">🧩 Từ Ma trận đề</button>
+<button class="az-item" data-az="excel">📗 Từ file Excel</button>
+<h4>CHẤM OFFLINE</h4>
+<button class="az-item" data-az="off-manual">✋ Nhập đáp án thủ công</button>
+<button class="az-item" data-az="off-text">T Nhập bằng văn bản</button>
+<button class="az-item" data-az="off-excel">📗 Từ file Excel</button>
+</aside>
+</div>
+</div>
+
+<div class="panel hidden" id="az-visual-panel">
+<h3>✏️ Soạn đề trực quan</h3>
+<div class="form">
+<label class="wide">Câu hỏi<textarea id="az-v-q" placeholder="Nhập nội dung câu hỏi..."></textarea></label>
+<label>Phương án A<input id="az-v-a"></label><label>Phương án B<input id="az-v-b"></label>
+<label>Phương án C<input id="az-v-c"></label><label>Phương án D<input id="az-v-d"></label>
+<label>Đáp án đúng<select id="az-v-ans"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+<div class="row"><button class="btn" id="az-v-add">+ Thêm câu</button><button class="btn alt" id="az-v-to-text">Đưa vào ô soạn đề</button><button class="btn alt" id="az-v-create">Tạo đề từ các câu này</button></div>
+</div>
+<div class="list" id="az-v-list"></div>
+</div>
+
+<div class="panel hidden" id="az-matrix-panel">
+<h3>🧩 Ma trận đề <small class="note">· theo ma trận của Sở / từ ma trận đề</small></h3>
+<div class="form">
+<label>Chủ đề / nội dung<input id="az-m-topic" placeholder="Ví dụ: Hàm số bậc hai"></label>
+<label>Nhận biết (số câu)<input id="az-m-nb" type="number" min="0" value="2"></label>
+<label>Thông hiểu<input id="az-m-th" type="number" min="0" value="2"></label>
+<label>Vận dụng<input id="az-m-vd" type="number" min="0" value="1"></label>
+<label>Vận dụng cao<input id="az-m-vdc" type="number" min="0" value="0"></label>
+<div class="row"><button class="btn" id="az-m-add">+ Thêm dòng ma trận</button><button class="btn alt" id="az-m-preset">Ma trận mẫu của Sở</button>
+<label class="btn alt" style="cursor:pointer">⬆ Nhập ma trận CSV/Excel<input id="az-m-file" type="file" class="hidden" accept=".csv,.xlsx,.xls,.txt"></label>
+<button class="btn alt" id="az-m-skeleton">Sinh khung đề theo ma trận</button>
+<button class="btn alt" id="az-m-export">⬇ Xuất ma trận CSV</button></div>
+</div>
+<div id="az-m-table"></div>
+<p class="note">Sinh khung đề sẽ tạo sẵn từng câu theo chủ đề/mức độ trong ô soạn đề để thầy điền nội dung và đáp án — trang không tự bịa câu hỏi.</p>
+</div>
 
 <div class="panel">
 <h3>1) Tạo lớp học &amp; nhập danh sách học sinh</h3>
@@ -322,6 +402,54 @@ table.tbl th{background:#12294d;color:var(--cyan)}
 <div class="row"><button class="btn" id="gb-create-exam">Tạo đề</button><button class="btn alt" id="gb-exam-sample">Tạo đề mẫu 5 câu</button><button class="btn alt" id="gb-exam-preview-btn">Xem trước số câu</button></div>
 </div>
 <div class="list" id="gb-exams"></div>
+</div>
+
+
+<div class="panel" id="az-online-panel">
+<h3>🌐 ONLINE <small class="note">· copy link gửi cho học sinh, học sinh truy cập link để làm bài và nộp bài online (trắc nghiệm; tự luận nộp qua link/ghi chú ở mục giao bài)</small></h3>
+<div class="az-mode">
+<div class="row"><button class="btn" id="az-online-toggle">⚙️ Cài đặt làm bài online</button>
+<button class="btn alt" id="az-analyze">◔ Phân tích cấu trúc đề thi (Tự động)</button></div>
+<p class="note">Thiết lập thời gian làm bài, trộn câu/phương án, cho xem điểm/đáp án, làm lại, hạn nộp… Xuất bản đề, tạo link gửi cho học sinh làm bài và nộp bài. Giám sát tự động chống gian lận: <span class="pill todo">đang phát triển</span></p>
+<div id="az-online-form" class="hidden">
+<div class="form">
+<label>Chọn đề<select class="az-exam" id="az-on-exam"></select></label>
+<label>Chọn lớp<select class="az-class" id="az-on-class"></select></label>
+<label>Thời gian (phút, 0 = không giới hạn)<input id="az-on-duration" type="number" min="0" value="15"></label>
+<label>Hạn nộp<input id="az-on-due" type="datetime-local"></label>
+<label>Trộn đề khi xuất bản<select id="az-on-shuffle"><option value="no">Không trộn</option><option value="q">Trộn thứ tự câu</option><option value="qa">Trộn câu và phương án</option></select></label>
+<label>Cho làm lại<select id="az-on-retake"><option value="no">Không — nộp 1 lần</option><option value="yes">Có — lấy lần cuối</option></select></label>
+<label>Xem đáp án sau khi nộp<select id="az-on-review"><option value="yes">Có</option><option value="no">Không — chỉ xem điểm</option></select></label>
+<div class="row"><button class="btn" id="az-on-publish">Xuất bản &amp; giao cho lớp</button>
+<button class="btn alt" id="az-on-link">🔗 Tạo &amp; copy link đề gửi học sinh</button></div>
+</div>
+<div class="note" id="az-on-status"></div>
+<p class="note">Link đề chứa dữ liệu đề trong chính đường link: học sinh mở link trên máy khác sẽ tự nhập đề vào trang của em. Điểm/bài nộp vẫn lưu trên máy của từng em (chưa có máy chủ tập trung) — xem lưu ý lưu trữ ở đầu mục.</p>
+</div>
+<div id="az-analysis"></div>
+</div>
+
+<h3>🖨️ OFFLINE <small class="note">· in đề cho học sinh làm trên giấy, nhập đáp án bài làm để chấm tự động ở mục Chấm offline bên dưới. Scan/chụp ảnh phiếu trả lời để chấm tự động: đang phát triển</small></h3>
+<div class="az-mode">
+<div class="form">
+<label>Chọn đề<select class="az-exam" id="az-offline-exam"></select></label>
+<label>Số mã đề khi trộn<input id="az-shuffle-n" type="number" min="1" max="20" value="4"></label>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="btn" id="az-print">🖨️ In đề - Có phiếu trả lời riêng</button>
+<button class="btn alt" id="az-shuffle-download">🔀 Trộn đề và tải xuống</button>
+</div>
+<p class="note"><b>In đề:</b> mở cửa sổ in gồm đề và phiếu trả lời trắc nghiệm riêng (họ tên, lớp, mã đề, tô A/B/C/D). <b>Trộn đề:</b> tải file Word (.doc) chứa các mã đề đã đảo thứ tự câu hỏi và đáp án từ đề gốc, kèm file đáp án từng mã đề.</p>
+</div>
+
+<h3>📽️ CHÈN VÀO POWERPOINT <small class="note">· chèn nội dung câu hỏi vào slide, trình chiếu và cho học sinh tương tác trả lời</small></h3>
+<div class="az-mode">
+<div class="form"><label>Chọn đề<select class="az-exam" id="az-ppt-exam"></select></label></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="az-ppt">▭ Tải PowerPoint (.pptx)</button>
+<button class="btn alt" id="az-slides-html">Tải slide HTML trình chiếu</button></div>
+<p class="note">File .pptx gồm slide bìa và mỗi câu một slide (đáp án nằm trong ghi chú của slide). Thống kê kết quả trực tiếp trong lúc trình chiếu và mã vào lớp tương tác với slide: <span class="pill todo">đang phát triển</span></p>
+<div class="note" id="az-ppt-status"></div>
+</div>
 </div>
 
 <div class="panel">
@@ -361,6 +489,47 @@ table.tbl th{background:#12294d;color:var(--cyan)}
 <div class="row"><button class="btn" id="gb-stats-view">Xem thống kê</button><button class="btn alt" id="gb-export-scores">⬇ Xuất bảng điểm (CSV)</button></div>
 </div>
 <div id="gb-stats"></div>
+</div>
+
+
+<div class="panel" id="az-offline-panel">
+<h3>✋ Chấm offline <small class="note">· nhập đáp án bài làm trên giấy để chấm tự động, lưu vào danh sách đã thi</small></h3>
+<div class="form">
+<label>Chọn đề<select class="az-exam" id="az-off-exam"></select></label>
+<label>Chọn lớp<select class="az-class" id="az-off-class"></select></label>
+<label>Học sinh<select id="az-off-student"></select></label>
+<label class="wide">Đáp án của học sinh (ví dụ: ABCDAB…; câu bỏ trống ghi -)<input id="az-off-answers" placeholder="ABCDAB-CD"></label>
+<div class="row"><button class="btn" id="az-off-grade">Chấm &amp; lưu kết quả</button></div>
+<label class="wide">Nhập bằng văn bản — mỗi dòng: Họ tên; ABCDAB…<textarea id="az-off-text" placeholder="Nguyễn Văn A; ABCDAB&#10;Trần Thị B; BACD-A"></textarea></label>
+<div class="row"><button class="btn alt" id="az-off-text-grade">Chấm hàng loạt từ văn bản</button>
+<label class="btn alt" style="cursor:pointer">📗 Chấm từ file Excel/CSV<input id="az-off-file" type="file" class="hidden" accept=".csv,.xlsx,.xls,.txt"></label></div>
+</div>
+<div class="note" id="az-off-status"></div>
+<p class="note">File Excel/CSV mẫu: cột 1 Họ tên, cột 2 Đáp án (chuỗi ABCD…). Nếu lớp chưa có bài giao cho đề này, trang tự tạo bài giao “(chấm offline)” để lưu điểm.</p>
+</div>
+
+<div class="panel" id="az-class-panel">
+<h3>👥 Quản lý lớp &amp; học sinh</h3>
+<div class="form">
+<label>Chọn lớp<select class="az-class" id="az-cm-class"></select></label>
+<label>Tên lớp mới (đổi tên)<input id="az-cm-name"></label>
+<label>Thêm học sinh (Họ tên; Mã)<input id="az-cm-student" placeholder="Nguyễn Văn A; HS01"></label>
+<div class="row"><button class="btn" id="az-cm-rename">Đổi tên lớp</button>
+<button class="btn alt" id="az-cm-add">+ Thêm học sinh</button>
+<button class="btn alt" id="az-cm-export">⬇ Xuất danh sách lớp CSV</button>
+<label class="btn alt" style="cursor:pointer">⬆ Nhập học sinh Excel/CSV<input id="az-cm-file" type="file" class="hidden" accept=".csv,.xlsx,.xls,.txt"></label></div>
+</div>
+<div id="az-cm-list"></div>
+</div>
+
+<div class="panel" id="az-history-panel">
+<h3>🗂️ Quản lý danh sách đã thi</h3>
+<div class="form">
+<label class="wide">Tìm theo học sinh / lớp / bài thi<input id="az-hist-q" placeholder="Gõ tên học sinh, lớp hoặc đề..."></label>
+<div class="row"><button class="btn alt" id="az-hist-export">⬇ Xuất danh sách đã thi CSV</button>
+<a class="btn alt" href="#giao-bai">Về trang quản lý đề thi</a></div>
+</div>
+<div id="az-history"></div>
 </div>
 
 <div class="panel">
@@ -529,6 +698,203 @@ $('gb-export-csv').onclick=()=>{const rows=[['Lớp','Bài tập','Học sinh','
 $('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gb={classes:[],exams:[],assignments:[],submissions:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
 gbRender();
 
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script>
+// ===== Azota-like: tạo đề / online / offline / PowerPoint / quản lý lớp =====
+const azVisual=[];let azMatrix=[];
+function azStatus(msg){const el=$('az-file-status');if(el)el.innerHTML=msg;}
+function azScroll(id){const el=$(id);if(el){el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'start'});}}
+function azFillExamText(text,title){$('gb-exam-questions').value=text;if(title&&!$('gb-exam-title').value)$('gb-exam-title').value=title;azScroll('gb-exam-questions');const{qs,errors}=parseQuestions(text);azStatus('Đã đưa nội dung vào ô soạn đề: đọc được <b>'+qs.length+' câu</b>'+(errors.length?', khối lỗi: '+errors.join(', '):'')+'. Kiểm tra rồi bấm <b>Tạo đề</b> ở mục 2 nghen.');}
+function azCsvRows(text){return text.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==='"'){if(l[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}else if(c==='"')q=true;else if(c===','||c===';'){out.push(cur.trim());cur='';}else cur+=c;}out.push(cur.trim());return out;});}
+async function azSheetRows(file){const ext=file.name.split('.').pop().toLowerCase();
+ if((ext==='xlsx'||ext==='xls')&&window.XLSX){const wb=XLSX.read(await file.arrayBuffer());const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,defval:''}).map(r=>r.map(x=>String(x).trim()));}
+ if(ext==='xlsx'||ext==='xls')throw new Error('Chưa tải được thư viện đọc Excel (cần Internet). Thầy xuất file sang CSV rồi nhập lại nghen.');
+ return azCsvRows(await file.text());}
+function azRowsToQuestions(rows){if(!rows.length)return'';
+ let start=0;const head=rows[0].join(' ').toLowerCase();
+ if(/câu|question|đáp án|dap an/.test(head))start=1;
+ const out=[];
+ for(let i=start;i<rows.length;i++){const r=rows[i];if(!r[0])continue;
+  const opts=[r[1],r[2],r[3],r[4]].filter(x=>x!==undefined&&x!=='');
+  let ans=String(r[5]||'').trim().toUpperCase();if(!/^[A-F]$/.test(ans)){const n=parseInt(ans);ans=n>=1?LETTERS[n-1]:'A';}
+  out.push('Câu '+(out.length+1)+': '+r[0]+'\n'+opts.map((o,j)=>LETTERS[j]+'. '+o).join('\n')+'\nĐáp án: '+ans);}
+ return out.join('\n\n');}
+async function azHandleFile(file){if(!file)return;const ext=file.name.split('.').pop().toLowerCase();const title=file.name.replace(/\.[^.]+$/,'');
+ try{
+  if(['txt','tex'].includes(ext)){azFillExamText(await file.text(),title);return;}
+  if(['csv','xlsx','xls'].includes(ext)){const rows=await azSheetRows(file);const text=azRowsToQuestions(rows);if(!text)throw new Error('Không đọc được câu hỏi. File cần cột: Câu hỏi, A, B, C, D, Đáp án.');azFillExamText(text,title);return;}
+  if(ext==='docx'){if(!window.JSZip)throw new Error('Chưa tải được thư viện đọc Word (cần Internet). Thầy copy nội dung đề dán vào ô soạn đề nghen.');
+   const zip=await JSZip.loadAsync(file);const xml=await zip.file('word/document.xml').async('string');
+   const text=xml.replace(/<\/w:p>/g,'\n').replace(/<w:tab[^>]*\/>/g,' ').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim();
+   azFillExamText(text,title);return;}
+  if(ext==='json'){$('gb-import').files;const d=JSON.parse(await file.text());['classes','exams','assignments','submissions'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();azStatus('Đã nhập dữ liệu JSON: lớp, đề, bài giao và bài nộp được gộp vào trang.');return;}
+  if(ext==='pdf'){azStatus('<b>PDF: đang phát triển</b> — trang chưa trích xuất trực tiếp PDF. Thầy chuyển PDF sang Word/text/Excel hoặc copy nội dung dán vào ô soạn đề, trang tạo đề và chấm tự động ngay nghen.');return;}
+  if(file.type.startsWith('image/')){azStatus('<b>Nhận dạng đề từ ảnh (OCR, cả viết tay): đang phát triển.</b> Hiện tại thầy gõ/dán nội dung câu hỏi vào ô soạn đề hoặc soạn trực quan, trang vẫn tạo đề và chấm tự động đầy đủ.');return;}
+  if(['zip','azt'].includes(ext)){azStatus('<b>File .'+ext+': đang phát triển.</b> Thầy giải nén và chọn file .docx/.xlsx/.txt bên trong để tạo đề ngay nghen.');return;}
+  azStatus('Định dạng .'+esc(ext)+' chưa hỗ trợ trực tiếp. Dùng .txt, .docx, .csv hoặc .xlsx nghen.');
+ }catch(e){azStatus('⚠️ '+esc(e.message||e));}}
+const azDrop=$('az-drop');
+['dragenter','dragover'].forEach(ev=>azDrop.addEventListener(ev,e=>{e.preventDefault();azDrop.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>azDrop.addEventListener(ev,e=>{e.preventDefault();azDrop.classList.remove('drag');}));
+azDrop.addEventListener('drop',e=>azHandleFile(e.dataTransfer.files[0]));
+$('az-file').onchange=e=>azHandleFile(e.target.files[0]);
+$('az-template').onclick=()=>{download('mau-de-thi.csv',csv([['Câu hỏi','A','B','C','D','Đáp án'],['Hàm số nào là hàm số bậc hai?','y = 2x + 1','y = x² - 3x + 2','y = 1/x','y = √x','B'],['2³ bằng?','6','8','9','5','B']]),'text/csv;charset=utf-8');
+ download('mau-de-thi.txt','Câu 1: Hàm số nào sau đây là hàm số bậc hai?\nA. y = 2x + 1\nB. y = x² - 3x + 2\nC. y = 1/x\nD. y = √x\nĐáp án: B\n','text/plain;charset=utf-8');};
+document.querySelectorAll('[data-az]').forEach(b=>b.onclick=()=>{const k=b.dataset.az;
+ if(k==='visual')azScroll('az-visual-panel');
+ else if(k==='manual'){azScroll('gb-exam-questions');$('gb-exam-questions').focus();}
+ else if(k==='matrix-so'){azScroll('az-matrix-panel');azMatrixPreset();}
+ else if(k==='matrix')azScroll('az-matrix-panel');
+ else if(k==='excel'){$('az-file').click();}
+ else if(k==='interactive'){$('gb-exam-title').value=$('gb-exam-title').value||'Đề thi tương tác';$('gb-exam-duration').value=15;$('gb-assign-retake').value='yes';$('gb-assign-review').value='yes';azScroll('gb-exam-questions');azStatus('Đề thi tương tác: soạn câu hỏi ở mục 2, giao ở mục 3 — học sinh làm trực tuyến, chấm tự động, xem đáp án ngay.');}
+ else if(k==='dgnl'){$('gb-exam-title').value='Đề đánh giá năng lực — Toán';$('gb-exam-duration').value=90;azScroll('gb-exam-questions');azStatus('Đã đặt khung Đề đánh giá năng lực (90 phút). Thầy nhập câu hỏi theo cấu trúc đề ĐGNL vào ô soạn đề nghen.');}
+ else if(k.startsWith('off-')){azScroll('az-offline-panel');if(k==='off-excel')$('az-off-file').click();if(k==='off-text')$('az-off-text').focus();if(k==='off-manual')$('az-off-answers').focus();}
+});
+// Soạn trực quan
+function azVisualRender(){$('az-v-list').innerHTML=azVisual.length?azVisual.map((q,i)=>`<div class="item"><h4>Câu ${i+1}. ${esc(q.text)}</h4><div class="note">${q.options.map((o,j)=>LETTERS[j]+'. '+esc(o)).join(' · ')} — Đáp án: <b>${LETTERS[q.answer]}</b></div><div class="row" style="margin-top:6px"><button class="btn small danger" data-az-v-del="${i}">Xoá câu</button></div></div>`).join(''):'<p class="note">Chưa có câu nào. Nhập câu hỏi và 4 phương án ở trên nghen.</p>';
+ document.querySelectorAll('[data-az-v-del]').forEach(b=>b.onclick=()=>{azVisual.splice(+b.dataset.azVDel,1);azVisualRender();});}
+$('az-v-add').onclick=()=>{const q=$('az-v-q').value.trim(),opts=[$('az-v-a').value,$('az-v-b').value,$('az-v-c').value,$('az-v-d').value].map(x=>x.trim());
+ if(!q||opts.some(x=>!x))return alert('Nhập đủ câu hỏi và 4 phương án nghen.');
+ azVisual.push({id:uid(),text:q,options:opts,answer:+$('az-v-ans').value});
+ ['az-v-q','az-v-a','az-v-b','az-v-c','az-v-d'].forEach(id=>$(id).value='');azVisualRender();};
+$('az-v-to-text').onclick=()=>{if(!azVisual.length)return alert('Chưa có câu nào.');azFillExamText(azVisual.map((q,i)=>'Câu '+(i+1)+': '+q.text+'\n'+q.options.map((o,j)=>LETTERS[j]+'. '+o).join('\n')+'\nĐáp án: '+LETTERS[q.answer]).join('\n\n'));};
+$('az-v-create').onclick=()=>{if(!azVisual.length)return alert('Chưa có câu nào.');
+ const title=$('gb-exam-title').value.trim()||prompt('Tên đề:','Đề soạn trực quan');if(!title)return;
+ gb.exams.push({id:uid(),title,grade:$('gb-exam-grade').value,duration:Math.max(0,parseInt($('gb-exam-duration').value)||0),questions:JSON.parse(JSON.stringify(azVisual)),createdAt:new Date().toISOString()});
+ gbSave();gbRender();alert('Đã tạo đề: '+title+' ('+azVisual.length+' câu)');azScroll('az-online-panel');};
+azVisualRender();
+// Ma trận
+function azMatrixRender(){const tot=azMatrix.reduce((s,r)=>s+r.nb+r.th+r.vd+r.vdc,0);
+ $('az-m-table').innerHTML=azMatrix.length?`<table class="tbl"><tr><th>Chủ đề</th><th>Nhận biết</th><th>Thông hiểu</th><th>Vận dụng</th><th>Vận dụng cao</th><th>Tổng</th><th></th></tr>${azMatrix.map((r,i)=>`<tr><td>${esc(r.topic)}</td><td>${r.nb}</td><td>${r.th}</td><td>${r.vd}</td><td>${r.vdc}</td><td>${r.nb+r.th+r.vd+r.vdc}</td><td><button class="btn small danger" data-az-m-del="${i}">Xoá</button></td></tr>`).join('')}<tr><th>Tổng cộng</th><th>${azMatrix.reduce((s,r)=>s+r.nb,0)}</th><th>${azMatrix.reduce((s,r)=>s+r.th,0)}</th><th>${azMatrix.reduce((s,r)=>s+r.vd,0)}</th><th>${azMatrix.reduce((s,r)=>s+r.vdc,0)}</th><th>${tot} câu</th><th></th></tr></table>`:'<p class="note">Chưa có dòng ma trận nào.</p>';
+ document.querySelectorAll('[data-az-m-del]').forEach(b=>b.onclick=()=>{azMatrix.splice(+b.dataset.azMDel,1);azMatrixRender();});}
+function azMatrixPreset(){if(azMatrix.length&&!confirm('Thay ma trận hiện tại bằng ma trận mẫu?'))return;
+ azMatrix=[{topic:'Chủ đề 1 — Kiến thức nền tảng',nb:4,th:3,vd:1,vdc:0},{topic:'Chủ đề 2 — Ứng dụng',nb:3,th:3,vd:2,vdc:1},{topic:'Chủ đề 3 — Tổng hợp',nb:2,th:2,vd:1,vdc:1}];
+ azMatrixRender();}
+$('az-m-preset').onclick=azMatrixPreset;
+$('az-m-add').onclick=()=>{const topic=$('az-m-topic').value.trim();if(!topic)return alert('Nhập chủ đề nghen.');
+ azMatrix.push({topic,nb:+$('az-m-nb').value||0,th:+$('az-m-th').value||0,vd:+$('az-m-vd').value||0,vdc:+$('az-m-vdc').value||0});
+ $('az-m-topic').value='';azMatrixRender();};
+$('az-m-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const rows=await azSheetRows(f);let start=/chủ đề|topic/i.test(rows[0].join(' '))?1:0;
+ azMatrix=rows.slice(start).filter(r=>r[0]).map(r=>({topic:r[0],nb:+r[1]||0,th:+r[2]||0,vd:+r[3]||0,vdc:+r[4]||0}));azMatrixRender();}catch(err){alert(err.message);}};
+$('az-m-export').onclick=()=>download('ma-tran-de.csv',csv([['Chủ đề','Nhận biết','Thông hiểu','Vận dụng','Vận dụng cao'],...azMatrix.map(r=>[r.topic,r.nb,r.th,r.vd,r.vdc])]),'text/csv;charset=utf-8');
+$('az-m-skeleton').onclick=()=>{if(!azMatrix.length)return alert('Thêm dòng ma trận trước nghen.');
+ const levels=[['nb','Nhận biết'],['th','Thông hiểu'],['vd','Vận dụng'],['vdc','Vận dụng cao']];const out=[];let n=0;
+ azMatrix.forEach(r=>levels.forEach(([k,label])=>{for(let i=0;i<r[k];i++){n++;out.push('Câu '+n+': ['+r.topic+' — '+label+'] Thầy nhập nội dung câu hỏi tại đây\nA. Phương án A\nB. Phương án B\nC. Phương án C\nD. Phương án D\nĐáp án: A');}}));
+ $('gb-exam-title').value=$('gb-exam-title').value||'Đề theo ma trận ('+n+' câu)';
+ azFillExamText(out.join('\n\n'));};
+azMatrixRender();
+// Render selects / quản lý lớp / danh sách đã thi
+function azRender(){
+ document.querySelectorAll('.az-exam').forEach(el=>{const v=el.value;el.innerHTML=gb.exams.map(e=>`<option value="${e.id}">${esc(e.title)} · ${e.questions.length} câu</option>`).join('')||'<option value="">Chưa có đề</option>';if([...el.options].some(o=>o.value===v))el.value=v;});
+ document.querySelectorAll('.az-class').forEach(el=>{const v=el.value;el.innerHTML=gb.classes.map(c=>`<option value="${c.id}">${esc(c.name)} (${esc(c.grade)}) · ${c.students.length} HS</option>`).join('')||'<option value="">Chưa có lớp</option>';if([...el.options].some(o=>o.value===v))el.value=v;});
+ azOffStudents();azClassManager();azHistory();
+}
+function azOffStudents(){const c=classById($('az-off-class').value);$('az-off-student').innerHTML=c&&c.students.length?c.students.map(st=>`<option value="${st.id}">${esc(st.name)}${st.code?' ('+esc(st.code)+')':''}</option>`).join(''):'<option value="">Chưa có học sinh</option>';}
+$('az-off-class').onchange=azOffStudents;
+function azClassManager(){const c=classById($('az-cm-class').value);
+ $('az-cm-list').innerHTML=c?`<p class="note">Lớp <b>${esc(c.name)}</b> · ${esc(c.grade)} · ${c.students.length} học sinh</p><table class="tbl"><tr><th>#</th><th>Họ tên</th><th>Mã</th><th></th></tr>${c.students.map((st,i)=>`<tr><td>${i+1}</td><td>${esc(st.name)}</td><td>${esc(st.code||'')}</td><td><button class="btn small danger" data-az-del-st="${st.id}">Xoá</button></td></tr>`).join('')}</table>`:'<p class="note">Chưa có lớp. Tạo lớp ở mục 1 nghen.</p>';
+ document.querySelectorAll('[data-az-del-st]').forEach(b=>b.onclick=()=>{if(confirm('Xoá học sinh này khỏi lớp?')){c.students=c.students.filter(x=>x.id!==b.dataset.azDelSt);gbSave();gbRender();}});}
+$('az-cm-class').onchange=azClassManager;
+$('az-cm-rename').onclick=()=>{const c=classById($('az-cm-class').value),name=$('az-cm-name').value.trim();if(!c||!name)return alert('Chọn lớp và nhập tên mới nghen.');c.name=name;$('az-cm-name').value='';gbSave();gbRender();};
+$('az-cm-add').onclick=()=>{const c=classById($('az-cm-class').value);if(!c)return alert('Tạo lớp trước nghen.');const add=parseStudents($('az-cm-student').value);if(!add.length)return alert('Nhập họ tên học sinh nghen.');c.students.push(...add);$('az-cm-student').value='';gbSave();gbRender();};
+$('az-cm-export').onclick=()=>{const c=classById($('az-cm-class').value);if(!c)return alert('Chưa có lớp.');download('danh-sach-lop-'+c.name+'.csv',csv([['Họ tên','Mã'],...c.students.map(st=>[st.name,st.code||''])]),'text/csv;charset=utf-8');};
+$('az-cm-file').onchange=async e=>{const c=classById($('az-cm-class').value),f=e.target.files[0];if(!c||!f)return;try{const rows=await azSheetRows(f);let start=/họ tên|ho ten|tên/i.test(rows[0].join(' '))?1:0;
+ const add=rows.slice(start).filter(r=>r[0]).map(r=>({id:uid(),name:r[0],code:r[1]||''}));c.students.push(...add);gbSave();gbRender();alert('Đã thêm '+add.length+' học sinh vào lớp '+c.name);}catch(err){alert(err.message);}};
+function azHistoryRows(){return gb.submissions.filter(x=>x.done).map(x=>{const a=gb.assignments.find(y=>y.id===x.assignmentId);const c=a?classById(a.classId):null;const st=c?c.students.find(y=>y.id===x.studentId):null;
+ return{x,a,c,st};}).sort((p,q)=>String(q.x.submittedAt||'').localeCompare(String(p.x.submittedAt||'')));}
+function azHistory(){const q=($('az-hist-q').value||'').toLowerCase();const rows=azHistoryRows().filter(r=>!q||((r.st?.name||'')+' '+(r.c?.name||'')+' '+(r.a?.title||'')).toLowerCase().includes(q));
+ $('az-history').innerHTML=rows.length?`<table class="tbl"><tr><th>Học sinh</th><th>Lớp</th><th>Bài thi</th><th>Hình thức</th><th>Điểm</th><th>Đúng</th><th>Thời gian nộp</th></tr>${rows.map(r=>`<tr><td>${esc(r.st?.name||'(đã xoá)')}</td><td>${esc(r.c?.name||'')}</td><td>${esc(r.a?.title||'')}</td><td>${r.x.offline?'Offline':'Online'}</td><td>${r.x.score!=null?fmtScore(r.x.score):'—'}</td><td>${r.x.total?r.x.correct+'/'+r.x.total:'—'}</td><td>${r.x.submittedAt?esc(new Date(r.x.submittedAt).toLocaleString('vi-VN')):'—'}</td></tr>`).join('')}</table>`:'<p class="note">Chưa có học sinh nào nộp bài.</p>';}
+$('az-hist-q').oninput=azHistory;
+$('az-hist-export').onclick=()=>download('danh-sach-da-thi.csv',csv([['Học sinh','Mã','Lớp','Bài thi','Hình thức','Điểm','Đúng','Tổng câu','Thời gian nộp'],...azHistoryRows().map(r=>[r.st?.name||'',r.st?.code||'',r.c?.name||'',r.a?.title||'',r.x.offline?'Offline':'Online',r.x.score!=null?fmtScore(r.x.score):'',r.x.correct??'',r.x.total??'',r.x.submittedAt||''])]),'text/csv;charset=utf-8');
+// Online
+$('az-online-toggle').onclick=()=>$('az-online-form').classList.toggle('hidden');
+function azShuffleArr(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+$('az-on-publish').onclick=()=>{const exam=examById($('az-on-exam').value),c=classById($('az-on-class').value);
+ if(!exam)return alert('Tạo đề trước nghen.');if(!c)return alert('Tạo lớp trước nghen.');
+ const sh=$('az-on-shuffle').value;
+ if(sh!=='no'){if(!confirm('Trộn đề sẽ đổi thứ tự câu'+(sh==='qa'?' và phương án':'')+' của đề gốc. Tiếp tục?'))return;
+  let qs=azShuffleArr(exam.questions);
+  if(sh==='qa')qs=qs.map(q=>{const idx=azShuffleArr(q.options.map((_,i)=>i));return{...q,options:idx.map(i=>q.options[i]),answer:idx.indexOf(q.answer)};});
+  exam.questions=qs;}
+ exam.duration=Math.max(0,parseInt($('az-on-duration').value)||0);
+ gb.assignments.push({id:uid(),classId:c.id,type:'exam',examId:exam.id,title:exam.title,mode:'class',studentIds:[],due:$('az-on-due').value,link:'',desc:'Bài thi online — làm bài trực tuyến, chấm điểm tự động.',retake:$('az-on-retake').value==='yes',review:$('az-on-review').value==='yes',createdAt:new Date().toISOString()});
+ gbSave();gbRender();$('az-on-status').innerHTML='✅ Đã xuất bản <b>'+esc(exam.title)+'</b> cho lớp <b>'+esc(c.name)+'</b>. Học sinh chọn lớp, gõ tên ở mục 4 để vào làm bài.';};
+$('az-on-link').onclick=async()=>{const exam=examById($('az-on-exam').value);if(!exam)return alert('Tạo đề trước nghen.');
+ const payload=btoa(unescape(encodeURIComponent(JSON.stringify(exam))));
+ const link=location.origin+location.pathname+'#de='+payload;
+ try{await navigator.clipboard.writeText(link);$('az-on-status').innerHTML='🔗 Đã copy link đề gửi học sinh ('+link.length+' ký tự). Học sinh mở link sẽ tự nhập đề vào trang của em.';}
+ catch(e){$('az-on-status').innerHTML='Link đề: <a href="'+esc(link)+'">'+esc(link)+'</a>';}};
+(function azImportFromLink(){if(!location.hash.startsWith('#de='))return;try{const exam=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(4)))));
+ if(exam&&exam.questions&&!gb.exams.some(e=>e.id===exam.id)){gb.exams.push(exam);gbSave();gbRender();}
+ setTimeout(()=>{azScroll('giao-bai');alert('Đã nhận đề: '+exam.title+'. Em chọn lớp, gõ tên ở mục 4 (sau khi thầy giao bài) hoặc xem đề ở mục 2 nghen.');},300);}catch(e){}})();
+$('az-analyze').onclick=()=>{const exam=examById($('az-offline-exam').value)||examById($('az-on-exam').value);
+ if(!exam){$('az-analysis').innerHTML='<p class="note">Chưa có đề để phân tích.</p>';return;}
+ const dist={};exam.questions.forEach(q=>dist[LETTERS[q.answer]]=(dist[LETTERS[q.answer]]||0)+1);
+ const texts=exam.questions.map(q=>q.text.trim().toLowerCase());const dup=texts.length-new Set(texts).size;
+ const avgLen=Math.round(exam.questions.reduce((s,q)=>s+q.text.length,0)/Math.max(1,exam.questions.length));
+ const warns=[];if(dup)warns.push(dup+' câu trùng nội dung');const mx=Math.max(...Object.values(dist));if(exam.questions.length>=8&&mx/exam.questions.length>0.45)warns.push('đáp án lệch nhiều về một phương án');
+ $('az-analysis').innerHTML=`<div class="stats"><div class="stat"><b>${exam.questions.length}</b><span>Tổng số câu</span></div><div class="stat"><b>${exam.duration||'∞'}</b><span>Phút làm bài</span></div><div class="stat"><b>${avgLen}</b><span>Ký tự/câu (TB)</span></div></div>
+ <table class="tbl"><tr><th>Đáp án</th>${LETTERS.slice(0,4).map(l=>'<th>'+l+'</th>').join('')}</tr><tr><td>Số câu</td>${LETTERS.slice(0,4).map(l=>'<td>'+(dist[l]||0)+'</td>').join('')}</tr></table>
+ <p class="note">Cấu trúc: ${exam.questions.length} câu trắc nghiệm, thang điểm 10, mỗi câu ${fmtScore(10/Math.max(1,exam.questions.length))} điểm.${warns.length?' ⚠️ Lưu ý: '+warns.join('; ')+'.':' Phân bố đáp án khá cân bằng.'}</p>`;};
+// Offline print / trộn đề
+function azExamHtml(exam,code){return `<h2 style="text-align:center">${esc(exam.title)}${code?' — Mã đề '+code:''}</h2><p>Họ tên: ........................................ Lớp: ................ ${exam.duration?'Thời gian: '+exam.duration+' phút':''}</p>`+exam.questions.map((q,i)=>`<p><b>Câu ${i+1}.</b> ${esc(q.text)}<br>${q.options.map((o,j)=>LETTERS[j]+'. '+esc(o)).join('&nbsp;&nbsp;&nbsp;')}</p>`).join('');}
+$('az-print').onclick=()=>{const exam=examById($('az-offline-exam').value);if(!exam)return alert('Tạo đề trước nghen.');
+ const sheet='<h2 style="text-align:center">PHIẾU TRẢ LỜI TRẮC NGHIỆM</h2><p>Họ tên: ........................................ Lớp: ................ Mã đề: ........</p><table border="1" cellspacing="0" cellpadding="6">'+exam.questions.map((q,i)=>`<tr><td>Câu ${i+1}</td>${LETTERS.slice(0,Math.max(4,q.options.length)).map(l=>'<td style="text-align:center">○ '+l+'</td>').join('')}</tr>`).join('')+'</table>';
+ const w=window.open('','_blank');w.document.write('<html><head><meta charset="utf-8"><title>'+esc(exam.title)+'</title><style>body{font-family:Arial,sans-serif;line-height:1.6;margin:32px}.pb{page-break-before:always}</style></head><body>'+azExamHtml(exam,'')+'<div class="pb">'+sheet+'</div></body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),300);};
+$('az-shuffle-download').onclick=()=>{const exam=examById($('az-offline-exam').value);if(!exam)return alert('Tạo đề trước nghen.');
+ const n=Math.min(20,Math.max(1,parseInt($('az-shuffle-n').value)||4));let body='',keys=[];
+ for(let v=1;v<=n;v++){const code=String(100+v);let qs=azShuffleArr(exam.questions).map(q=>{const idx=azShuffleArr(q.options.map((_,i)=>i));return{...q,options:idx.map(i=>q.options[i]),answer:idx.indexOf(q.answer)};});
+  body+='<div style="page-break-after:always">'+azExamHtml({...exam,questions:qs},code)+'</div>';
+  keys.push('Mã đề '+code+': '+qs.map((q,i)=>(i+1)+LETTERS[q.answer]).join(' '));}
+ download('de-tron-'+n+'-ma.doc','<html><head><meta charset="utf-8"></head><body style="font-family:Arial">'+body+'</body></html>','application/msword');
+ download('dap-an-cac-ma-de.txt',exam.title+'\n'+keys.join('\n'),'text/plain;charset=utf-8');};
+// PowerPoint
+$('az-ppt').onclick=()=>{const exam=examById($('az-ppt-exam').value);if(!exam)return alert('Tạo đề trước nghen.');
+ if(!window.PptxGenJS){$('az-ppt-status').textContent='Chưa tải được thư viện PowerPoint (cần Internet). Thầy tải slide HTML bên cạnh để trình chiếu nghen.';return;}
+ const pptx=new PptxGenJS();pptx.defineLayout({name:'W',width:13.33,height:7.5});pptx.layout='W';
+ let sl=pptx.addSlide();sl.background={color:'0D2244'};sl.addText(exam.title,{x:.6,y:2.6,w:12,h:1.2,fontSize:40,bold:true,color:'FFFFFF',align:'center'});
+ sl.addText(exam.questions.length+' câu trắc nghiệm'+(exam.duration?' · '+exam.duration+' phút':''),{x:.6,y:4,w:12,h:.6,fontSize:20,color:'57E6FF',align:'center'});
+ exam.questions.forEach((q,i)=>{sl=pptx.addSlide();sl.background={color:'0D2244'};
+  sl.addText('Câu '+(i+1)+'. '+q.text,{x:.6,y:.5,w:12,h:1.6,fontSize:28,bold:true,color:'FFFFFF'});
+  q.options.forEach((o,j)=>sl.addText(LETTERS[j]+'. '+o,{x:.9,y:2.3+j*1.05,w:11.5,h:.9,fontSize:24,color:'EAF4FF',fill:{color:'12294D'}}));
+  if(sl.addNotes)sl.addNotes('Đáp án đúng: '+LETTERS[q.answer]);});
+ pptx.writeFile({fileName:exam.title+'.pptx'});$('az-ppt-status').textContent='Đã tạo file PowerPoint: '+exam.title+'.pptx';};
+$('az-slides-html').onclick=()=>{const exam=examById($('az-ppt-exam').value);if(!exam)return alert('Tạo đề trước nghen.');
+ const slides='<section><h1>'+esc(exam.title)+'</h1><p>'+exam.questions.length+' câu trắc nghiệm</p></section>'+exam.questions.map((q,i)=>'<section><h2>Câu '+(i+1)+'. '+esc(q.text)+'</h2>'+q.options.map((o,j)=>'<p class="opt">'+LETTERS[j]+'. '+esc(o)+'</p>').join('')+'</section>').join('');
+ download('slide-'+exam.title+'.html','<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>'+esc(exam.title)+'</title><style>body{margin:0;background:#071224;color:#eaf4ff;font-family:Arial}section{min-height:100vh;padding:48px;box-sizing:border-box;border-bottom:4px solid #57e6ff}h1{font-size:48px}h2{font-size:36px}.opt{font-size:28px;background:#12294d;padding:16px;border-radius:12px}</style></head><body>'+slides+'</body></html>','text/html;charset=utf-8');};
+// Chấm offline
+function azGradeOffline(exam,c,st,ansStr){const chars=String(ansStr).toUpperCase().replace(/[^A-F-]/g,'').split('');
+ const answers=exam.questions.map((q,i)=>{const ch=chars[i];return ch&&ch!=='-'?LETTERS.indexOf(ch):-1;});
+ const correct=exam.questions.filter((q,i)=>answers[i]===q.answer).length;const total=exam.questions.length;
+ let a=gb.assignments.find(x=>x.classId===c.id&&x.type==='exam'&&x.examId===exam.id);
+ if(!a){a={id:uid(),classId:c.id,type:'exam',examId:exam.id,title:exam.title+' (chấm offline)',mode:'class',studentIds:[],due:'',link:'',desc:'Chấm offline từ bài làm trên giấy.',retake:true,review:true,createdAt:new Date().toISOString()};gb.assignments.push(a);}
+ const data={done:true,offline:true,answers,correct,total,score:total?correct/total*10:0,note:'Chấm offline',submittedAt:new Date().toISOString()};
+ const old=subOf(a.id,st.id);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:a.id,studentId:st.id,...data});
+ return data;}
+$('az-off-grade').onclick=()=>{const exam=examById($('az-off-exam').value),c=classById($('az-off-class').value);
+ if(!exam||!c)return alert('Chọn đề và lớp trước nghen.');
+ const st=c.students.find(x=>x.id===$('az-off-student').value);if(!st)return alert('Chọn học sinh nghen.');
+ const ans=$('az-off-answers').value.trim();if(!ans)return alert('Nhập chuỗi đáp án của học sinh nghen.');
+ const r=azGradeOffline(exam,c,st,ans);gbSave();gbRender();
+ $('az-off-status').innerHTML='✅ '+esc(st.name)+': đúng '+r.correct+'/'+r.total+' câu — <b>'+fmtScore(r.score)+' điểm</b>. Đã lưu vào danh sách đã thi.';};
+function azGradeBulk(pairs){const exam=examById($('az-off-exam').value),c=classById($('az-off-class').value);
+ if(!exam||!c){alert('Chọn đề và lớp trước nghen.');return;}
+ let ok=0;const miss=[];
+ pairs.forEach(([name,ans])=>{const st=c.students.find(x=>x.name.toLowerCase()===String(name).trim().toLowerCase());
+  if(!st){miss.push(name);return;}azGradeOffline(exam,c,st,ans);ok++;});
+ gbSave();gbRender();
+ $('az-off-status').innerHTML='✅ Đã chấm <b>'+ok+' học sinh</b>.'+(miss.length?' Không tìm thấy trong lớp: '+miss.map(esc).join(', ')+'.':'');}
+$('az-off-text-grade').onclick=()=>{const pairs=$('az-off-text').value.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const p=l.split(/[;:]/);return[p[0],p.slice(1).join('')];});
+ if(!pairs.length)return alert('Nhập danh sách đáp án theo mẫu Họ tên; ABCD... nghen.');azGradeBulk(pairs);};
+$('az-off-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const rows=await azSheetRows(f);
+ let start=/họ tên|ho ten|tên|đáp án/i.test(rows[0].join(' '))?1:0;
+ azGradeBulk(rows.slice(start).filter(r=>r[0]).map(r=>[r[0],r[1]||'']));}catch(err){alert(err.message);}};
+// Gắn render bổ sung vào gbRender gốc
+const _gbRender=gbRender;gbRender=function(){_gbRender();azRender();};azRender();
 </script>
 </body>
 </html>
