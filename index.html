@@ -1217,7 +1217,7 @@ body.in-section .pwa-install{display:none!important}
 </div>
 <div class="az-toast" id="az-toast" role="status" aria-live="polite"></div>
 
-<div class="warn"><b>Lưu ý quan trọng về lưu trữ:</b> dữ liệu lớp, học sinh, đề, bài giao, bài làm và điểm chỉ lưu trong trình duyệt của máy/thiết bị này (localStorage), <b>không tự đồng bộ</b> sang máy khác, không có tài khoản/mật khẩu bảo vệ và học sinh cùng máy có thể xem đáp án trong dữ liệu trình duyệt. Muốn chuyển máy hoặc gửi cho người khác, hãy bấm <b>Xuất dữ liệu (JSON)</b> rồi nhập lại ở máy kia; xoá lịch sử trình duyệt có thể mất dữ liệu nên sao lưu thường xuyên. Muốn học sinh ở nhiều máy nộp bài và giáo viên xem điểm tập trung thật như Azota thì cần thêm máy chủ/cơ sở dữ liệu (Google Sheets/Apps Script hoặc backend) ở bước sau nghen.</div>
+<div class="warn"><b>Lưu ý quan trọng về lưu trữ:</b> dữ liệu lớp, học sinh, đề, bài giao, bài làm và điểm chỉ lưu trong trình duyệt của máy/thiết bị này (localStorage), <b>không tự đồng bộ</b> sang máy khác, không có tài khoản/mật khẩu bảo vệ và học sinh cùng máy có thể xem đáp án trong dữ liệu trình duyệt. Muốn chuyển máy hoặc gửi cho người khác, hãy bấm <b>Xuất dữ liệu (JSON)</b> rồi nhập lại ở máy kia; xoá lịch sử trình duyệt có thể mất dữ liệu nên sao lưu thường xuyên. Điểm bài nộp qua link giao bài sẽ tự đồng bộ về Google Sheets khi thầy đã dán link Apps Script /exec ở khung Đồng bộ điểm trong mục Giao bài; chưa dán link thì điểm chỉ lưu trên thiết bị học sinh.</div>
 
 <div class="panel" id="az-hub">
 <h3>🧾 Tạo đề thi / bài tập</h3>
@@ -1329,7 +1329,7 @@ body.in-section .pwa-install{display:none!important}
 <button class="btn alt" id="az-on-link">🔗 Tạo &amp; copy link đề gửi học sinh</button></div>
 </div>
 <div class="note" id="az-on-status"></div>
-<p class="note">Link đề chứa dữ liệu đề trong chính đường link: học sinh mở link trên máy khác sẽ tự nhập đề vào trang của em. Điểm/bài nộp vẫn lưu trên máy của từng em (chưa có máy chủ tập trung) — xem lưu ý lưu trữ ở đầu mục.</p>
+<p class="note">Link đề chứa dữ liệu đề trong chính đường link: học sinh mở link trên máy khác sẽ tự nhập đề vào trang của em. Điểm bài nộp qua link giao bài tự gửi về Google Sheets khi đã cài đặt link Apps Script /exec ở mục Giao bài; mạng lỗi thì máy em lưu hàng chờ gửi lại.</p>
 </div>
 <div id="az-analysis"></div>
 </div>
@@ -1383,7 +1383,15 @@ body.in-section .pwa-install{display:none!important}
 </div>
 <div class="assign-link-out">
 <div class="assign-qr" id="assign-link-qr">Mã QR sẽ hiện ở đây</div>
-<div class="assign-link-main"><label>Link riêng của lớp / học sinh<input id="assign-link-url" readonly placeholder="Bấm Tạo link + mã QR"></label><p class="note" id="assign-link-status">Giao cả lớp thì gửi một link cho cả lớp; giao học sinh cụ thể thì chọn đúng tên em để link mở thẳng bài của em.</p><p class="note">Dữ liệu bài giao nằm trong link nên học sinh mở trên app/web là vào thẳng bài. Kết quả nộp hiện lưu trên thiết bị của học sinh, chưa tự đồng bộ về máy giáo viên và chưa có thông báo đẩy khi chưa có máy chủ.</p></div>
+<div class="assign-link-main"><label>Link riêng của lớp / học sinh<input id="assign-link-url" readonly placeholder="Bấm Tạo link + mã QR"></label><p class="note" id="assign-link-status">Giao cả lớp thì gửi một link cho cả lớp; giao học sinh cụ thể thì chọn đúng tên em để link mở thẳng bài của em.</p><p class="note">Dữ liệu bài giao nằm trong link nên học sinh mở trên app/web là vào thẳng bài. Dán link Apps Script <b>/exec</b> ở khung Đồng bộ điểm bên dưới trước khi tạo link, học sinh nộp bài là điểm tự gửi về Google Sheets của thầy; mạng lỗi thì máy học sinh lưu hàng chờ và tự gửi lại.</p></div>
+</div>
+<div class="sheet-sync-box" id="sheet-sync-box">
+<h4>📊 Đồng bộ điểm về Google Sheets</h4>
+<div class="form">
+<label class="wide">Link Apps Script Web App (…/exec)<input id="sheet-sync-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+<div class="row"><button class="btn" type="button" id="sheet-sync-save">Lưu &amp; kiểm tra kết nối</button><button class="btn alt" type="button" id="sheet-sync-retry">Gửi lại hàng chờ</button></div>
+</div>
+<p class="note" id="sheet-sync-status">Chưa cài đặt đồng bộ. Tạo Google Sheets, dán mã Apps Script thầy được gửi kèm, triển khai Web App quyền “Bất kỳ ai”, rồi dán link /exec vào đây.</p>
 </div>
 </div>
 </div>
@@ -1391,6 +1399,7 @@ body.in-section .pwa-install{display:none!important}
 <div class="panel" id="gb-student-panel">
 <h3>4) Học sinh vào làm bài trực tuyến</h3>
 <div class="incoming-banner hidden" id="gb-incoming-banner"></div>
+<p class="note" id="sheet-sync-status-student"></p>
 <div class="form">
 <label>Chọn lớp<select id="gb-student-class"></select></label>
 <label>Tên học sinh<input id="gb-student-name" list="gb-student-names" placeholder="Gõ đúng tên trong danh sách lớp"><datalist id="gb-student-names"></datalist></label>
@@ -5008,7 +5017,7 @@ function buildAssignmentLink(){
  var recipient=$('assign-link-recipient').value||'class',student=null;
  if(recipient.indexOf('student:')===0)student=c.students.find(function(st){return st.id===recipient.slice(8);})||null;
  var students=student?[student]:targets(a);
- var payload={v:1,kind:'assignment',assignment:a,classInfo:{id:c.id,name:c.name,grade:c.grade,schoolYear:c.schoolYear||'',students:students},exam:a.type==='exam'?examById(a.examId):null,studentId:student?student.id:'',createdAt:new Date().toISOString()};
+ var payload={v:1,kind:'assignment',sheetSyncUrl:(window.sheetSyncGetUrl?window.sheetSyncGetUrl():'')||'',assignment:a,classInfo:{id:c.id,name:c.name,grade:c.grade,schoolYear:c.schoolYear||'',students:students},exam:a.type==='exam'?examById(a.examId):null,studentId:student?student.id:'',createdAt:new Date().toISOString()};
  if(a.type==='exam'&&!payload.exam){alert('Đề của bài giao không còn tồn tại.');return '';}
  var link=location.origin+location.pathname+'#bai='+encodePayload(payload);
  $('assign-link-url').value=link;
@@ -5055,6 +5064,7 @@ function openIncomingAssignment(){
    existing.name=incomingClass.name;existing.grade=incomingClass.grade;
    (incomingClass.students||[]).forEach(function(st){upsertById(existing.students,st);});
   }else gb.classes.push(incomingClass);
+  if(data.sheetSyncUrl&&window.sheetSyncSetUrl)window.sheetSyncSetUrl(data.sheetSyncUrl);
   if(data.exam)upsertById(gb.exams,data.exam);
   upsertById(gb.assignments,data.assignment);
   gbSave();gbRender();
@@ -5075,6 +5085,114 @@ function openIncomingAssignment(){
   setTimeout(function(){alert('Link bài giao chưa đọc được. Em kiểm tra lại link thầy gửi nghen.');},80);
  }
 }
+
+/* ----- Đồng bộ điểm về Google Sheets (Apps Script) ----- */
+var SYNC_URL_KEY='cong-hoc-lieu-sheet-sync-url',SYNC_QUEUE_KEY='cong-hoc-lieu-sheet-sync-queue',SYNC_SEEN_KEY='cong-hoc-lieu-sheet-sync-seen';
+function syncUrl(){try{return (localStorage.getItem(SYNC_URL_KEY)||'').trim();}catch(e){return '';}}
+function syncValidUrl(u){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec(\?.*)?$/.test(String(u||'').trim());}
+window.sheetSyncGetUrl=function(){var el=$('sheet-sync-url');var u=el?el.value.trim():'';return syncValidUrl(u)?u:syncUrl();};
+window.sheetSyncSetUrl=function(u){if(!syncValidUrl(u))return;try{localStorage.setItem(SYNC_URL_KEY,u.trim());}catch(e){}var el=$('sheet-sync-url');if(el&&!el.value)el.value=u.trim();syncRenderStatus();};
+function syncQueue(){try{return JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY)||'[]');}catch(e){return [];}}
+function syncQueueSave(q){try{localStorage.setItem(SYNC_QUEUE_KEY,JSON.stringify(q));}catch(e){}}
+function syncSeen(){try{return JSON.parse(localStorage.getItem(SYNC_SEEN_KEY)||'null');}catch(e){return null;}}
+function syncSeenSave(m){try{localStorage.setItem(SYNC_SEEN_KEY,JSON.stringify(m));}catch(e){}}
+function subSig(x){return [x.assignmentId,x.studentId,x.submittedAt||'',x.score==null?'':x.score,x.correct==null?'':x.correct,x.total==null?'':x.total,(x.answers||[]).join(','),x.note||''].join('|');}
+function syncPayload(x){
+ var a=gb.assignments.find(function(v){return v.id===x.assignmentId;})||{};
+ var c=gb.classes.find(function(v){return v.id===a.classId;})||{};
+ var st=(c.students||[]).find(function(v){return v.id===x.studentId;})||{};
+ var letters=['A','B','C','D','E','F'];
+ return {submissionId:x.id||(x.assignmentId+'-'+x.studentId+'-'+(x.submittedAt||'')),
+  submittedAt:x.submittedAt||new Date().toISOString(),
+  className:c.name||'',classId:c.id||a.classId||'',
+  studentName:st.name||'',studentCode:st.code||st.username||'',
+  assignmentId:x.assignmentId||'',assignmentTitle:a.title||'',subject:a.subject||'',
+  type:a.type||'',score:x.score==null?'':x.score,correct:x.correct==null?'':x.correct,total:x.total==null?'':x.total,
+  answers:(x.answers||[]).map(function(v){return v>=0?(letters[v]||String(v)):'';}).join(' '),
+  note:x.note||'',due:a.due||'',durationSec:x.durationSec==null?'':x.durationSec,
+  source:'cong-hoc-lieu-so-toan'};
+}
+function syncScan(){
+ var seen=syncSeen();
+ if(!seen){seen={};(gb.submissions||[]).forEach(function(x){if(x.done)seen[subSig(x)]=1;});syncSeenSave(seen);return;}
+ var q=syncQueue(),changed=false;
+ (gb.submissions||[]).forEach(function(x){
+  if(!x.done)return;var sig=subSig(x);if(seen[sig])return;seen[sig]=1;changed=true;
+  var payload=syncPayload(x);
+  if(!q.some(function(it){return it.payload.submissionId===payload.submissionId&&it.sig===sig;}))
+   q.push({sig:sig,payload:payload,tries:0,queuedAt:new Date().toISOString(),lastError:''});
+ });
+ if(changed){syncSeenSave(seen);syncQueueSave(q);}
+}
+var syncSending=false,syncRetryTimer=null;
+function syncRenderStatus(msg){
+ var q=syncQueue(),u=syncUrl(),text;
+ if(msg)text=msg;
+ else if(!u)text='Chưa cài đặt đồng bộ Google Sheets.'+(q.length?' Đang chờ gửi '+q.length+' bài nộp trên thiết bị này.':'');
+ else if(q.length)text='⏳ Chưa gửi được '+q.length+' bài nộp về Google Sheets — máy đang lưu hàng chờ, có mạng sẽ tự gửi lại.';
+ else text='✅ Đã cài đặt đồng bộ Google Sheets, không có bài nộp nào đang chờ gửi.';
+ var a=$('sheet-sync-status');if(a)a.textContent=text;
+ var b=$('sheet-sync-status-student');if(b)b.textContent=q.length?text:(u?'📊 Nộp bài xong điểm sẽ tự gửi về Google Sheets của thầy.':'');
+}
+async function syncSendOne(item){
+ var u=syncUrl();if(!syncValidUrl(u))throw new Error('no-url');
+ var body=JSON.stringify(item.payload);
+ try{
+  var res=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body});
+  var data=null;try{data=await res.json();}catch(e){}
+  if(res.ok&&data&&data.ok)return true;
+  if(data&&data.ok===false)throw new Error(data.error||'Apps Script báo lỗi');
+  throw new Error('HTTP '+res.status);
+ }catch(e){
+  if(e&&/Apps Script|HTTP/.test(e.message))throw e;
+  /* Trình duyệt chặn đọc phản hồi (CORS) thì gửi lại dạng no-cors; Apps Script chống trùng theo submissionId nên không ghi hai dòng. */
+  await fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body});
+  return true;
+ }
+}
+async function syncFlush(){
+ if(syncSending)return;syncScan();
+ var q=syncQueue();if(!q.length){syncRenderStatus();return;}
+ if(!syncValidUrl(syncUrl())){syncRenderStatus();return;}
+ syncSending=true;var sent=0;
+ while(q.length){
+  try{await syncSendOne(q[0]);q.shift();sent++;syncQueueSave(q);}
+  catch(e){q[0].tries=(q[0].tries||0)+1;q[0].lastError=String(e&&e.message||e);syncQueueSave(q);break;}
+ }
+ syncSending=false;
+ if(q.length){
+  syncRenderStatus('⏳ Đã gửi '+sent+' bài, còn '+q.length+' bài chưa gửi được về Google Sheets — máy lưu hàng chờ và sẽ tự gửi lại khi có mạng.');
+  clearTimeout(syncRetryTimer);syncRetryTimer=setTimeout(syncFlush,30000);
+ }else syncRenderStatus(sent?'✅ Đã gửi điểm về Google Sheets của thầy.':'✅ Không có bài nộp nào đang chờ gửi.');
+}
+window.sheetSyncFlush=syncFlush;
+/* Nộp bài nào cũng qua gbSave: bọc lại để tự xếp hàng + gửi */
+if(typeof gbSave==='function'){
+ var oldGbSave=gbSave;
+ gbSave=function(){oldGbSave();try{syncScan();syncFlush();}catch(e){}};
+}
+/* Cài đặt */
+var syncInput=$('sheet-sync-url');
+if(syncInput){
+ syncInput.value=syncUrl();
+ $('sheet-sync-save').onclick=async function(){
+  var u=syncInput.value.trim();
+  if(!syncValidUrl(u)){syncRenderStatus('Link chưa đúng dạng Apps Script Web App …/exec. Thầy kiểm tra lại link triển khai nghen.');return;}
+  try{localStorage.setItem(SYNC_URL_KEY,u);}catch(e){}
+  syncRenderStatus('Đang kiểm tra kết nối Google Sheets…');
+  try{
+   var res=await fetch(u+(u.indexOf('?')>=0?'&':'?')+'ping=1');
+   var data=null;try{data=await res.json();}catch(e){}
+   if(res.ok&&data&&data.ok)syncRenderStatus('✅ Kết nối Google Sheets tốt'+(data.sheet?' (trang tính “'+data.sheet+'”)':'')+'. Từ giờ tạo link giao bài, học sinh nộp là điểm tự về Sheets.');
+   else syncRenderStatus('Đã lưu link nhưng chưa đọc được phản hồi kiểm tra. Thầy mở link /exec trên trình duyệt, thấy dòng “Đồng bộ điểm…” là được; điểm vẫn sẽ được gửi khi học sinh nộp.');
+  }catch(e){syncRenderStatus('Đã lưu link nhưng kiểm tra kết nối chưa qua (mạng/quyền triển khai). Thầy chắc chắn Web App để quyền “Bất kỳ ai” rồi bấm Lưu & kiểm tra lại nghen.');}
+  syncFlush();
+ };
+ $('sheet-sync-retry').onclick=function(){syncFlush();};
+}
+window.addEventListener('online',function(){syncFlush();});
+syncScan();syncRenderStatus();setTimeout(syncFlush,600);
+
 window.addEventListener('hashchange',openIncomingAssignment);
 openIncomingAssignment();
 })();
