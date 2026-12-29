@@ -400,18 +400,12 @@ body.in-section .menu{display:none!important}
 body.in-section .wrap{padding-left:20px;padding-right:20px;padding-top:14px}
 @media(max-width:720px){body.in-section .wrap{padding:12px 12px 44px}}
 .view-back{position:sticky;top:12px;z-index:70;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
-.home-card{background:linear-gradient(180deg,var(--panel),#0a1a33);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.home-card:hover{border-color:var(--cyan)}
-.home-card .home-ic{font-size:34px;line-height:1}
-.home-card h3{margin:0;font-size:20px}
-.home-card h3 a{color:var(--ink);text-decoration:none}
-.home-card h3 a:hover{color:var(--cyan)}
-.home-card p{margin:0;color:var(--mut);font-size:14px;flex:1}
-.home-grades{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.home-grades a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:13.5px;color:var(--cyan);border:1px solid var(--line);background:#081830;border-radius:10px;padding:9px 6px;white-space:nowrap}
-.home-grades a:hover{border-color:var(--cyan);filter:brightness(1.3)}
-@media(max-width:560px){.home-grid{grid-template-columns:1fr}}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:14px}
+.home-card{background:linear-gradient(180deg,var(--panel),#0a1a33);border:1px solid var(--line);border-radius:16px;padding:24px 14px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.home-card:hover,.home-card:focus-visible{border-color:var(--cyan);transform:translateY(-2px);outline:none}
+.home-card .home-ic{font-size:44px;line-height:1}
+.home-card h3{margin:0;font-size:19px;line-height:1.25}
+@media(max-width:560px){.home-grid{grid-template-columns:repeat(2,1fr);gap:10px}.home-card{min-height:118px;padding:20px 8px}.home-card .home-ic{font-size:38px}.home-card h3{font-size:17px}}
 </style>
 </head>
 <body>
@@ -440,15 +434,15 @@ body.in-section .wrap{padding-left:20px;padding-right:20px;padding-top:14px}
 </nav>
 </header>
 <section id="trang-chu" data-view-section>
-<h2>🏠 Trang chủ <small>· chọn mục, chọn đúng khối nghen các em</small></h2>
+<h2>🏠 Trang chủ</h2>
 <div class="home-grid">
-<article class="home-card"><div class="home-ic" aria-hidden="true">📚</div><h3><a href="#bai-giang">Bài giảng</a></h3><p>Video bài giảng từng tiết Toán 10, 11, 12.</p><div class="home-grades" aria-label="Chọn đúng khối — Bài giảng"><a href="#bai-giang-toan-10">Toán 10</a><a href="#bai-giang-toan-11">Toán 11</a><a href="#bai-giang-toan-12">Toán 12</a></div></article>
-<article class="home-card"><div class="home-ic" aria-hidden="true">✏️</div><h3><a href="#luyen-tap">Luyện tập</a></h3><p>Quiz trắc nghiệm làm trực tuyến, chấm điểm tự động.</p><div class="home-grades" aria-label="Chọn đúng khối — Luyện tập"><a href="#luyen-tap-toan-10">Toán 10</a><a href="#luyen-tap-toan-11">Toán 11</a><a href="#luyen-tap-toan-12">Toán 12</a></div></article>
-<article class="home-card"><div class="home-ic" aria-hidden="true">📝</div><h3><a href="#de-kiem-tra">Đề kiểm tra định kỳ</a></h3><p>Đề giữa kì, cuối kì làm bài trực tuyến.</p><div class="home-grades" aria-label="Chọn đúng khối — Đề kiểm tra định kỳ"><a href="#de-kiem-tra-toan-10">Toán 10</a><a href="#de-kiem-tra-toan-11">Toán 11</a><a href="#de-kiem-tra-toan-12">Toán 12</a></div></article>
-<article class="home-card"><div class="home-ic" aria-hidden="true">🎓</div><h3><a href="#on-tn-thpt">Ôn TN THPT</a></h3><p>Ôn thi TN THPT.</p><div class="home-grades" aria-label="Ôn TN THPT"><a href="#on-tn-thpt">Ôn thi TN THPT</a></div></article>
-<article class="home-card"><div class="home-ic" aria-hidden="true">🔬</div><h3><a href="#stem">STEM</a></h3><p>Mô phỏng, thí nghiệm ảo, học bằng trải nghiệm.</p><div class="home-grades" aria-label="Chọn đúng khối — STEM"><a href="#stem-toan-10">Toán 10</a><a href="#stem-toan-11">Toán 11</a><a href="#stem-toan-12">Toán 12</a></div></article>
-<article class="home-card"><div class="home-ic" aria-hidden="true">📌</div><h3><a href="#giao-bai">Đề thi · Giao bài</a></h3><p>Quản lý đề thi, lớp học và bài nộp giống Azota.</p><div class="home-grades" aria-label="Chọn đúng khối — Đề thi · Giao bài"><a href="#giao-bai-toan-10">Toán 10</a><a href="#giao-bai-toan-11">Toán 11</a><a href="#giao-bai-toan-12">Toán 12</a></div></article>
-<article class="home-card"><div class="home-ic" aria-hidden="true">📂</div><h3><a href="#muc-khac">Mục khác</a></h3><p>Học liệu bổ sung theo từng khối.</p><div class="home-grades" aria-label="Chọn đúng khối — Mục khác"><a href="#muc-khac-toan-10">Toán 10</a><a href="#muc-khac-toan-11">Toán 11</a><a href="#muc-khac-toan-12">Toán 12</a></div></article>
+<a class="home-card" href="#bai-giang" aria-label="Bài giảng"><span class="home-ic" aria-hidden="true">📚</span><h3>Bài giảng</h3></a>
+<a class="home-card" href="#luyen-tap" aria-label="Luyện tập"><span class="home-ic" aria-hidden="true">✏️</span><h3>Luyện tập</h3></a>
+<a class="home-card" href="#de-kiem-tra" aria-label="Đề kiểm tra định kỳ"><span class="home-ic" aria-hidden="true">📝</span><h3>Đề kiểm tra định kỳ</h3></a>
+<a class="home-card" href="#on-tn-thpt" aria-label="Ôn TN THPT"><span class="home-ic" aria-hidden="true">🎓</span><h3>Ôn TN THPT</h3></a>
+<a class="home-card" href="#stem" aria-label="STEM"><span class="home-ic" aria-hidden="true">🔬</span><h3>STEM</h3></a>
+<a class="home-card" href="#giao-bai" aria-label="Đề thi · Giao bài"><span class="home-ic" aria-hidden="true">📌</span><h3>Đề thi · Giao bài</h3></a>
+<a class="home-card" href="#muc-khac" aria-label="Mục khác"><span class="home-ic" aria-hidden="true">📂</span><h3>Mục khác</h3></a>
 </div>
 </section>
 
@@ -1063,7 +1057,7 @@ function apply(){
   c.classList.toggle('hidden',wrongGrade||(!!s&&(!inView||!(c.textContent+' '+(c.dataset.key||'')).toLowerCase().includes(s))));
  });
 }
-document.querySelectorAll('.menu a[href^="#"], .home-card a[href^="#"]').forEach(link=>{
+document.querySelectorAll('.menu a[href^="#"], a.home-card[href^="#"]').forEach(link=>{
  link.addEventListener('click',event=>{
   const id=link.getAttribute('href').slice(1);
   const view=viewForHash('#'+id);
