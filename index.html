@@ -1330,14 +1330,14 @@ input,select,textarea{min-height:36px}
 
 <div class="panel" id="az-scan-panel">
 <h3>🖨️ Chấm bài online bằng file scan — mẫu phiếu trả lời trắc nghiệm BGD 2025</h3>
-<div class="scan-hero"><div><b>1 · Chọn đề + đáp án</b>Lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Tải / kéo thả scan</b>Ảnh JPG, PNG hoặc PDF nhiều phiếu cùng lúc.</div><div><b>3 · Căn khung ô tô</b>Kéo khung khớp SBD, mã đề, Phần I/II/III một lần.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất CSV/JSON.</div></div>
+<div class="scan-hero"><div><b>1 · Chọn đề + đáp án</b>Lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Tải / kéo thả scan</b>Ảnh JPG, PNG hoặc PDF nhiều phiếu cùng lúc.</div><div><b>3 · Căn khung ô tô</b>Kéo khung khớp SBD, mã đề, Phần I/II/III một lần.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất Excel/CSV/JSON.</div></div>
 <div class="scan-drop" id="scan-drop" tabindex="0" aria-label="Kéo thả nhiều file scan hoặc cả thư mục chứa file scan phiếu BGD 2025">📂 Kéo thả nhiều file scan hoặc cả thư mục vào đây<small>Chọn cùng lúc nhiều ảnh JPG/PNG/WebP và nhiều PDF, hoặc chọn cả thư mục chứa file scan · mỗi trang PDF là một phiếu · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ</small><span class="row" style="justify-content:center;margin:8px 0 0"><button class="btn small" id="scan-pick-files" type="button">📄 Chọn nhiều file</button><button class="btn small alt" id="scan-pick-folder" type="button">📁 Chọn cả thư mục</button></span><input id="scan-folder-files" type="file" class="hidden" webkitdirectory directory multiple></div>
 <div class="scan-queue" id="scan-queue">
 <div class="scan-queue-head"><b>🗂️ Danh sách file scan đã tải</b><span class="note" id="scan-queue-summary">Chưa có file nào.</span><span class="row" style="margin:0"><button class="btn small alt" id="scan-add-more" type="button">＋ Thêm file</button><button class="btn small alt" id="scan-add-folder" type="button">📁 Thêm thư mục</button><button class="btn small alt" id="scan-clear-files" type="button">🗑️ Xóa tất cả</button></span></div>
 <div class="scan-progress" id="scan-progress" aria-hidden="true"><i id="scan-progress-bar"></i></div>
 <div class="scan-file-list" id="scan-file-list"></div>
 </div>
-<p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả CSV/JSON.</p>
+<p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả Excel/CSV/JSON.</p>
 <div class="warn"><b>Cách dùng:</b> 1) Chọn cấu trúc + nhập đáp án. 2) Tải ảnh/PDF scan (nhiều phiếu cùng lúc được). 3) <b>Căn chỉnh:</b> bấm chọn từng vùng (SBD, Mã đề, Phần I/II/III) rồi kéo chuột vẽ khung bao đúng vùng ô tô trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
 <div class="form" style="margin-top:12px">
 <label>Cấu trúc đề<select id="scan-preset"><option value="toan">Toán TN THPT 2025 — 12 · 4 · 6 (thang 10)</option><option value="full">Toàn phiếu BGD 2025 — 40 · 8 · 6</option><option value="custom">Tùy chỉnh số câu bên dưới</option></select></label>
@@ -1376,6 +1376,7 @@ input,select,textarea{min-height:36px}
 <div class="row" style="margin-top:10px">
 <button class="btn" id="scan-grade" type="button">🔍 Chấm hàng loạt tất cả phiếu</button>
 <button class="btn alt" id="scan-save" type="button">💾 Lưu điểm vào danh sách đã thi</button>
+<button class="btn alt" id="scan-export-excel" type="button">⬇ Xuất kết quả Excel</button>
 <button class="btn alt" id="scan-export-csv" type="button">⬇ Xuất kết quả CSV</button>
 <button class="btn alt" id="scan-export-json" type="button">⬇ Xuất kết quả JSON</button>
 </div>
@@ -3744,7 +3745,7 @@ function scanRenderResults(){
  +'<td><input data-scan-f="p3" data-i="'+i+'" value="'+esc(r.p3)+'"></td>'
  +'<td><b>'+fmtScore(scv.score)+'</b>/'+fmtScore(scv.max)+'<br><span class="note">I: '+fmtScore(scv.s1)+' · II: '+fmtScore(scv.s2)+' · III: '+fmtScore(scv.s3)+'</span></td>'
  +'<td>'+(r.flags.length?'<span class="flag">⚠️ '+r.flags.map(esc).join('<br>')+'</span>':'—')+'</td></tr>';}).join('')
- +'</table><p class="note">Thầy sửa trực tiếp SBD/mã đề/đáp án đọc được trong bảng nếu ô bị gắn cờ, điểm tự tính lại. Xong bấm <b>Lưu điểm</b> hoặc xuất CSV/JSON.</p>';
+ +'</table><p class="note">Thầy sửa trực tiếp SBD/mã đề/đáp án đọc được trong bảng nếu ô bị gắn cờ, điểm tự tính lại. Xong bấm <b>Lưu điểm</b> hoặc xuất Excel/CSV/JSON.</p>';
  box.querySelectorAll('[data-scan-f]').forEach(inp=>inp.onchange=()=>{scanResults[+inp.dataset.i][inp.dataset.scanF]=inp.value.trim();scanRenderResults();});
 }
 sc('scan-grade').onclick=async()=>{
@@ -3774,6 +3775,20 @@ sc('scan-export-csv').onclick=()=>{
  const rows=[['Phiếu','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
  scanResults.forEach(r=>{const s=scanScore(r);rows.push([r.name,r.sbd,r.code,r.p1,r.p2,r.p3,s.s1,s.s2,s.s3,s.score,s.max,r.flags.join('; ')]);});
  download('ket-qua-cham-scan-bgd2025.csv',csv(rows),'text/csv;charset=utf-8');
+};
+sc('scan-export-excel').onclick=()=>{
+ if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
+ if(!window.XLSX)return alert('Chưa tải được thư viện Excel (cần Internet). Thầy xuất CSV trước rồi mở bằng Excel nghen.');
+ const rows=[['Phiếu','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
+ scanResults.forEach(r=>{const s=scanScore(r);rows.push([r.name,String(r.sbd||''),String(r.code||''),r.p1,r.p2,r.p3,s.s1,s.s2,s.s3,s.score,s.max,r.flags.join('; ')]);});
+ const ws=XLSX.utils.aoa_to_sheet(rows);
+ ws['!cols']=[{wch:28},{wch:14},{wch:10},{wch:22},{wch:24},{wch:24},{wch:12},{wch:12},{wch:12},{wch:11},{wch:12},{wch:36}];
+ ws['!autofilter']={ref:ws['!ref']};
+ ws['!freeze']={xSplit:0,ySplit:1};
+ for(let i=2;i<=rows.length;i++){['B','C'].forEach(col=>{const cell=ws[col+i];if(cell){cell.t='s';cell.z='@';}});}
+ const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,ws,'Kết quả chấm scan');
+ XLSX.writeFile(wb,'ket-qua-cham-scan-bgd2025.xlsx');
 };
 sc('scan-export-json').onclick=()=>{
  if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
