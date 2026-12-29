@@ -1370,14 +1370,14 @@ input,select,textarea{min-height:36px}
 <div class="panel" id="az-scan-panel">
 <h3>🖨️ Chấm bài online bằng file scan — mẫu phiếu trả lời trắc nghiệm BGD 2025</h3>
 <div class="scan-hero"><div><b>1 · Chọn môn + đề + đáp án</b>Chọn môn để phân biệt kết quả; lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Tải / kéo thả scan</b>Ảnh JPG, PNG hoặc PDF nhiều phiếu cùng lúc.</div><div><b>3 · Căn khung ô tô</b>Bấm vào lưới Phần I/II/III để chọn, kéo trong lưới để di chuyển, kéo ô vuông ở cạnh/góc để đổi kích thước; bấm + để phủ lưới tiếp và sửa Từ câu–Đến câu.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất Excel/CSV/JSON.</div></div>
-<div class="scan-drop" id="scan-drop" tabindex="0" aria-label="Kéo thả nhiều file scan hoặc cả thư mục chứa file scan phiếu BGD 2025">📂 Kéo thả nhiều file scan hoặc cả thư mục vào đây<small>Chọn cùng lúc nhiều ảnh JPG/PNG/WebP và nhiều PDF, hoặc chọn cả thư mục chứa file scan · mỗi trang PDF là một phiếu · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ</small><span class="row" style="justify-content:center;margin:8px 0 0"><button class="btn small" id="scan-pick-files" type="button">📄 Chọn nhiều file</button><button class="btn small alt" id="scan-pick-folder" type="button">📁 Chọn cả thư mục</button></span><input id="scan-folder-files" type="file" class="hidden" webkitdirectory directory multiple></div>
+<div class="scan-drop" id="scan-drop" tabindex="0" aria-label="Kéo thả nhiều file scan hoặc cả thư mục chứa file scan phiếu BGD 2025">📂 Kéo thả thư mục chứa file scan cần chấm vào thư mục chấm<small>Chọn/tạo thư mục chấm ở mục bên dưới trước, rồi kéo thả cả thư mục scan vào đây hoặc bấm nút tải thư mục · mỗi trang PDF là một phiếu · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ</small><span class="row" style="justify-content:center;margin:8px 0 0"><button class="btn small" id="scan-pick-files" type="button">📄 Chọn nhiều file</button><button class="btn small alt" id="scan-pick-folder" type="button">📁 Tải thư mục scan vào thư mục chấm</button></span><input id="scan-folder-files" type="file" class="hidden" webkitdirectory directory multiple></div>
 <div class="scan-queue" id="scan-queue">
-<div class="scan-queue-head"><b>🗂️ Danh sách file scan đã tải</b><span class="note" id="scan-queue-summary">Chưa có file nào.</span><span class="row" style="margin:0"><button class="btn small alt" id="scan-add-more" type="button">＋ Thêm file</button><button class="btn small alt" id="scan-add-folder" type="button">📁 Thêm thư mục</button><button class="btn small alt" id="scan-clear-files" type="button">🗑️ Xóa tất cả</button></span></div>
+<div class="scan-queue-head"><b>🗂️ Danh sách file scan đã tải</b><span class="note" id="scan-queue-summary">Chưa có file nào.</span><span class="row" style="margin:0"><button class="btn small alt" id="scan-add-more" type="button">＋ Thêm file</button><button class="btn small alt" id="scan-add-folder" type="button">📁 Tải thêm thư mục scan</button><button class="btn small alt" id="scan-clear-files" type="button">🗑️ Xóa tất cả</button></span></div>
 <div class="scan-progress" id="scan-progress" aria-hidden="true"><i id="scan-progress-bar"></i></div>
 <div class="scan-file-list" id="scan-file-list"></div>
 </div>
 <p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả Excel/CSV/JSON.</p>
-<div class="warn"><b>Cách dùng:</b> 1) <b>Chọn môn chấm</b> (chấm nhiều môn thì đổi môn trước mỗi đợt; kết quả, bài lưu điểm và file Excel đều ghi/tách theo môn), chọn cấu trúc + nhập đáp án. 2) Tải ảnh/PDF scan (nhiều phiếu cùng lúc được). 3) <b>Căn chỉnh:</b> bấm trực tiếp vào lưới Phần I/II/III trên ảnh để chọn; <b>kéo trong lưới</b> để di chuyển, <b>kéo 8 ô vuông ở cạnh/góc</b> để đổi kích thước, hoặc kéo ở vùng trống để vẽ lại khung. Sửa <b>Từ câu–Đến câu</b> và vị trí/kích thước (%) ở khung “Đang sửa lưới” phía trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
+<div class="warn"><b>Cách dùng:</b> 1) <b>Chọn môn chấm</b> (chấm nhiều môn thì đổi môn trước mỗi đợt; kết quả, bài lưu điểm và file Excel đều ghi/tách theo môn), chọn cấu trúc + nhập đáp án. 2) Chọn/tạo <b>thư mục chấm</b>, rồi tải cả thư mục chứa file scan cần chấm vào thư mục đó (hoặc tải nhiều ảnh/PDF). 3) <b>Căn chỉnh:</b> bấm trực tiếp vào lưới Phần I/II/III trên ảnh để chọn; <b>kéo trong lưới</b> để di chuyển, <b>kéo 8 ô vuông ở cạnh/góc</b> để đổi kích thước, hoặc kéo ở vùng trống để vẽ lại khung. Sửa <b>Từ câu–Đến câu</b> và vị trí/kích thước (%) ở khung “Đang sửa lưới” phía trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
 <div class="form" style="margin-top:12px">
 <label>📚 Môn chấm<select id="scan-subject" aria-label="Chọn môn chấm scan"><option>Toán</option><option>Ngữ văn</option><option>Tiếng Anh</option><option>Vật lí</option><option>Hóa học</option><option>Sinh học</option><option>Lịch sử</option><option>Địa lí</option><option>Giáo dục kinh tế và pháp luật</option><option>Tin học</option><option>Công nghệ</option><option value="__custom">Môn khác…</option></select><small class="note">Chọn môn trước khi chấm. Lưu điểm tạo bài riêng theo môn; xuất Excel tách mỗi môn một sheet.</small></label>
 <label id="scan-subject-custom-wrap" class="hidden">Tên môn khác<input id="scan-subject-custom" placeholder="Ví dụ: Khoa học tự nhiên"></label>
@@ -1387,8 +1387,8 @@ input,select,textarea{min-height:36px}
 <label>Số câu Phần III<input id="scan-n3" type="number" min="0" max="6" value="6"></label>
 <label>Điểm mỗi câu Phần I<input id="scan-pt1" type="number" step="0.05" min="0" value="0.25"></label>
 <label>Điểm mỗi câu Phần III<input id="scan-pt3" type="number" step="0.05" min="0" value="0.5"></label>
-<label>📁 Chọn thư mục đích<select class="az-folder-select" id="scan-folder" aria-label="Chọn thư mục đích cho file scan"></select><small class="note">Lọc đề theo thư mục; khi lưu điểm, đề đã chọn và kết quả scan được xếp vào thư mục này.</small></label>
-<label>🗂️ Thêm thư mục chấm<span class="row" style="margin:0;flex-wrap:nowrap"><input id="scan-new-folder-name" maxlength="80" placeholder="Ví dụ: Chấm Toán 12 - CK1" aria-label="Tên thư mục chấm mới" style="min-width:0;flex:1"><button class="btn small" id="scan-add-grading-folder" type="button" style="flex:none">＋ Thêm thư mục</button></span><small class="note">Thư mục mới nằm trong thư mục đích đang chọn (chọn “Tất cả” để tạo ở cấp ngoài cùng), tạo xong trang tự chọn thư mục mới để lưu kết quả chấm vào đó.</small></label>
+<label>🗂️ Thư mục chấm — nơi chứa file scan cần chấm<select class="az-folder-select" id="scan-folder" aria-label="Chọn thư mục chấm để tải thư mục file scan vào"></select><small class="note">Chọn thư mục chấm trước, rồi tải cả thư mục chứa file scan vào đây. Phiếu đã tải được gắn cố định với thư mục này để chấm, lưu điểm và xuất kết quả không bị lẫn.</small><button class="btn small" id="scan-upload-into-folder" type="button" style="margin-top:6px">📁 Tải thư mục scan vào thư mục chấm này</button></label>
+<label>🗂️ Thêm thư mục chấm<span class="row" style="margin:0;flex-wrap:nowrap"><input id="scan-new-folder-name" maxlength="80" placeholder="Ví dụ: Chấm Toán 12 - CK1" aria-label="Tên thư mục chấm mới" style="min-width:0;flex:1"><button class="btn small" id="scan-add-grading-folder" type="button" style="flex:none">＋ Thêm thư mục</button></span><small class="note">Thư mục mới nằm trong thư mục đang chọn (chọn “Tất cả” để tạo ở cấp ngoài cùng). Tạo xong, trang tự chọn thư mục chấm mới; thầy bấm “Tải thư mục scan vào thư mục chấm này” để đưa cả thư mục file scan cần chấm vào đó.</small></label>
 <label>Chọn đề (lấy đáp án Phần I)<select class="az-exam" id="scan-exam"></select></label>
 <label>Chọn lớp (để lưu điểm)<select class="az-class" id="scan-class"></select></label>
 <label class="wide">Đáp án Phần I (chuỗi ABCD…)<input id="scan-key1" placeholder="Ví dụ: ABCDABCDABCD"></label>
@@ -3783,6 +3783,17 @@ try{const savedSubject=JSON.parse(localStorage.getItem('scan-bgd2025-subject')||
 scanSyncSubjectUI();
 sc('scan-subject').onchange=()=>{scanSyncSubjectUI();const m=scanSubject();scanSheets.forEach(x=>{if(x.state==='ready')x.subject=m;});scanRenderQueue();scanStatus(m?'📚 Đang chấm môn <b>'+esc(m)+'</b>. Kết quả chấm từ bây giờ, bài lưu điểm và file Excel sẽ ghi/tách theo môn này. Chấm môn khác thì đổi môn rồi chấm đợt tiếp theo nghen.':'Thầy nhập tên môn khác trước khi chấm nghen.');if(!m)sc('scan-subject-custom').focus();};
 sc('scan-subject-custom').oninput=()=>{scanSyncSubjectUI();const m=scanSubject();scanSheets.forEach(x=>{if(x.state==='ready')x.subject=m;});scanRenderQueue();};
+function scanGradingFolder(){return typeof azPickedFolder==='function'?azPickedFolder('scan-folder'):null;}
+function scanFolderLabel(folder){return folder?(typeof azFolderPath==='function'?azFolderPath(folder):folder.name):'Chưa gắn thư mục chấm';}
+function scanRequireGradingFolder(){
+ const folder=scanGradingFolder();
+ if(folder)return folder;
+ scanStatus('⚠️ Thầy <b>chọn hoặc tạo thư mục chấm trước</b>, rồi mới tải thư mục chứa file scan cần chấm vào thư mục đó nghen.');
+ const name=sc('scan-new-folder-name');if(name){name.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>name.focus(),250);}
+ return null;
+}
+function scanOpenFolderUpload(){if(!scanRequireGradingFolder())return;sc('scan-folder-files').click();}
+function scanSourceFolderName(file){const rel=String((file&&file.webkitRelativePath)||'');return rel.includes('/')?rel.split('/')[0]:'';}
 function scanCreateGradingFolder(){
  const input=sc('scan-new-folder-name'),name=(input.value||'').trim().replace(/\s+/g,' ');
  if(!name){alert('Nhập tên thư mục chấm trước nghen. Ví dụ: Chấm Toán 12 - CK1.');input.focus();return;}
@@ -3804,11 +3815,12 @@ function scanCreateGradingFolder(){
  if(typeof azRender==='function')azRender();
  sel.value=folder.id;sel.dataset.touched='1';
  input.value='';
- scanStatus((existed?'ℹ️ Thư mục chấm đã có sẵn: ':'✅ Đã thêm thư mục chấm: ')+'<b>'+esc(azFolderPath(folder))+'</b>'+(folder.subject?' · môn <b>'+esc(folder.subject)+'</b>':'')+'. Trang đã tự chọn thư mục này; khi bấm <b>Lưu điểm</b>, kết quả chấm sẽ được xếp vào đây. Muốn tạo thư mục con thì giữ nguyên thư mục đang chọn rồi nhập tên thư mục con nghen.');
+ scanStatus((existed?'ℹ️ Thư mục chấm đã có sẵn: ':'✅ Đã thêm thư mục chấm: ')+'<b>'+esc(azFolderPath(folder))+'</b>'+(folder.subject?' · môn <b>'+esc(folder.subject)+'</b>':'')+'. Bây giờ thầy bấm <b>📁 Tải thư mục scan vào thư mục chấm này</b> để đưa cả thư mục chứa file scan cần chấm vào đây nghen.');const up=sc('scan-upload-into-folder');if(up)setTimeout(()=>up.focus(),50);
 }
 sc('scan-add-grading-folder').onclick=e=>{e.preventDefault();e.stopPropagation();scanCreateGradingFolder();};
 sc('scan-new-folder-name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scanCreateGradingFolder();}});
 sc('scan-exam').addEventListener('change',()=>{const exam=typeof examById==='function'?examById(sc('scan-exam').value):null;if(!exam)return;const m=exam.subject||scanInferSubject((exam.grade||'')+' '+exam.title);if(m){scanApplySubject(m);scanSheets.forEach(x=>{if(x.state==='ready')x.subject=m;});scanRenderQueue();}});
+sc('scan-folder').addEventListener('change',()=>{const folder=scanGradingFolder();if(folder)scanStatus('🗂️ Thư mục chấm đang chọn: <b>'+esc(scanFolderLabel(folder))+'</b>. Bấm <b>📁 Tải thư mục scan vào thư mục chấm này</b> để tải đợt scan tiếp theo vào đây'+(scanSheets.length?'; <b>'+scanSheets.length+' phiếu đã tải trước vẫn giữ nguyên thư mục chấm cũ</b>':'')+'.');});
 let scanBusy=false,scanSeq=0;
 function scanFmtSize(n){if(!n)return'';if(n<1024)return n+' B';if(n<1048576)return Math.round(n/102.4)/10+' KB';return Math.round(n/104857.6)/10+' MB';}
 function scanThumb(canvas){try{const c=document.createElement('canvas');const k=Math.min(1,120/Math.max(canvas.width,canvas.height));c.width=Math.max(1,Math.round(canvas.width*k));c.height=Math.max(1,Math.round(canvas.height*k));c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72);}catch(e){return'';}}
@@ -3816,10 +3828,11 @@ function scanProgress(done,total,label){const box=sc('scan-progress'),bar=sc('sc
 function scanRenderQueue(){
  const list=sc('scan-file-list'),sum=sc('scan-queue-summary');if(!list||!sum)return;
  const files=new Set(scanSheets.map(x=>x.source||x.name)).size,graded=scanSheets.filter(x=>x.state==='graded'||x.state==='warn').length;
- sum.textContent=scanSheets.length?files+' file · '+scanSheets.length+' phiếu'+(graded?' · đã chấm '+graded+'/'+scanSheets.length:' · chưa chấm'):'Chưa có file nào.';
+ const folderCounts={};scanSheets.forEach(x=>{const k=x.folderPath||'Chưa gắn thư mục chấm';folderCounts[k]=(folderCounts[k]||0)+1;});const folderSummary=Object.entries(folderCounts).map(([k,v])=>k+': '+v+' phiếu').join(' · ');
+ sum.textContent=scanSheets.length?files+' file · '+scanSheets.length+' phiếu'+(graded?' · đã chấm '+graded+'/'+scanSheets.length:' · chưa chấm')+' · 🗂️ '+folderSummary:'Chưa có file nào.';
  if(!scanSheets.length){list.innerHTML='<div class="scan-empty">Chưa có file scan. Thầy kéo thả nhiều ảnh/PDF vào ô phía trên hoặc bấm “Thêm file” nghen.</div>';return;}
  list.innerHTML=scanSheets.map((x,i)=>{const st=x.state==='graded'?'<span class="scan-file-state ok">✅ Đã chấm</span>':x.state==='warn'?'<span class="scan-file-state warn">⚠️ Đã chấm, cần kiểm tra</span>':x.state==='grading'?'<span class="scan-file-state warn">⏳ Đang chấm…</span>':'<span class="scan-file-state">Chưa chấm</span>';
-  return '<div class="scan-file'+(i===scanCurrent?' current':'')+'">'+(x.thumb?'<img alt="" src="'+x.thumb+'">':'<img alt="">')+'<div class="scan-file-main"><div class="scan-file-name" title="'+esc(x.name)+'">'+(i+1)+'. '+esc(x.name)+'</div><div class="scan-file-meta">'+esc(x.kind||'Ảnh scan')+(x.size?' · '+scanFmtSize(x.size):'')+' · '+x.canvas.width+'×'+x.canvas.height+'<br>📚 Môn: <b>'+esc(x.subject||scanSubject())+'</b><br>'+st+'</div></div><span style="display:grid;gap:5px"><button class="btn small alt" type="button" data-scan-view="'+i+'">Xem</button><button class="btn small alt" type="button" data-scan-remove="'+i+'" '+(scanBusy?'disabled':'')+'>Xóa</button></span></div>';}).join('');
+  return '<div class="scan-file'+(i===scanCurrent?' current':'')+'">'+(x.thumb?'<img alt="" src="'+x.thumb+'">':'<img alt="">')+'<div class="scan-file-main"><div class="scan-file-name" title="'+esc(x.name)+'">'+(i+1)+'. '+esc(x.name)+'</div><div class="scan-file-meta">'+esc(x.kind||'Ảnh scan')+(x.size?' · '+scanFmtSize(x.size):'')+' · '+x.canvas.width+'×'+x.canvas.height+'<br>📚 Môn: <b>'+esc(x.subject||scanSubject())+'</b><br>🗂️ Thư mục chấm: <b>'+esc(x.folderPath||'Chưa gắn thư mục chấm')+'</b>'+(x.sourceFolder?'<br>📁 Thư mục scan đã tải: '+esc(x.sourceFolder):'')+'<br>'+st+'</div></div><span style="display:grid;gap:5px"><button class="btn small alt" type="button" data-scan-view="'+i+'">Xem</button><button class="btn small alt" type="button" data-scan-remove="'+i+'" '+(scanBusy?'disabled':'')+'>Xóa</button></span></div>';}).join('');
  list.querySelectorAll('[data-scan-view]').forEach(b=>b.onclick=()=>{scanCurrent=+b.dataset.scanView;scanRefreshSelect();scanDraw();scanRenderQueue();sc('scan-canvas').scrollIntoView({behavior:'smooth',block:'center'});});
  list.querySelectorAll('[data-scan-remove]').forEach(b=>b.onclick=()=>{if(scanBusy)return;const i=+b.dataset.scanRemove;scanSheets.splice(i,1);scanResults=[];scanRenderResults();scanCurrent=Math.max(0,Math.min(scanCurrent,scanSheets.length-1));scanRefreshSelect();scanDraw();scanRenderQueue();scanStatus(scanSheets.length?'Đã xóa một phiếu. Còn <b>'+scanSheets.length+' phiếu</b> trong danh sách.':'Đã xóa hết file scan.');});
 }
@@ -4025,7 +4038,7 @@ function scanCanvasFromImage(img){
  const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c;
 }
-async function scanLoadPdf(file){
+async function scanLoadPdf(file,meta={}){
  if(!window.pdfjsLib){
   await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -4035,24 +4048,27 @@ async function scanLoadPdf(file){
   const page=await pdf.getPage(i),vp=page.getViewport({scale:2.2});
   const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
   await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-  out.push({id:++scanSeq,name:file.name+' — trang '+i,source:file.name,kind:'PDF · trang '+i+'/'+pdf.numPages,size:file.size,state:'ready',subject:scanSubject(),canvas:c,thumb:scanThumb(c)});
+  out.push({id:++scanSeq,name:file.name+' — trang '+i,source:file.webkitRelativePath||file.name,relativePath:file.webkitRelativePath||file.name,sourceFolder:meta.sourceFolder||scanSourceFolderName(file),folderId:meta.folderId||'',folderPath:meta.folderPath||'',kind:'PDF · trang '+i+'/'+pdf.numPages,size:file.size,state:'ready',subject:scanSubject(),canvas:c,thumb:scanThumb(c)});
  }
  return out;
 }
-async function scanLoadFiles(fileList){
+async function scanLoadFiles(fileList,opts={}){
  const files=[...fileList].sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,'vi',{numeric:true}));
  if(!files.length||scanBusy)return;
+ const destFolder=opts.folder||scanGradingFolder();
+ const sourceFolder=opts.sourceFolder||scanSourceFolderName(files[0]);
+ const loadMeta={folderId:destFolder?destFolder.id:'',folderPath:destFolder?scanFolderLabel(destFolder):'',sourceFolder};
  scanBusy=true;scanProgress(0,files.length,'Đang đọc file scan…');scanRenderQueue();
  let added=0;const errors=[];
  for(let fi=0;fi<files.length;fi++){
   const f=files[fi];
   try{
-   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const pages=await scanLoadPdf(f);scanSheets.push(...pages);added+=pages.length;}
+   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const pages=await scanLoadPdf(f,{...loadMeta,sourceFolder:scanSourceFolderName(f)||sourceFolder});scanSheets.push(...pages);added+=pages.length;}
    else if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|bmp|tiff?)$/i.test(f.name)){
     const url=URL.createObjectURL(f);const img=new Image();
     try{await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error('ảnh không mở được'));img.src=url;});
      const canvas=scanCanvasFromImage(img);
-     scanSheets.push({id:++scanSeq,name:f.name,source:f.name,kind:'Ảnh scan',size:f.size,state:'ready',subject:scanSubject(),canvas,thumb:scanThumb(canvas)});added++;
+     scanSheets.push({id:++scanSeq,name:f.name,source:f.webkitRelativePath||f.name,relativePath:f.webkitRelativePath||f.name,sourceFolder:scanSourceFolderName(f)||sourceFolder,folderId:loadMeta.folderId,folderPath:loadMeta.folderPath,kind:'Ảnh scan',size:f.size,state:'ready',subject:scanSubject(),canvas,thumb:scanThumb(canvas)});added++;
     }finally{URL.revokeObjectURL(url);}
    }else errors.push(f.name+': định dạng chưa hỗ trợ');
   }catch(err){errors.push(f.name+': '+(err.message||err));}
@@ -4062,16 +4078,17 @@ async function scanLoadFiles(fileList){
  scanBusy=false;scanProgress(0,0);
  if(added)scanCurrent=scanSheets.length-added;
  scanAfterLoad();
- scanStatus((added?'✅ Đã tải thêm <b>'+added+' phiếu</b> môn <b>'+esc(scanSubject())+'</b> từ '+files.length+' file. Tổng danh sách: <b>'+scanSheets.length+' phiếu</b>. Căn khung ở phiếu đầu rồi bấm <b>Chấm hàng loạt tất cả phiếu</b> nghen.':'⚠️ Chưa tải được phiếu nào.')
+ scanStatus((added?'✅ Đã tải thêm <b>'+added+' phiếu</b> môn <b>'+esc(scanSubject())+'</b> từ '+files.length+' file'+(sourceFolder?' trong thư mục scan <b>'+esc(sourceFolder)+'</b>':'')+(destFolder?' vào thư mục chấm <b>'+esc(scanFolderLabel(destFolder))+'</b>':' <b>(chưa gắn thư mục chấm)</b>')+'. Tổng danh sách: <b>'+scanSheets.length+' phiếu</b>. Căn khung ở phiếu đầu rồi bấm <b>Chấm hàng loạt tất cả phiếu</b> nghen.':'⚠️ Chưa tải được phiếu nào.')
   +(errors.length?'<br>⚠️ File lỗi/bỏ qua: '+errors.map(esc).join('; ')+'. PDF cần Internet để tải thư viện đọc PDF; thầy có thể xuất PDF thành ảnh JPG/PNG rồi tải lại.':''));
 }
 sc('scan-files').onchange=async e=>{await scanLoadFiles(e.target.files);e.target.value='';};
 const scanSupported=f=>f.type==='application/pdf'||/^image\//.test(f.type)||/\.(pdf|jpe?g|png|webp|bmp|tiff?)$/i.test(f.name);
-sc('scan-folder-files').onchange=async e=>{const all=[...e.target.files];const files=all.filter(scanSupported);e.target.value='';if(!files.length){scanStatus('⚠️ Thư mục đã chọn không có file scan hỗ trợ (ảnh JPG/PNG/WebP/BMP/TIFF hoặc PDF) nghen.');return;}await scanLoadFiles(files);if(all.length>files.length)scanStatus(sc('scan-status').innerHTML+'<br>📁 Đã bỏ qua '+(all.length-files.length)+' file không phải ảnh/PDF trong thư mục.');};
+sc('scan-folder-files').onchange=async e=>{const all=[...e.target.files];const files=all.filter(scanSupported);e.target.value='';const destFolder=scanRequireGradingFolder();if(!destFolder)return;if(!files.length){scanStatus('⚠️ Thư mục scan đã chọn không có file hỗ trợ (ảnh JPG/PNG/WebP/BMP/TIFF hoặc PDF) để tải vào thư mục chấm <b>'+esc(scanFolderLabel(destFolder))+'</b> nghen.');return;}const sourceFolder=scanSourceFolderName(all[0])||scanSourceFolderName(files[0]);await scanLoadFiles(files,{folder:destFolder,sourceFolder,fromFolder:true});if(all.length>files.length)scanStatus(sc('scan-status').innerHTML+'<br>📁 Đã bỏ qua '+(all.length-files.length)+' file không phải ảnh/PDF trong thư mục scan.');};
 sc('scan-add-more').onclick=()=>sc('scan-files').click();
-sc('scan-add-folder').onclick=()=>sc('scan-folder-files').click();
+sc('scan-add-folder').onclick=scanOpenFolderUpload;
+sc('scan-upload-into-folder').onclick=e=>{e.preventDefault();e.stopPropagation();scanOpenFolderUpload();};
 sc('scan-pick-files').onclick=e=>{e.stopPropagation();sc('scan-files').click();};
-sc('scan-pick-folder').onclick=e=>{e.stopPropagation();sc('scan-folder-files').click();};
+sc('scan-pick-folder').onclick=e=>{e.stopPropagation();scanOpenFolderUpload();};
 sc('scan-clear-files').onclick=()=>{if(scanBusy||!scanSheets.length)return;if(!confirm('Xóa tất cả '+scanSheets.length+' phiếu scan khỏi danh sách?'))return;scanSheets=[];scanResults=[];scanCurrent=0;scanRenderResults();scanAfterLoad();scanStatus('Đã xóa tất cả file scan khỏi danh sách.');};
 // Phiếu mẫu thử: vẽ phiếu + tô sẵn đáp án mẫu để kiểm tra bộ nhận dạng
 sc('scan-demo').onclick=()=>{
@@ -4094,7 +4111,7 @@ sc('scan-demo').onclick=()=>{
   x.beginPath();x.arc(bb.x*1240,bb.y*1754,11,0,7);x.strokeStyle='#e91e63';x.lineWidth=2;x.stroke();
   if(filled.has(id)){x.beginPath();x.arc(bb.x*1240,bb.y*1754,10,0,7);x.fillStyle='#333';x.fill();}
  });
- scanSheets.push({id:++scanSeq,name:'Phiếu mẫu thử (tô đúng đáp án mẫu)',source:'Phiếu mẫu thử',kind:'Phiếu mẫu',state:'ready',subject:'Toán',canvas:c,thumb:scanThumb(c)});
+ const demoFolder=scanGradingFolder();scanSheets.push({id:++scanSeq,name:'Phiếu mẫu thử (tô đúng đáp án mẫu)',source:'Phiếu mẫu thử',sourceFolder:'',folderId:demoFolder?demoFolder.id:'',folderPath:demoFolder?scanFolderLabel(demoFolder):'',kind:'Phiếu mẫu',state:'ready',subject:'Toán',canvas:c,thumb:scanThumb(c)});
  scanCurrent=scanSheets.length-1;scanAfterLoad();
  scanStatus('Đã tạo phiếu mẫu thử tô đúng đáp án mẫu (SBD 01234567, mã đề 0123). Bấm <b>Nhận dạng ô tô & chấm</b> — kết quả đúng phải là <b>10 điểm</b> nghen.');
 };
@@ -4134,7 +4151,7 @@ function scanReadSheet(sheet){
  const p2=[];for(let q=0;q<n2;q++){let row='';for(let sub=0;sub<4;sub++){const d=scanDecide(vals['p2-'+q+'-'+sub]||[],thr);row+=d.idx<0?'-':(d.idx===0?'D':'S');if(d.flag)flags.push('Phần II câu '+(q+1)+' ý '+'abcd'[sub]+': '+d.flag);}p2.push(row);}
  const syms=['-',',','0','1','2','3','4','5','6','7','8','9'],p3=[];
  for(let q=0;q<n3;q++){let s='';for(let ch=0;ch<4;ch++){const d=scanDecide(vals['p3-'+q+'-'+ch]||[],thr);s+=d.idx<0?'':syms[d.idx];if(d.flag)flags.push('Phần III câu '+(q+1)+': '+d.flag);}p3.push(s);}
- return{name:sheet.name,subject:sheet.subject||scanSubject(),sbd:digits('sbd',8),code:digits('code',4),p1,p2:p2.join(';'),p3:p3.join(';'),flags};
+ return{name:sheet.name,subject:sheet.subject||scanSubject(),folderId:sheet.folderId||'',folderPath:sheet.folderPath||'',sourceFolder:sheet.sourceFolder||'',sbd:digits('sbd',8),code:digits('code',4),p1,p2:p2.join(';'),p3:p3.join(';'),flags};
 }
 function scanKeys(){
  const[n1,n2,n3]=scanCounts();
@@ -4161,8 +4178,9 @@ function scanRenderResults(){
  const box=sc('scan-results');
  if(!scanResults.length){box.innerHTML='';return;}
  const subjectSummary=scanSubjectsInResults().map(m=>'<b>'+esc(m)+'</b>: '+scanResults.filter(r=>scanResultSubject(r)===m).length+' phiếu').join(' · ');
- box.innerHTML='<p class="note">📚 Kết quả theo môn: '+subjectSummary+'. Thầy sửa cột <b>Môn</b> từng phiếu nếu lẫn môn; lưu điểm và xuất Excel sẽ tách theo môn.</p><table class="tbl"><tr><th>Phiếu</th><th>Môn</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
- +scanResults.map((r,i)=>{const scv=scanScore(r);return '<tr><td>'+esc(r.name)+'</td>'
+ const folderSummary=[...new Set(scanResults.map(r=>r.folderPath||'Chưa gắn thư mục chấm'))].map(k=>'<b>'+esc(k)+'</b>: '+scanResults.filter(r=>(r.folderPath||'Chưa gắn thư mục chấm')===k).length+' phiếu').join(' · ');
+ box.innerHTML='<p class="note">📚 Kết quả theo môn: '+subjectSummary+'.<br>🗂️ Kết quả theo thư mục chấm: '+folderSummary+'. Thầy sửa cột <b>Môn</b> từng phiếu nếu lẫn môn; lưu điểm và xuất Excel sẽ tách theo môn/thư mục chấm.</p><table class="tbl"><tr><th>Phiếu</th><th>Môn</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
+ +scanResults.map((r,i)=>{const scv=scanScore(r);return '<tr><td>'+esc(r.name)+'<br><span class="note">🗂️ '+esc(r.folderPath||'Chưa gắn thư mục chấm')+(r.sourceFolder?'<br>📁 '+esc(r.sourceFolder):'')+'</span></td>'
  +'<td><input data-scan-f="subject" data-i="'+i+'" value="'+esc(scanResultSubject(r))+'" style="min-width:90px" aria-label="Môn của phiếu '+(i+1)+'"></td>'
  +'<td><input data-scan-f="sbd" data-i="'+i+'" value="'+esc(r.sbd)+'"></td>'
  +'<td><input data-scan-f="code" data-i="'+i+'" value="'+esc(r.code)+'" style="min-width:70px"></td>'
@@ -4197,8 +4215,8 @@ sc('scan-grade').onclick=async()=>{
  scanStatus('✅ Đã chấm hàng loạt <b>'+scanResults.length+' phiếu</b> · môn: <b>'+scanSubjectsInResults().map(esc).join(', ')+'</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới, lưu điểm hoặc xuất Excel theo môn nghen.');
  sc('scan-results').scrollIntoView({behavior:'smooth',block:'start'});
 };
-function scanExportRows(list){const rows=[['Phiếu','Môn','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
- (list||scanResults).forEach(r=>{const scv=scanScore(r);rows.push([r.name,scanResultSubject(r),String(r.sbd||''),String(r.code||''),r.p1,r.p2,r.p3,scv.s1,scv.s2,scv.s3,scv.score,scv.max,r.flags.join('; ')]);});return rows;}
+function scanExportRows(list){const rows=[['Phiếu','Môn','Thư mục chấm','Thư mục scan đã tải','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
+ (list||scanResults).forEach(r=>{const scv=scanScore(r);rows.push([r.name,scanResultSubject(r),r.folderPath||'Chưa gắn thư mục chấm',r.sourceFolder||'',String(r.sbd||''),String(r.code||''),r.p1,r.p2,r.p3,scv.s1,scv.s2,scv.s3,scv.score,scv.max,r.flags.join('; ')]);});return rows;}
 function scanExportBase(){const subjects=scanSubjectsInResults();return 'ket-qua-cham-scan-'+(subjects.length===1?scanSubjectSlug(subjects[0]):'nhieu-mon')+'-bgd2025';}
 sc('scan-export-csv').onclick=()=>{
  if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
@@ -4212,10 +4230,10 @@ sc('scan-export-excel').onclick=()=>{
  subjects.forEach(subject=>{
   const rows=scanExportRows(scanResults.filter(r=>scanResultSubject(r)===subject));
   const ws=XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols']=[{wch:28},{wch:16},{wch:14},{wch:10},{wch:22},{wch:24},{wch:24},{wch:12},{wch:12},{wch:12},{wch:11},{wch:12},{wch:36}];
+  ws['!cols']=[{wch:28},{wch:16},{wch:28},{wch:24},{wch:14},{wch:10},{wch:22},{wch:24},{wch:24},{wch:12},{wch:12},{wch:12},{wch:11},{wch:12},{wch:36}];
   ws['!autofilter']={ref:ws['!ref']};
   ws['!freeze']={xSplit:0,ySplit:1};
-  for(let i=2;i<=rows.length;i++){['C','D'].forEach(col=>{const cell=ws[col+i];if(cell){cell.t='s';cell.z='@';}});}
+  for(let i=2;i<=rows.length;i++){['E','F'].forEach(col=>{const cell=ws[col+i];if(cell){cell.t='s';cell.z='@';}});}
   let sheetName=subject.replace(/[\\\/\?\*\[\]:]/g,' ').trim().slice(0,31)||'Kết quả chấm scan';
   if(usedSheetNames.has(sheetName.toLowerCase()))sheetName=(sheetName.slice(0,27)+' ('+(usedSheetNames.size+1)+')').slice(0,31);
   usedSheetNames.add(sheetName.toLowerCase());
@@ -4234,38 +4252,52 @@ sc('scan-save').onclick=()=>{
  const c=typeof classById==='function'?classById(sc('scan-class').value):null;
  if(!c)return alert('Chọn lớp để lưu điểm nghen. Học sinh được khớp theo Mã = Số báo danh trong danh sách lớp.');
  const exam=typeof examById==='function'?examById(sc('scan-exam').value):null;
- const destFolder=typeof azPickedFolder==='function'?azPickedFolder('scan-folder'):null;
+ const currentFolder=scanGradingFolder();
  const subjects=scanSubjectsInResults();
- if(exam&&destFolder){exam.folderId=destFolder.id;if(destFolder.grade)exam.grade=destFolder.grade;}
+ // Gom theo môn + thư mục chấm đã gắn lúc tải scan, để đổi thư mục sau đó không làm lẫn đợt chấm cũ.
+ const groups=new Map();
+ scanResults.forEach(r=>{
+  const subject=scanResultSubject(r);
+  const folderId=r.folderId||(currentFolder?currentFolder.id:'');
+  const folder=(typeof azFolderById==='function'?azFolderById(folderId):null)||null;
+  const folderPath=r.folderPath||(folder?scanFolderLabel(folder):'');
+  const key=subject+'|'+folderId;
+  if(!groups.has(key))groups.set(key,{subject,folder,folderId,folderPath,results:[]});
+  groups.get(key).results.push(r);
+ });
+ const uniqueFolders=[...new Set([...groups.values()].map(g=>g.folderId).filter(Boolean))];
+ if(exam&&uniqueFolders.length===1){const f=typeof azFolderById==='function'?azFolderById(uniqueFolders[0]):null;if(f){exam.folderId=f.id;if(f.grade)exam.grade=f.grade;}}
  if(exam&&subjects.length===1)exam.subject=subjects[0];
- let ok=0;const miss=[],savedBySubject=[];
- subjects.forEach(subject=>{
+ let ok=0;const miss=[],saved=[];
+ groups.forEach(group=>{
+  const {subject,folder,folderId,folderPath}=group;
   const title='['+subject+'] '+(exam?exam.title:'Đề thi')+' (chấm scan BGD 2025)';
   const legacyTitle=(exam?exam.title:'Đề thi')+' (chấm scan BGD 2025)';
-  let a=gb.assignments.find(x=>x.classId===c.id&&x.title===title);
-  if(!a&&subject==='Toán')a=gb.assignments.find(x=>x.classId===c.id&&x.title===legacyTitle&&!x.subject);
-  if(a){a.title=title;a.subject=subject;if(destFolder)a.folderId=destFolder.id;if(exam)a.examId=exam.id;a.desc='Chấm bằng file scan mẫu phiếu BGD 2025 · Môn: '+subject+'.';}
-  if(!a){a={id:uid(),classId:c.id,type:'exam',examId:exam?exam.id:'',folderId:destFolder?destFolder.id:undefined,subject,title,mode:'class',studentIds:[],due:'',link:'',desc:'Chấm bằng file scan mẫu phiếu BGD 2025 · Môn: '+subject+'.',retake:true,review:true,createdAt:new Date().toISOString()};gb.assignments.push(a);}
-  let okSubject=0;
-  scanResults.filter(r=>scanResultSubject(r)===subject).forEach(r=>{
+  let a=gb.assignments.find(x=>x.classId===c.id&&x.title===title&&(x.folderId||'')===(folderId||''));
+  if(!a&&subject==='Toán')a=gb.assignments.find(x=>x.classId===c.id&&x.title===legacyTitle&&!x.subject&&(!folderId||!x.folderId||x.folderId===folderId));
+  const desc='Chấm bằng file scan mẫu phiếu BGD 2025 · Môn: '+subject+(folderPath?' · Thư mục chấm: '+folderPath:'')+'.';
+  if(a){a.title=title;a.subject=subject;if(folderId)a.folderId=folderId;if(exam)a.examId=exam.id;a.desc=desc;}
+  if(!a){a={id:uid(),classId:c.id,type:'exam',examId:exam?exam.id:'',folderId:folderId||undefined,subject,title,mode:'class',studentIds:[],due:'',link:'',desc,retake:true,review:true,createdAt:new Date().toISOString()};gb.assignments.push(a);}
+  let okGroup=0;
+  group.results.forEach(r=>{
    const st=c.students.find(x=>String(x.code||'').trim()===r.sbd.trim())||c.students.find(x=>x.name.toLowerCase()===r.sbd.trim().toLowerCase());
-   if(!st){miss.push(subject+' · '+(r.sbd||r.name));return;}
+   if(!st){miss.push(subject+(folderPath?' · '+folderPath:'')+' · '+(r.sbd||r.name));return;}
    const scv=scanScore(r);
-   const data={done:true,offline:true,scan:true,subject,folderId:destFolder?destFolder.id:undefined,sbd:r.sbd,code:r.code,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:scv.c1,total:scanCounts()[0],score:scv.score,note:'Môn: '+subject+' · Chấm scan BGD 2025 · Phần II: '+r.p2+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
+   const data={done:true,offline:true,scan:true,subject,folderId:folderId||undefined,folderPath:folderPath||undefined,sourceFolder:r.sourceFolder||undefined,sbd:r.sbd,code:r.code,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:scv.c1,total:scanCounts()[0],score:scv.score,note:'Môn: '+subject+(folderPath?' · Thư mục chấm: '+folderPath:'')+(r.sourceFolder?' · Thư mục scan: '+r.sourceFolder:'')+' · Chấm scan BGD 2025 · Phần II: '+r.p2+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
    const old=subOf(a.id,st.id);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:a.id,studentId:st.id,...data});
-   ok++;okSubject++;
+   ok++;okGroup++;
   });
-  savedBySubject.push(subject+': '+okSubject+' học sinh');
+  saved.push(subject+(folderPath?' · 🗂️ '+folderPath:' · chưa gắn thư mục chấm')+': '+okGroup+' học sinh');
  });
  gbSave();gbRender();
- scanStatus('✅ Đã lưu điểm <b>'+ok+' học sinh</b> vào danh sách đã thi (lớp '+esc(c.name)+') theo môn — <b>'+savedBySubject.map(esc).join(' · ')+'</b>'+(destFolder?' · thư mục đích: <b>'+esc(azFolderPath(destFolder))+'</b>':'')+'. Mỗi môn là một bài riêng nên không lẫn điểm giữa các môn.'+(miss.length?' Chưa khớp học sinh theo SBD: '+miss.map(esc).join(', ')+' — thầy thêm Mã = SBD cho các em trong danh sách lớp rồi lưu lại nghen.':''));
+ scanStatus('✅ Đã lưu điểm <b>'+ok+' học sinh</b> vào danh sách đã thi (lớp '+esc(c.name)+') theo môn và thư mục chấm — <b>'+saved.map(esc).join(' · ')+'</b>. Mỗi môn/thư mục chấm là một bài riêng nên không lẫn điểm giữa các đợt scan.'+(miss.length?' Chưa khớp học sinh theo SBD: '+miss.map(esc).join(', ')+' — thầy thêm Mã = SBD cho các em trong danh sách lớp rồi lưu lại nghen.':''));
 };
 const scanDrop=sc('scan-drop');
 if(scanDrop){const openFiles=()=>sc('scan-files').click();scanDrop.onclick=e=>{if(e.target.closest('button'))return;openFiles();};scanDrop.onkeydown=e=>{if(e.target!==scanDrop)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openFiles();}};
  ['dragenter','dragover'].forEach(ev=>scanDrop.addEventListener(ev,e=>{e.preventDefault();scanDrop.classList.add('drag');}));
  ['dragleave','drop'].forEach(ev=>scanDrop.addEventListener(ev,e=>{e.preventDefault();scanDrop.classList.remove('drag');}));
  const entryFiles=entry=>new Promise(res=>{if(!entry)return res([]);if(entry.isFile)entry.file(f=>res([f]),()=>res([]));else if(entry.isDirectory){const rd=entry.createReader();const all=[];const read=()=>rd.readEntries(async es=>{if(!es.length)return res(all);for(const x of es)all.push(...await entryFiles(x));read();},()=>res(all));read();}else res([]);});
- scanDrop.addEventListener('drop',async e=>{const dt=e.dataTransfer;if(!dt)return;const entries=[...(dt.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);let files=[];if(entries.length){for(const en of entries)files.push(...await entryFiles(en));files=files.filter(scanSupported);}else files=[...(dt.files||[])];if(!files.length){scanStatus('⚠️ Chưa thấy file scan hỗ trợ trong mục đã kéo thả nghen.');return;}await scanLoadFiles(files);});}
+ scanDrop.addEventListener('drop',async e=>{const dt=e.dataTransfer;if(!dt)return;const entries=[...(dt.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);const droppedFolders=entries.filter(en=>en.isDirectory);let destFolder=scanGradingFolder();if(droppedFolders.length){destFolder=scanRequireGradingFolder();if(!destFolder)return;}let files=[];if(entries.length){for(const en of entries)files.push(...await entryFiles(en));files=files.filter(scanSupported);}else files=[...(dt.files||[])].filter(scanSupported);if(!files.length){scanStatus('⚠️ Chưa thấy file scan hỗ trợ trong mục đã kéo thả nghen.');return;}await scanLoadFiles(files,{folder:destFolder,sourceFolder:droppedFolders.length?droppedFolders.map(en=>en.name).join(', '):'',fromFolder:!!droppedFolders.length});});}
 document.querySelectorAll('[data-az="off-scan"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>sc('az-scan-panel').scrollIntoView({behavior:'smooth',block:'start'}),60)));
 if(typeof azRender==='function')azRender();
 scanRenderSegments();
