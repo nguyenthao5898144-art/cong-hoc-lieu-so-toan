@@ -1418,7 +1418,7 @@ body.az-panel-open #az-back{visibility:hidden}
 <label>Số câu Phần II<input id="scan-n2" type="number" min="0" max="8" value="4"></label>
 <label>Số câu Phần III<input id="scan-n3" type="number" min="0" max="6" value="6"></label>
 <label>Điểm mỗi câu Phần I<input id="scan-pt1" type="number" step="0.05" min="0" value="0.25"></label>
-<label>Điểm Phần II mỗi câu (BGD)<input value="1 ý đúng: 0,1 · 2 ý: 0,25 · 3 ý: 0,5 · 4 ý: 1,0" readonly aria-label="Thang điểm Phần II: một ý đúng 0,1 điểm, hai ý 0,25, ba ý 0,5, bốn ý 1,0"></label>
+<label class="wide">Điểm Phần II mỗi câu theo số ý đúng<span style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"><span style="display:flex;flex-direction:column;gap:4px">1 ý đúng<input style="width:100%;box-sizing:border-box" id="scan-pt2-1" type="number" step="0.05" min="0" value="0.1" aria-label="Điểm Phần II khi đúng 1 ý"></span><span style="display:flex;flex-direction:column;gap:4px">2 ý đúng<input style="width:100%;box-sizing:border-box" id="scan-pt2-2" type="number" step="0.05" min="0" value="0.25" aria-label="Điểm Phần II khi đúng 2 ý"></span><span style="display:flex;flex-direction:column;gap:4px">3 ý đúng<input style="width:100%;box-sizing:border-box" id="scan-pt2-3" type="number" step="0.05" min="0" value="0.5" aria-label="Điểm Phần II khi đúng 3 ý"></span><span style="display:flex;flex-direction:column;gap:4px">4 ý đúng<input style="width:100%;box-sizing:border-box" id="scan-pt2-4" type="number" step="0.05" min="0" value="1" aria-label="Điểm Phần II khi đúng 4 ý"></span></span></label>
 <label>Điểm mỗi câu Phần III<input id="scan-pt3" type="number" step="0.05" min="0" value="0.5"></label>
 <label>Chọn đề (lấy đáp án Phần I)<select class="az-exam" id="scan-exam"></select></label>
 <label>Chọn lớp (để lưu điểm)<select class="az-class" id="scan-class"></select></label>
@@ -1752,7 +1752,7 @@ function classById(id){return gb.classes.find(c=>c.id===id);}
 function examById(id){return gb.exams.find(e=>e.id===id);}
 function targets(a){const c=classById(a.classId);if(!c)return[];return a.mode==='students'?c.students.filter(st=>(a.studentIds||[]).includes(st.id)):c.students;}
 function subOf(aid,sid){return gb.submissions.find(x=>x.assignmentId===aid&&x.studentId===sid);}
-function fmtScore(x){return x==null?'—':(Math.round(x*100)/100).toString().replace('.',',');}
+function fmtScore(x){return x==null?'—':(Math.round(x*10000)/10000).toString().replace('.',',');}
 function parseQuestions(text){
  const blocks=text.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);const qs=[];const errors=[];
  blocks.forEach((block,bi)=>{
@@ -4197,6 +4197,11 @@ sc('scan-preset').onchange=e=>{
  scanDraw();scanRenderSegments();
 };
 ['scan-n1','scan-n2','scan-n3'].forEach(id=>{sc(id).oninput=sc(id).onchange=()=>{scanDraw();scanRenderSegments();};});
+const SCAN_P2_SCALE_DEFAULT=[0.1,0.25,0.5,1];
+function scanP2Scale(){return SCAN_P2_SCALE_DEFAULT.map((d,i)=>{const el=sc('scan-pt2-'+(i+1));const v=el?parseFloat(String(el.value).replace(',','.')):NaN;return isNaN(v)?d:Math.max(0,v);});}
+function scanSaveP2Scale(){try{localStorage.setItem('scan-bgd2025-p2-scale',JSON.stringify(scanP2Scale()));}catch(e){}}
+try{const savedP2Scale=JSON.parse(localStorage.getItem('scan-bgd2025-p2-scale')||'null');if(Array.isArray(savedP2Scale))savedP2Scale.slice(0,4).forEach((v,i)=>{const el=sc('scan-pt2-'+(i+1));if(el&&isFinite(+v))el.value=Math.max(0,+v);});}catch(e){}
+[1,2,3,4].forEach(i=>{const el=sc('scan-pt2-'+i);if(el)el.oninput=el.onchange=()=>{scanSaveP2Scale();if(scanResults.length)scanRenderResults();};});
 sc('scan-key-from-exam').onclick=()=>{
  const exam=typeof examById==='function'?examById(sc('scan-exam').value):null;
  if(!exam)return alert('Chưa có đề. Tạo đề ở mục 2 hoặc nhập đáp án Phần I bằng tay nghen.');
@@ -4586,14 +4591,14 @@ function scanScore(r){
  const{k1,k2,k3,n1,n2,n3,answerCode,answerCodeLabel,answerCodeMatched}=scanKeysFor(r);
  const pt1=parseFloat(sc('scan-pt1').value)||0,pt3=parseFloat(sc('scan-pt3').value)||0;
  let s1=0,c1=0;for(let i=0;i<n1;i++)if(k1[i]&&r.p1[i]===k1[i]){c1++;s1+=pt1;}
- const scale=[0,0.1,0.25,0.5,1];let s2=0,c2=0;const p2=String(r.p2||'').split(';'),p2Detail=[];
+ const p2Scale=scanP2Scale(),scale=[0,...p2Scale];let s2=0,c2=0;const p2=String(r.p2||'').split(';'),p2Detail=[];
  for(let q=0;q<n2;q++){
   const ideas='abcd'.split('').map((label,sub)=>{
    const answer=(p2[q]&&p2[q][sub])||'-',key=(k2[q]&&k2[q][sub])||'-',correct=!!(k2[q]&&p2[q]&&answer===key);
    return{label,answer,key,correct};
   });
   const correctCount=ideas.filter(x=>x.correct).length,questionScore=scale[correctCount];
-  // Điểm câu Phần II theo thang BGD là phi tuyến; điểm từng ý đúng được phân bổ đều từ điểm câu để cộng đúng tổng.
+  // Điểm câu Phần II theo thang thầy đã nhập (mặc định BGD); điểm từng ý đúng được phân bổ đều từ điểm câu để cộng đúng tổng.
   ideas.forEach(x=>x.points=correctCount&&x.correct?Math.round((questionScore/correctCount)*10000)/10000:0);
   c2+=correctCount;s2+=questionScore;
   p2Detail.push({question:q+1,ideas,correctCount,score:questionScore});
@@ -4601,8 +4606,8 @@ function scanScore(r){
  let s3=0,c3=0;const p3=r.p3.split(';');
  const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;};
  for(let q=0;q<n3;q++){const a=num(p3[q]),b=num(k3[q]);if(b!==null&&a!==null&&Math.abs(a-b)<1e-9){c3++;s3+=pt3;}}
- const max=n1*pt1+n2*1+n3*pt3;
- return{score:Math.round((s1+s2+s3)*100)/100,max:Math.round(max*100)/100,s1:Math.round(s1*100)/100,s2:Math.round(s2*100)/100,s3:Math.round(s3*100)/100,c1,c2,c3,p2Detail,answerCode,answerCodeLabel,answerCodeMatched};
+ const max=n1*pt1+n2*scale[4]+n3*pt3;
+ const r4=x=>Math.round(x*10000)/10000;return{score:r4(s1+s2+s3),max:r4(max),s1:r4(s1),s2:r4(s2),s3:r4(s3),c1,c2,c3,p2Scale,p2Detail,answerCode,answerCodeLabel,answerCodeMatched};
 }
 function scanFmtPoint(x){return Number(x||0).toFixed(4).replace(/0+$/,'').replace(/\.$/,'').replace('.',',');}
 function scanP2DetailText(scv){
@@ -4614,7 +4619,7 @@ function scanRenderResults(){
  if(!scanResults.length){box.innerHTML='';return;}
  const subjectSummary=scanSubjectsInResults().map(m=>'<b>'+esc(m)+'</b>: '+scanResults.filter(r=>scanResultSubject(r)===m).length+' phiếu').join(' · ');
  const folderSummary=[...new Set(scanResults.map(r=>r.folderPath||'Chưa gắn thư mục chấm'))].map(k=>'<b>'+esc(k)+'</b>: '+scanResults.filter(r=>(r.folderPath||'Chưa gắn thư mục chấm')===k).length+' phiếu').join(' · ');
- box.innerHTML='<p class="note">📚 Kết quả theo môn: '+subjectSummary+'.<br>🗂️ Kết quả theo thư mục chấm: '+folderSummary+'. Thầy sửa cột <b>Môn</b> từng phiếu nếu lẫn môn; lưu điểm và xuất Excel sẽ tách theo môn/thư mục chấm.<br><b>Điểm Phần II từng câu:</b> 1 ý đúng = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · 4 ý = 1,0đ; điểm ghi cạnh ý a) b) c) d) là phần điểm phân bổ đều cho các ý đúng trong câu.</p><table class="tbl"><tr><th>Phiếu</th><th>Môn</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
+ box.innerHTML='<p class="note">📚 Kết quả theo môn: '+subjectSummary+'.<br>🗂️ Kết quả theo thư mục chấm: '+folderSummary+'. Thầy sửa cột <b>Môn</b> từng phiếu nếu lẫn môn; lưu điểm và xuất Excel sẽ tách theo môn/thư mục chấm.<br><b>Điểm Phần II từng câu:</b> '+scanP2Scale().map((v,i)=>(i+1)+' ý đúng = '+scanFmtPoint(v)+'đ').join(' · ')+'; điểm ghi cạnh ý a) b) c) d) là phần điểm phân bổ đều cho các ý đúng trong câu.</p><table class="tbl"><tr><th>Phiếu</th><th>Môn</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
  +scanResults.map((r,i)=>{const scv=scanScore(r);return '<tr><td>'+esc(r.name)+'<br><span class="note">🗂️ '+esc(r.folderPath||'Chưa gắn thư mục chấm')+(r.sourceFolder?'<br>📁 '+esc(r.sourceFolder):'')+'</span></td>'
  +'<td><input data-scan-f="subject" data-i="'+i+'" value="'+esc(scanResultSubject(r))+'" style="min-width:90px" aria-label="Môn của phiếu '+(i+1)+'"></td>'
  +'<td><input data-scan-f="sbd" data-i="'+i+'" value="'+esc(r.sbd)+'"></td>'
