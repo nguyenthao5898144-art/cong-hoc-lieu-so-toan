@@ -350,8 +350,6 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .scan-tools .btn.active{outline:3px solid var(--gold)}
 .scan-add{width:34px;height:34px;padding:0!important;border-radius:50%!important;background:linear-gradient(135deg,#f59e0b,#dc2626)!important;border-color:#dc2626!important;color:#fff!important;font-size:22px!important;line-height:1;font-weight:900;box-shadow:0 4px 12px rgba(220,38,38,.28)}
 .scan-add:hover{filter:brightness(1.08)}
-.scan-segment-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0}
-.scan-segment-tools .note{font-weight:700}
 .scan-seg-chip{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:800;line-height:1.35;cursor:pointer;white-space:nowrap}
 .scan-seg-chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
 .scan-seg-chip.p2{border-color:#a7f3d0;background:#ecfdf5;color:#047857}.scan-seg-chip.p2.active{background:#059669;color:#fff;border-color:#059669}
@@ -364,15 +362,6 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .scan-seg-chip.focused{outline:2px solid #f59e0b;outline-offset:1px}
 .scan-seg-showall{border:1px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:900;line-height:1.35;cursor:pointer;white-space:nowrap}
 .scan-seg-showall:hover{background:#fef3c7}
-.scan-cov.focused{outline:2px solid #f59e0b;background:#fffbeb}
-.scan-coverage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px;align-items:start}
-.scan-cov{border:1px solid #dbeafe;background:#f8fbff;border-radius:10px;padding:6px 8px;min-width:0;color:#1e3a5f}
-.scan-cov.p2{border-color:#a7f3d0;background:#f6fef9}.scan-cov.p3{border-color:#fde68a;background:#fffdf5}
-.scan-cov-head{display:flex;flex-wrap:wrap;gap:1px 6px;align-items:baseline;justify-content:space-between;margin-bottom:5px}
-.scan-cov-head b{font-size:12.5px;color:#17233d}.scan-cov-state{font-size:11.5px;font-weight:800;white-space:nowrap}
-.scan-cov-state.ok{color:#047857}.scan-cov-state.miss{color:#b45309}.scan-cov-state.none{color:#64748b}
-.scan-cov-detail{font-size:11.5px;color:#b45309;font-weight:700;margin-top:4px;line-height:1.35}
-.scan-cov .scan-segment-tools{margin:0}
 .scan-seg-static{cursor:default}
 .scan-grid-editor{border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:7px 9px;margin:0 0 6px;color:#1e3a5f}
 .scan-grid-editor-head{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;justify-content:space-between}
@@ -386,7 +375,6 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .scan-wrap canvas:focus{outline:3px solid #f59e0b;outline-offset:-3px}
 @media(max-width:900px){.scan-grid-fields{grid-template-columns:repeat(3,minmax(92px,1fr))}}
 @media(max-width:520px){.scan-grid-fields{grid-template-columns:repeat(2,minmax(92px,1fr))}}
-@media(max-width:760px){.scan-coverage{grid-template-columns:1fr;gap:5px}.scan-cov{padding:5px 7px}}
 .scan-results{overflow:auto}
 .scan-results input{min-width:110px;padding:7px 8px}
 .scan-results td,.scan-results th{white-space:nowrap}
@@ -1437,7 +1425,6 @@ input,select,textarea{min-height:36px}
 <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="scan-show-grid" checked style="width:auto"> Hiện lưới ô tô</label>
 <select id="scan-sheet-select" style="max-width:260px"></select>
 </div>
-<div class="scan-coverage" id="scan-segment-tools" aria-label="Lưới đã phủ câu nào tới câu nào ở Phần I, Phần II và Phần III"></div>
 <div class="scan-grid-editor" id="scan-grid-editor" aria-label="Chỉnh sửa, di chuyển, đổi kích thước và khoảng câu của lưới đang chọn"></div>
 <div class="scan-wrap"><canvas id="scan-canvas" width="900" height="1273" tabindex="0" aria-label="Ảnh phiếu scan. Bấm vào lưới Phần I, Phần II hoặc Phần III để chọn, kéo trong lưới để di chuyển, kéo ô vuông ở cạnh hoặc góc để đổi kích thước. Phím mũi tên di chuyển lưới, Shift kèm phím mũi tên đổi kích thước."></canvas></div>
 <div class="row" style="margin-top:10px">
@@ -3653,44 +3640,9 @@ function scanNextRange(sec){
 }
 function scanSelectRegion(sec,index){scanActiveBox=sec;if(SCAN_SEG_META[sec])scanActiveSegment[sec]=scanClamp(index||0,0,Math.max(0,scanSegments[sec].length-1));document.querySelectorAll('[data-scan-box]').forEach(x=>x.classList.toggle('active',x.dataset.scanBox===sec));scanRenderSegments();}
 function scanRenderSegments(){
- const box=sc('scan-segment-tools');if(!box)return;
- box.innerHTML=['p1','p2','p3'].map(k=>{
-  const c=scanCoverage(k),m=c.m,next=scanNextRange(k);
-  const state=!c.need?'<span class="scan-cov-state none">Chưa chọn câu</span>'
-   :c.missing?'<span class="scan-cov-state miss">⚠️ Còn thiếu câu '+c.missing+'</span>'
-   :c.overlaps?'<span class="scan-cov-state miss">⚠️ Trùng câu '+c.overlaps+'</span>'
-   :'<span class="scan-cov-state ok">✅ Đã phủ đủ câu 1–'+c.need+'</span>';
-  const focusedHere=scanFocusValid()&&scanFocusSegment.sec===k;
-  // Menu gọn: chip đã hiện lưới phủ câu nào tới câu nào; hướng dẫn dài để ở title, chỉ hiện cảnh báo trùng.
-  const detail=(c.overlaps&&c.missing)?'<div class="scan-cov-detail" title="Câu trùng nằm trong nhiều lưới; khi chấm trang dùng lưới sau cùng. Sửa Từ câu–Đến câu để hết trùng.">⚠️ Trùng câu '+c.overlaps+'</div>':'';
-  const covTitle=(focusedHere?'Đang chỉ hiện lưới '+(scanFocusSegment.index===-1?'khung toàn phần':'Câu '+scanSegRange(k,scanFocusSegment.index))+' trên ảnh. Bấm lại chip đó hoặc nút Hiện tất cả lưới để xem mọi lưới. ':'')
-   +(c.segmented?'Lưới đã phủ: '+c.ranges.map(r=>'Câu '+r).join(' · ')+(c.need?' · cần chấm câu 1–'+c.need:'')+'. Bấm chip để chỉ hiện lưới đó, × để xóa lưới.'
-   :c.need?'Khung toàn phần phủ câu 1–'+c.need+'. Bấm vào khung để di chuyển/đổi kích thước, ✎ Tách lưới để sửa khoảng câu, + để phủ lưới tiếp.'
-   :'Số câu của phần này đang là 0, chưa cần phủ lưới.');
-  const showAllBtn=focusedHere?'<button type="button" class="scan-seg-showall" data-scan-show-all="1" title="Hiện lại tất cả lưới trên ảnh">👁 Hiện tất cả lưới</button>':'';
-  const chips=(c.segmented
-   ?scanSegments[k].map((seg,i)=>{const foc=focusedHere&&scanFocusSegment.index===i;return '<span class="scan-seg-item"><button type="button" class="scan-seg-chip '+k+(scanActiveBox===k&&scanActiveSegment[k]===i?' active':'')+(foc?' focused':'')+'" data-scan-seg="'+k+':'+i+'" aria-pressed="'+foc+'" title="'+(foc?'Đang chỉ hiện lưới này trên ảnh — bấm lại để hiện tất cả lưới':'Chỉ hiện lưới '+m.label+' câu '+scanSegRange(k,seg)+' trên ảnh để chỉnh sửa hoặc xóa')+'">'+(foc?'👁 ':'')+'Câu '+scanSegRange(k,seg)+'</button><button type="button" class="scan-seg-delete" data-scan-delete-seg="'+k+':'+i+'" title="Xóa lưới '+m.label+' câu '+scanSegRange(k,seg)+'" aria-label="Xóa lưới '+m.label+' câu '+scanSegRange(k,seg)+'">×</button></span>';}).join('')
-    +(next&&scanSegments[k].length<m.maxSegs?'<button type="button" class="scan-seg-chip '+k+'" data-scan-add="'+k+'" title="Thêm lưới phủ câu '+next.from+'–'+next.to+'">+ Câu '+next.from+'–'+next.to+'</button>':'')
-   :'<button type="button" class="scan-seg-chip '+k+(scanActiveBox===k?' active':'')+(focusedHere?' focused':'')+'" data-scan-full="'+k+'" aria-pressed="'+focusedHere+'" title="'+(focusedHere?'Đang chỉ hiện khung toàn phần này — bấm lại để hiện tất cả lưới':'Chỉ hiện khung toàn phần '+m.label+' trên ảnh để chỉnh sửa')+'">'+(focusedHere?'👁 ':'')+(c.need?'Khung toàn phần · Câu 1–'+c.need:'Chưa phủ lưới')+'</button>'
-    +'<button type="button" class="scan-seg-chip '+k+'" data-scan-split="'+k+'" title="Tách khung toàn phần thành một lưới để sửa Từ câu–Đến câu">✎ Tách lưới</button>'
-    +'<button type="button" class="scan-seg-chip '+k+'" data-scan-add="'+k+'" title="Khung hiện tại thành lưới câu đầu, thêm lưới phủ các câu tiếp theo của '+m.label+'">+ Phủ tiếp</button>')
-   +showAllBtn;
-  return '<div class="scan-cov '+k+(focusedHere?' focused':'')+'" title="'+covTitle+'"><div class="scan-cov-head"><b>'+m.label+'</b>'+state+'</div>'
-   +'<div class="scan-segment-tools">'+chips+'</div>'+detail+'</div>';
- }).join('');
- box.querySelectorAll('[data-scan-seg]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.scanSeg.split(':');const idx=+i;
-  if(scanIsFocused(k,idx)){scanSelectRegion(k,idx);scanShowAllGrids('Đã hiện lại <b>tất cả lưới</b> trên ảnh. Đang chọn lưới <b>'+scanGridName(k,idx)+'</b> để chỉnh sửa nghen.');return;}
-  scanFocusSegment={sec:k,index:idx};scanSelectRegion(k,idx);scanDraw();
-  scanStatus('👁 Đang <b>chỉ hiện lưới '+scanGridName(k,idx)+'</b> trên ảnh, các lưới khác đã ẩn cho dễ nhìn. Kéo trong lưới để <b>di chuyển</b>, kéo 8 ô vuông ở cạnh/góc để <b>đổi kích thước</b>, sửa <b>Từ câu–Đến câu</b> ở khung phía trên ảnh, hoặc bấm <b>×</b> cạnh chip để xóa lưới này. Bấm lại chip <b>Câu '+scanSegRange(k,idx)+'</b> hoặc nút <b>Hiện tất cả lưới</b> để xem mọi lưới nghen.');});
- box.querySelectorAll('[data-scan-full]').forEach(b=>b.onclick=()=>{const k=b.dataset.scanFull;
-  if(scanIsFocused(k,-1)){scanSelectRegion(k,0);scanShowAllGrids('Đã hiện lại <b>tất cả lưới</b> trên ảnh nghen.');return;}
-  scanFocusSegment={sec:k,index:-1};scanSelectRegion(k,0);scanDraw();
-  scanStatus('👁 Đang <b>chỉ hiện khung toàn phần '+SCAN_SEG_META[k].label+'</b> trên ảnh, các lưới khác đã ẩn. Kéo trong khung để di chuyển, kéo ô vuông cạnh/góc để đổi kích thước. Bấm lại chip khung toàn phần hoặc nút <b>Hiện tất cả lưới</b> để xem mọi lưới nghen.');});
- box.querySelectorAll('[data-scan-delete-seg]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.scanDeleteSeg.split(':');scanRemoveSegment(k,+i);});
- box.querySelectorAll('[data-scan-show-all]').forEach(b=>b.onclick=()=>scanShowAllGrids('Đã hiện lại <b>tất cả lưới</b> trên ảnh nghen.'));
- box.querySelectorAll('[data-scan-add]').forEach(b=>b.onclick=()=>scanAddSegment(b.dataset.scanAdd));
- box.querySelectorAll('[data-scan-split]').forEach(b=>b.onclick=()=>scanSplitSegment(b.dataset.scanSplit));
- box.querySelectorAll('[data-scan-remove-seg]').forEach(b=>b.onclick=()=>scanRemoveSegment(b.dataset.scanRemoveSeg));
+ // Nguyễn dặn ẩn luôn 3 ô Phần I/II/III: không vẽ 3 ô phủ lưới nữa.
+ // Chọn/xóa/tách/phủ lưới nằm gọn một hàng trong khung "Đang sửa lưới" (scanRenderGridEditor),
+ // chọn phần bằng hàng nút Phần I/II/III phía trên hoặc bấm trực tiếp lưới trên ảnh.
  scanRenderGridEditor();
 }
 function scanConvertToSegment(sec){
@@ -3790,6 +3742,8 @@ function scanRenderGridEditor(){
   +'<label>Rộng (%)<input id="scan-grid-w" type="number" min="2" max="100" step="0.1" value="'+pct(a.box.w)+'"></label>'
   +'<label>Cao (%)<input id="scan-grid-h" type="number" min="2" max="100" step="0.1" value="'+pct(a.box.h)+'"></label>'
   +'</div><div class="scan-grid-actions">'
+  +(a.seg?scanSegments[a.sec].map((seg,i)=>{const foc=scanIsFocused(a.sec,i);return '<span class="scan-seg-item"><button type="button" class="scan-seg-chip '+a.sec+(a.index===i?' active':'')+(foc?' focused':'')+'" data-grid-seg="'+i+'" aria-pressed="'+foc+'" title="'+(foc?'Đang chỉ hiện lưới này trên ảnh — bấm lại để hiện tất cả lưới':'Chỉ hiện lưới '+m.label+' câu '+scanSegRange(a.sec,seg)+' trên ảnh để chỉnh sửa hoặc xóa')+'">'+(foc?'👁 ':'')+'Câu '+scanSegRange(a.sec,seg)+'</button><button type="button" class="scan-seg-delete" data-grid-delete-seg="'+i+'" title="Xóa lưới '+m.label+' câu '+scanSegRange(a.sec,seg)+'" aria-label="Xóa lưới '+m.label+' câu '+scanSegRange(a.sec,seg)+'">×</button></span>';}).join('')
+    :'<button type="button" class="scan-seg-chip '+a.sec+' active'+(scanIsFocused(a.sec,-1)?' focused':'')+'" data-grid-full="1" aria-pressed="'+scanIsFocused(a.sec,-1)+'" title="'+(scanIsFocused(a.sec,-1)?'Đang chỉ hiện khung toàn phần này — bấm lại để hiện tất cả lưới':'Chỉ hiện khung toàn phần '+m.label+' trên ảnh để chỉnh sửa')+'">'+(scanIsFocused(a.sec,-1)?'👁 ':'')+(need?'Khung toàn phần · Câu 1–'+need:'Chưa phủ lưới')+'</button>')
   +(a.seg?'':'<button type="button" class="btn small" data-grid-action="split">✎ Tách lưới</button>')
   +'<button type="button" class="btn small alt" data-grid-action="add">+ Phủ tiếp</button>'
   +'<button type="button" class="btn small alt" data-grid-action="duplicate">⧉ Nhân bản lưới</button>'
@@ -3804,6 +3758,15 @@ function scanRenderGridEditor(){
   else if(action==='delete')scanRemoveSegment(a.sec,a.index);
   else if(action==='showall')scanShowAllGrids('Đã hiện lại <b>tất cả lưới</b> trên ảnh nghen.');
  });
+ el.querySelectorAll('[data-grid-seg]').forEach(b=>b.onclick=()=>{const idx=+b.dataset.gridSeg;
+  if(scanIsFocused(a.sec,idx)){scanSelectRegion(a.sec,idx);scanShowAllGrids('Đã hiện lại <b>tất cả lưới</b> trên ảnh. Đang chọn lưới <b>'+scanGridName(a.sec,idx)+'</b> để chỉnh sửa nghen.');return;}
+  scanFocusSegment={sec:a.sec,index:idx};scanSelectRegion(a.sec,idx);scanDraw();
+  scanStatus('👁 Đang <b>chỉ hiện lưới '+scanGridName(a.sec,idx)+'</b> trên ảnh, các lưới khác đã ẩn cho dễ nhìn. Kéo trong lưới để <b>di chuyển</b>, kéo 8 ô vuông ở cạnh/góc để <b>đổi kích thước</b>, sửa <b>Từ câu–Đến câu</b> ở khung phía trên ảnh, hoặc bấm <b>×</b> cạnh chip để xóa lưới này. Bấm lại chip <b>Câu '+scanSegRange(a.sec,idx)+'</b> hoặc nút <b>Hiện tất cả lưới</b> để xem mọi lưới nghen.');});
+ el.querySelectorAll('[data-grid-delete-seg]').forEach(b=>b.onclick=()=>scanRemoveSegment(a.sec,+b.dataset.gridDeleteSeg));
+ el.querySelectorAll('[data-grid-full]').forEach(b=>b.onclick=()=>{
+  if(scanIsFocused(a.sec,-1)){scanSelectRegion(a.sec,0);scanShowAllGrids('Đã hiện lại <b>tất cả lưới</b> trên ảnh nghen.');return;}
+  scanFocusSegment={sec:a.sec,index:-1};scanSelectRegion(a.sec,0);scanDraw();
+  scanStatus('👁 Đang <b>chỉ hiện khung toàn phần '+SCAN_SEG_META[a.sec].label+'</b> trên ảnh, các lưới khác đã ẩn. Kéo trong khung để di chuyển, kéo ô vuông cạnh/góc để đổi kích thước. Bấm lại chip khung toàn phần hoặc nút <b>Hiện tất cả lưới</b> để xem mọi lưới nghen.');});
  if(a.seg){
   const fromEl=sc('scan-grid-from'),toEl=sc('scan-grid-to');
   const applyRange=()=>scanApplyGridRange(a.sec,parseInt(fromEl.value),parseInt(toEl.value));
