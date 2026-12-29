@@ -1542,6 +1542,39 @@ input,select,textarea{min-height:36px}
    panels.forEach(function(p){p.classList.remove('az-panel-active');p.classList.add('hidden');});
    window.azCurrentPanel='';
  };
+ /* Hiện đúng một tab Đề thi/Danh sách lớp/Giáo viên, không bao giờ trắng trang:
+    đóng panel chức năng rồi bật đúng panel của tab đã chọn. */
+ window.azEnsureDashView=function(view){
+   var v=(view==='classes'||view==='teachers')?view:'exams';
+   window.azHidePanels();
+   window.azPrevDashView=v;
+   var map={'exams':'az-exam-view','classes':'az-class-view','teachers':'az-teacher-view'};
+   Object.keys(map).forEach(function(k){var el=document.getElementById(map[k]);if(el)el.classList.toggle('hidden',k!==v);});
+   var tabs={'exams':'az-tab-exams','classes':'az-tab-classes','teachers':'az-tab-teachers'};
+   Object.keys(tabs).forEach(function(k){var b=document.getElementById(tabs[k]);if(b){b.classList.toggle('active',k===v);b.setAttribute('aria-selected',k===v?'true':'false');}});
+   var rail=v==='teachers'?'teacher':v==='classes'?'class':'folder';
+   document.querySelectorAll('[data-azrail]').forEach(function(x){x.classList.toggle('active',x.dataset.azrail===rail);});
+   return v;
+ };
+ /* Bấm tab nào hiện đúng panel đó, kể cả khi handler chính lỗi/chưa kịp gắn */
+ document.addEventListener('click',function(e){
+   var t=e.target&&e.target.closest?e.target.closest('#az-tab-exams,#az-tab-classes,#az-tab-teachers'):null;
+   if(!t)return;
+   var v=t.id==='az-tab-classes'?'classes':t.id==='az-tab-teachers'?'teachers':'exams';
+   try{if(typeof azShowDashView==='function'){azShowDashView(v);return;}}catch(err){}
+   window.azEnsureDashView(v);
+ });
+ /* Chốt chặn: đang ở mục Đề thi · Giao bài mà cả 3 tab lẫn panel chức năng
+    đều ẩn (trang trắng như ảnh Nguyễn gửi) thì tự hiện lại danh sách thư mục/đề */
+ setInterval(function(){
+   try{
+     if(sec.classList.contains('view-hidden'))return;
+     var anyView=['az-exam-view','az-class-view','az-teacher-view'].some(function(id){var el=document.getElementById(id);return el&&!el.classList.contains('hidden');});
+     var active=host.querySelector('.az-subpanel.az-panel-active');
+     var panelOpen=host.classList.contains('az-panel-open')&&active&&!active.classList.contains('hidden');
+     if(!anyView&&!panelOpen)window.azEnsureDashView(window.azPrevDashView||'exams');
+   }catch(err){}
+ },400);
  /* Mọi lệnh cuộn tới phần tử trong panel đều mở đúng panel đó, ẩn phần còn lại */
  var nativeScroll=Element.prototype.scrollIntoView;
  Element.prototype.scrollIntoView=function(opts){
@@ -1622,6 +1655,8 @@ function showView(view,scrollTarget,grade){
  currentGrade=nextGrade;
  lastPageState=pageSnapshot();
  viewSections.forEach(sec=>sec.classList.toggle('view-hidden',sec.id!==currentView));
+ // Vào mục Đề thi · Giao bài: hiện ngay danh sách thư mục/đề, không giữ trạng thái panel cũ gây trắng trang.
+ if(currentView==='giao-bai'&&window.azEnsureDashView)window.azEnsureDashView('exams');
  document.querySelectorAll('.menu .group').forEach(group=>{
   const main=group.querySelector(':scope > a');
   group.classList.toggle('active',!!main&&main.getAttribute('href')==='#'+currentView);
@@ -2237,21 +2272,17 @@ azDashRender();azClassDashRender();
 
 // ===== Danh sách lớp (Azota) + tạo nhanh lớp/đề =====
 function azShowDashView(view,keepDetail){
- const exams=view==='exams'||!view,classes=view==='classes',teachers=view==='teachers';
- if(window.azHidePanels)window.azHidePanels();
- window.azPrevDashView=teachers?'teachers':classes?'classes':'exams';
- if(!keepDetail)azCloseClassDetail(false);
- $('az-exam-view').classList.toggle('hidden',!exams);
- $('az-class-view').classList.toggle('hidden',!classes);
- const tv=$('az-teacher-view');if(tv)tv.classList.toggle('hidden',!teachers);
- $('az-tab-exams').classList.toggle('active',exams);
- $('az-tab-classes').classList.toggle('active',classes);
- const tt=$('az-tab-teachers');if(tt){tt.classList.toggle('active',teachers);tt.setAttribute('aria-selected',teachers);}
- $('az-tab-exams').setAttribute('aria-selected',exams);
- $('az-tab-classes').setAttribute('aria-selected',classes);
- document.querySelectorAll('[data-azrail]').forEach(x=>x.classList.toggle('active',x.dataset.azrail===(teachers?'teacher':classes?'class':'folder')));
- if(classes)azClassDashRender();
- if(teachers&&window.azTeacherRender)window.azTeacherRender();
+ const v=(view==='classes'||view==='teachers')?view:'exams';
+ // Bật đúng panel của tab trước tiên để trang không bao giờ trắng,
+ // sau đó mới đóng chi tiết lớp / vẽ lại danh sách (lỗi ở bước sau không ẩn được panel).
+ if(window.azEnsureDashView)window.azEnsureDashView(v);
+ else{$('az-exam-view').classList.toggle('hidden',v!=='exams');$('az-class-view').classList.toggle('hidden',v!=='classes');const tv0=$('az-teacher-view');if(tv0)tv0.classList.toggle('hidden',v!=='teachers');}
+ try{if(!keepDetail)azCloseClassDetail(false);}catch(e){}
+ try{if(v==='classes')azClassDashRender();}catch(e){}
+ try{if(v==='teachers'&&window.azTeacherRender)window.azTeacherRender();}catch(e){}
+ // Vẽ lại xong kiểm tra lần nữa: panel của tab đang chọn phải đang hiện.
+ const cur=document.getElementById(v==='classes'?'az-class-view':v==='teachers'?'az-teacher-view':'az-exam-view');
+ if(cur&&cur.classList.contains('hidden')&&window.azEnsureDashView)window.azEnsureDashView(v);
 }
 let azNewClassMode='class';
 function azCloseAddMenu(){
