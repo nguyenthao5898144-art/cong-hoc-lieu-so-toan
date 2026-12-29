@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cổng Học Liệu Số Toán — Thầy Tâm</title>
 <meta name="description" content="Cổng học liệu số Toán 10, Toán 11 và Toán 12: bài giảng, luyện tập, đề kiểm tra định kỳ, ôn TN THPT, STEM, đề thi, mô phỏng tương tác.">
+<meta name="author" content="Thầy Tâm — Trường THPT Mai Thanh Thế, TP Cần Thơ">
+<meta name="copyright" content="© 2026 Thầy Tâm — Trường THPT Mai Thanh Thế, TP Cần Thơ. Bảo lưu mọi quyền.">
 <style>
 :root{--bg:#071224;--panel:#0d2244;--line:#1c3d6e;--ink:#eaf4ff;--mut:#9db9d9;--cyan:#57e6ff;--teal:#2ee6a8;--gold:#ffc857;--pink:#ff8fb2}
 *{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#0b3a75,transparent 60%),linear-gradient(180deg,#071224,#04070f);color:var(--ink);line-height:1.55}
@@ -539,6 +541,44 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
  .home-card{height:100px}
  .azuser .bell{display:none}
 }
+
+/* ===== Quản lý giáo viên / chia sẻ trang ===== */
+.az-teacher-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+.az-teacher-head h3{margin:0;font-size:22px;color:#18233d}.az-teacher-head .sub{color:#66738a;margin-top:3px}
+.az-teacher-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.az-teacher-tools .azsearch{flex:1 1 240px}
+.az-teacher-tools select,.az-teacher-form input,.az-teacher-form select,.az-teacher-form textarea,.az-invite-box input,.az-invite-box select{background:#fff;color:#18233d;border:1px solid #cfd7e8;border-radius:12px;padding:10px 12px;font:inherit}
+.az-teacher-grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:14px;align-items:start}
+.az-teacher-card{background:#fff;border:1px solid #dbe3f2;border-radius:16px;padding:14px;box-shadow:0 4px 18px rgba(24,35,61,.05)}
+.az-teacher-card h4{margin:0 0 8px;color:#18233d}
+.az-teacher-form{display:grid;gap:9px}.az-teacher-form label{display:grid;gap:4px;font-weight:700;color:#33415e;font-size:13px}
+.az-teacher-form .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.az-role-note{font-size:13px;color:#5b6a86;line-height:1.5;background:#f4f7ff;border:1px solid #dbe5ff;border-radius:12px;padding:10px}
+.az-invite-box{display:grid;gap:9px}.az-invite-link{display:flex;gap:8px}.az-invite-link input{flex:1;min-width:0}
+.az-teacher-list{display:grid;gap:10px}
+.az-teacher-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dbe3f2;border-radius:16px;padding:12px}
+.az-teacher-ava{width:46px;height:46px;border-radius:50%;background:#e7edff;color:#2743a6;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.az-teacher-main{flex:1;min-width:0}.az-teacher-main b{color:#18233d}.az-teacher-meta{color:#66738a;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.az-teacher-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.az-badge{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:#eef2ff;color:#3347a5}
+.az-badge.admin{background:#fff1c2;color:#7a5200}.az-badge.edit{background:#dcfce7;color:#166534}.az-badge.view{background:#e0f2fe;color:#075985}
+.az-badge.invited{background:#ffedd5;color:#9a3412}.az-badge.disabled{background:#fee2e2;color:#991b1b}.az-badge.owner{background:#18233d;color:#fff}
+.az-teacher-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.az-teacher-actions select{background:#fff;border:1px solid #cfd7e8;border-radius:10px;padding:7px 8px;font:inherit;font-size:13px}
+.azbtn.small{padding:7px 10px;font-size:13px}.azbtn.danger{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+.az-teacher-status{margin-top:10px;color:#47546e}.az-teacher-empty{background:#fff;border:1px dashed #b9c6df;border-radius:16px;padding:18px;color:#66738a;text-align:center}
+#az-dashboard.teacher-view-only .azbtn:not(.teacher-allow),#az-dashboard.teacher-view-only .az-item,#az-dashboard.teacher-view-only [data-azrail]:not([data-azrail="teacher"]):not([data-azrail="home"]):not([data-azrail="folder"]){opacity:.45;pointer-events:none}
+#az-dashboard.teacher-edit-only .teacher-admin-only{opacity:.45;pointer-events:none}
+@media(max-width:900px){.az-teacher-grid{grid-template-columns:1fr}.az-teacher-item{flex-wrap:wrap}.az-teacher-actions{justify-content:flex-start}}
+@media(max-width:560px){.az-teacher-form .two{grid-template-columns:1fr}.az-invite-link{flex-direction:column}}
+/* ===== Chân trang bản quyền ===== */
+footer.copyright-footer{display:block!important;margin:34px 0 0;padding:16px 18px 4px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.65;text-align:center}
+footer.copyright-footer .copyright-owner{color:var(--txt);font-weight:800}
+footer.copyright-footer .copyright-note{display:block;max-width:860px;margin:2px auto 0}
+footer.copyright-footer a{color:var(--cyan);font-weight:700;text-decoration:none}
+footer.copyright-footer a:hover{text-decoration:underline}
+body.in-section footer.copyright-footer{margin-left:18px;margin-right:18px}
+@media(max-width:720px){footer.copyright-footer{font-size:12.5px;padding-left:8px;padding-right:8px}body.in-section footer.copyright-footer{margin-left:10px;margin-right:10px}}
 </style>
 </head>
 <body>
@@ -645,6 +685,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <button type="button" data-azrail="exam" title="Danh sách đã thi">♜</button>
 <button type="button" data-azrail="saved" title="Đã lưu">▦</button>
 <button type="button" data-azrail="scan" title="Chấm bài online bằng file scan phiếu BGD 2025">🖨</button>
+<button type="button" data-azrail="teacher" title="Quản lý giáo viên, chia sẻ trang">🧑‍🏫</button>
 <div class="sp"></div><div class="stars">✦ · ✦</div>
 </aside>
 <div class="azmain">
@@ -653,6 +694,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <div class="aztabs" role="tablist" aria-label="Đề thi và danh sách lớp">
 <button class="aztab active" type="button" id="az-tab-exams" role="tab" aria-selected="true">📄 Đề thi</button>
 <button class="aztab" type="button" id="az-tab-classes" role="tab" aria-selected="false">👥 Danh sách lớp <span class="cnt" id="az-class-count-badge">0</span></button>
+<button class="aztab" type="button" id="az-tab-teachers" role="tab" aria-selected="false">🧑‍🏫 Giáo viên <span class="cnt" id="az-teacher-count-badge">0</span></button>
 <button class="azbtn" type="button" id="az-quick-add-class">＋&nbsp; Thêm lớp</button>
 <button class="azbtn primary azdup" type="button" id="az-quick-create-exam" aria-hidden="true" tabindex="-1">＋&nbsp; Tạo đề thi</button>
 </div>
@@ -815,6 +857,60 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 </div>
 <div id="az-class-groups"></div>
 <p class="note" style="color:#66738a;margin-top:12px">Bấm vào thẻ lớp để quản lý học sinh, đổi tên, nhập/xuất danh sách. Bấm dấu <b>···</b> trên thẻ để đổi tên, thêm học sinh, xuất CSV hoặc xoá lớp.</p>
+</div>
+
+<div id="az-teacher-view" class="hidden">
+<div class="az-teacher-head">
+<div><h3>🧑‍🏫 Quản lý giáo viên</h3><div class="sub" id="az-teacher-count">0 giáo viên</div></div>
+<div class="row">
+<button class="azbtn teacher-admin-only" type="button" id="az-teacher-add-btn">＋ Thêm giáo viên</button>
+<button class="azbtn primary teacher-allow" type="button" id="az-teacher-share-btn">🔗 Mời chia sẻ trang</button>
+</div>
+</div>
+<div class="az-role-note"><b>Quyền trên trang:</b> <b>Xem</b> chỉ xem đề/lớp/kết quả, không tạo-sửa-xóa; <b>Sửa</b> tạo và chỉnh sửa đề, lớp, giao bài, chấm bài nhưng không quản lý giáo viên; <b>Quản trị</b> toàn quyền gồm mời giáo viên và phân quyền. Chọn giáo viên đang dùng ở ô bên dưới để áp dụng quyền trên thiết bị này. Trang tĩnh chưa có máy chủ đăng nhập nên quyền là quy ước quản lý trên từng thiết bị, chưa phải khóa truy cập tuyệt đối như Azota thật.</div>
+<div class="az-teacher-tools">
+<div class="azsearch"><input id="az-teacher-q" type="search" placeholder="Tìm giáo viên theo tên, email, trường"><i>⌕</i></div>
+<select id="az-teacher-role-filter" aria-label="Lọc theo quyền"><option value="">Tất cả quyền</option><option value="view">Xem</option><option value="edit">Sửa</option><option value="admin">Quản trị</option></select>
+<select id="az-teacher-status-filter" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option><option value="active">Đang hoạt động</option><option value="invited">Đã mời</option><option value="disabled">Đã khóa</option></select>
+<label style="font-weight:700;color:#33415e">Đang dùng: <select id="az-current-teacher" aria-label="Giáo viên đang dùng trang"></select></label>
+</div>
+<div class="az-teacher-tools">
+<button class="azbtn teacher-allow" type="button" id="az-teacher-export-csv">⬇ Xuất danh sách CSV</button>
+<button class="azbtn teacher-allow" type="button" id="az-teacher-export-json">⬇ Xuất JSON</button>
+<label class="azbtn teacher-admin-only" style="cursor:pointer">⬆ Nhập danh sách<input class="hidden" id="az-teacher-import" type="file" accept=".csv,.json,.xlsx,.xls"></label>
+<button class="azbtn teacher-allow" type="button" id="az-teacher-template">⬇ File mẫu CSV</button>
+</div>
+<div class="az-teacher-grid">
+<div>
+<div class="az-teacher-card teacher-admin-only" id="az-teacher-form-card">
+<h4 id="az-teacher-form-title">＋ Thêm giáo viên</h4>
+<div class="az-teacher-form">
+<label>Họ tên giáo viên *<input id="az-t-name" placeholder="Ví dụ: Cô Nguyễn Thị A"></label>
+<div class="two"><label>Email<input id="az-t-email" type="email" placeholder="giaovien@example.com"></label><label>Số điện thoại<input id="az-t-phone" placeholder="09xxxxxxxx"></label></div>
+<div class="two"><label>Trường<input id="az-t-school" placeholder="Trường THPT ..."></label><label>Môn / khối phụ trách<input id="az-t-subject" placeholder="Toán 10, 11, 12"></label></div>
+<div class="two"><label>Quyền<select id="az-t-role"><option value="view">Xem</option><option value="edit" selected>Sửa</option><option value="admin">Quản trị</option></select></label>
+<label>Trạng thái<select id="az-t-status"><option value="invited">Đã mời</option><option value="active">Đang hoạt động</option><option value="disabled">Đã khóa</option></select></label></div>
+<label>Ghi chú<textarea id="az-t-note" rows="2" placeholder="Ví dụ: Tổ Toán, phụ trách khối 12"></textarea></label>
+<div class="row"><button class="azbtn primary" type="button" id="az-t-save">✓ Lưu giáo viên</button><button class="azbtn hidden" type="button" id="az-t-cancel">Hủy sửa</button></div>
+</div>
+</div>
+<div class="az-teacher-card" id="az-teacher-invite-card" style="margin-top:14px">
+<h4>🔗 Mời giáo viên dùng trang này</h4>
+<div class="az-invite-box">
+<label style="font-weight:700;color:#33415e">Giáo viên được mời<select id="az-invite-teacher"></select></label>
+<div class="az-invite-link"><input id="az-invite-link" readonly placeholder="Bấm Tạo link mời"><button class="azbtn primary teacher-allow" type="button" id="az-invite-create">Tạo link mời</button></div>
+<div class="row">
+<button class="azbtn teacher-allow" type="button" id="az-invite-copy">Sao chép link</button>
+<button class="azbtn teacher-allow" type="button" id="az-invite-share">Chia sẻ…</button>
+<button class="azbtn teacher-allow" type="button" id="az-invite-mail">Gửi email mời</button>
+</div>
+<div class="note">Link mời chứa tên, email và quyền của giáo viên. Giáo viên mở link sẽ được ghi nhận vào danh sách trên thiết bị của họ với đúng quyền đã cấp. Không gửi link quản trị cho người không tin cậy nghen.</div>
+</div>
+</div>
+<div class="az-teacher-status" id="az-teacher-status" aria-live="polite"></div>
+</div>
+<div class="az-teacher-list" id="az-teacher-list"></div>
+</div>
 </div>
 </div>
 </div>
@@ -1158,8 +1254,9 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <article class="card" id="muc-khac-toan-12" data-grade="12" data-cat="toan12 muckhac" data-key="mục khác toán 12 học liệu bổ sung đang cập nhật"><span class="badge gold">TOÁN 12 · MỤC KHÁC</span><h3>Học liệu bổ sung Toán 12 — đang cập nhật</h3><p>Học liệu bổ sung Toán 12 cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
 </div>
 </section>
-<footer>
-Cổng Học Liệu Số Toán — Thầy Tâm. Bài giảng đăng theo lịch mỗi ngày; mục Luyện tập là quiz trực tuyến chấm điểm tự động. Chúc các em học tốt nghen! Kênh TikTok Toán: <a href="https://www.tiktok.com/@quoctam103" target="_blank" rel="noopener">@quoctam103</a>.
+<footer class="copyright-footer" aria-label="Thông tin bản quyền">
+<div class="copyright-owner">© 2026 Thầy Tâm — Trường THPT Mai Thanh Thế, TP Cần Thơ. Bảo lưu mọi quyền.</div>
+<span class="copyright-note">Cổng Học Liệu Số Toán do Thầy Tâm xây dựng và quản lý. Nội dung bài giảng, đề thi, quiz và học liệu trên trang chỉ phục vụ mục đích học tập; vui lòng không sao chép, chỉnh sửa hoặc phát hành lại khi chưa được sự đồng ý của Thầy Tâm. Kênh TikTok Toán: <a href="https://www.tiktok.com/@quoctam103" target="_blank" rel="noopener">@quoctam103</a>.</span>
 </footer>
 </div>
 <script>
@@ -1233,9 +1330,9 @@ function showView(view,scrollTarget,grade){
   const main=group.querySelector(':scope > a');
   group.classList.toggle('active',!!main&&main.getAttribute('href')==='#'+currentView);
  });
- // Mở mục nào chỉ hiện mục đó: ẩn đoạn giới thiệu và chân trang ở mọi mục.
- const footer=document.querySelector('footer');
- if(footer)footer.classList.add('view-hidden');
+ // Mở mục nào chỉ hiện mục đó và ẩn đoạn giới thiệu; chân trang bản quyền vẫn hiện ở cuối trang.
+ const footer=document.querySelector('footer.copyright-footer');
+ if(footer)footer.classList.remove('view-hidden');
  const heroText=document.querySelector('.hero p');
  if(heroText)heroText.classList.add('view-hidden');
  // Đổi mục thì thoát màn hình quiz tập trung (nếu đang mở).
@@ -1279,9 +1376,9 @@ q.oninput=apply;
 showView(viewForHash(location.hash),null,gradeForHash(location.hash));
 // ===== Giao bài tập tương tác kiểu Azota (localStorage) =====
 const GB_KEY='congHocLieuGiaoBaiV1';
-let gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[]};
+let gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[],teachers:[],currentTeacherId:''};
 try{const raw=localStorage.getItem(GB_KEY);if(raw)gb=Object.assign(gb,JSON.parse(raw));}catch(e){}
-['classes','exams','assignments','submissions','folders','groups'].forEach(k=>{if(!Array.isArray(gb[k]))gb[k]=[];});
+['classes','exams','assignments','submissions','folders','groups','teachers'].forEach(k=>{if(!Array.isArray(gb[k]))gb[k]=[];});
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1415,9 +1512,9 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');}
 $('gb-export-scores').onclick=()=>{const a=gb.assignments.find(x=>x.id===$('gb-stats-assign').value);if(!a)return alert('Chưa có bài giao.');const c=classById(a.classId);const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Điểm','Số câu đúng','Tổng số câu','Thời gian nộp']];targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.score!=null?fmtScore(x.score):'',x?.correct??'',x?.total??'',x?.submittedAt||'']);});download('bang-diem.csv',csv(rows),'text/csv;charset=utf-8');};
 $('gb-export').onclick=()=>download('giao-bai-tap-du-lieu.json',JSON.stringify(gb,null,2),'application/json');
-$('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','exams','assignments','submissions','folders','groups'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
+$('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','exams','assignments','submissions','folders','groups','teachers'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
 $('gb-export-csv').onclick=()=>{const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Điểm','Đúng/Tổng','Ghi chú/link nộp','Thời gian nộp']];gb.assignments.forEach(a=>{const c=classById(a.classId);targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.score!=null?fmtScore(x.score):'',x?.total?x.correct+'/'+x.total:'',x?.note||'',x?.submittedAt||'']);});});download('ket-qua-nop-bai.csv',csv(rows),'text/csv;charset=utf-8');};
-$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gbQuizFocusClose();gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[]};gbSave();gbRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
+$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gbQuizFocusClose();gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[],teachers:[],currentTeacherId:''};gbSave();gbRender();if(window.azTeacherRender)window.azTeacherRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
 gbRender();
 
 </script>
@@ -1455,7 +1552,7 @@ async function azHandleFile(file){if(!file)return;const ext=file.name.split('.')
    const zip=await JSZip.loadAsync(file);const xml=await zip.file('word/document.xml').async('string');
    const text=xml.replace(/<\/w:p>/g,'\n').replace(/<w:tab[^>]*\/>/g,' ').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim();
    azFillExamText(text,title);return;}
-  if(ext==='json'){$('gb-import').files;const d=JSON.parse(await file.text());['classes','exams','assignments','submissions','folders','groups'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();azStatus('Đã nhập dữ liệu JSON: lớp, đề, bài giao và bài nộp được gộp vào trang.');return;}
+  if(ext==='json'){$('gb-import').files;const d=JSON.parse(await file.text());['classes','exams','assignments','submissions','folders','groups','teachers'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();azStatus('Đã nhập dữ liệu JSON: lớp, đề, bài giao và bài nộp được gộp vào trang.');return;}
   if(ext==='pdf'){azStatus('<b>PDF: đang phát triển</b> — trang chưa trích xuất trực tiếp PDF. Thầy chuyển PDF sang Word/text/Excel hoặc copy nội dung dán vào ô soạn đề, trang tạo đề và chấm tự động ngay nghen.');return;}
   if(file.type.startsWith('image/')){azStatus('<b>Nhận dạng đề từ ảnh (OCR, cả viết tay): đang phát triển.</b> Hiện tại thầy gõ/dán nội dung câu hỏi vào ô soạn đề hoặc soạn trực quan, trang vẫn tạo đề và chấm tự động đầy đủ.');return;}
   if(['zip','azt'].includes(ext)){azStatus('<b>File .'+ext+': đang phát triển.</b> Thầy giải nén và chọn file .docx/.xlsx/.txt bên trong để tạo đề ngay nghen.');return;}
@@ -1781,6 +1878,8 @@ $('az-back').onclick=()=>{
  if(detail&&!detail.classList.contains('hidden')){detail.classList.add('hidden');return;}
  const classView=$('az-class-view');
  if(classView&&!classView.classList.contains('hidden')){azShowDashView('exams');return;}
+ const teacherView=$('az-teacher-view');
+ if(teacherView&&!teacherView.classList.contains('hidden')){azShowDashView('exams');return;}
  const cur=azFolders().find(f=>f.id===azDashFolder);
  if(cur){azDashFolder=cur.parentId||'';azDashRender();return;}
  if(window.goBackPage)window.goBackPage();else location.hash='#trang-chu';
@@ -1809,6 +1908,7 @@ document.querySelectorAll('[data-azrail]').forEach(b=>b.onclick=()=>{
  else if(k==='bank')azScroll('az-hub');
  else if(k==='folder'){azShowDashView('exams');$('az-dashboard').scrollIntoView({behavior:'smooth'});}
  else if(k==='class'){azShowDashView('classes');$('az-dashboard').scrollIntoView({behavior:'smooth'});}
+ else if(k==='teacher'){azShowDashView('teachers');$('az-dashboard').scrollIntoView({behavior:'smooth'});}
  else if(k==='book')location.hash='#stem';
  else if(k==='exam')azScroll('az-history-panel');
  else if(k==='saved')azScroll('gb-exams');
@@ -1830,16 +1930,19 @@ azDashRender();azClassDashRender();
 
 // ===== Danh sách lớp (Azota) + tạo nhanh lớp/đề =====
 function azShowDashView(view,keepDetail){
- const exams=view!=='classes';
+ const exams=view==='exams'||!view,classes=view==='classes',teachers=view==='teachers';
  if(!keepDetail)azCloseClassDetail(false);
  $('az-exam-view').classList.toggle('hidden',!exams);
- $('az-class-view').classList.toggle('hidden',exams);
+ $('az-class-view').classList.toggle('hidden',!classes);
+ const tv=$('az-teacher-view');if(tv)tv.classList.toggle('hidden',!teachers);
  $('az-tab-exams').classList.toggle('active',exams);
- $('az-tab-classes').classList.toggle('active',!exams);
+ $('az-tab-classes').classList.toggle('active',classes);
+ const tt=$('az-tab-teachers');if(tt){tt.classList.toggle('active',teachers);tt.setAttribute('aria-selected',teachers);}
  $('az-tab-exams').setAttribute('aria-selected',exams);
- $('az-tab-classes').setAttribute('aria-selected',!exams);
- document.querySelectorAll('[data-azrail]').forEach(x=>x.classList.toggle('active',x.dataset.azrail===(exams?'folder':'class')));
- if(!exams)azClassDashRender();
+ $('az-tab-classes').setAttribute('aria-selected',classes);
+ document.querySelectorAll('[data-azrail]').forEach(x=>x.classList.toggle('active',x.dataset.azrail===(teachers?'teacher':classes?'class':'folder')));
+ if(classes)azClassDashRender();
+ if(teachers&&window.azTeacherRender)window.azTeacherRender();
 }
 let azNewClassMode='class';
 function azCloseAddMenu(){
@@ -3416,6 +3519,164 @@ if(scanDrop){const openFiles=()=>sc('scan-files').click();scanDrop.onclick=openF
 document.querySelectorAll('[data-az="off-scan"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>sc('az-scan-panel').scrollIntoView({behavior:'smooth',block:'start'}),60)));
 if(typeof azRender==='function')azRender();
 scanRefreshSelect();scanDraw();
+})();
+</script>
+<script>
+// ===== Quản lý giáo viên / chia sẻ trang Cổng Học Liệu Số Toán =====
+(function(){
+const ROLE={view:'Xem',edit:'Sửa',admin:'Quản trị'};
+const STATUS={active:'Đang hoạt động',invited:'Đã mời',disabled:'Đã khóa'};
+let editingId='';
+function teachers(){if(!Array.isArray(gb.teachers))gb.teachers=[];return gb.teachers;}
+function ensureOwner(){
+ const list=teachers();
+ if(!list.some(t=>t.owner)){
+  list.unshift({id:'teacher-owner-thay-tam',name:'Thầy Tâm',email:'',phone:'',school:'Trường THPT Mai Thanh Thế, TP Cần Thơ',subject:'Toán 10 · 11 · 12',role:'admin',status:'active',owner:true,note:'Chủ trang Cổng Học Liệu Số Toán',inviteCode:'CHU-TRANG',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+ }
+ list.forEach(t=>{if(!ROLE[t.role])t.role='view';if(!STATUS[t.status])t.status='invited';if(!t.inviteCode)t.inviteCode=uid().toUpperCase();});
+ if(!gb.currentTeacherId||!list.some(t=>t.id===gb.currentTeacherId))gb.currentTeacherId=(list.find(t=>t.owner)||list[0]).id;
+}
+function currentTeacher(){ensureOwner();return teachers().find(t=>t.id===gb.currentTeacherId)||teachers()[0];}
+function initials(name){return String(name||'GV').trim().split(/\s+/).slice(-2).map(x=>x[0]).join('').toUpperCase()||'GV';}
+function statusMsg(html){const el=$('az-teacher-status');if(el)el.innerHTML=html;}
+function invitePayload(t){return{name:t.name,email:t.email||'',phone:t.phone||'',school:t.school||'',subject:t.subject||'',role:t.role,code:t.inviteCode,from:'Thầy Tâm — Cổng Học Liệu Số Toán'};}
+function inviteLink(t){
+ const data=btoa(unescape(encodeURIComponent(JSON.stringify(invitePayload(t)))));
+ return location.origin+location.pathname+'#moi-giao-vien='+data;
+}
+function applyPermissions(){
+ const t=currentTeacher(),dash=$('az-dashboard');if(!dash||!t)return;
+ dash.classList.toggle('teacher-view-only',t.role==='view'||t.status==='disabled');
+ dash.classList.toggle('teacher-edit-only',t.role==='edit');
+ const chip=document.querySelector('.azchip');
+ if(chip)chip.innerHTML='<span class="ava">'+esc(initials(t.name))+'</span><span><b>'+esc(t.name)+'</b><span>Giáo viên · '+esc(ROLE[t.role])+'</span></span><span>⌄</span>';
+}
+function render(){
+ ensureOwner();
+ const list=teachers();
+ $('az-teacher-count').textContent=list.length+' giáo viên · '+list.filter(t=>t.role==='admin').length+' quản trị · '+list.filter(t=>t.role==='edit').length+' sửa · '+list.filter(t=>t.role==='view').length+' xem';
+ $('az-teacher-count-badge').textContent=list.length;
+ const cur=$('az-current-teacher'),curVal=gb.currentTeacherId;
+ cur.innerHTML=list.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' — '+esc(ROLE[t.role])+(t.owner?' (chủ trang)':'')+'</option>').join('');
+ cur.value=curVal;
+ const inv=$('az-invite-teacher'),invVal=inv.value;
+ inv.innerHTML=list.filter(t=>!t.owner).map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' — quyền '+esc(ROLE[t.role])+'</option>').join('')||'<option value="">Chưa có giáo viên — thêm giáo viên trước</option>';
+ if([...inv.options].some(o=>o.value===invVal))inv.value=invVal;
+ const q=($('az-teacher-q').value||'').trim().toLowerCase(),rf=$('az-teacher-role-filter').value,sf=$('az-teacher-status-filter').value;
+ const shown=list.filter(t=>(!rf||t.role===rf)&&(!sf||t.status===sf)&&(!q||[t.name,t.email,t.phone,t.school,t.subject].join(' ').toLowerCase().includes(q)));
+ $('az-teacher-list').innerHTML=shown.length?shown.map(t=>
+  '<div class="az-teacher-item"><div class="az-teacher-ava">'+esc(initials(t.name))+'</div>'+
+  '<div class="az-teacher-main"><b>'+esc(t.name)+'</b>'+(t.id===gb.currentTeacherId?' <span class="az-badge">Đang dùng</span>':'')+
+  '<div class="az-teacher-meta">'+[t.email,t.phone,t.school,t.subject].filter(Boolean).map(esc).join(' · ')+
+  (t.note?'<br>'+esc(t.note):'')+'<br>Mã mời: <b>'+esc(t.inviteCode)+'</b>'+(t.createdAt?' · Thêm ngày '+esc(new Date(t.createdAt).toLocaleDateString('vi-VN')):'')+'</div>'+
+  '<div class="az-teacher-badges">'+(t.owner?'<span class="az-badge owner">Chủ trang</span>':'')+'<span class="az-badge '+esc(t.role)+'">Quyền: '+esc(ROLE[t.role])+'</span><span class="az-badge '+esc(t.status)+'">'+esc(STATUS[t.status])+'</span></div></div>'+
+  '<div class="az-teacher-actions teacher-admin-only">'+
+  '<select data-t-role="'+esc(t.id)+'" aria-label="Quyền của '+esc(t.name)+'" '+(t.owner?'disabled':'')+'>'+Object.keys(ROLE).map(r=>'<option value="'+r+'" '+(t.role===r?'selected':'')+'>'+ROLE[r]+'</option>').join('')+'</select>'+
+  '<select data-t-status="'+esc(t.id)+'" aria-label="Trạng thái của '+esc(t.name)+'" '+(t.owner?'disabled':'')+'>'+Object.keys(STATUS).map(r=>'<option value="'+r+'" '+(t.status===r?'selected':'')+'>'+STATUS[r]+'</option>').join('')+'</select>'+
+  '<button class="azbtn small teacher-allow" type="button" data-t-invite="'+esc(t.id)+'">🔗 Link mời</button>'+
+  '<button class="azbtn small" type="button" data-t-edit="'+esc(t.id)+'">✎ Sửa</button>'+
+  (t.owner?'':'<button class="azbtn small danger" type="button" data-t-delete="'+esc(t.id)+'">Xóa</button>')+
+  '</div></div>').join('')
+  :'<div class="az-teacher-empty">Chưa có giáo viên nào khớp bộ lọc. Thêm giáo viên ở khung bên trái rồi tạo link mời chia sẻ nghen.</div>';
+ document.querySelectorAll('[data-t-role]').forEach(sel=>sel.onchange=()=>{const t=teachers().find(x=>x.id===sel.dataset.tRole);if(!t||t.owner)return;t.role=sel.value;t.updatedAt=new Date().toISOString();gbSave();render();statusMsg('✅ Đã đổi quyền <b>'+esc(t.name)+'</b> thành <b>'+esc(ROLE[t.role])+'</b>. Tạo lại link mời để gửi quyền mới cho giáo viên.');});
+ document.querySelectorAll('[data-t-status]').forEach(sel=>sel.onchange=()=>{const t=teachers().find(x=>x.id===sel.dataset.tStatus);if(!t||t.owner)return;t.status=sel.value;t.updatedAt=new Date().toISOString();gbSave();render();statusMsg('✅ Đã đổi trạng thái <b>'+esc(t.name)+'</b>: '+esc(STATUS[t.status])+'.');});
+ document.querySelectorAll('[data-t-invite]').forEach(b=>b.onclick=()=>{$('az-invite-teacher').value=b.dataset.tInvite;createInvite();$('az-teacher-invite-card').scrollIntoView({behavior:'smooth',block:'center'});});
+ document.querySelectorAll('[data-t-edit]').forEach(b=>b.onclick=()=>startEdit(b.dataset.tEdit));
+ document.querySelectorAll('[data-t-delete]').forEach(b=>b.onclick=()=>{const t=teachers().find(x=>x.id===b.dataset.tDelete);if(!t||t.owner)return;if(!confirm('Xóa giáo viên '+t.name+' khỏi danh sách chia sẻ?'))return;gb.teachers=teachers().filter(x=>x.id!==t.id);if(gb.currentTeacherId===t.id)gb.currentTeacherId='';gbSave();render();statusMsg('Đã xóa giáo viên <b>'+esc(t.name)+'</b> khỏi danh sách.');});
+ applyPermissions();
+}
+window.azTeacherRender=render;
+function clearForm(){editingId='';['az-t-name','az-t-email','az-t-phone','az-t-school','az-t-subject','az-t-note'].forEach(id=>$(id).value='');$('az-t-role').value='edit';$('az-t-status').value='invited';$('az-teacher-form-title').textContent='＋ Thêm giáo viên';$('az-t-save').textContent='✓ Lưu giáo viên';$('az-t-cancel').classList.add('hidden');}
+function startEdit(id){const t=teachers().find(x=>x.id===id);if(!t)return;editingId=id;$('az-t-name').value=t.name||'';$('az-t-email').value=t.email||'';$('az-t-phone').value=t.phone||'';$('az-t-school').value=t.school||'';$('az-t-subject').value=t.subject||'';$('az-t-role').value=t.role;$('az-t-status').value=t.status;$('az-t-note').value=t.note||'';$('az-teacher-form-title').textContent='✎ Sửa giáo viên';$('az-t-save').textContent='✓ Lưu thay đổi';$('az-t-cancel').classList.remove('hidden');$('az-teacher-form-card').scrollIntoView({behavior:'smooth',block:'center'});$('az-t-name').focus();}
+function saveTeacher(){
+ ensureOwner();
+ const name=$('az-t-name').value.trim(),email=$('az-t-email').value.trim();
+ if(!name)return alert('Nhập họ tên giáo viên trước nghen.');
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return alert('Email giáo viên chưa đúng định dạng nghen.');
+ const dup=teachers().find(t=>t.id!==editingId&&email&&String(t.email||'').toLowerCase()===email.toLowerCase());
+ if(dup)return alert('Email này đã có trong danh sách: '+dup.name);
+ const data={name,email,phone:$('az-t-phone').value.trim(),school:$('az-t-school').value.trim(),subject:$('az-t-subject').value.trim(),role:$('az-t-role').value,status:$('az-t-status').value,note:$('az-t-note').value.trim(),updatedAt:new Date().toISOString()};
+ let t;
+ if(editingId){t=teachers().find(x=>x.id===editingId);if(t.owner){data.role='admin';data.status='active';}Object.assign(t,data);}
+ else{t={id:uid(),inviteCode:uid().toUpperCase(),createdAt:new Date().toISOString(),...data};teachers().push(t);}
+ gbSave();clearForm();render();
+ $('az-invite-teacher').value=t.id;createInvite();
+ statusMsg('✅ Đã lưu giáo viên <b>'+esc(t.name)+'</b> với quyền <b>'+esc(ROLE[t.role])+'</b>. Link mời đã tạo sẵn ở khung bên dưới, thầy sao chép gửi cho giáo viên nghen.');
+}
+function selectedInviteTeacher(){ensureOwner();return teachers().find(t=>t.id===$('az-invite-teacher').value)||null;}
+function createInvite(){
+ const t=selectedInviteTeacher();
+ if(!t){$('az-invite-link').value='';statusMsg('Thêm giáo viên trước rồi mới tạo link mời được nghen.');return '';}
+ t.lastInviteAt=new Date().toISOString();if(t.status==='invited')t.updatedAt=t.lastInviteAt;gbSave();
+ const link=inviteLink(t);$('az-invite-link').value=link;return link;
+}
+async function copyText(text,msg){
+ try{await navigator.clipboard.writeText(text);statusMsg('✅ '+msg);}
+ catch(e){const inp=$('az-invite-link');inp.value=text;inp.select();document.execCommand&&document.execCommand('copy');statusMsg('✅ '+msg);}
+}
+function exportRows(){ensureOwner();return[['Họ tên','Email','Số điện thoại','Trường','Môn / khối','Quyền','Trạng thái','Ghi chú','Mã mời','Ngày tạo']].concat(teachers().map(t=>[t.name,t.email||'',t.phone||'',t.school||'',t.subject||'',ROLE[t.role],STATUS[t.status],t.note||'',t.inviteCode,t.createdAt||'']));}
+function normKey(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();}
+function roleFrom(x){const v=normKey(x);if(['admin','quan tri','quan tri vien','toan quyen'].includes(v))return'admin';if(['edit','sua','chinh sua','bien tap'].includes(v))return'edit';return'view';}
+function statusFrom(x){const v=normKey(x);if(['disabled','khoa','da khoa','ngung'].includes(v))return'disabled';if(['invited','da moi','moi'].includes(v))return'invited';return'active';}
+function upsertTeacher(raw){
+ const name=String(raw.name||'').trim();if(!name)return 0;
+ const email=String(raw.email||'').trim(),phone=String(raw.phone||'').trim();
+ let t=teachers().find(x=>(email&&String(x.email||'').toLowerCase()===email.toLowerCase())||(x.name.toLowerCase()===name.toLowerCase()&&phone&&String(x.phone||'')===phone));
+ const data={name,email,phone,school:String(raw.school||'').trim(),subject:String(raw.subject||'').trim(),role:ROLE[raw.role]?raw.role:roleFrom(raw.role),status:STATUS[raw.status]?raw.status:statusFrom(raw.status),note:String(raw.note||'').trim(),updatedAt:new Date().toISOString()};
+ if(t){if(t.owner){data.role='admin';data.status='active';}Object.assign(t,data);return 2;}
+ teachers().push({id:uid(),inviteCode:String(raw.inviteCode||uid()).toUpperCase(),createdAt:raw.createdAt||new Date().toISOString(),...data});return 1;
+}
+async function importTeachers(file){
+ if(!file)return;
+ try{
+  ensureOwner();let added=0,updated=0;
+  const ext=file.name.split('.').pop().toLowerCase();
+  if(ext==='json'){
+   const d=JSON.parse(await file.text());const arr=Array.isArray(d)?d:(d.teachers||[]);
+   arr.forEach(raw=>{const r=upsertTeacher(raw);if(r===1)added++;else if(r===2)updated++;});
+  }else{
+   const rows=typeof azSheetRows==='function'?await azSheetRows(file):azCsvRows(await file.text());
+   if(!rows.length)throw new Error('File trống.');
+   const head=rows[0].map(normKey);
+   const find=(names)=>head.findIndex(h=>names.includes(h));
+   const idx={name:find(['ho ten','ten giao vien','giao vien','name']),email:find(['email','thu dien tu']),phone:find(['so dien thoai','dien thoai','sdt','phone']),school:find(['truong','don vi']),subject:find(['mon khoi','mon','khoi','mon hoc','phu trach']),role:find(['quyen','vai tro','role']),status:find(['trang thai','status']),note:find(['ghi chu','note']),inviteCode:find(['ma moi','invite code'])};
+   const start=idx.name>=0?1:0;if(idx.name<0)idx.name=0;
+   rows.slice(start).forEach(r=>{if(!String(r[idx.name]||'').trim())return;const raw={};Object.keys(idx).forEach(k=>raw[k]=idx[k]>=0?r[idx[k]]:'');const res=upsertTeacher(raw);if(res===1)added++;else if(res===2)updated++;});
+  }
+  gbSave();render();statusMsg('✅ Đã nhập danh sách giáo viên: thêm mới <b>'+added+'</b>, cập nhật <b>'+updated+'</b> giáo viên.');
+ }catch(e){alert('Chưa nhập được danh sách giáo viên: '+(e.message||e));}
+}
+function acceptInviteFromHash(){
+ if(!location.hash.startsWith('#moi-giao-vien='))return;
+ try{
+  const data=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice('#moi-giao-vien='.length)))));
+  ensureOwner();
+  const r=upsertTeacher({...data,status:'active'});
+  const t=teachers().find(x=>(data.email&&String(x.email||'').toLowerCase()===String(data.email).toLowerCase())||x.name.toLowerCase()===String(data.name||'').toLowerCase());
+  if(t)gb.currentTeacherId=t.id;
+  gbSave();
+  history.replaceState(null,'',location.pathname+location.search+'#giao-bai');
+  setTimeout(()=>{window.dispatchEvent(new HashChangeEvent('hashchange'));if(typeof azShowDashView==='function')azShowDashView('teachers');render();statusMsg('🎉 Chào <b>'+esc(data.name||'thầy/cô')+'</b>! Thầy Tâm đã chia sẻ Cổng Học Liệu Số Toán cho thầy/cô với quyền <b>'+esc(ROLE[data.role]||'Xem')+'</b>. Danh sách giáo viên trên thiết bị này đã ghi nhận lời mời.');},80);
+ }catch(e){}
+}
+$('az-tab-teachers').onclick=()=>azShowDashView('teachers');
+$('az-teacher-add-btn').onclick=()=>{clearForm();$('az-teacher-form-card').scrollIntoView({behavior:'smooth',block:'center'});$('az-t-name').focus();};
+$('az-teacher-share-btn').onclick=()=>{createInvite();$('az-teacher-invite-card').scrollIntoView({behavior:'smooth',block:'center'});};
+$('az-t-save').onclick=saveTeacher;
+$('az-t-cancel').onclick=clearForm;
+$('az-teacher-q').oninput=render;
+$('az-teacher-role-filter').onchange=render;
+$('az-teacher-status-filter').onchange=render;
+$('az-current-teacher').onchange=e=>{gb.currentTeacherId=e.target.value;gbSave();render();const t=currentTeacher();statusMsg('Đang dùng trang với vai trò <b>'+esc(t.name)+'</b> — quyền <b>'+esc(ROLE[t.role])+'</b>.');};
+$('az-invite-create').onclick=()=>{const link=createInvite();if(link)statusMsg('✅ Đã tạo link mời cho <b>'+esc(selectedInviteTeacher().name)+'</b>. Sao chép link gửi qua Zalo/email cho giáo viên nghen.');};
+$('az-invite-copy').onclick=()=>{const link=$('az-invite-link').value||createInvite();if(link)copyText(link,'Đã sao chép link mời giáo viên.');};
+$('az-invite-share').onclick=async()=>{const t=selectedInviteTeacher(),link=$('az-invite-link').value||createInvite();if(!t||!link)return;const text='Thầy Tâm mời thầy/cô '+t.name+' dùng Cổng Học Liệu Số Toán với quyền '+ROLE[t.role]+': '+link;if(navigator.share){try{await navigator.share({title:'Mời dùng Cổng Học Liệu Số Toán',text,url:link});statusMsg('✅ Đã mở chia sẻ link mời.');return;}catch(e){}}copyText(text,'Đã sao chép nội dung mời, thầy dán gửi cho giáo viên nghen.');};
+$('az-invite-mail').onclick=()=>{const t=selectedInviteTeacher(),link=$('az-invite-link').value||createInvite();if(!t||!link)return;if(!t.email)return alert('Giáo viên này chưa có email. Thầy bổ sung email hoặc sao chép link gửi qua Zalo nghen.');location.href='mailto:'+encodeURIComponent(t.email)+'?subject='+encodeURIComponent('Mời dùng Cổng Học Liệu Số Toán')+'&body='+encodeURIComponent('Kính gửi thầy/cô '+t.name+',\n\nThầy Tâm mời thầy/cô dùng Cổng Học Liệu Số Toán với quyền '+ROLE[t.role]+'.\nLink mời: '+link+'\n\nTrân trọng.');};
+$('az-teacher-export-csv').onclick=()=>{download('danh-sach-giao-vien.csv',csv(exportRows()),'text/csv;charset=utf-8');statusMsg('✅ Đã xuất danh sách giáo viên CSV.');};
+$('az-teacher-export-json').onclick=()=>{ensureOwner();download('danh-sach-giao-vien.json',JSON.stringify({teachers:teachers()},null,2),'application/json');statusMsg('✅ Đã xuất danh sách giáo viên JSON.');};
+$('az-teacher-template').onclick=()=>{download('mau-danh-sach-giao-vien.csv',csv([['Họ tên','Email','Số điện thoại','Trường','Môn / khối','Quyền','Trạng thái','Ghi chú'],['Cô Nguyễn Thị A','giaovien@example.com','0900000000','Trường THPT Mai Thanh Thế','Toán 12','Sửa','Đã mời','Tổ Toán'],['Thầy Trần Văn B','','','Trường THPT Mai Thanh Thế','Toán 10','Xem','Đã mời','']]),'text/csv;charset=utf-8');};
+$('az-teacher-import').onchange=e=>{importTeachers(e.target.files[0]);e.target.value='';};
+ensureOwner();gbSave();render();acceptInviteFromHash();
 })();
 </script>
 </body>
