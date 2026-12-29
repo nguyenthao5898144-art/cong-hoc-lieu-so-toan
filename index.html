@@ -429,6 +429,91 @@ body.in-section .wrap{padding-left:20px;padding-right:20px;padding-top:14px}
 .home-card h3{margin:0;font-size:19px;line-height:1.25}
 @media(max-width:900px){.home-card{flex-basis:calc(33.333% - 10px)}}
 @media(max-width:560px){.home-grid{gap:10px}.home-card{flex-basis:calc(50% - 5px);height:128px;padding:20px 8px}.home-card .home-ic{font-size:38px}.home-card h3{font-size:17px}}
+
+/* ===== Giao diện gọn kiểu Azota, tiết kiệm không gian (2026-12-29) ===== */
+/* Trang chủ/mục khác: thẻ thấp hơn, khoảng cách nhỏ hơn */
+.wrap{padding-top:10px;padding-bottom:36px}
+.hero{padding:8px 4px 2px}.hero h1{font-size:clamp(24px,3.4vw,34px)}
+.home-grid{gap:10px;margin-top:10px}
+.home-card{height:112px;padding:16px 10px;gap:8px;border-radius:14px}
+.home-card .home-ic{font-size:34px}.home-card h3{font-size:17px}
+h2{margin:10px 0 8px;font-size:21px}
+.grid{gap:10px}.card{padding:13px;gap:6px;border-radius:13px}.card h3{font-size:17px}.card p{font-size:14px}
+.panel{padding:13px;margin:10px 0;border-radius:13px}
+.btn{padding:9px 13px;border-radius:10px}
+.lesson-item{padding:7px 9px;font-size:13.5px}
+/* Mục Đề thi · Giao bài: tràn hết chiều ngang, thanh trái biểu tượng dính cố định */
+.wrap:has(>#giao-bai:not(.view-hidden)){max-width:none;padding:0}
+#giao-bai>.view-back,#giao-bai>h2{display:none!important}
+#giao-bai>.panel,#giao-bai>.warn{margin:10px 14px}
+.azdash{grid-template-columns:60px minmax(0,1fr);border:0;border-radius:0;margin:0;box-shadow:none;min-height:100vh}
+.azrail{position:sticky;top:0;height:100vh;padding:10px 0;gap:4px}
+.azrail .logo{width:38px;height:38px;font-size:19px;margin-bottom:8px;border-width:2px}
+.azrail button{width:44px;height:40px;font-size:19px;border-radius:11px}
+.azrail button.active{width:52px;margin-left:8px;border-radius:12px 0 0 12px}
+.azmain{padding:8px 14px 14px}
+/* Thanh trên một hàng: Quay lại · tab · người dùng; hàng dưới: Tìm + 3 nút tạo */
+.aztop{position:sticky;top:0;z-index:55;background:#f2f4fa;gap:10px;margin:0;padding:6px 0 4px}
+.azback{font-size:15px;padding:4px 2px;white-space:nowrap}
+.aztabs{border:0;padding:0;margin:0;gap:6px;flex-wrap:nowrap}
+.aztab{padding:6px 13px;font-size:13.5px;white-space:nowrap}
+.aztabs .azbtn{padding:6px 11px;font-size:13px;border-radius:999px;white-space:nowrap}
+.azdup{display:none!important}
+.azuser{gap:6px;margin-left:auto}.azuser .bell{width:34px;height:34px}
+.azchip{padding:3px 11px 3px 4px}.azchip .ava{width:28px;height:28px}
+.aztools{position:sticky;top:48px;z-index:54;background:#f2f4fa;gap:8px;padding:4px 0 8px;flex-wrap:nowrap}
+.azsearch{flex:1;min-width:160px;max-width:560px}
+.azsearch input{padding:9px 38px 9px 13px;border-radius:10px;font-size:14px}
+.azbtn{padding:9px 13px;border-radius:10px;font-size:13.5px;white-space:nowrap}
+/* Bỏ hàng thẻ gần đây, bảng gọn lên ngay dưới thanh công cụ */
+.azrecent-h,.azrecent{display:none!important}
+.azmain h3.azh{margin:8px 0 6px;font-size:15.5px}
+.azallhead{margin-top:2px}
+.azview button{padding:5px 10px}
+.aztablewrap{border-radius:11px}
+table.aztable{font-size:13px;min-width:760px}
+table.aztable th{padding:8px 10px}
+table.aztable td{padding:8px 10px}
+.azfolder{font-size:18px}.aznamecell{min-width:150px}
+.azfolder-dots{width:30px;height:30px;font-size:17px}
+.aztag{padding:1px 8px;font-size:11.5px}
+#az-dash-status{font-size:12.5px;margin-top:6px!important}
+.azquick,.azclassform,.az-group-panel{padding:12px;margin:8px 0;border-radius:12px}
+.azquick h3,.azclassform h3{font-size:16px}
+.azquick p,.azclassform p{margin-bottom:8px}
+input,select,textarea{padding:9px 11px;border-radius:9px}
+.azclasshead h3{font-size:19px}
+.azclass-tools{margin:10px 0 6px;gap:8px}
+.azclassgrid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.azclasscard{padding:12px;min-height:0;border-radius:12px}
+.azclasscard .meta2{margin-top:10px}
+.azgroup{margin:12px 0 7px}
+.az-detail-layout{grid-template-columns:196px minmax(0,1fr);gap:12px;margin-top:12px}
+.az-detail-nav{padding:7px;border-radius:12px}.az-detail-nav button{padding:9px 10px}
+.az-detail-main{padding:14px;min-height:0;border-radius:12px}
+.az-detail-head{padding-bottom:10px}.az-detail-head h3{font-size:22px}
+.az-student-table th,.az-student-table td{padding:9px 9px}
+.az-drop{padding:20px 14px;border-radius:14px}.az-drop .ic{font-size:30px}.az-drop h3{font-size:18px}
+.az-item{padding:9px 11px;margin:5px 0;border-radius:10px}
+.az-mode{padding:12px;margin:10px 0;border-radius:13px}
+@media(max-width:1100px){.azchip span:nth-child(2){display:none}}
+@media(max-width:860px){
+ .aztools{flex-wrap:wrap;top:46px}
+ .azsearch{flex:1 1 100%;max-width:none}
+ .aztools .azbtn{flex:1;padding:8px 6px;font-size:12.5px}
+ .aztab{padding:6px 9px;font-size:12.5px}
+ #az-quick-add-class{display:none}
+}
+@media(max-width:640px){
+ .azdash{grid-template-columns:48px minmax(0,1fr)}
+ .azrail button{width:38px;height:37px;font-size:17px}
+ .azrail button.active{width:44px;margin-left:4px}
+ .azrail .logo{width:33px;height:33px}
+ .azmain{padding:6px 9px 12px}
+ #giao-bai>.panel,#giao-bai>.warn{margin:8px 9px}
+ .home-card{height:100px}
+ .azuser .bell{display:none}
+}
 </style>
 </head>
 <body>
@@ -539,15 +624,14 @@ body.in-section .wrap{padding-left:20px;padding-right:20px;padding-top:14px}
 <div class="azmain">
 <div class="aztop">
 <button class="azback" type="button" id="az-back">‹&nbsp; Quay lại</button>
-<div class="azuser"><button class="bell" type="button" id="az-bell" title="Thông báo">🔔</button>
-<div class="azchip"><span class="ava">TT</span><span><b>Thầy Tâm</b><span>Giáo viên</span></span><span>⌄</span></div></div>
-</div>
 <div class="aztabs" role="tablist" aria-label="Đề thi và danh sách lớp">
 <button class="aztab active" type="button" id="az-tab-exams" role="tab" aria-selected="true">📄 Đề thi</button>
 <button class="aztab" type="button" id="az-tab-classes" role="tab" aria-selected="false">👥 Danh sách lớp <span class="cnt" id="az-class-count-badge">0</span></button>
-<span class="sp"></span>
 <button class="azbtn" type="button" id="az-quick-add-class">＋&nbsp; Thêm lớp</button>
-<button class="azbtn primary" type="button" id="az-quick-create-exam">＋&nbsp; Tạo đề thi</button>
+<button class="azbtn primary azdup" type="button" id="az-quick-create-exam" aria-hidden="true" tabindex="-1">＋&nbsp; Tạo đề thi</button>
+</div>
+<div class="azuser"><button class="bell" type="button" id="az-bell" title="Thông báo">🔔</button>
+<div class="azchip"><span class="ava">TT</span><span><b>Thầy Tâm</b><span>Giáo viên</span></span><span>⌄</span></div></div>
 </div>
 <div id="az-exam-view">
 <div class="aztools">
@@ -573,7 +657,7 @@ body.in-section .wrap{padding-left:20px;padding-right:20px;padding-top:14px}
 </div>
 <div class="note" id="az-qe-status" style="color:#47546e;margin-top:10px"></div>
 </div>
-<h3 class="azh">Mới tạo gần đây</h3>
+<h3 class="azh azrecent-h">Mới tạo gần đây</h3>
 <div class="azrecent" id="az-recent"></div>
 <div class="azallhead"><h3 class="azh azcrumb" id="az-crumb" aria-label="Đường dẫn thư mục"><button type="button" data-az-crumb="">Tất cả</button></h3>
 <div class="azview" role="group" aria-label="Kiểu hiển thị"><button type="button" id="az-view-list" class="active" title="Danh sách">☰</button><button type="button" id="az-view-grid" title="Lưới">▦</button></div></div>
