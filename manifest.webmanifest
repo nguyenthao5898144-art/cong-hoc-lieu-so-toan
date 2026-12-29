@@ -1,0 +1,16 @@
+{
+  "name": "Cổng Học Liệu Số Toán — Thầy Tâm",
+  "short_name": "Toán Thầy Tâm",
+  "description": "Bài giảng, luyện tập, đề thi và bài được giao Toán 10, 11, 12 của Thầy Tâm.",
+  "lang": "vi",
+  "start_url": "./index.html#trang-chu",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071224",
+  "theme_color": "#071224",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

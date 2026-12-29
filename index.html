@@ -7,6 +7,14 @@
 <meta name="description" content="Cổng học liệu số Toán 10, Toán 11 và Toán 12: bài giảng, luyện tập, đề kiểm tra định kỳ, ôn TN THPT, STEM, đề thi, mô phỏng tương tác.">
 <meta name="author" content="Thầy Tâm — Trường THPT Mai Thanh Thế, TP Cần Thơ">
 <meta name="copyright" content="© 2026 Thầy Tâm — Trường THPT Mai Thanh Thế, TP Cần Thơ. Bảo lưu mọi quyền.">
+<meta name="theme-color" content="#071224">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Toán Thầy Tâm">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
 :root{--bg:#071224;--panel:#0d2244;--line:#1c3d6e;--ink:#eaf4ff;--mut:#9db9d9;--cyan:#57e6ff;--teal:#2ee6a8;--gold:#ffc857;--pink:#ff8fb2}
 *{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#0b3a75,transparent 60%),linear-gradient(180deg,#071224,#04070f);color:var(--ink);line-height:1.55}
@@ -810,6 +818,18 @@ body.az-panel-open #az-back{visibility:hidden}
 #az-scan-panel{scroll-margin-top:54px}
 .scan-panel-top{scroll-margin-top:54px}
 .scan-wrap{max-width:780px;margin-inline:auto}
+
+/* ===== PWA + link giao bài ===== */
+.pwa-install{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(13,34,68,.72)}
+.pwa-install b{color:var(--cyan)} .pwa-install .note{flex:1;min-width:220px}
+body.in-section .pwa-install{display:none!important}
+.assign-link-box{margin-top:14px;padding:14px;border:1px dashed rgba(87,230,255,.55);border-radius:14px;background:rgba(8,24,48,.65)}
+.assign-link-box h4{margin:0 0 8px}.assign-link-out{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:10px}
+.assign-qr{width:220px;min-height:220px;padding:10px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#123;text-align:center}
+.assign-qr img,.assign-qr canvas{max-width:200px!important;height:auto!important}
+.assign-link-main{flex:1;min-width:240px}.assign-link-main input{width:100%}
+.incoming-banner{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(46,230,168,.6);border-radius:12px;background:rgba(46,230,168,.1)}
+@media(max-width:640px){.assign-qr{margin:auto}.pwa-install .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -817,6 +837,7 @@ body.az-panel-open #az-back{visibility:hidden}
 <header class="hero">
 <h1>Cổng Học Liệu Số <span class="hl">Toán</span></h1>
 <div class="hero-sub"><b>Thầy Tâm</b> — Trường THPT Mai Thanh Thế, TP Cần Thơ</div>
+<div class="pwa-install" id="pwa-install"><b>📱 Cài app Toán Thầy Tâm</b><span class="note" id="pwa-install-note">Android: bấm Cài app. iPhone: bấm Chia sẻ ⬆ rồi chọn “Thêm vào Màn hình chính”.</span><button class="btn small" type="button" id="pwa-install-btn">Cài app</button></div>
 <p>Thầy Tâm chào các em nghen! Đây là kho học liệu số Toán 10, Toán 11 và Toán 12: video bài giảng từng tiết, luyện tập 10 câu tương tác, đề thi làm bài trực tuyến và mô phỏng học bằng trải nghiệm. Chọn môn, tìm bài, bấm mở học liệu là học ngay.</p>
 <nav class="menu" aria-label="Menu chính">
 <a class="nav-logo" href="#trang-chu" aria-label="Trang chủ" title="Trang chủ"><span aria-hidden="true">△</span></a>
@@ -1353,10 +1374,23 @@ body.az-panel-open #az-back{visibility:hidden}
 <div class="row"><button class="btn" id="gb-create-assign">Giao bài</button></div>
 </div>
 <div class="list" id="gb-assignments"></div>
+<div class="assign-link-box" id="assign-link-box">
+<h4>🔗 Link bài giao gửi học sinh</h4>
+<div class="form">
+<label>Bài đã giao<select id="assign-link-assignment"></select></label>
+<label>Gửi cho<select id="assign-link-recipient"></select></label>
+<div class="row"><button class="btn" type="button" id="assign-link-create">Tạo link + mã QR</button><button class="btn alt" type="button" id="assign-link-copy">Sao chép link</button><button class="btn alt" type="button" id="assign-link-share">Chia sẻ…</button></div>
+</div>
+<div class="assign-link-out">
+<div class="assign-qr" id="assign-link-qr">Mã QR sẽ hiện ở đây</div>
+<div class="assign-link-main"><label>Link riêng của lớp / học sinh<input id="assign-link-url" readonly placeholder="Bấm Tạo link + mã QR"></label><p class="note" id="assign-link-status">Giao cả lớp thì gửi một link cho cả lớp; giao học sinh cụ thể thì chọn đúng tên em để link mở thẳng bài của em.</p><p class="note">Dữ liệu bài giao nằm trong link nên học sinh mở trên app/web là vào thẳng bài. Kết quả nộp hiện lưu trên thiết bị của học sinh, chưa tự đồng bộ về máy giáo viên và chưa có thông báo đẩy khi chưa có máy chủ.</p></div>
+</div>
+</div>
 </div>
 
-<div class="panel">
+<div class="panel" id="gb-student-panel">
 <h3>4) Học sinh vào làm bài trực tuyến</h3>
+<div class="incoming-banner hidden" id="gb-incoming-banner"></div>
 <div class="form">
 <label>Chọn lớp<select id="gb-student-class"></select></label>
 <label>Tên học sinh<input id="gb-student-name" list="gb-student-names" placeholder="Gõ đúng tên trong danh sách lớp"><datalist id="gb-student-names"></datalist></label>
@@ -1658,7 +1692,7 @@ function applyGradeFilter(){
 }
 function viewForHash(hash){
  const id=decodeURIComponent((hash||'').replace(/^#/,''));
- if(id.startsWith('de='))return 'giao-bai';
+ if(id.startsWith('de=')||id.startsWith('bai='))return 'giao-bai';
  if(viewIds.includes(id))return id;
  if(id.startsWith('on-tn'))return 'on-tn-thpt';
  const target=document.getElementById(id);
@@ -4919,6 +4953,130 @@ $('az-teacher-export-json').onclick=()=>{ensureOwner();download('danh-sach-giao-
 $('az-teacher-template').onclick=()=>{download('mau-danh-sach-giao-vien.csv',csv([['Họ tên','Email','Số điện thoại','Trường','Môn / khối','Quyền','Trạng thái','Ghi chú'],['Cô Nguyễn Thị A','giaovien@example.com','0900000000','Trường THPT Mai Thanh Thế','Toán 12','Sửa','Đã mời','Tổ Toán'],['Thầy Trần Văn B','','','Trường THPT Mai Thanh Thế','Toán 10','Xem','Đã mời','']]),'text/csv;charset=utf-8');};
 $('az-teacher-import').onchange=e=>{importTeachers(e.target.files[0]);e.target.value='';};
 ensureOwner();gbSave();render();acceptInviteFromHash();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+/* ----- PWA ----- */
+var deferredPrompt=null;
+var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(standalone&&$('pwa-install'))$('pwa-install').style.display='none';
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var n=$('pwa-install-note');if(n)n.textContent='Bấm Cài app để thêm biểu tượng Toán Thầy Tâm vào màn hình chính.';});
+window.addEventListener('appinstalled',function(){deferredPrompt=null;if($('pwa-install'))$('pwa-install').style.display='none';});
+var installBtn=$('pwa-install-btn');
+if(installBtn)installBtn.onclick=async function(){
+ if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice;}catch(e){}deferredPrompt=null;return;}
+ var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua);
+ alert(ios?'Trên iPhone/iPad: bấm nút Chia sẻ ⬆ ở thanh trình duyệt, chọn “Thêm vào Màn hình chính”, rồi bấm Thêm nghen.':'Trên Android: mở menu ⋮ của Chrome/Cốc Cốc, chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính” nghen.');
+};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+/* ----- Mã hóa bài giao trong link ----- */
+function encodePayload(data){
+ var bytes=new TextEncoder().encode(JSON.stringify(data)),bin='';
+ for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+ return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodePayload(text){
+ text=String(text||'').replace(/-/g,'+').replace(/_/g,'/');while(text.length%4)text+='=';
+ var bin=atob(text),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+function selectedAssignment(){return gb.assignments.find(function(a){return a.id===$('assign-link-assignment').value;});}
+function refreshRecipients(){
+ var a=selectedAssignment(),sel=$('assign-link-recipient');if(!sel)return;
+ if(!a){sel.innerHTML='<option value="">Chưa có bài giao</option>';return;}
+ var c=classById(a.classId),list=targets(a),old=sel.value;
+ sel.innerHTML='<option value="class">Cả lớp '+(c?esc(c.name):'')+' ('+list.length+' học sinh)</option>'+list.map(function(st){return '<option value="student:'+esc(st.id)+'">Riêng: '+esc(st.name)+(st.code?' ('+esc(st.code)+')':'')+'</option>';}).join('');
+ if([].some.call(sel.options,function(o){return o.value===old;}))sel.value=old;
+}
+function refreshAssignments(){
+ var sel=$('assign-link-assignment');if(!sel)return;var old=sel.value;
+ sel.innerHTML=gb.assignments.length?gb.assignments.slice().reverse().map(function(a){var c=classById(a.classId);return '<option value="'+esc(a.id)+'">'+esc(a.title)+' — lớp '+esc(c?c.name:'?')+'</option>';}).join(''):'<option value="">Chưa có bài giao</option>';
+ if([].some.call(sel.options,function(o){return o.value===old;}))sel.value=old;
+ refreshRecipients();
+}
+function buildAssignmentLink(){
+ var a=selectedAssignment();if(!a){alert('Giao bài trước rồi tạo link gửi học sinh nghen.');return '';}
+ var c=classById(a.classId);if(!c){alert('Lớp của bài giao không còn tồn tại.');return '';}
+ var recipient=$('assign-link-recipient').value||'class',student=null;
+ if(recipient.indexOf('student:')===0)student=c.students.find(function(st){return st.id===recipient.slice(8);})||null;
+ var students=student?[student]:targets(a);
+ var payload={v:1,kind:'assignment',assignment:a,classInfo:{id:c.id,name:c.name,grade:c.grade,schoolYear:c.schoolYear||'',students:students},exam:a.type==='exam'?examById(a.examId):null,studentId:student?student.id:'',createdAt:new Date().toISOString()};
+ if(a.type==='exam'&&!payload.exam){alert('Đề của bài giao không còn tồn tại.');return '';}
+ var link=location.origin+location.pathname+'#bai='+encodePayload(payload);
+ $('assign-link-url').value=link;
+ var qr=$('assign-link-qr');qr.innerHTML='';
+ try{
+  if(typeof QRCode==='undefined')throw new Error('no qr');
+  new QRCode(qr,{text:link,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});
+  $('assign-link-status').textContent=student?('Link riêng của '+student.name+' — em mở link là vào thẳng bài.'):('Link của cả lớp '+c.name+' — học sinh mở link rồi chọn/gõ đúng tên của mình.');
+ }catch(e){
+  qr.textContent='Bài dài nên mã QR chưa tạo được, thầy sao chép link gửi học sinh nghen.';
+  $('assign-link-status').textContent='Đã tạo link. Mã QR chưa tạo được với link dài này; dùng nút Sao chép link hoặc Chia sẻ.';
+ }
+ return link;
+}
+async function copyLink(){
+ var link=$('assign-link-url').value||buildAssignmentLink();if(!link)return;
+ try{await navigator.clipboard.writeText(link);$('assign-link-status').textContent='Đã sao chép link, thầy dán gửi Zalo/lớp học nghen.';}
+ catch(e){$('assign-link-url').select();prompt('Sao chép link bài giao:',link);}
+}
+if($('assign-link-assignment')){
+ $('assign-link-assignment').onchange=refreshRecipients;
+ $('assign-link-recipient').onchange=function(){$('assign-link-url').value='';};
+ $('assign-link-create').onclick=buildAssignmentLink;
+ $('assign-link-copy').onclick=copyLink;
+ $('assign-link-share').onclick=async function(){
+  var link=$('assign-link-url').value||buildAssignmentLink();if(!link)return;
+  var a=selectedAssignment(),text='Bài được giao: '+(a?a.title:'')+(a&&a.due?' · Hạn nộp '+new Date(a.due).toLocaleString('vi-VN'):'')+'\n'+link;
+  if(navigator.share){try{await navigator.share({title:a?a.title:'Bài được giao',text:text,url:link});return;}catch(e){}}
+  copyLink();
+ };
+ var oldRender=gbRender;
+ gbRender=function(){oldRender();refreshAssignments();};
+ refreshAssignments();
+}
+/* ----- Học sinh mở link bài giao ----- */
+function upsertById(list,item){var i=list.findIndex(function(x){return x.id===item.id;});if(i>=0)list[i]=Object.assign({},list[i],item);else list.push(item);}
+function openIncomingAssignment(){
+ if(!location.hash.startsWith('#bai='))return;
+ try{
+  var data=decodePayload(location.hash.slice(5));
+  if(!data||data.kind!=='assignment'||!data.assignment||!data.classInfo)throw new Error('bad');
+  var incomingClass=data.classInfo,existing=classById(incomingClass.id);
+  if(existing){
+   existing.name=incomingClass.name;existing.grade=incomingClass.grade;
+   (incomingClass.students||[]).forEach(function(st){upsertById(existing.students,st);});
+  }else gb.classes.push(incomingClass);
+  if(data.exam)upsertById(gb.exams,data.exam);
+  upsertById(gb.assignments,data.assignment);
+  gbSave();gbRender();
+  var a=data.assignment,student=data.studentId?(incomingClass.students||[]).find(function(st){return st.id===data.studentId;}):null;
+  setTimeout(function(){
+   if(typeof showView==='function')showView('giao-bai');
+   if(window.azShowPanel)window.azShowPanel('gb-student-panel');
+   $('gb-student-class').value=incomingClass.id;
+   if(typeof gbRenderStudentNames==='function')gbRenderStudentNames();
+   var banner=$('gb-incoming-banner');
+   banner.classList.remove('hidden');
+   banner.innerHTML='<b>📌 Bài được giao:</b> '+esc(a.title)+'<br>Lớp '+esc(incomingClass.name)+(student?' · Học sinh: <b>'+esc(student.name)+'</b>':' · Giao cho cả lớp')+(a.due?'<br>Hạn nộp: <b>'+esc(new Date(a.due).toLocaleString('vi-VN'))+'</b>':'')+(student?'':'<br>Em gõ đúng họ tên của mình rồi bấm “Xem bài của em”.');
+   if(student){$('gb-student-name').value=student.name;$('gb-student-view').click();}
+   else $('gb-student-name').focus();
+   banner.scrollIntoView({behavior:'smooth',block:'start'});
+  },80);
+ }catch(e){
+  setTimeout(function(){alert('Link bài giao chưa đọc được. Em kiểm tra lại link thầy gửi nghen.');},80);
+ }
+}
+window.addEventListener('hashchange',openIncomingAssignment);
+openIncomingAssignment();
 })();
 </script>
 </body>
