@@ -78,7 +78,6 @@ table.tbl th{background:#12294d;color:var(--cyan)}
 .dev{opacity:.75}.dev .pill{background:rgba(255,200,87,.16);color:var(--gold)}
 @media print{body{background:#fff;color:#000}.menu,.search{display:none}}
 
-
 /* ===== Azota dashboard (Đề thi · Giao bài) ===== */
 .azdash{display:grid;grid-template-columns:68px minmax(0,1fr);background:#f2f4fa;color:#18233d;border:1px solid #d9e0ef;border-radius:20px;overflow:hidden;margin:14px 0 18px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
 .azrail{background:linear-gradient(180deg,#2636c9,#1b249e);padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:100%}
@@ -174,7 +173,6 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .posted .lesson-status{color:#06202b;background:var(--cyan);border-color:var(--cyan)}
 .soon .lesson-status{color:var(--mut)}
 @media(max-width:1024px){.lecture-grid{grid-template-columns:1fr}.lesson-menu{max-height:420px}}
-
 
 /* ===== Danh sách lớp + tạo nhanh (Azota) ===== */
 .aztabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #dde3ef;padding-bottom:12px;margin-bottom:14px}
@@ -320,9 +318,7 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 /* ===== Chấm scan phiếu BGD 2025 ===== */
 .azbtn.scan{background:linear-gradient(135deg,#f59e0b,#dc2626);border-color:#dc2626;color:#fff;font-weight:900;box-shadow:0 6px 16px rgba(220,38,38,.28)}
 .azbtn.scan:hover{filter:brightness(1.07)}
-.scan-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.scan-hero div{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:10px;font-size:13px}
-.scan-hero b{display:block;font-size:15px;margin-bottom:2px}
+
 .scan-drop{border:2px dashed #f59e0b;background:#fffbeb;color:#92400e;border-radius:14px;padding:18px;text-align:center;cursor:pointer;font-weight:800;margin:10px 0}
 .scan-drop.drag{background:#ffedd5;border-color:#dc2626}
 .scan-folder-workspace{border:1px solid #fed7aa;background:#fffaf3;border-radius:14px;padding:12px;margin:10px 0;color:#431407}
@@ -351,7 +347,7 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 @media(max-width:760px){.scan-folder-create{grid-template-columns:1fr}.scan-folder-count{display:none}}
 .scan-drop small{display:block;font-weight:600;margin-top:4px}
 .az-folder-select{min-width:180px;max-width:100%}.az-bulkbar select{border:1px solid #b9c6f5;border-radius:9px;padding:7px 9px;font:inherit;background:#fff;color:#26336b}.az-bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eef1ff;border:1px solid #c9d4ff;border-radius:12px;padding:9px 12px;margin:8px 0;color:#26336b}
-@media(max-width:760px){.scan-hero{grid-template-columns:1fr 1fr}.aztools .azbtn.scan{flex:1 1 100%}}
+@media(max-width:760px){.aztools .azbtn.scan{flex:1 1 100%}}
 .scan-wrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .scan-wrap canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
 .scan-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -380,6 +376,11 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .scan-grid-fields input:disabled{background:#e2e8f0;color:#64748b}
 .scan-grid-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .scan-grid-note{font-size:11.5px;color:#475569;line-height:1.35;margin-top:5px}
+.scan-add-range{display:flex;flex-wrap:wrap;gap:7px;align-items:end;border:1.5px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:8px 10px;margin:0 0 6px;color:#7c2d12}
+.scan-add-range.hidden{display:none}
+.scan-add-range b{font-size:13px;align-self:center}
+.scan-add-range label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:800}
+.scan-add-range input{width:86px;padding:6px 8px;border:1px solid #f59e0b;border-radius:8px;background:#fff;color:#17233d;font:inherit}
 .scan-wrap canvas:focus{outline:3px solid #f59e0b;outline-offset:-3px}
 @media(max-width:900px){.scan-grid-fields{grid-template-columns:repeat(3,minmax(92px,1fr))}}
 @media(max-width:520px){.scan-grid-fields{grid-template-columns:repeat(2,minmax(92px,1fr))}}
@@ -710,8 +711,8 @@ table.aztable{font-size:12.5px;min-width:700px}table.aztable th{padding:6px 8px}
 .az-teacher-tools{gap:6px;margin:7px 0}.az-teacher-tools select,.az-teacher-form input,.az-teacher-form select,.az-teacher-form textarea,.az-invite-box input,.az-invite-box select{padding:7px 9px;border-radius:9px;font-size:13px}
 .az-teacher-grid{gap:9px}.az-teacher-card{padding:10px;border-radius:12px}.az-teacher-form{gap:7px}.az-role-note{padding:8px;font-size:12.5px;border-radius:10px}
 .az-teacher-list{gap:7px}.az-teacher-item{padding:9px;border-radius:12px;gap:9px}.az-teacher-ava{width:38px;height:38px}.az-teacher-meta{font-size:12.5px}
-/* Chấm scan gọn: 4 bước một hàng thấp, ô kéo thả thấp */
-.scan-hero{gap:6px;margin:7px 0}.scan-hero div{padding:7px 9px;border-radius:9px;font-size:12px}.scan-hero b{font-size:13.5px}
+/* Chấm scan gọn: ô kéo thả thấp */
+
 .scan-drop{padding:11px;border-radius:11px;font-size:14px;margin:7px 0}.scan-drop small{font-size:12px}
 .scan-queue{padding:9px;border-radius:11px;margin:7px 0}.scan-file-list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px;margin-top:7px;max-height:260px}
 .scan-file{padding:6px;border-radius:9px}.scan-file img{width:36px;height:47px}.scan-tools{gap:6px;margin:7px 0}
@@ -723,7 +724,7 @@ table.aztable{font-size:12.5px;min-width:700px}table.aztable th{padding:6px 8px}
  .menu input.search{width:36px;height:36px;margin-left:8px}.menu input.search:focus{width:200px}
  .home-card{height:80px}.home-card .home-ic{font-size:24px}.home-card h3{font-size:14px}
  .azdash{grid-template-columns:44px minmax(0,1fr)}.azrail button{width:36px;height:34px;font-size:16px}.azrail button.active{width:41px;margin-left:3px}.azrail .logo{width:30px;height:30px}
- .azmain{padding:4px 7px 8px}.aztools{top:38px}.scan-hero{grid-template-columns:1fr 1fr}
+ .azmain{padding:4px 7px 8px}.aztools{top:38px}
 }
 @media(max-width:560px){.home-grid{gap:7px}.home-card{flex-basis:calc(50% - 4px);height:76px;padding:8px 6px}.home-card .home-ic{font-size:23px}.home-card h3{font-size:13.5px}}
 /* Menu Chấm bài online bằng file scan trang chủ: thẻ giống các menu khác, chỉ khác màu cam–đỏ */
@@ -1196,7 +1197,6 @@ body.az-panel-open #az-back{visibility:hidden}
 
 <div class="warn"><b>Lưu ý quan trọng về lưu trữ:</b> dữ liệu lớp, học sinh, đề, bài giao, bài làm và điểm chỉ lưu trong trình duyệt của máy/thiết bị này (localStorage), <b>không tự đồng bộ</b> sang máy khác, không có tài khoản/mật khẩu bảo vệ và học sinh cùng máy có thể xem đáp án trong dữ liệu trình duyệt. Muốn chuyển máy hoặc gửi cho người khác, hãy bấm <b>Xuất dữ liệu (JSON)</b> rồi nhập lại ở máy kia; xoá lịch sử trình duyệt có thể mất dữ liệu nên sao lưu thường xuyên. Muốn học sinh ở nhiều máy nộp bài và giáo viên xem điểm tập trung thật như Azota thì cần thêm máy chủ/cơ sở dữ liệu (Google Sheets/Apps Script hoặc backend) ở bước sau nghen.</div>
 
-
 <div class="panel" id="az-hub">
 <h3>🧾 Tạo đề thi / bài tập</h3>
 <div class="az-grid">
@@ -1288,7 +1288,6 @@ body.az-panel-open #az-back{visibility:hidden}
 <div class="list" id="gb-exams"></div>
 </div>
 
-
 <div class="panel" id="az-online-panel">
 <h3>🌐 ONLINE <small class="note">· copy link gửi cho học sinh, học sinh truy cập link để làm bài và nộp bài online (trắc nghiệm; tự luận nộp qua link/ghi chú ở mục giao bài)</small></h3>
 <div class="az-mode">
@@ -1375,7 +1374,6 @@ body.az-panel-open #az-back{visibility:hidden}
 <div id="gb-stats"></div>
 </div>
 
-
 <div class="panel" id="az-offline-panel">
 <h3>✋ Chấm offline <small class="note">· nhập đáp án bài làm trên giấy để chấm tự động, lưu vào danh sách đã thi</small></h3>
 <div class="form">
@@ -1392,19 +1390,18 @@ body.az-panel-open #az-back{visibility:hidden}
 <p class="note">File Excel/CSV mẫu: cột 1 Họ tên, cột 2 Đáp án (chuỗi ABCD…). Nếu lớp chưa có bài giao cho đề này, trang tự tạo bài giao “(chấm offline)” để lưu điểm.</p>
 </div>
 
-
 <div class="panel" id="az-scan-panel">
 <div class="scan-panel-top"><button class="scan-back-btn" type="button" id="scan-back-top" aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow" aria-hidden="true">←</span> <span id="scan-back-label">Quay về trang trước</span></button></div>
 <h3>🖨️ Chấm bài online bằng file scan — mẫu phiếu trả lời trắc nghiệm BGD 2025</h3>
 <div class="scan-folder-workspace" id="scan-folder-workspace">
-<div class="scan-folder-head"><b>📁 Thư mục chấm</b><span><b>Thêm thư mục</b> là tạo thư mục mới. Tạo xong, thư mục tự mở ra và chức năng tải lên file/thư mục scan nằm ngay bên trong thư mục đó.</span></div>
+<div class="scan-folder-head"><b>📁 Thư mục chấm</b></div>
 <div class="scan-folder-create">
-<label>➕ Tạo thư mục chấm mới<span class="row" style="margin:0;flex-wrap:nowrap"><input id="scan-new-folder-name" maxlength="80" placeholder="Ví dụ: Chấm Toán 12 - CK1" aria-label="Tên thư mục chấm mới" style="min-width:0;flex:1"><button class="btn small" id="scan-add-grading-folder" type="button" style="flex:none">📁 Thêm thư mục</button></span><small class="note">Thư mục mới nằm trong thư mục đang mở (chưa mở thư mục nào thì tạo ở cấp ngoài cùng). Bấm Thêm thư mục xong, trang tự mở thư mục mới để thầy tải scan vào trong.</small></label>
-<label>📂 Hoặc mở thư mục chấm đã có<select class="az-folder-select" id="scan-folder" aria-label="Mở thư mục chấm đã có để tải file scan vào trong"></select><small class="note">Mở thư mục nào thì file/thư mục scan tải lên sẽ nằm trong thư mục đó, không lẫn với đợt chấm khác.</small></label>
+<label>➕ Tạo thư mục chấm mới<span class="row" style="margin:0;flex-wrap:nowrap"><input id="scan-new-folder-name" maxlength="80" placeholder="Ví dụ: Chấm Toán 12 - CK1" aria-label="Tên thư mục chấm mới" style="min-width:0;flex:1"><button class="btn small" id="scan-add-grading-folder" type="button" style="flex:none">📁 Thêm thư mục</button></span></label>
+<label>📂 Hoặc mở thư mục chấm đã có<select class="az-folder-select" id="scan-folder" aria-label="Mở thư mục chấm đã có để tải file scan vào trong"></select></label>
 </div>
 <div class="scan-folder-open" id="scan-folder-open">
-<div class="scan-folder-current"><span class="ic" aria-hidden="true">📂</span><div><b id="scan-current-folder-name">Chưa mở thư mục chấm</b><small id="scan-current-folder-note">Hãy bấm “📁 Thêm thư mục” để tạo thư mục mới, hoặc mở một thư mục đã có. Sau đó mới tải lên file/thư mục scan vào trong thư mục.</small></div><span class="scan-folder-count" id="scan-current-folder-count">Chưa có thư mục</span></div>
-<div class="scan-drop locked" id="scan-drop" tabindex="-1" aria-disabled="true" aria-label="Tải lên file scan hoặc thư mục scan vào thư mục chấm đang mở">⬆️ Tải lên file/thư mục scan vào thư mục này<small id="scan-drop-note">Chưa mở thư mục chấm nên chưa tải lên được. Mỗi trang PDF là một phiếu · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ.</small><span class="row" style="justify-content:center;margin:8px 0 0"><button class="btn small" id="scan-pick-files" type="button" disabled>📄 Tải lên file scan</button><button class="btn small alt" id="scan-pick-folder" type="button" disabled>📁 Tải lên thư mục scan</button></span><input id="scan-files" type="file" class="hidden" accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.pdf" multiple><input id="scan-folder-files" type="file" class="hidden" webkitdirectory directory multiple></div>
+<div class="scan-folder-current"><span class="ic" aria-hidden="true">📂</span><div><b id="scan-current-folder-name">Chưa mở thư mục chấm</b></div><span class="scan-folder-count" id="scan-current-folder-count">Chưa có thư mục</span></div>
+<div class="scan-drop locked" id="scan-drop" tabindex="-1" aria-disabled="true" aria-label="Tải lên file scan hoặc thư mục scan vào thư mục chấm đang mở">⬆️ Tải lên file/thư mục scan vào thư mục này<span class="row" style="justify-content:center;margin:8px 0 0"><button class="btn small" id="scan-pick-files" type="button" disabled>📄 Tải lên file scan</button><button class="btn small alt" id="scan-pick-folder" type="button" disabled>📁 Tải lên thư mục scan</button></span><input id="scan-files" type="file" class="hidden" accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.pdf" multiple><input id="scan-folder-files" type="file" class="hidden" webkitdirectory directory multiple></div>
 <div class="scan-queue" id="scan-queue">
 <div class="scan-queue-head"><b>🗂️ File scan đã tải vào các thư mục chấm</b><span class="note" id="scan-queue-summary">Chưa có file nào.</span><span class="row" style="margin:0"><button class="btn small alt" id="scan-add-more" type="button" disabled>＋ Tải thêm file</button><button class="btn small alt" id="scan-add-folder" type="button" disabled>📁 Tải thêm thư mục</button><button class="btn small alt" id="scan-clear-files" type="button">🗑️ Xóa tất cả</button></span></div>
 <div class="scan-progress" id="scan-progress" aria-hidden="true"><i id="scan-progress-bar"></i></div>
@@ -1412,11 +1409,8 @@ body.az-panel-open #az-back{visibility:hidden}
 </div>
 </div>
 </div>
-<div class="scan-hero"><div><b>1 · Chọn môn + đề + đáp án</b>Chọn môn để phân biệt kết quả; lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Thêm thư mục + tải scan</b>Thêm thư mục là tạo thư mục mới; vào trong thư mục đó mới tải lên file/thư mục scan.</div><div><b>3 · Căn khung ô tô</b>Bấm vào lưới Phần I/II/III để chọn, kéo trong lưới để di chuyển, kéo ô vuông ở cạnh/góc để đổi kích thước; bấm + để phủ lưới tiếp và sửa Từ câu–Đến câu.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất Excel/CSV/JSON.</div></div>
-<p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả Excel/CSV/JSON.</p>
-<div class="warn"><b>Cách dùng:</b> 1) <b>Chọn môn chấm</b> (chấm nhiều môn thì đổi môn trước mỗi đợt; kết quả, bài lưu điểm và file Excel đều ghi/tách theo môn), chọn cấu trúc + nhập đáp án. 2) Bấm <b>Thêm thư mục</b> để tạo thư mục chấm mới (hoặc mở thư mục đã có), rồi <b>ngay bên trong thư mục đó</b> bấm tải lên file scan / thư mục scan hoặc kéo thả vào. 3) <b>Căn chỉnh:</b> bấm trực tiếp vào lưới Phần I/II/III trên ảnh để chọn; <b>kéo trong lưới</b> để di chuyển, <b>kéo 8 ô vuông ở cạnh/góc</b> để đổi kích thước, hoặc kéo ở vùng trống để vẽ lại khung. Sửa <b>Từ câu–Đến câu</b> và vị trí/kích thước (%) ở khung “Đang sửa lưới” phía trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
 <div class="form" style="margin-top:12px">
-<label>📚 Môn chấm<select id="scan-subject" aria-label="Chọn môn chấm scan"><option>Toán</option><option>Ngữ văn</option><option>Tiếng Anh</option><option>Vật lí</option><option>Hóa học</option><option>Sinh học</option><option>Lịch sử</option><option>Địa lí</option><option>Giáo dục kinh tế và pháp luật</option><option>Tin học</option><option>Công nghệ</option><option value="__custom">Môn khác…</option></select><small class="note">Chọn môn trước khi chấm. Lưu điểm tạo bài riêng theo môn; xuất Excel tách mỗi môn một sheet.</small></label>
+<label>📚 Môn chấm<select id="scan-subject" aria-label="Chọn môn chấm scan"><option>Toán</option><option>Ngữ văn</option><option>Tiếng Anh</option><option>Vật lí</option><option>Hóa học</option><option>Sinh học</option><option>Lịch sử</option><option>Địa lí</option><option>Giáo dục kinh tế và pháp luật</option><option>Tin học</option><option>Công nghệ</option><option value="__custom">Môn khác…</option></select></label>
 <label id="scan-subject-custom-wrap" class="hidden">Tên môn khác<input id="scan-subject-custom" placeholder="Ví dụ: Khoa học tự nhiên"></label>
 <label>Cấu trúc đề<select id="scan-preset"><option value="toan">Toán TN THPT 2025 — 12 · 4 · 6 (thang 10)</option><option value="full">Toàn phiếu BGD 2025 — 40 · 8 · 6</option><option value="custom">Tùy chỉnh số câu bên dưới</option></select></label>
 <label>Số câu Phần I<input id="scan-n1" type="number" min="0" max="40" value="12"></label>
@@ -1437,16 +1431,23 @@ body.az-panel-open #az-back{visibility:hidden}
 <button class="btn alt" id="scan-demo" type="button">🧪 Tạo phiếu mẫu thử</button>
 <button class="btn alt" id="scan-reset-boxes" type="button">↺ Đặt lại khung căn chỉnh</button>
 </div>
-<div class="note" id="scan-status" style="margin-top:8px">Chưa có phiếu scan. Thầy bấm “📁 Thêm thư mục” để tạo thư mục chấm mới, rồi tải lên file/thư mục scan ngay bên trong thư mục đó nghen.</div>
+<div class="note" id="scan-status" style="margin-top:8px">Chưa có phiếu scan.</div>
 <div class="scan-tools" id="scan-tools">
 <span class="note" style="align-self:center"><b>Căn chỉnh vùng:</b></span>
 <button class="btn small alt" type="button" data-scan-box="sbd">Số báo danh</button>
 <button class="btn small alt" type="button" data-scan-box="code">Mã đề</button>
-<button class="btn small alt active" type="button" data-scan-box="p1">Phần I</button><button class="btn small scan-add" type="button" data-scan-add="p1" title="Thêm lưới Phần I cho cột câu tiếp theo (11–20, 21–30, 31–40)" aria-label="Thêm lưới Phần I cho các câu tiếp theo">+</button>
-<button class="btn small alt" type="button" data-scan-box="p2">Phần II</button><button class="btn small scan-add" type="button" data-scan-add="p2" title="Thêm lưới Phần II cho cột câu tiếp theo (5–8)" aria-label="Thêm lưới Phần II cho các câu tiếp theo">+</button>
-<button class="btn small alt" type="button" data-scan-box="p3">Phần III</button><button class="btn small scan-add" type="button" data-scan-add="p3" title="Thêm lưới Phần III cho hàng câu tiếp theo (4–6)" aria-label="Thêm lưới Phần III cho các câu tiếp theo">+</button>
+<button class="btn small alt active" type="button" data-scan-box="p1">Phần I</button><button class="btn small scan-add" type="button" data-scan-add="p1" title="Thêm lưới Phần I — nhập Từ câu–Đến câu cho lưới mới" aria-label="Thêm lưới Phần I cho các câu tiếp theo">+</button>
+<button class="btn small alt" type="button" data-scan-box="p2">Phần II</button><button class="btn small scan-add" type="button" data-scan-add="p2" title="Thêm lưới Phần II — nhập Từ câu–Đến câu cho lưới mới" aria-label="Thêm lưới Phần II cho các câu tiếp theo">+</button>
+<button class="btn small alt" type="button" data-scan-box="p3">Phần III</button><button class="btn small scan-add" type="button" data-scan-add="p3" title="Thêm lưới Phần III — nhập Từ câu–Đến câu cho lưới mới" aria-label="Thêm lưới Phần III cho các câu tiếp theo">+</button>
 <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="scan-show-grid" checked style="width:auto"> Hiện lưới ô tô</label>
 <select id="scan-sheet-select" style="max-width:260px"></select>
+</div>
+<div class="scan-add-range hidden" id="scan-add-range" role="group" aria-label="Nhập khoảng câu cho lưới mới">
+<b id="scan-add-range-title">➕ Thêm lưới</b>
+<label>Từ câu<input id="scan-add-from" type="number" min="1" step="1" inputmode="numeric"></label>
+<label>Đến câu<input id="scan-add-to" type="number" min="1" step="1" inputmode="numeric"></label>
+<button class="btn small" id="scan-add-confirm" type="button">✓ Tạo lưới</button>
+<button class="btn small alt" id="scan-add-cancel" type="button">Hủy</button>
 </div>
 <div class="scan-grid-editor" id="scan-grid-editor" aria-label="Chỉnh sửa, di chuyển, đổi kích thước và khoảng câu của lưới đang chọn"></div>
 <div class="scan-wrap"><canvas id="scan-canvas" width="900" height="1273" tabindex="0" aria-label="Ảnh phiếu scan. Bấm vào lưới Phần I, Phần II hoặc Phần III để chọn, kéo trong lưới để di chuyển, kéo ô vuông ở cạnh hoặc góc để đổi kích thước. Phím mũi tên di chuyển lưới, Shift kèm phím mũi tên đổi kích thước."></canvas></div>
@@ -1458,7 +1459,6 @@ body.az-panel-open #az-back{visibility:hidden}
 <button class="btn alt" id="scan-export-json" type="button">⬇ Xuất kết quả JSON</button>
 </div>
 <div id="scan-results" class="scan-results"></div>
-<p class="note"><b>Giới hạn cần biết:</b> trang tĩnh chưa tự tìm 4 mốc góc/nắn méo phối cảnh như phần mềm chấm chuyên dụng, nên phiếu scan/chụp phải <b>thẳng, đủ 4 góc, không bị che</b> và thầy cần căn khung lưới khớp ô tô ở phiếu đầu tiên (các phiếu scan cùng máy, cùng tỉ lệ sẽ dùng chung khung). Ô tô quá nhạt, tô 2 ô hoặc lệch khung sẽ bị gắn cờ ⚠️ để thầy sửa tay trong bảng kết quả trước khi lưu. Phần III đọc theo lưới 4 cột ký tự (−, dấu phẩy, 0–9); đáp án ghi tay ngoài ô tô không đọc được. Muốn chấm hàng loạt không cần căn chỉnh, cần thêm máy chủ OMR chuyên dụng ở bước sau.</p>
 </div>
 
 <div class="panel" id="az-class-panel">
@@ -1496,7 +1496,6 @@ body.az-panel-open #az-back{visibility:hidden}
 <p class="note">Nhập JSON sẽ gộp lớp/đề/bài chưa có vào dữ liệu hiện tại. File CSV mở bằng Excel/Google Sheets để xem điểm, ai đã nộp, ai chưa nộp.</p>
 </div>
 </section>
-
 
 <section data-sec id="muc-khac" data-view-section>
 <button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
@@ -2294,7 +2293,6 @@ gbRender=function(){azGbRenderBase();window.azSetGradeFilter=function(grade){
 azDashRender();azClassDashRender();
 if(typeof gradeForHash==='function'&&gradeForHash(location.hash)&&viewForHash(location.hash)==='giao-bai')window.azSetGradeFilter(gradeForHash(location.hash));};
 azDashRender();azClassDashRender();
-
 
 // ===== Danh sách lớp (Azota) + tạo nhanh lớp/đề =====
 function azShowDashView(view,keepDetail){
@@ -3628,7 +3626,6 @@ function ltStart(grade){
 document.querySelectorAll('[data-lt-quiz]').forEach(b=>b.onclick=()=>ltStart(b.dataset.ltQuiz));
 </script>
 
-
 <script>
 // ===== Chấm scan phiếu trả lời trắc nghiệm BGD 2025 (OMR trên trình duyệt) =====
 (function(){
@@ -3699,11 +3696,42 @@ function scanSplitSegment(sec){
  scanConvertToSegment(sec);scanFocusSegment={sec,index:0};scanSelectRegion(sec,0);scanSaveBoxes();scanRenderSegments();scanDraw();
  scanStatus('Đã tách <b>'+SCAN_SEG_META[sec].label+'</b> thành lưới câu <b>'+scanSegRange(sec,0)+'</b>. Thầy sửa <b>Từ câu–Đến câu</b>, kéo trong lưới để di chuyển, kéo ô vuông cạnh/góc để đổi kích thước, hoặc bấm <b>+</b> phủ lưới tiếp nghen.');
 }
-function scanAddSegment(sec){
- const m=SCAN_SEG_META[sec];scanConvertToSegment(sec);
+let scanPendingAdd=null;
+function scanHideAddRange(){scanPendingAdd=null;const box=sc('scan-add-range');if(box)box.classList.add('hidden');}
+function scanPromptAddSegment(sec){
+ const m=SCAN_SEG_META[sec];if(!m)return;
+ if(scanSegmented[sec]&&scanSegments[sec].length>=m.maxSegs){scanSelectRegion(sec,scanActiveSegment[sec]);scanStatus('<b>'+m.label+'</b> đã có '+m.maxSegs+' lưới. Thầy sửa khoảng câu hoặc xóa một lưới trước khi thêm nghen.');return;}
+ scanSelectRegion(sec,scanActiveSegment[sec]);
+ const suggested=scanNextRange(sec)||{from:1,to:Math.min(m.maxQ,m.unit)};
+ scanPendingAdd=sec;
+ sc('scan-add-range-title').textContent='➕ Thêm lưới '+m.label+' — nhập khoảng câu';
+ const fromEl=sc('scan-add-from'),toEl=sc('scan-add-to');
+ fromEl.max=m.maxQ;toEl.max=m.maxQ;fromEl.value=suggested.from;toEl.value=suggested.to;
+ sc('scan-add-range').classList.remove('hidden');
+ scanStatus('Thầy nhập <b>Từ câu</b> – <b>Đến câu</b> cho lưới <b>'+m.label+'</b> mới rồi bấm <b>✓ Tạo lưới</b> nghen.');
+ setTimeout(()=>{fromEl.focus();fromEl.select();},0);
+}
+function scanConfirmAddSegment(){
+ const sec=scanPendingAdd;if(!sec||!SCAN_SEG_META[sec])return;
+ const m=SCAN_SEG_META[sec],from=parseInt(sc('scan-add-from').value),to=parseInt(sc('scan-add-to').value);
+ if(!isFinite(from)||!isFinite(to)||from<1||to>m.maxQ||from>to){
+  scanStatus('⚠️ Thầy nhập khoảng câu hợp lệ cho <b>'+m.label+'</b>: Từ câu từ 1 đến '+m.maxQ+', Đến câu không nhỏ hơn Từ câu nghen.');
+  const bad=(!isFinite(from)||from<1||from>m.maxQ)?sc('scan-add-from'):sc('scan-add-to');bad.focus();bad.select();return;
+ }
+ scanHideAddRange();scanCreateSegment(sec,{from,to});
+}
+function scanAddSegment(sec){scanPromptAddSegment(sec);}
+function scanCreateSegment(sec,range){
+ const m=SCAN_SEG_META[sec];
+ if(!scanSegmented[sec]&&range.from===1){
+  scanConvertToSegment(sec);
+  scanSegments[sec][0]=scanNormalizeSegment(sec,{...scanSegments[sec][0],from:range.from,to:range.to},0);
+  scanFocusSegment={sec,index:0};scanSelectRegion(sec,0);scanSaveBoxes();scanRenderSegments();scanDraw();
+  scanStatus('Đã tạo lưới <b>'+scanGridName(sec,0)+'</b> đúng khoảng câu thầy nhập. Kéo trong lưới để di chuyển tới đúng cột/hàng câu, kéo ô vuông cạnh/góc để đổi kích thước nghen.');
+  return;
+ }
+ scanConvertToSegment(sec);
  if(scanSegments[sec].length>=m.maxSegs){scanSelectRegion(sec,scanActiveSegment[sec]);scanStatus('<b>'+m.label+'</b> đã có '+m.maxSegs+' lưới. Thầy sửa khoảng câu hoặc xóa một lưới trước khi thêm nghen.');return;}
- const range=scanNextRange(sec);
- if(!range){scanSelectRegion(sec,scanActiveSegment[sec]);scanStatus('<b>'+m.label+'</b> đã phủ đủ câu 1–'+m.maxQ+' rồi nghen. Muốn đổi, thầy chọn từng lưới rồi sửa Từ câu–Đến câu.');return;}
  const base=scanSegments[sec][scanActiveSegment[sec]]||scanSegments[sec][scanSegments[sec].length-1];
  const gapX=Math.max(.012,base.w*.07),gapY=Math.max(.012,base.h*.1);let nx=base.x,ny=base.y;
  if(m.down){ny=base.y+base.h+gapY;if(ny+base.h>1)ny=Math.max(0,base.y-base.h-gapY);}
@@ -3711,8 +3739,9 @@ function scanAddSegment(sec){
  scanSegments[sec].push(scanNormalizeSegment(sec,{x:nx,y:ny,w:base.w,h:base.h,from:range.from,to:range.to},scanSegments[sec].length));
  scanFocusSegment={sec,index:scanSegments[sec].length-1};scanSelectRegion(sec,scanSegments[sec].length-1);scanSaveBoxes();scanRenderSegments();scanDraw();
  const c=scanCoverage(sec);
- scanStatus('Đã thêm lưới <b>'+scanGridName(sec,scanActiveSegment[sec])+'</b>. Kéo trong lưới để di chuyển tới đúng cột/hàng câu, kéo ô vuông cạnh/góc để đổi kích thước, hoặc sửa Từ câu–Đến câu nghen.'
-  +(c.missing?' Còn thiếu câu <b>'+c.missing+'</b> — căn xong bấm <b>+</b> tiếp nhé.':''));
+ scanStatus('Đã thêm lưới <b>'+scanGridName(sec,scanActiveSegment[sec])+'</b> đúng khoảng câu thầy nhập. Kéo trong lưới để di chuyển tới đúng cột/hàng câu, kéo ô vuông cạnh/góc để đổi kích thước nghen.'
+  +(c.missing?' Còn thiếu câu <b>'+c.missing+'</b> — căn xong bấm <b>+</b> tiếp nhé.':'')
+  +(c.overlaps?' ⚠️ Trùng câu <b>'+c.overlaps+'</b> với lưới khác; khi chấm trang dùng lưới sau cùng.':''));
 }
 function scanDuplicateSegment(sec){
  const m=SCAN_SEG_META[sec];scanConvertToSegment(sec);
@@ -3764,7 +3793,7 @@ function scanSyncGridEditorGeometry(){
 function scanRenderGridEditor(){
  const el=sc('scan-grid-editor');if(!el)return;
  const a=scanActiveGrid();
- if(!a){el.innerHTML='<div class="scan-grid-editor-head"><b>✎ Chỉnh sửa lưới câu hỏi</b><span>Bấm chọn Phần I, Phần II hoặc Phần III, hoặc bấm trực tiếp vào một lưới trên ảnh.</span></div><div class="scan-grid-note">Sau khi chọn lưới: kéo trong lưới để di chuyển, kéo 8 ô vuông ở cạnh/góc để đổi kích thước, sửa Từ câu–Đến câu và vị trí/kích thước (%) tại đây.</div>';return;}
+ if(!a){el.innerHTML='<div class="scan-grid-editor-head"><b>✎ Chỉnh sửa lưới câu hỏi</b></div>';return;}
  const m=SCAN_SEG_META[a.sec],c=scanCoverage(a.sec),need=c.need;
  const from=a.seg?a.seg.from:1,to=a.seg?a.seg.to:(need||m.unit),pct=v=>Math.round(v*1000)/10;
  const layout=a.sec==='p3'?'Phần III xếp tối đa 3 câu trên một hàng trong mỗi lưới.':(a.sec==='p1'?'Phần I mỗi lưới là một cột câu, mỗi hàng một câu A/B/C/D.':'Phần II mỗi lưới là một cột câu, mỗi câu gồm 4 ý Đúng/Sai.');
@@ -3772,7 +3801,7 @@ function scanRenderGridEditor(){
  const noteTitle=layout+' Kéo trong lưới để di chuyển, kéo ô vuông cạnh/góc hoặc Shift + phím mũi tên để đổi kích thước, phím mũi tên để di chuyển.'
   +(a.seg?' Đổi Từ câu–Đến câu xong lưới tự chia lại.':' Khung toàn phần phủ câu 1–'+to+'; bấm ✎ Tách lưới để sửa khoảng câu riêng.')
   +(scanFocusValid()?' Đang chỉ hiện lưới này; bấm lại chip hoặc Hiện tất cả lưới để xem mọi lưới.':' Bấm chip Câu … để chỉ hiện lưới đó.');
- el.innerHTML='<div class="scan-grid-editor-head"><b>✎ Đang sửa '+scanGridName(a.sec,a.index)+(a.seg?'':' · câu 1–'+to)+'</b><span>Kéo trong lưới để di chuyển · kéo ô vuông cạnh/góc để đổi kích thước</span></div>'
+ el.innerHTML='<div class="scan-grid-editor-head"><b>✎ Đang sửa '+scanGridName(a.sec,a.index)+(a.seg?'':' · câu 1–'+to)+'</b></div>'
   +'<div class="scan-grid-fields">'
   +'<label>Từ câu<input id="scan-grid-from" type="number" min="1" max="'+m.maxQ+'" step="1" value="'+from+'" '+(a.seg?'':'disabled')+'></label>'
   +'<label>Đến câu<input id="scan-grid-to" type="number" min="1" max="'+m.maxQ+'" step="1" value="'+to+'" '+(a.seg?'':'disabled')+'></label>'
@@ -3846,13 +3875,11 @@ function scanRequireGradingFolder(){
  return null;
 }
 function scanSyncFolderWorkspace(){
- const folder=scanGradingFolder(),name=sc('scan-current-folder-name'),note=sc('scan-current-folder-note'),count=sc('scan-current-folder-count'),drop=sc('scan-drop'),dropNote=sc('scan-drop-note');
- if(!name||!note||!count||!drop)return;
+ const folder=scanGradingFolder(),name=sc('scan-current-folder-name'),count=sc('scan-current-folder-count'),drop=sc('scan-drop');
+ if(!name||!count||!drop)return;
  const inFolder=folder?scanSheets.filter(x=>x.folderId===folder.id).length:0;
  name.textContent=folder?'📂 '+scanFolderLabel(folder):'Chưa mở thư mục chấm';
- note.textContent=folder?'Thư mục này đang mở. Tải lên file scan hoặc cả thư mục scan ngay bên dưới, file sẽ nằm trong thư mục này.':'Hãy bấm “📁 Thêm thư mục” để tạo thư mục mới, hoặc mở một thư mục đã có. Sau đó mới tải lên file/thư mục scan vào trong thư mục.';
  count.textContent=folder?inFolder+' phiếu trong thư mục':'Chưa có thư mục';
- if(dropNote)dropNote.textContent=folder?'Kéo thả file/thư mục scan vào đây hoặc bấm nút tải lên · mỗi trang PDF là một phiếu · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ.':'Chưa mở thư mục chấm nên chưa tải lên được. Mỗi trang PDF là một phiếu · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ.';
  drop.classList.toggle('locked',!folder);drop.setAttribute('aria-disabled',folder?'false':'true');drop.tabIndex=folder?0:-1;
  ['scan-pick-files','scan-pick-folder','scan-add-more','scan-add-folder'].forEach(id=>{const b=sc(id);if(b)b.disabled=!folder;});
 }
@@ -3963,6 +3990,7 @@ document.querySelectorAll('[data-scan-box]').forEach(b=>b.onclick=()=>{
  const turningOff=scanActiveBox===b.dataset.scanBox;
  scanActiveBox=turningOff?'':b.dataset.scanBox;
  if(turningOff||(scanFocusSegment&&scanFocusSegment.sec!==b.dataset.scanBox))scanFocusSegment=null;
+ if(scanPendingAdd&&scanPendingAdd!==b.dataset.scanBox)scanHideAddRange();
  document.querySelectorAll('[data-scan-box]').forEach(x=>x.classList.toggle('active',x.dataset.scanBox===scanActiveBox));
  const k=b.dataset.scanBox;
  scanStatus(scanActiveBox?(SCAN_SEG_META[k]
@@ -3972,6 +4000,9 @@ document.querySelectorAll('[data-scan-box]').forEach(b=>b.onclick=()=>{
  scanRenderSegments();scanDraw();
 });
 document.querySelectorAll('.scan-tools [data-scan-add]').forEach(b=>b.onclick=()=>scanAddSegment(b.dataset.scanAdd));
+sc('scan-add-confirm').onclick=scanConfirmAddSegment;
+sc('scan-add-cancel').onclick=()=>{scanHideAddRange();scanStatus('Đã hủy thêm lưới nghen.');};
+['scan-add-from','scan-add-to'].forEach(id=>{sc(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scanConfirmAddSegment();}else if(e.key==='Escape'){e.preventDefault();scanHideAddRange();}});});
 function scanPos(e){const r=sc('scan-canvas').getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:Math.min(1,Math.max(0,(t.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(t.clientY-r.top)/r.height))};}
 const scanCv=sc('scan-canvas');
 function scanGridRegions(){
