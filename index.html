@@ -115,7 +115,7 @@ table.aztable tr:last-child td{border-bottom:0}table.aztable tbody tr:hover{back
 .azfolder{font-size:22px}.aztag{background:#eef1ff;color:#5b6ab8;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 /* Menu thư mục (⋮) giống Azota: Chia sẻ / Sửa / Sao chép / Cắt / Xóa */
 .aznamecell{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:180px}
-.azfolder-dots{flex:none;width:34px;height:34px;border:1px solid transparent;background:transparent;border-radius:9px;color:#47546e;font-size:19px;line-height:1;cursor:pointer}
+.azfolder-dots{flex:none;width:38px;height:38px;border:1px solid #d9e0ef;background:#fff;box-shadow:0 1px 4px rgba(24,35,61,.08);border-radius:9px;color:#47546e;font-size:19px;line-height:1;cursor:pointer}
 .azfolder-dots:hover,.azfolder-dots[aria-expanded="true"]{background:#fff;border-color:#d9e0ef;color:#18233d}
 tr.azcut{opacity:.45}
 .azfolder-menu{position:fixed;z-index:300;width:230px;background:#fff;border:1px solid #e2e7f2;border-radius:14px;box-shadow:0 18px 44px rgba(24,35,61,.22);padding:7px;color:#2b3852}
@@ -314,6 +314,16 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 @media(max-width:760px){.az-detail-layout{grid-template-columns:1fr}.az-detail-nav{display:flex;overflow:auto}.az-detail-nav button{white-space:nowrap;width:auto}.az-modal-head,.az-modal-body,.az-modal-foot{padding-left:18px;padding-right:18px}.az-modal-foot .azbtn{flex:1;min-width:96px}}
 
 /* ===== Chấm scan phiếu BGD 2025 ===== */
+.azbtn.scan{background:linear-gradient(135deg,#f59e0b,#dc2626);border-color:#dc2626;color:#fff;font-weight:900;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+.azbtn.scan:hover{filter:brightness(1.07)}
+.scan-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.scan-hero div{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:10px;font-size:13px}
+.scan-hero b{display:block;font-size:15px;margin-bottom:2px}
+.scan-drop{border:2px dashed #f59e0b;background:#fffbeb;color:#92400e;border-radius:14px;padding:18px;text-align:center;cursor:pointer;font-weight:800;margin:10px 0}
+.scan-drop.drag{background:#ffedd5;border-color:#dc2626}
+.scan-drop small{display:block;font-weight:600;margin-top:4px}
+.az-bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eef1ff;border:1px solid #c9d4ff;border-radius:12px;padding:9px 12px;margin:8px 0;color:#26336b}
+@media(max-width:760px){.scan-hero{grid-template-columns:1fr 1fr}.aztools .azbtn.scan{flex:1 1 100%}}
 .scan-wrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .scan-wrap canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
 .scan-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -570,7 +580,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 </section>
 
 <section data-sec id="bai-giang" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <h2>📚 Bài giảng</h2>
 <div class="grid lecture-grid">
 <article class="card lecture-card" id="bai-giang-toan-10" data-grade="10" data-cat="toan10 video baigiang tiktok" data-key="bài giảng toán 10 bài 15 tiết 1/4 — khái niệm hàm số bài 15 tiết 2/4 — đồ thị của hàm số bài 15 tiết 3/4 — đồng biến, nghịch biến bài 15 tiết 4/4 — luyện tập và vận dụng bài 16 tiết 1/3 — khái niệm hàm số bậc hai bài 16 tiết 2/3 — đồ thị của hàm số bậc hai bài 16 tiết 3/3 — luyện tập và vận dụng bài 17 tiết 1/3 — định lí về dấu của tam thức bậc hai bài 17 tiết 2/3 — bất phương trình bậc hai một ẩn bài 17 tiết 3/3 — luyện tập và vận dụng bài 18 tiết 1/2 — phương trình căn a bằng căn b bài 18 tiết 2/2 — phương trình căn a bằng b bài tập cuối chương vi tiết 1/1 — ôn tập hàm số, parabol và phương trình chứa căn bài 19 tiết 1/2 — phương trình tổng quát của đường thẳng bài 19 tiết 2/2 — phương trình tham số của đường thẳng bài 20 tiết 1/3 — vị trí tương đối giữa hai đường thẳng bài 20 tiết 2/3 — góc giữa hai đường thẳng bài 20 tiết 3/3 — khoảng cách và vận dụng bài 21 tiết 1/2 — phương trình đường tròn bài 21 tiết 2/2 — phương trình tiếp tuyến của đường tròn bài 22 tiết 1/4 — đường elip bài 22 tiết 2/4 — đường hypebol bài 22 tiết 3/4 — đường parabol bài 22 tiết 4/4 — ứng dụng và luyện tập conic bài tập cuối chương vii tiết 1/1 — ôn tập đường thẳng, đường tròn và ba đường conic bài 23 tiết 1/4 — quy tắc cộng và sơ đồ hình cây bài 23 tiết 2/4 — quy tắc nhân bài 23 tiết 3/4 — kết hợp quy tắc cộng và quy tắc nhân bài 23 tiết 4/4 — luyện tập và vận dụng bài 24 tiết 1/4 — hoán vị bài 24 tiết 2/4 — chỉnh hợp bài 24 tiết 3/4 — tổ hợp bài 24 tiết 4/4 — ứng dụng và luyện tập bài 25 tiết 1/2 — khai triển nhị thức newton với n bằng 4 bài 25 tiết 2/2 — khai triển mũ 5, tìm hệ số và vận dụng bài tập cuối chương viii tiết 1/1 — ôn tập quy tắc đếm và nhị thức newton bài 26 tiết 1/2 — biến cố và biến cố đối bài 26 tiết 2/2 — định nghĩa cổ điển của xác suất bài 27 tiết 1/3 — phương pháp tổ hợp bài 27 tiết 2/3 — sơ đồ hình cây bài 27 tiết 3/3 — biến cố đối và vận dụng bài tập cuối chương ix tiết 1/1 — ôn tập xác suất chương ix bài tập ôn tập cuối năm tiết 1/3 — hệ thống kiến thức cả năm bài tập ôn tập cuối năm tiết 2/3 — trắc nghiệm và tự luận bài tập ôn tập cuối năm tiết 3/3 — vận dụng thực tiễn"><h3>Toán 10</h3><p class="lecture-note">45 tiết · 1 đã đăng · 44 sắp đăng. Bấm bài đã đăng để xem trên TikTok @quoctam103 nghen.</p><nav class="lesson-menu" aria-label="Menu bài giảng Toán 10"><a class="lesson-item posted" href="https://www.tiktok.com/@quoctam103/video/7724348735198694677" target="_blank" rel="noopener"><span>▶ Bài 15 Tiết 1/4 — Khái niệm hàm số</span><span class="lesson-status">Đã đăng</span></a><span class="lesson-item soon" aria-disabled="true"><span>Bài 15 Tiết 2/4 — Đồ thị của hàm số</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 15 Tiết 3/4 — Đồng biến, nghịch biến</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 15 Tiết 4/4 — Luyện tập và vận dụng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 16 Tiết 1/3 — Khái niệm hàm số bậc hai</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 16 Tiết 2/3 — Đồ thị của hàm số bậc hai</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 16 Tiết 3/3 — Luyện tập và vận dụng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 17 Tiết 1/3 — Định lí về dấu của tam thức bậc hai</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 17 Tiết 2/3 — Bất phương trình bậc hai một ẩn</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 17 Tiết 3/3 — Luyện tập và vận dụng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 18 Tiết 1/2 — Phương trình căn A bằng căn B</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 18 Tiết 2/2 — Phương trình căn A bằng B</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài tập cuối chương VI Tiết 1/1 — Ôn tập hàm số, parabol và phương trình chứa căn</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 19 Tiết 1/2 — Phương trình tổng quát của đường thẳng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 19 Tiết 2/2 — Phương trình tham số của đường thẳng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 20 Tiết 1/3 — Vị trí tương đối giữa hai đường thẳng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 20 Tiết 2/3 — Góc giữa hai đường thẳng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 20 Tiết 3/3 — Khoảng cách và vận dụng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 21 Tiết 1/2 — Phương trình đường tròn</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 21 Tiết 2/2 — Phương trình tiếp tuyến của đường tròn</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 22 Tiết 1/4 — Đường elip</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 22 Tiết 2/4 — Đường hypebol</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 22 Tiết 3/4 — Đường parabol</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 22 Tiết 4/4 — Ứng dụng và luyện tập conic</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài tập cuối chương VII Tiết 1/1 — Ôn tập đường thẳng, đường tròn và ba đường conic</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 23 Tiết 1/4 — Quy tắc cộng và sơ đồ hình cây</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 23 Tiết 2/4 — Quy tắc nhân</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 23 Tiết 3/4 — Kết hợp quy tắc cộng và quy tắc nhân</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 23 Tiết 4/4 — Luyện tập và vận dụng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 24 Tiết 1/4 — Hoán vị</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 24 Tiết 2/4 — Chỉnh hợp</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 24 Tiết 3/4 — Tổ hợp</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 24 Tiết 4/4 — Ứng dụng và luyện tập</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 25 Tiết 1/2 — Khai triển nhị thức Newton với n bằng 4</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 25 Tiết 2/2 — Khai triển mũ 5, tìm hệ số và vận dụng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài tập cuối chương VIII Tiết 1/1 — Ôn tập quy tắc đếm và nhị thức Newton</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 26 Tiết 1/2 — Biến cố và biến cố đối</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 26 Tiết 2/2 — Định nghĩa cổ điển của xác suất</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 27 Tiết 1/3 — Phương pháp tổ hợp</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 27 Tiết 2/3 — Sơ đồ hình cây</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài 27 Tiết 3/3 — Biến cố đối và vận dụng</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài tập cuối chương IX Tiết 1/1 — Ôn tập xác suất chương IX</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài tập ôn tập cuối năm Tiết 1/3 — Hệ thống kiến thức cả năm</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài tập ôn tập cuối năm Tiết 2/3 — Trắc nghiệm và tự luận</span><span class="lesson-status">Sắp đăng</span></span><span class="lesson-item soon" aria-disabled="true"><span>Bài tập ôn tập cuối năm Tiết 3/3 — Vận dụng thực tiễn</span><span class="lesson-status">Sắp đăng</span></span></nav></article>
@@ -580,7 +590,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 </section>
 
 <section data-sec id="luyen-tap" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <h2>✏️ Luyện tập <small>· quiz trắc nghiệm làm trực tuyến, chấm điểm tự động — không đăng video luyện tập</small></h2>
 <div class="grid">
 <article class="card" id="luyen-tap-toan-10" data-grade="10" data-cat="toan10 luyentap quiz" data-key="quiz luyện tập toán 10 hàm số bậc hai tam thức đường thẳng đường tròn đếm xác suất"><span class="badge gold">TOÁN 10 · QUIZ LUYỆN TẬP</span><h3>Quiz Toán 10 — 10 câu</h3><p>Hàm số, hàm số bậc hai, dấu tam thức, đường thẳng, đường tròn, quy tắc đếm và xác suất. Làm trực tuyến, nộp bài chấm điểm ngay.</p><div class="meta">10 câu · thang điểm 10 · làm lại được</div><button class="btn" type="button" data-lt-quiz="10">▶ Làm quiz Toán 10</button></article>
@@ -591,7 +601,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 </section>
 
 <section data-sec id="de-kiem-tra" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <h2>📝 Đề kiểm tra định kỳ <small>· đề giữa kì, cuối kì làm bài trực tuyến</small></h2>
 <div class="grid">
 <article class="card" id="de-kiem-tra-toan-10" data-grade="10" data-cat="toan10 dekiemtra de" data-key="đề kiểm tra định kỳ toán 10 cuối kì 1 minh họa kntt"><span class="badge gold">TOÁN 10 · ĐỀ KIỂM TRA ĐỊNH KỲ</span><h3>Đề minh họa cuối kì 1 Toán 10 KNTT</h3><p>Làm bài trực tuyến với 4 chế độ: Bài giảng, Luyện tập, Làm bài và Trình chiếu. Có lời giải để ôn tập.</p><div class="meta">Trang web đề thi · 90 phút · không thu điểm</div><a class="btn" href="https://nguyenthao5898144-art.github.io/de-toan-10-ck1/" target="_blank" rel="noopener">Mở đề Toán 10 CK1</a></article>
@@ -601,7 +611,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 </section>
 
 <section data-sec id="on-tn-thpt" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <h2>🎓 Ôn TN THPT <small>· Ôn thi TN THPT</small></h2>
 <div class="grid">
 <article class="card" id="on-tn-thpt-bai" data-cat="ontnthpt" data-key="ôn tn thpt ôn thi tn thpt đề ôn thi đang cập nhật"><span class="badge gold">ÔN TN THPT</span><h3>Ôn thi TN THPT — đang cập nhật</h3><p>Đề ôn thi, chuyên đề trọng tâm và video chữa đề ôn TN THPT cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
@@ -609,7 +619,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 </section>
 
 <section data-sec id="stem" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <h2>🔬 STEM <small>· mô phỏng, thí nghiệm ảo và học bằng trải nghiệm</small></h2>
 <div class="grid">
 <article class="card" id="stem-toan-10" data-grade="10" data-cat="toan10 stem mophong" data-key="stem mô phỏng toán 10 tập 2 hàm số parabol đường tròn conic xác suất"><span class="badge green">TOÁN 10 · STEM · MÔ PHỎNG</span><h3>Mô phỏng Toán 10 — Tập 2</h3><p>Học Toán 10 bằng mô phỏng tương tác theo chương/bài: kéo, thay đổi số liệu và quan sát kết quả ngay.</p><div class="meta">Trang web · điện thoại và máy tính</div><a class="btn" href="https://nguyenthao5898144-art.github.io/mo-phong-toan-10-tap-2/" target="_blank" rel="noopener">Mở mô phỏng Toán 10</a></article>
@@ -619,7 +629,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 </section>
 
 <section id="giao-bai" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <span id="giao-bai-toan-10"></span><span id="giao-bai-toan-11"></span><span id="giao-bai-toan-12"></span>
 <h2>📌 Đề thi · Giao bài <small>· quản lý đề thi, thư mục, lớp học và bài nộp giống Azota</small></h2>
 
@@ -634,11 +644,12 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <button type="button" data-azrail="book" title="Học liệu">▥</button>
 <button type="button" data-azrail="exam" title="Danh sách đã thi">♜</button>
 <button type="button" data-azrail="saved" title="Đã lưu">▦</button>
+<button type="button" data-azrail="scan" title="Chấm bài online bằng file scan phiếu BGD 2025">🖨</button>
 <div class="sp"></div><div class="stars">✦ · ✦</div>
 </aside>
 <div class="azmain">
 <div class="aztop">
-<button class="azback" type="button" id="az-back">‹&nbsp; Quay lại</button>
+<button class="azback" type="button" id="az-back" aria-label="Quay về trang trước" title="Quay về trang trước">‹&nbsp; Quay về</button>
 <div class="aztabs" role="tablist" aria-label="Đề thi và danh sách lớp">
 <button class="aztab active" type="button" id="az-tab-exams" role="tab" aria-selected="true">📄 Đề thi</button>
 <button class="aztab" type="button" id="az-tab-classes" role="tab" aria-selected="false">👥 Danh sách lớp <span class="cnt" id="az-class-count-badge">0</span></button>
@@ -659,6 +670,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <button type="button" role="menuitem" data-az-create-folder="book"><span aria-hidden="true">📚</span><span><b>Tạo thư mục theo sách</b><small>Tạo cây thư mục theo khối, bộ sách và số chương</small></span></button>
 </span></span>
 <input class="hidden" id="az-folder-excel-file" type="file" accept=".xlsx,.xls,.csv">
+<button class="azbtn scan" type="button" id="az-scan-online-btn" title="Chấm bài online bằng file scan mẫu phiếu BGD 2025">🖨&nbsp; Chấm bài online bằng file scan</button>
 <button class="azbtn primary" type="button" id="az-create-btn">＋&nbsp; Tạo đề thi</button>
 </div>
 <div class="azquick hidden" id="az-quick-exam-form">
@@ -686,6 +698,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <div class="aztablewrap" id="az-table-wrap"><table class="aztable" id="az-table">
 <thead><tr><th><input type="checkbox" id="az-check-all" aria-label="Chọn tất cả"></th><th><button type="button" class="azsort" data-az-sort="name" title="Sắp xếp theo Tên">Tên <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="submitted" title="Sắp xếp theo Số bài đã nộp">Số bài đã nộp <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="status" title="Sắp xếp theo Trạng thái">Trạng thái <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="assigned" title="Sắp xếp theo Đã giao cho">Đã giao cho <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="assignDate" title="Sắp xếp theo Thời gian giao đề">Thời gian giao đề <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="created" title="Sắp xếp theo Thời gian tạo">Thời gian tạo <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="price" title="Sắp xếp theo Giá đề thi">Giá đề thi <span class="arr">⇅</span></button></th></tr></thead>
 <tbody id="az-table-body"></tbody></table></div>
+<div class="az-bulkbar hidden" id="az-bulkbar"><b id="az-bulk-count">Đã chọn 0 đề</b><button class="azbtn" type="button" data-az-bulk="publish">Xuất bản</button><button class="azbtn" type="button" data-az-bulk="copy">Sao chép</button><button class="azbtn" type="button" data-az-bulk="export">Xuất CSV</button><button class="azbtn" type="button" data-az-bulk="delete">Xóa</button><button class="azbtn" type="button" data-az-bulk="clear">Bỏ chọn</button></div>
 <div class="azgrid hidden" id="az-grid" aria-label="Hiển thị lưới thư mục và đề thi"></div>
 <div class="azfolderclip hidden" id="az-exam-clip" role="status"><span id="az-exam-clip-text"></span><button type="button" id="az-exam-paste">Dán vào thư mục đang mở</button><button type="button" id="az-exam-cut-cancel">Hủy cắt</button></div>
 <div class="az-exam-detail hidden" id="az-exam-detail" aria-live="polite"></div>
@@ -698,6 +711,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <button type="button" role="menuitem" data-az-folder-action="cut"><span class="ic" aria-hidden="true">✂</span>Cắt</button>
 <hr>
 <button type="button" role="menuitem" class="danger" data-az-folder-action="delete"><span class="ic" aria-hidden="true">🗑</span>Xóa</button>
+</div>
 <div class="azfolder-menu az-exam-menu hidden" id="az-exam-menu" role="menu" aria-label="Menu đề thi">
 <button type="button" role="menuitem" data-az-exam-action="view"><span class="ic">ⓘ</span>Xem nội dung đề</button>
 <button type="button" role="menuitem" data-az-exam-action="done"><span class="ic">👥</span>Danh sách đã làm</button>
@@ -709,6 +723,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <button type="button" role="menuitem" data-az-exam-action="publish"><span class="ic">✓</span>Xuất bản</button>
 <button type="button" role="menuitem" data-az-exam-action="stats"><span class="ic">📈</span>Thống kê</button>
 <button type="button" role="menuitem" data-az-exam-action="ranking"><span class="ic">🏆</span>Bảng xếp hạng</button>
+<button type="button" role="menuitem" data-az-exam-action="scan"><span class="ic">🖨</span>Chấm bài bằng file scan</button>
 <hr>
 <button type="button" role="menuitem" data-az-exam-action="copy"><span class="ic">⧉</span>Sao chép</button>
 <button type="button" role="menuitem" data-az-exam-action="cut"><span class="ic">✂</span>Cắt</button>
@@ -729,7 +744,6 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <button type="button" role="menuitem" data-az-exam-action="assign"><span class="ic">📌</span>Giao bài cho lớp</button>
 <button type="button" role="menuitem" data-az-exam-action="export-csv"><span class="ic">⬇</span>Xuất kết quả CSV</button>
 <button type="button" role="menuitem" data-az-exam-action="download"><span class="ic">⬇</span>Tải dữ liệu đề JSON</button>
-</div>
 </div>
 </div>
 </div>
@@ -1050,7 +1064,9 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 
 
 <div class="panel" id="az-scan-panel">
-<h3>🖨️ Chấm bài bằng file scan — mẫu phiếu trả lời trắc nghiệm Bộ Giáo dục 2025</h3>
+<h3>🖨️ Chấm bài online bằng file scan — mẫu phiếu trả lời trắc nghiệm BGD 2025</h3>
+<div class="scan-hero"><div><b>1 · Chọn đề + đáp án</b>Lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Tải / kéo thả scan</b>Ảnh JPG, PNG hoặc PDF nhiều phiếu cùng lúc.</div><div><b>3 · Căn khung ô tô</b>Kéo khung khớp SBD, mã đề, Phần I/II/III một lần.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất CSV/JSON.</div></div>
+<div class="scan-drop" id="scan-drop" role="button" tabindex="0" aria-label="Kéo thả hoặc bấm để chọn file scan phiếu BGD 2025">📂 Kéo thả file scan vào đây hoặc bấm để chọn file<small>Chấp nhận ảnh JPG/PNG và PDF · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ</small></div>
 <p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả CSV/JSON.</p>
 <div class="warn"><b>Cách dùng:</b> 1) Chọn cấu trúc + nhập đáp án. 2) Tải ảnh/PDF scan (nhiều phiếu cùng lúc được). 3) <b>Căn chỉnh:</b> bấm chọn từng vùng (SBD, Mã đề, Phần I/II/III) rồi kéo chuột vẽ khung bao đúng vùng ô tô trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
 <div class="form" style="margin-top:12px">
@@ -1134,7 +1150,7 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 
 
 <section data-sec id="muc-khac" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <h2>📂 Mục khác <small>· học liệu bổ sung</small></h2>
 <div class="grid">
 <article class="card" id="muc-khac-toan-10" data-grade="10" data-cat="toan10 muckhac" data-key="mục khác toán 10 học liệu bổ sung đang cập nhật"><span class="badge ">TOÁN 10 · MỤC KHÁC</span><h3>Học liệu bổ sung Toán 10 — đang cập nhật</h3><p>Học liệu bổ sung Toán 10 cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
@@ -1151,7 +1167,17 @@ const cards=document.querySelectorAll('.card'),secs=document.querySelectorAll('[
 const viewSections=[...document.querySelectorAll('[data-view-section]')];
 const viewIds=viewSections.map(sec=>sec.id);
 let currentView='trang-chu';
-let currentGrade=''; // '' = xem cả 3 khối; '10'/'11'/'12' = chỉ bài của khối đó
+let currentGrade='';
+let pageStack=[],lastPageState=null,navigatingBack=false;
+function pageSnapshot(){return {view:currentView,grade:currentGrade,hash:location.hash||'#trang-chu',scrollY:window.scrollY||0};}
+window.goBackPage=function(){
+ const prev=pageStack.pop();
+ q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));
+ if(!prev){history.pushState(null,'','#trang-chu');navigatingBack=true;showView('trang-chu');navigatingBack=false;window.scrollTo({top:0,behavior:'smooth'});return;}
+ history.pushState(null,'',prev.hash||('#'+prev.view));
+ navigatingBack=true;showView(prev.view,null,prev.grade);navigatingBack=false;
+ window.scrollTo({top:prev.scrollY||0,behavior:'smooth'});
+}; // '' = xem cả 3 khối; '10'/'11'/'12' = chỉ bài của khối đó
 function gradeForHash(hash){
  const id=decodeURIComponent((hash||'').replace(/^#/,''));
  if(id.startsWith('on-tn'))return '';
@@ -1193,11 +1219,15 @@ function viewForHash(hash){
  return owner?owner.id:'trang-chu';
 }
 function showView(view,scrollTarget,grade){
- currentView=viewIds.includes(view)?view:'trang-chu';
+ const nextView=viewIds.includes(view)?view:'trang-chu';
+ const nextGrade=['10','11','12'].includes(grade)?grade:'';
+ if(lastPageState&&!navigatingBack&&(lastPageState.view!==nextView||lastPageState.grade!==nextGrade))pageStack.push(lastPageState);
+ currentView=nextView;
  // Trang chủ mới hiện menu; vào mục nào ẩn menu + tiêu đề, chỉ còn nội dung mục đó và mũi tên ← Trở về.
  document.body.classList.toggle('in-section',currentView!=='trang-chu');
  document.body.classList.toggle('on-home',currentView==='trang-chu');
- currentGrade=['10','11','12'].includes(grade)?grade:'';
+ currentGrade=nextGrade;
+ lastPageState=pageSnapshot();
  viewSections.forEach(sec=>sec.classList.toggle('view-hidden',sec.id!==currentView));
  document.querySelectorAll('.menu .group').forEach(group=>{
   const main=group.querySelector(':scope > a');
@@ -1243,13 +1273,8 @@ document.querySelectorAll('.menu a[href^="#"], a.home-card[href^="#"]').forEach(
   if(id===view)window.scrollTo({top:0,behavior:'smooth'});
  });
 });
-document.querySelectorAll('[data-back-home]').forEach(btn=>btn.addEventListener('click',()=>{
- q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));
- history.pushState(null,'','#trang-chu');
- showView('trang-chu');
- window.scrollTo({top:0,behavior:'smooth'});
-}));
-window.addEventListener('hashchange',()=>{q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));showView(viewForHash(location.hash),null,gradeForHash(location.hash));});
+document.querySelectorAll('[data-back-home]').forEach(btn=>btn.addEventListener('click',()=>window.goBackPage()));
+window.addEventListener('hashchange',()=>{q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));navigatingBack=true;showView(viewForHash(location.hash),null,gradeForHash(location.hash));navigatingBack=false;});
 q.oninput=apply;
 showView(viewForHash(location.hash),null,gradeForHash(location.hash));
 // ===== Giao bài tập tương tác kiểu Azota (localStorage) =====
@@ -1514,10 +1539,15 @@ function azExamAssignments(e){return gb.assignments.filter(a=>a.examId===e.id);}
 function azExamSubmitted(e){const ids=new Set(azExamAssignments(e).map(a=>a.id));return gb.submissions.filter(x=>x.done&&ids.has(x.assignmentId)).length;}
 function azRelTime(iso){if(!iso)return '—';const d=new Date(iso);if(isNaN(d))return '—';const days=Math.floor((Date.now()-d.getTime())/86400000);if(days<=0)return 'Hôm nay';if(days===1)return '1 ngày trước';return days+' ngày trước';}
 function azDate(iso){if(!iso)return '—';const d=new Date(iso);return isNaN(d)?'—':d.toLocaleDateString('vi-VN');}
-function azSeedTo12Phan1(){if(gb.seededTo12Phan1)return;gb.seededTo12Phan1=true;
- const titles=['T012-CK1-PHẦN 1-CÂU 1-TÂM ĐỐI XỨNG','T012-CK1-PHẦN 1-CÂU 2-TIỆM CẬN XIÊN','T012-CK1-PHẦN 1-CÂU 3-TOẠ ĐỘ VÉCTƠ','T012-CK1-PHẦN 1-CÂU 4-CHO HÀM SỐ','T012-CK1-PHẦN 1-CÂU 5-CHO BBT-TÍNH','T012-CK1-PHẦN 1-CÂU 6-CHO VECTO','T012-CK1-PHẦN 1-CÂU 7-CHO ĐỒ THỊ','T012-CK1-PHẦN 1-CÂU 8-CHO ĐỒ THỊ','T012-CK1-PHẦN 1-CÂU 9-TÌM TOẠ ĐỘ ĐIỂM THOẢ YÊU CẦU','T012-CK1-PHẦN 1-CÂU 10-KHOẢNG CÁCH'];
- titles.forEach((title,i)=>{if(!gb.exams.some(e=>e.title===title))gb.exams.push({id:'seed-to12-ck1-phan1-'+(i+1),title,grade:'Toán 12',duration:0,questions:[],folderId:'folder-to12-ck1-phan-1',published:false,createdAt:new Date(Date.now()-(10-i)*60000).toISOString()});});
- gbSave();}
+function azSeedTo12Phan1(){
+ let changed=false;
+ gb.exams.forEach(e=>{if(!Array.isArray(e.questions)){e.questions=[];changed=true;}});
+ if(!gb.seededTo12Phan1V2){gb.seededTo12Phan1=true;gb.seededTo12Phan1V2=true;changed=true;
+  const titles=['T012-CK1-PHẦN 1-CÂU 1-TÂM ĐỐI XỨNG','T012-CK1-PHẦN 1-CÂU 2-TIỆM CẬN XIÊN','T012-CK1-PHẦN 1-CÂU 3-TOẠ ĐỘ VÉCTƠ','T012-CK1-PHẦN 1-CÂU 4-CHO HÀM SỐ','T012-CK1-PHẦN 1-CÂU 5-CHO BBT-TÍNH','T012-CK1-PHẦN 1-CÂU 6-CHO VECTO','T012-CK1-PHẦN 1-CÂU 7-CHO ĐỒ THỊ','T012-CK1-PHẦN 1-CÂU 8-CHO ĐỒ THỊ','T012-CK1-PHẦN 1-CÂU 9-TÌM TOẠ ĐỘ ĐIỂM THOẢ YÊU CẦU','T012-CK1-PHẦN 1-CÂU 10-KHOẢNG CÁCH','T012-CK1-PHẦN 1-CÂU 11-CHO 2 VECTO-TÌM TỔNG HIỆU CỦA 2 VT','T012-CK1-PHẦN 1-CÂU 12-HỢP LỰC'];
+  titles.forEach((title,i)=>{const old=gb.exams.find(e=>e.title===title||e.id==='seed-to12-ck1-phan1-'+(i+1));
+   if(old){if(!old.folderId)old.folderId='folder-to12-ck1-phan-1';if(!old.grade)old.grade='Toán 12';}
+   else gb.exams.push({id:'seed-to12-ck1-phan1-'+(i+1),title,grade:'Toán 12',duration:0,questions:[],folderId:'folder-to12-ck1-phan-1',published:false,createdAt:new Date(Date.now()-(12-i)*60000).toISOString()});});}
+ if(changed)gbSave();}
 function azFolderChainIds(id){const all=azFolders(),out=[];let cur=all.find(f=>f.id===id);while(cur){out.push(cur.id);cur=all.find(f=>f.id===cur.parentId);}return out;}
 function azExamInFolder(e,f){if(!f)return true;if(e.folderId)return azFolderChainIds(e.folderId).includes(f.id);
  return (!f.grade||e.grade===f.grade)&&(!f.filter||(e.title+' '+e.grade).toLowerCase().includes(f.filter));}
@@ -1528,7 +1558,7 @@ function azExamMatches(e,q){
 
 let azExamMenuId='';
 function azCloseExamMenu(){const m=$('az-exam-menu');if(m)m.classList.add('hidden');azExamMenuId='';document.querySelectorAll('[data-az-exam-menu]').forEach(b=>b.setAttribute('aria-expanded','false'));}
-function azOpenExamMenu(id,btn){const m=$('az-exam-menu');if(!m)return;azCloseFolderMenu();
+function azOpenExamMenu(id,btn){const m=$('az-exam-menu');if(!m)return;if(m.parentElement!==document.body)document.body.appendChild(m);azCloseFolderMenu();
  if(azExamMenuId===id&&!m.classList.contains('hidden')){azCloseExamMenu();return;}
  azExamMenuId=id;$('az-exam-more').classList.add('hidden');m.classList.remove('hidden');
  document.querySelectorAll('[data-az-exam-menu]').forEach(b=>b.setAttribute('aria-expanded',b===btn?'true':'false'));
@@ -1595,12 +1625,15 @@ async function azExamAction(action,id){const e=examById(id);if(action!=='more')a
   if(e.retake!==undefined)$('gb-assign-retake').value=e.retake?'yes':'no';if(e.review!==undefined)$('gb-assign-review').value=e.review?'yes':'no';
   st.textContent='Đã tạo khung bài tập về nhà từ đề “'+e.title+'” (hạn nộp mặc định ngày mai 23:59). Chọn lớp ở mục Giao bài rồi bấm Giao bài nghen.';
   document.getElementById('gb-assign-class').scrollIntoView({behavior:'smooth',block:'center'});}
+ else if(action==='scan'){window.azOpenScanOnline(e.id);}
  else if(action==='export-csv'){const rows=[['Đề thi','Lớp','Học sinh','Mã','Trạng thái','Điểm','Đúng/Tổng','Thời gian nộp']];
   azExamRows(e).forEach(r=>rows.push([e.title,r.c?r.c.name:'',r.st.name,r.st.code||'',r.x?.done?'Đã nộp':'Chưa nộp',r.x?.score!=null?fmtScore(r.x.score):'',r.x?.total?r.x.correct+'/'+r.x.total:'',r.x?.submittedAt||'']));
   download('ket-qua-de-thi.csv',csv(rows),'text/csv;charset=utf-8');st.textContent='Đã xuất kết quả CSV của đề “'+e.title+'”.';}
  else if(action==='download'){download('de-thi.json',JSON.stringify(e,null,2),'application/json');st.textContent='Đã tải dữ liệu JSON của đề “'+e.title+'”.';}
 }
 document.querySelectorAll('[data-az-exam-action]').forEach(b=>b.onclick=()=>azExamAction(b.dataset.azExamAction,azExamMenuId));
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-az-exam-menu]');if(!b)return;ev.preventDefault();ev.stopPropagation();azOpenExamMenu(b.dataset.azExamMenu,b);});
+document.addEventListener('contextmenu',ev=>{const row=ev.target.closest('[data-az-open-exam]');if(!row)return;ev.preventDefault();azOpenExamMenu(row.dataset.azOpenExam,row);});
 $('az-exam-paste').onclick=()=>{const e=examById(gb.cutExamId);if(!e)return;const f=azFolders().find(x=>x.id===azDashFolder);
  e.folderId=f?f.id:undefined;if(f&&f.grade)e.grade=f.grade;delete gb.cutExamId;gbSave();gbRender();
  $('az-dash-status').textContent='Đã dán đề “'+e.title+'” vào '+(f?'thư mục '+f.name:'danh sách Tất cả')+'.';};
@@ -1653,7 +1686,7 @@ function azDashRender(){azSeedTo12Phan1();
   return `<tr${gb.cutFolderId===f.id?' class="azcut"':''}><td><input type="checkbox" class="az-row-check" aria-label="Chọn ${esc(f.name)}"></td><td><div class="aznamecell"><button type="button" class="azname" data-az-folder="${f.id}"><span class="azfolder">${f.icon||'📁'}</span>${esc(f.name)}${f.tag?` <span class="aztag">${esc(f.tag)}</span>`:''}</button><button type="button" class="azfolder-dots" data-az-folder-menu="${f.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu thư mục ${esc(f.name)}: Chia sẻ, Sửa, Sao chép, Cắt, Xóa" title="Chia sẻ · Sửa · Sao chép · Cắt · Xóa">⋮</button></div></td><td>${submitted||''}</td><td>${list.length?'<span class="azstatus">Có '+list.length+' đề</span>':''}</td><td></td><td></td><td></td><td></td></tr>`;}).join('');
  const examRows=(activeChildren.length&&!q?'':shown.map(e=>{const as=azExamAssignments(e);const classes=[...new Set(as.map(a=>classById(a.classId)?.name).filter(Boolean))];
   const lastAssign=[...as].sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')))[0];
-  return `<tr${gb.cutExamId===e.id?' class="azcut-exam"':''}><td><input type="checkbox" class="az-row-check" aria-label="Chọn ${esc(e.title)}"></td><td><div class="aznamecell"><button type="button" class="azname" data-az-open-exam="${e.id}"><span class="azfolder">📄</span>${esc(e.title)} <span class="aztag">${esc(e.grade||'')}</span></button><button type="button" class="azfolder-dots" data-az-exam-menu="${e.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu đề ${esc(e.title)}" title="Xem nội dung đề · Danh sách đã làm · Sao chép link · Chia sẻ · Cài đặt · Chỉnh sửa · Xuất bản · Thống kê · Bảng xếp hạng · Sao chép · Cắt · Xóa · Xem thêm">⋮</button></div></td><td>${azExamSubmitted(e)}</td><td><span class="azstatus ${as.length||e.published?'':'wait'}">${as.length?'Đã giao':(e.published?'Đã xuất bản':'Chưa giao')}</span></td><td>${esc(classes.join(', ')||'—')}</td><td>${lastAssign?azDate(lastAssign.createdAt):'—'}</td><td>${azDate(e.createdAt)}</td><td>${e.price?esc(e.price):'Miễn phí'}</td></tr>`;}).join(''));
+  return `<tr${gb.cutExamId===e.id?' class="azcut-exam"':''}><td><input type="checkbox" class="az-row-check az-exam-check" data-az-check-exam="${e.id}" aria-label="Chọn ${esc(e.title)}"></td><td><div class="aznamecell"><button type="button" class="azname" data-az-open-exam="${e.id}"><span class="azfolder">📄</span>${esc(e.title)} <span class="aztag">${esc(e.grade||'')}</span></button><button type="button" class="azfolder-dots" data-az-exam-menu="${e.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu đề ${esc(e.title)}" title="Xem nội dung đề · Danh sách đã làm · Sao chép link · Chia sẻ · Cài đặt · Chỉnh sửa · Xuất bản · Thống kê · Bảng xếp hạng · Sao chép · Cắt · Xóa · Xem thêm">⋮</button></div></td><td>${azExamSubmitted(e)}</td><td><span class="azstatus ${as.length||e.published?'':'wait'}">${as.length?'Đã giao':(e.published?'Đã xuất bản':'Chưa giao')}</span></td><td>${esc(classes.join(', ')||'—')}</td><td>${lastAssign?azDate(lastAssign.createdAt):'—'}</td><td>${azDate(e.createdAt)}</td><td>${e.price?esc(e.price):'Miễn phí'}</td></tr>`;}).join(''));
  body.innerHTML=folderRows+examRows||'<tr><td colspan="8">Không tìm thấy đề thi hay thư mục phù hợp.</td></tr>';
  const gridMode=gb.azView==='grid';
  $('az-dashboard').classList.toggle('gridmode',gridMode);
@@ -1670,7 +1703,6 @@ function azDashRender(){azSeedTo12Phan1();
  const clip=$('az-folder-clip'),cutFolder=azFolders().find(f=>f.id===gb.cutFolderId);
  if(clip){clip.classList.toggle('hidden',!cutFolder);if(cutFolder)$('az-folder-clip-text').textContent='✂ Đã cắt thư mục “'+cutFolder.name+'”.';}
  document.querySelectorAll('[data-az-folder-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();azOpenFolderMenu(b.dataset.azFolderMenu,b);});
- document.querySelectorAll('[data-az-exam-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();azOpenExamMenu(b.dataset.azExamMenu,b);});
  const eclip=$('az-exam-clip'),cutExam=examById(gb.cutExamId);
  if(eclip){eclip.classList.toggle('hidden',!cutExam);if(cutExam)$('az-exam-clip-text').textContent='✂ Đã cắt đề “'+cutExam.title+'”.';}
  document.querySelectorAll('[data-az-folder]').forEach(b=>b.onclick=()=>{azCloseFolderMenu();
@@ -1744,10 +1776,29 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')azCloseCreateFolderM
 document.querySelectorAll('[data-az-sort]').forEach(b=>b.onclick=()=>{const key=b.dataset.azSort;
  if(azSort.key===key)azSort.dir*=-1;else azSort={key,dir:key==='name'||key==='status'||key==='assigned'?1:-1};
  azDashRender();});
-$('az-back').onclick=()=>{location.hash='#trang-chu';};
+$('az-back').onclick=()=>{
+ const detail=$('az-exam-detail');
+ if(detail&&!detail.classList.contains('hidden')){detail.classList.add('hidden');return;}
+ const classView=$('az-class-view');
+ if(classView&&!classView.classList.contains('hidden')){azShowDashView('exams');return;}
+ const cur=azFolders().find(f=>f.id===azDashFolder);
+ if(cur){azDashFolder=cur.parentId||'';azDashRender();return;}
+ if(window.goBackPage)window.goBackPage();else location.hash='#trang-chu';
+};
 $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a).filter(st=>!subOf(a.id,st.id)?.done).length,0);
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
-$('az-check-all').onchange=e=>document.querySelectorAll('.az-row-check').forEach(c=>c.checked=e.target.checked);
+window.azOpenScanOnline=function(examId){azShowDashView('exams');const panel=document.getElementById('az-scan-panel');if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy kéo thả file scan phiếu BGD 2025 vào ô phía trên rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}panel.scrollIntoView({behavior:'smooth',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
+const azScanBtn=$('az-scan-online-btn');if(azScanBtn)azScanBtn.onclick=()=>window.azOpenScanOnline();
+function azBulkSelected(){return [...document.querySelectorAll('[data-az-check-exam]:checked')].map(c=>examById(c.dataset.azCheckExam)).filter(Boolean);}
+function azBulkRefresh(){const n=azBulkSelected().length,bar=$('az-bulkbar');if(bar)bar.classList.toggle('hidden',!n);const c=$('az-bulk-count');if(c)c.textContent='Đã chọn '+n+' đề';}
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-az-check-exam]'))azBulkRefresh();});
+document.querySelectorAll('[data-az-bulk]').forEach(b=>b.onclick=()=>{const list=azBulkSelected(),st=$('az-dash-status');if(b.dataset.azBulk==='clear'){document.querySelectorAll('.az-row-check').forEach(c=>c.checked=false);azBulkRefresh();return;}if(!list.length)return;
+ if(b.dataset.azBulk==='publish'){list.forEach(e=>e.published=true);st.textContent='Đã xuất bản '+list.length+' đề đã chọn.';}
+ else if(b.dataset.azBulk==='copy'){list.forEach(e=>{const copy=JSON.parse(JSON.stringify(e));copy.id=uid();copy.title=e.title+' - Bản sao';copy.published=false;copy.createdAt=new Date().toISOString();copy.questions.forEach(q=>q.id=uid());gb.exams.push(copy);});st.textContent='Đã sao chép '+list.length+' đề đã chọn.';}
+ else if(b.dataset.azBulk==='export'){const rows=[['Đề thi','Khối','Số câu','Trạng thái','Số bài đã nộp','Thời gian tạo','Giá đề thi']];list.forEach(e=>rows.push([e.title,e.grade||'',e.questions.length,azExamStatusText(e),azExamSubmitted(e),e.createdAt||'',e.price||'Miễn phí']));download('de-thi-da-chon.csv',csv(rows),'text/csv;charset=utf-8');st.textContent='Đã xuất CSV '+list.length+' đề đã chọn.';return;}
+ else if(b.dataset.azBulk==='delete'){if(!confirm('Xóa '+list.length+' đề đã chọn?'))return;const ids=new Set(list.map(e=>e.id));gb.exams=gb.exams.filter(e=>!ids.has(e.id));st.textContent='Đã xóa '+list.length+' đề đã chọn.';}
+ gbSave();gbRender();azBulkRefresh();});
+$('az-check-all').onchange=e=>{document.querySelectorAll('.az-row-check').forEach(c=>c.checked=e.target.checked);azBulkRefresh();};
 $('az-view-list').onclick=()=>{gb.azView='list';gbSave();azDashRender();};
 $('az-view-grid').onclick=()=>{gb.azView='grid';gbSave();azDashRender();};
 document.querySelectorAll('[data-azrail]').forEach(b=>b.onclick=()=>{
@@ -1761,6 +1812,7 @@ document.querySelectorAll('[data-azrail]').forEach(b=>b.onclick=()=>{
  else if(k==='book')location.hash='#stem';
  else if(k==='exam')azScroll('az-history-panel');
  else if(k==='saved')azScroll('gb-exams');
+ else if(k==='scan')window.azOpenScanOnline();
 });
 const azGbRenderBase=gbRender;
 gbRender=function(){azGbRenderBase();window.azSetGradeFilter=function(grade){
@@ -3356,6 +3408,11 @@ sc('scan-save').onclick=()=>{
  gbSave();gbRender();
  scanStatus('✅ Đã lưu điểm <b>'+ok+' học sinh</b> vào danh sách đã thi (lớp '+esc(c.name)+').'+(miss.length?' Chưa khớp học sinh theo SBD: '+miss.map(esc).join(', ')+' — thầy thêm Mã = SBD cho các em trong danh sách lớp rồi lưu lại nghen.':''));
 };
+const scanDrop=sc('scan-drop');
+if(scanDrop){const openFiles=()=>sc('scan-files').click();scanDrop.onclick=openFiles;scanDrop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFiles();}};
+ ['dragenter','dragover'].forEach(ev=>scanDrop.addEventListener(ev,e=>{e.preventDefault();scanDrop.classList.add('drag');}));
+ ['dragleave','drop'].forEach(ev=>scanDrop.addEventListener(ev,e=>{e.preventDefault();scanDrop.classList.remove('drag');}));
+ scanDrop.addEventListener('drop',e=>{const files=e.dataTransfer&&e.dataTransfer.files;if(!files||!files.length)return;const input=sc('scan-files');try{input.files=files;}catch(err){}input.dispatchEvent(new Event('change',{bubbles:true}));});}
 document.querySelectorAll('[data-az="off-scan"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>sc('az-scan-panel').scrollIntoView({behavior:'smooth',block:'start'}),60)));
 if(typeof azRender==='function')azRender();
 scanRefreshSelect();scanDraw();
