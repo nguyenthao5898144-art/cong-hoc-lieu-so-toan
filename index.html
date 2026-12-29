@@ -1369,7 +1369,7 @@ input,select,textarea{min-height:36px}
 
 <div class="panel" id="az-scan-panel">
 <h3>🖨️ Chấm bài online bằng file scan — mẫu phiếu trả lời trắc nghiệm BGD 2025</h3>
-<div class="scan-hero"><div><b>1 · Chọn đề + đáp án</b>Lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Tải / kéo thả scan</b>Ảnh JPG, PNG hoặc PDF nhiều phiếu cùng lúc.</div><div><b>3 · Căn khung ô tô</b>Bấm vào lưới Phần I/II/III để chọn, kéo trong lưới để di chuyển, kéo ô vuông ở cạnh/góc để đổi kích thước; bấm + để phủ lưới tiếp và sửa Từ câu–Đến câu.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất Excel/CSV/JSON.</div></div>
+<div class="scan-hero"><div><b>1 · Chọn môn + đề + đáp án</b>Chọn môn để phân biệt kết quả; lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Tải / kéo thả scan</b>Ảnh JPG, PNG hoặc PDF nhiều phiếu cùng lúc.</div><div><b>3 · Căn khung ô tô</b>Bấm vào lưới Phần I/II/III để chọn, kéo trong lưới để di chuyển, kéo ô vuông ở cạnh/góc để đổi kích thước; bấm + để phủ lưới tiếp và sửa Từ câu–Đến câu.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất Excel/CSV/JSON.</div></div>
 <div class="scan-drop" id="scan-drop" tabindex="0" aria-label="Kéo thả nhiều file scan hoặc cả thư mục chứa file scan phiếu BGD 2025">📂 Kéo thả nhiều file scan hoặc cả thư mục vào đây<small>Chọn cùng lúc nhiều ảnh JPG/PNG/WebP và nhiều PDF, hoặc chọn cả thư mục chứa file scan · mỗi trang PDF là một phiếu · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ</small><span class="row" style="justify-content:center;margin:8px 0 0"><button class="btn small" id="scan-pick-files" type="button">📄 Chọn nhiều file</button><button class="btn small alt" id="scan-pick-folder" type="button">📁 Chọn cả thư mục</button></span><input id="scan-folder-files" type="file" class="hidden" webkitdirectory directory multiple></div>
 <div class="scan-queue" id="scan-queue">
 <div class="scan-queue-head"><b>🗂️ Danh sách file scan đã tải</b><span class="note" id="scan-queue-summary">Chưa có file nào.</span><span class="row" style="margin:0"><button class="btn small alt" id="scan-add-more" type="button">＋ Thêm file</button><button class="btn small alt" id="scan-add-folder" type="button">📁 Thêm thư mục</button><button class="btn small alt" id="scan-clear-files" type="button">🗑️ Xóa tất cả</button></span></div>
@@ -1377,8 +1377,10 @@ input,select,textarea{min-height:36px}
 <div class="scan-file-list" id="scan-file-list"></div>
 </div>
 <p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả Excel/CSV/JSON.</p>
-<div class="warn"><b>Cách dùng:</b> 1) Chọn cấu trúc + nhập đáp án. 2) Tải ảnh/PDF scan (nhiều phiếu cùng lúc được). 3) <b>Căn chỉnh:</b> bấm trực tiếp vào lưới Phần I/II/III trên ảnh để chọn; <b>kéo trong lưới</b> để di chuyển, <b>kéo 8 ô vuông ở cạnh/góc</b> để đổi kích thước, hoặc kéo ở vùng trống để vẽ lại khung. Sửa <b>Từ câu–Đến câu</b> và vị trí/kích thước (%) ở khung “Đang sửa lưới” phía trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
+<div class="warn"><b>Cách dùng:</b> 1) <b>Chọn môn chấm</b> (chấm nhiều môn thì đổi môn trước mỗi đợt; kết quả, bài lưu điểm và file Excel đều ghi/tách theo môn), chọn cấu trúc + nhập đáp án. 2) Tải ảnh/PDF scan (nhiều phiếu cùng lúc được). 3) <b>Căn chỉnh:</b> bấm trực tiếp vào lưới Phần I/II/III trên ảnh để chọn; <b>kéo trong lưới</b> để di chuyển, <b>kéo 8 ô vuông ở cạnh/góc</b> để đổi kích thước, hoặc kéo ở vùng trống để vẽ lại khung. Sửa <b>Từ câu–Đến câu</b> và vị trí/kích thước (%) ở khung “Đang sửa lưới” phía trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
 <div class="form" style="margin-top:12px">
+<label>📚 Môn chấm<select id="scan-subject" aria-label="Chọn môn chấm scan"><option>Toán</option><option>Ngữ văn</option><option>Tiếng Anh</option><option>Vật lí</option><option>Hóa học</option><option>Sinh học</option><option>Lịch sử</option><option>Địa lí</option><option>Giáo dục kinh tế và pháp luật</option><option>Tin học</option><option>Công nghệ</option><option value="__custom">Môn khác…</option></select><small class="note">Chọn môn trước khi chấm. Lưu điểm tạo bài riêng theo môn; xuất Excel tách mỗi môn một sheet.</small></label>
+<label id="scan-subject-custom-wrap" class="hidden">Tên môn khác<input id="scan-subject-custom" placeholder="Ví dụ: Khoa học tự nhiên"></label>
 <label>Cấu trúc đề<select id="scan-preset"><option value="toan">Toán TN THPT 2025 — 12 · 4 · 6 (thang 10)</option><option value="full">Toàn phiếu BGD 2025 — 40 · 8 · 6</option><option value="custom">Tùy chỉnh số câu bên dưới</option></select></label>
 <label>Số câu Phần I<input id="scan-n1" type="number" min="0" max="40" value="12"></label>
 <label>Số câu Phần II<input id="scan-n2" type="number" min="0" max="8" value="4"></label>
@@ -1386,6 +1388,7 @@ input,select,textarea{min-height:36px}
 <label>Điểm mỗi câu Phần I<input id="scan-pt1" type="number" step="0.05" min="0" value="0.25"></label>
 <label>Điểm mỗi câu Phần III<input id="scan-pt3" type="number" step="0.05" min="0" value="0.5"></label>
 <label>📁 Chọn thư mục đích<select class="az-folder-select" id="scan-folder" aria-label="Chọn thư mục đích cho file scan"></select><small class="note">Lọc đề theo thư mục; khi lưu điểm, đề đã chọn và kết quả scan được xếp vào thư mục này.</small></label>
+<label>🗂️ Thêm thư mục chấm<span class="row" style="margin:0;flex-wrap:nowrap"><input id="scan-new-folder-name" maxlength="80" placeholder="Ví dụ: Chấm Toán 12 - CK1" aria-label="Tên thư mục chấm mới" style="min-width:0;flex:1"><button class="btn small" id="scan-add-grading-folder" type="button" style="flex:none">＋ Thêm thư mục</button></span><small class="note">Thư mục mới nằm trong thư mục đích đang chọn (chọn “Tất cả” để tạo ở cấp ngoài cùng), tạo xong trang tự chọn thư mục mới để lưu kết quả chấm vào đó.</small></label>
 <label>Chọn đề (lấy đáp án Phần I)<select class="az-exam" id="scan-exam"></select></label>
 <label>Chọn lớp (để lưu điểm)<select class="az-class" id="scan-class"></select></label>
 <label class="wide">Đáp án Phần I (chuỗi ABCD…)<input id="scan-key1" placeholder="Ví dụ: ABCDABCDABCD"></label>
@@ -1417,7 +1420,7 @@ input,select,textarea{min-height:36px}
 <div class="row" style="margin-top:10px">
 <button class="btn" id="scan-grade" type="button">🔍 Chấm hàng loạt tất cả phiếu</button>
 <button class="btn alt" id="scan-save" type="button">💾 Lưu điểm vào danh sách đã thi</button>
-<button class="btn alt" id="scan-export-excel" type="button">⬇ Xuất kết quả Excel</button>
+<button class="btn alt" id="scan-export-excel" type="button">⬇ Xuất kết quả Excel theo môn</button>
 <button class="btn alt" id="scan-export-csv" type="button">⬇ Xuất kết quả CSV</button>
 <button class="btn alt" id="scan-export-json" type="button">⬇ Xuất kết quả JSON</button>
 </div>
@@ -1687,7 +1690,7 @@ function gbRender(){
  $('gb-classes').innerHTML=gb.classes.length?gb.classes.map(c=>`<div class="item"><h4>${esc(c.name)} <span class="pill">${esc(c.grade)}</span> <span class="pill">${c.students.length} học sinh</span></h4><div class="note">${c.students.map(st=>esc(st.name)+(st.code?' ('+esc(st.code)+')':'')).join(' · ')||'Chưa có học sinh'}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-add-students="${c.id}">Thêm học sinh từ ô nhập</button><button class="btn small danger" data-del-class="${c.id}">Xoá lớp</button></div></div>`).join(''):'<p class="note">Chưa có lớp nào. Tạo lớp đầu tiên ở trên nghen.</p>';
  $('gb-exams').innerHTML=gb.exams.length?[...gb.exams].reverse().map(e=>`<div class="item"><h4>${esc(e.title)} <span class="pill">${esc(e.grade)}</span> <span class="pill">${e.questions.length} câu</span> <span class="pill">${e.duration?e.duration+' phút':'Không giới hạn giờ'}</span></h4><div class="note">Đáp án: ${e.questions.map((q,i)=>(i+1)+LETTERS[q.answer]).join(' · ')}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-use-exam="${e.id}">Giao đề này</button><button class="btn small danger" data-del-exam="${e.id}">Xoá đề</button></div></div>`).join(''):'<p class="note">Chưa có đề nào. Tạo đề trắc nghiệm ở trên nghen.</p>';
  gbRenderAssignStudents();gbRenderStudentNames();
- $('gb-assignments').innerHTML=gb.assignments.length?[...gb.assignments].reverse().map(a=>{const c=classById(a.classId),t=targets(a),done=t.filter(st=>subOf(a.id,st.id)?.done).length;const scores=t.map(st=>subOf(a.id,st.id)?.score).filter(x=>x!=null);const avg=scores.length?scores.reduce((s,x)=>s+x,0)/scores.length:null;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${done<t.length?'todo':''}">${done}/${t.length} đã nộp</span>${avg!=null?` <span class="pill">Điểm TB ${fmtScore(avg)}</span>`:''} <span class="pill">${a.type==='exam'?'Trắc nghiệm':'Qua link'}</span></h4><div class="note">Lớp ${esc(c?c.name:'(đã xoá)')} · ${a.mode==='students'?'Giao theo tên: '+t.map(st=>esc(st.name)).join(', '):'Giao cả lớp'}${a.due?' · Hạn: '+esc(new Date(a.due).toLocaleString('vi-VN')):''}</div>${a.desc?`<p>${esc(a.desc)}</p>`:''}<div class="note">${t.map(st=>{const x=subOf(a.id,st.id);return esc(st.name)+': '+(x?.done?'✅ đã nộp'+(x.score!=null?' · '+fmtScore(x.score)+' điểm ('+x.correct+'/'+x.total+' câu)':''):'⏳ chưa nộp');}).join('<br>')}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-stats="${a.id}">Thống kê</button><button class="btn small danger" data-del-assign="${a.id}">Xoá bài giao</button></div></div>`;}).join(''):'<p class="note">Chưa giao bài nào.</p>';
+ $('gb-assignments').innerHTML=gb.assignments.length?[...gb.assignments].reverse().map(a=>{const c=classById(a.classId),t=targets(a),done=t.filter(st=>subOf(a.id,st.id)?.done).length;const scores=t.map(st=>subOf(a.id,st.id)?.score).filter(x=>x!=null);const avg=scores.length?scores.reduce((s,x)=>s+x,0)/scores.length:null;return `<div class="item"><h4>${esc(a.title)} <span class="pill ${done<t.length?'todo':''}">${done}/${t.length} đã nộp</span>${avg!=null?` <span class="pill">Điểm TB ${fmtScore(avg)}</span>`:''} <span class="pill">${a.type==='exam'?'Trắc nghiệm':'Qua link'}</span>${a.subject?` <span class="pill">📚 ${esc(a.subject)}</span>`:''}</h4><div class="note">Lớp ${esc(c?c.name:'(đã xoá)')} · ${a.mode==='students'?'Giao theo tên: '+t.map(st=>esc(st.name)).join(', '):'Giao cả lớp'}${a.due?' · Hạn: '+esc(new Date(a.due).toLocaleString('vi-VN')):''}</div>${a.desc?`<p>${esc(a.desc)}</p>`:''}<div class="note">${t.map(st=>{const x=subOf(a.id,st.id);return esc(st.name)+': '+(x?.done?'✅ đã nộp'+(x.score!=null?' · '+fmtScore(x.score)+' điểm ('+x.correct+'/'+x.total+' câu)':''):'⏳ chưa nộp');}).join('<br>')}</div><div class="row" style="margin-top:8px"><button class="btn small alt" data-stats="${a.id}">Thống kê</button><button class="btn small danger" data-del-assign="${a.id}">Xoá bài giao</button></div></div>`;}).join(''):'<p class="note">Chưa giao bài nào.</p>';
  document.querySelectorAll('[data-del-class]').forEach(b=>b.onclick=()=>{if(confirm('Xoá lớp này cùng bài giao liên quan?')){gb.assignments=gb.assignments.filter(a=>a.classId!==b.dataset.delClass);gb.classes=gb.classes.filter(c=>c.id!==b.dataset.delClass);(gb.groups||[]).forEach(g=>g.classIds=(g.classIds||[]).filter(id=>id!==b.dataset.delClass));gbSave();gbRender();}});
  document.querySelectorAll('[data-add-students]').forEach(b=>b.onclick=()=>{const c=classById(b.dataset.addStudents),add=parseStudents($('gb-students').value);if(!add.length)return alert('Nhập danh sách học sinh vào ô ở mục 1 trước nghen.');c.students.push(...add);$('gb-students').value='';gbSave();gbRender();});
  document.querySelectorAll('[data-del-exam]').forEach(b=>b.onclick=()=>{if(confirm('Xoá đề này? Bài giao dùng đề này vẫn giữ nhưng học sinh không mở được đề.')){gb.exams=gb.exams.filter(e=>e.id!==b.dataset.delExam);gbSave();gbRender();}});
@@ -2165,7 +2168,7 @@ $('az-back').onclick=()=>{
 };
 $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a).filter(st=>!subOf(a.id,st.id)?.done).length,0);
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
-window.azOpenScanOnline=function(examId){window.azScanFromHome=false;azFillFolderSelects();const scanFolder=$('scan-folder');if(scanFolder){const pickedExam=examId?examById(examId):null;scanFolder.value=(pickedExam&&pickedExam.folderId)||azDashFolder||'';scanFolder.dataset.touched='1';if(typeof azRender==='function')azRender();}const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy kéo thả file scan phiếu BGD 2025 vào ô phía trên rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}panel.scrollIntoView({behavior:'smooth',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
+window.azOpenScanOnline=function(examId){window.azScanFromHome=false;azFillFolderSelects();const scanFolder=$('scan-folder');if(scanFolder){const pickedExam=examId?examById(examId):null;scanFolder.value=(pickedExam&&pickedExam.folderId)||azDashFolder||'';scanFolder.dataset.touched='1';if(typeof azRender==='function')azRender();}const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;sel.dispatchEvent(new Event('change'));const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy kéo thả file scan phiếu BGD 2025 vào ô phía trên rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}panel.scrollIntoView({behavior:'smooth',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
 const azScanBtn=$('az-scan-online-btn');if(azScanBtn)azScanBtn.onclick=()=>window.azOpenScanOnline();
 const homeScanBtn=$('home-scan-btn');if(homeScanBtn)homeScanBtn.onclick=()=>{if(typeof currentTeacher==='function'){const t=currentTeacher();if(t&&(t.role==='view'||t.status==='disabled')){alert('Giáo viên đang dùng quyền Xem nên chưa chấm bài bằng file scan được nghen. Thầy/cô đổi sang quyền Sửa hoặc Quản trị trong mục Giáo viên nhé.');return;}}q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-card').forEach(c=>c.classList.remove('hidden'));history.pushState(null,'','#giao-bai');showView('giao-bai');window.azOpenScanOnline();window.azScanFromHome=true;};
 function azBulkSelected(){return [...document.querySelectorAll('[data-az-check-exam]:checked')].map(c=>examById(c.dataset.azCheckExam)).filter(Boolean);}
@@ -3375,10 +3378,10 @@ $('az-cm-file').onchange=async e=>{const c=classById($('az-cm-class').value),f=e
  const add=rows.slice(start).filter(r=>r[0]).map(r=>({id:uid(),name:r[0],code:r[1]||''}));c.students.push(...add);gbSave();gbRender();alert('Đã thêm '+add.length+' học sinh vào lớp '+c.name);}catch(err){alert(err.message);}};
 function azHistoryRows(){return gb.submissions.filter(x=>x.done).map(x=>{const a=gb.assignments.find(y=>y.id===x.assignmentId);const c=a?classById(a.classId):null;const st=c?c.students.find(y=>y.id===x.studentId):null;
  return{x,a,c,st};}).sort((p,q)=>String(q.x.submittedAt||'').localeCompare(String(p.x.submittedAt||'')));}
-function azHistory(){const q=($('az-hist-q').value||'').toLowerCase();const rows=azHistoryRows().filter(r=>!q||((r.st?.name||'')+' '+(r.c?.name||'')+' '+(r.a?.title||'')).toLowerCase().includes(q));
- $('az-history').innerHTML=rows.length?`<table class="tbl"><tr><th>Học sinh</th><th>Lớp</th><th>Bài thi</th><th>Hình thức</th><th>Điểm</th><th>Đúng</th><th>Thời gian nộp</th></tr>${rows.map(r=>`<tr><td>${esc(r.st?.name||'(đã xoá)')}</td><td>${esc(r.c?.name||'')}</td><td>${esc(r.a?.title||'')}</td><td>${r.x.offline?'Offline':'Online'}</td><td>${r.x.score!=null?fmtScore(r.x.score):'—'}</td><td>${r.x.total?r.x.correct+'/'+r.x.total:'—'}</td><td>${r.x.submittedAt?esc(new Date(r.x.submittedAt).toLocaleString('vi-VN')):'—'}</td></tr>`).join('')}</table>`:'<p class="note">Chưa có học sinh nào nộp bài.</p>';}
+function azHistory(){const q=($('az-hist-q').value||'').toLowerCase();const rows=azHistoryRows().filter(r=>!q||((r.st?.name||'')+' '+(r.c?.name||'')+' '+(r.a?.title||'')+' '+(r.x.subject||r.a?.subject||'')).toLowerCase().includes(q));
+ $('az-history').innerHTML=rows.length?`<table class="tbl"><tr><th>Học sinh</th><th>Lớp</th><th>Môn</th><th>Bài thi</th><th>Hình thức</th><th>Điểm</th><th>Đúng</th><th>Thời gian nộp</th></tr>${rows.map(r=>`<tr><td>${esc(r.st?.name||'(đã xoá)')}</td><td>${esc(r.c?.name||'')}</td><td>${esc(r.x.subject||r.a?.subject||'—')}</td><td>${esc(r.a?.title||'')}</td><td>${r.x.offline?'Offline':'Online'}</td><td>${r.x.score!=null?fmtScore(r.x.score):'—'}</td><td>${r.x.total?r.x.correct+'/'+r.x.total:'—'}</td><td>${r.x.submittedAt?esc(new Date(r.x.submittedAt).toLocaleString('vi-VN')):'—'}</td></tr>`).join('')}</table>`:'<p class="note">Chưa có học sinh nào nộp bài.</p>';}
 $('az-hist-q').oninput=azHistory;
-$('az-hist-export').onclick=()=>download('danh-sach-da-thi.csv',csv([['Học sinh','Mã','Lớp','Bài thi','Hình thức','Điểm','Đúng','Tổng câu','Thời gian nộp'],...azHistoryRows().map(r=>[r.st?.name||'',r.st?.code||'',r.c?.name||'',r.a?.title||'',r.x.offline?'Offline':'Online',r.x.score!=null?fmtScore(r.x.score):'',r.x.correct??'',r.x.total??'',r.x.submittedAt||''])]),'text/csv;charset=utf-8');
+$('az-hist-export').onclick=()=>download('danh-sach-da-thi.csv',csv([['Học sinh','Mã','Lớp','Môn','Bài thi','Hình thức','Điểm','Đúng','Tổng câu','Thời gian nộp'],...azHistoryRows().map(r=>[r.st?.name||'',r.st?.code||'',r.c?.name||'',r.x.subject||r.a?.subject||'',r.a?.title||'',r.x.offline?'Offline':'Online',r.x.score!=null?fmtScore(r.x.score):'',r.x.correct??'',r.x.total??'',r.x.submittedAt||''])]),'text/csv;charset=utf-8');
 // Online
 $('az-online-toggle').onclick=()=>$('az-online-form').classList.toggle('hidden');
 function azShuffleArr(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -3766,6 +3769,46 @@ let scanCurrent=0, scanActiveBox='p1', scanDrag=null;
 const sc=id=>document.getElementById(id);
 function scanCounts(){return[Math.min(40,Math.max(0,parseInt(sc('scan-n1').value)||0)),Math.min(8,Math.max(0,parseInt(sc('scan-n2').value)||0)),Math.min(6,Math.max(0,parseInt(sc('scan-n3').value)||0))];}
 function scanStatus(m){sc('scan-status').innerHTML=m;}
+const SCAN_SUBJECTS=['Toán','Ngữ văn','Tiếng Anh','Vật lí','Hóa học','Sinh học','Lịch sử','Địa lí','Giáo dục kinh tế và pháp luật','Tin học','Công nghệ'];
+function scanSubject(){const sel=sc('scan-subject');if(!sel)return'Toán';if(sel.value==='__custom')return(sc('scan-subject-custom').value||'').trim();return sel.value||'Toán';}
+function scanSubjectSlug(v){return String(v||'mon').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'mon';}
+function scanResultSubject(r){return String((r&&r.subject)||scanSubject()||'Toán').trim()||'Toán';}
+function scanSubjectsInResults(){const out=[];scanResults.forEach(r=>{const m=scanResultSubject(r);if(!out.includes(m))out.push(m);});return out;}
+function scanSyncSubjectUI(){const sel=sc('scan-subject'),wrap=sc('scan-subject-custom-wrap');if(!sel)return;if(wrap)wrap.classList.toggle('hidden',sel.value!=='__custom');try{localStorage.setItem('scan-bgd2025-subject',JSON.stringify({subject:sel.value,custom:sc('scan-subject-custom').value||''}));}catch(e){}}
+function scanApplySubject(name){const sel=sc('scan-subject');if(!sel||!name)return;if(SCAN_SUBJECTS.includes(name)){sel.value=name;}else{sel.value='__custom';sc('scan-subject-custom').value=name;}scanSyncSubjectUI();}
+function scanInferSubject(text){const t=' '+String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';
+ const rules=[['Giáo dục kinh tế và pháp luật',[' giao duc kinh te va phap luat ',' gdktpl ',' gdcd ',' kinh te phap luat ']],['Ngữ văn',[' ngu van ',' van hoc ']],['Tiếng Anh',[' tieng anh ',' anh van ',' english ']],['Vật lí',[' vat li ',' vat ly ']],['Hóa học',[' hoa hoc ',' hoa ']],['Sinh học',[' sinh hoc ',' sinh ']],['Lịch sử',[' lich su ']],['Địa lí',[' dia li ',' dia ly ']],['Tin học',[' tin hoc ']],['Công nghệ',[' cong nghe ']],['Toán',[' toan ']]];
+ for(const [name,keys] of rules)if(keys.some(k=>t.includes(k)))return name;return'';}
+try{const savedSubject=JSON.parse(localStorage.getItem('scan-bgd2025-subject')||'null');if(savedSubject){if(savedSubject.custom)sc('scan-subject-custom').value=savedSubject.custom;if(savedSubject.subject)sc('scan-subject').value=savedSubject.subject;}}catch(e){}
+scanSyncSubjectUI();
+sc('scan-subject').onchange=()=>{scanSyncSubjectUI();const m=scanSubject();scanSheets.forEach(x=>{if(x.state==='ready')x.subject=m;});scanRenderQueue();scanStatus(m?'📚 Đang chấm môn <b>'+esc(m)+'</b>. Kết quả chấm từ bây giờ, bài lưu điểm và file Excel sẽ ghi/tách theo môn này. Chấm môn khác thì đổi môn rồi chấm đợt tiếp theo nghen.':'Thầy nhập tên môn khác trước khi chấm nghen.');if(!m)sc('scan-subject-custom').focus();};
+sc('scan-subject-custom').oninput=()=>{scanSyncSubjectUI();const m=scanSubject();scanSheets.forEach(x=>{if(x.state==='ready')x.subject=m;});scanRenderQueue();};
+function scanCreateGradingFolder(){
+ const input=sc('scan-new-folder-name'),name=(input.value||'').trim().replace(/\s+/g,' ');
+ if(!name){alert('Nhập tên thư mục chấm trước nghen. Ví dụ: Chấm Toán 12 - CK1.');input.focus();return;}
+ const teacher=(gb.teachers||[]).find(t=>t.id===gb.currentTeacherId);
+ if(teacher&&(teacher.role==='view'||teacher.status==='disabled'))return alert('Giáo viên đang dùng quyền Xem hoặc đã bị khóa nên chưa thêm được thư mục chấm. Thầy đổi sang quyền Sửa/Quản trị nghen.');
+ const parent=typeof azPickedFolder==='function'?azPickedFolder('scan-folder'):null;
+ const parentId=parent?parent.id:'';
+ let folder=azFolders().find(f=>(f.parentId||'')===parentId&&f.name.trim().toLowerCase()===name.toLowerCase());
+ const existed=!!folder;
+ if(!folder){
+  const maxOrder=Math.max(0,...azFolders().map(f=>f.order||0));
+  const folderId=uid();folder={id:folderId,name,icon:'🗂️',tag:'Chấm bài',type:'grading',subject:scanSubject()||undefined,filter:'__thu-muc-cham-'+folderId,grade:(parent&&(!scanSubject()||scanSubject()==='Toán'))?parent.grade:undefined,parentId:parent?parent.id:undefined,order:maxOrder+10,createdAt:new Date().toISOString()};
+  if(!Array.isArray(gb.folders))gb.folders=[];
+  gb.folders.push(folder);gbSave();
+ }
+ if(typeof azDashRender==='function')azDashRender();
+ if(typeof azFillFolderSelects==='function')azFillFolderSelects();
+ const sel=sc('scan-folder');sel.value=folder.id;sel.dataset.touched='1';
+ if(typeof azRender==='function')azRender();
+ sel.value=folder.id;sel.dataset.touched='1';
+ input.value='';
+ scanStatus((existed?'ℹ️ Thư mục chấm đã có sẵn: ':'✅ Đã thêm thư mục chấm: ')+'<b>'+esc(azFolderPath(folder))+'</b>'+(folder.subject?' · môn <b>'+esc(folder.subject)+'</b>':'')+'. Trang đã tự chọn thư mục này; khi bấm <b>Lưu điểm</b>, kết quả chấm sẽ được xếp vào đây. Muốn tạo thư mục con thì giữ nguyên thư mục đang chọn rồi nhập tên thư mục con nghen.');
+}
+sc('scan-add-grading-folder').onclick=e=>{e.preventDefault();e.stopPropagation();scanCreateGradingFolder();};
+sc('scan-new-folder-name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scanCreateGradingFolder();}});
+sc('scan-exam').addEventListener('change',()=>{const exam=typeof examById==='function'?examById(sc('scan-exam').value):null;if(!exam)return;const m=exam.subject||scanInferSubject((exam.grade||'')+' '+exam.title);if(m){scanApplySubject(m);scanSheets.forEach(x=>{if(x.state==='ready')x.subject=m;});scanRenderQueue();}});
 let scanBusy=false,scanSeq=0;
 function scanFmtSize(n){if(!n)return'';if(n<1024)return n+' B';if(n<1048576)return Math.round(n/102.4)/10+' KB';return Math.round(n/104857.6)/10+' MB';}
 function scanThumb(canvas){try{const c=document.createElement('canvas');const k=Math.min(1,120/Math.max(canvas.width,canvas.height));c.width=Math.max(1,Math.round(canvas.width*k));c.height=Math.max(1,Math.round(canvas.height*k));c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72);}catch(e){return'';}}
@@ -3776,7 +3819,7 @@ function scanRenderQueue(){
  sum.textContent=scanSheets.length?files+' file · '+scanSheets.length+' phiếu'+(graded?' · đã chấm '+graded+'/'+scanSheets.length:' · chưa chấm'):'Chưa có file nào.';
  if(!scanSheets.length){list.innerHTML='<div class="scan-empty">Chưa có file scan. Thầy kéo thả nhiều ảnh/PDF vào ô phía trên hoặc bấm “Thêm file” nghen.</div>';return;}
  list.innerHTML=scanSheets.map((x,i)=>{const st=x.state==='graded'?'<span class="scan-file-state ok">✅ Đã chấm</span>':x.state==='warn'?'<span class="scan-file-state warn">⚠️ Đã chấm, cần kiểm tra</span>':x.state==='grading'?'<span class="scan-file-state warn">⏳ Đang chấm…</span>':'<span class="scan-file-state">Chưa chấm</span>';
-  return '<div class="scan-file'+(i===scanCurrent?' current':'')+'">'+(x.thumb?'<img alt="" src="'+x.thumb+'">':'<img alt="">')+'<div class="scan-file-main"><div class="scan-file-name" title="'+esc(x.name)+'">'+(i+1)+'. '+esc(x.name)+'</div><div class="scan-file-meta">'+esc(x.kind||'Ảnh scan')+(x.size?' · '+scanFmtSize(x.size):'')+' · '+x.canvas.width+'×'+x.canvas.height+'<br>'+st+'</div></div><span style="display:grid;gap:5px"><button class="btn small alt" type="button" data-scan-view="'+i+'">Xem</button><button class="btn small alt" type="button" data-scan-remove="'+i+'" '+(scanBusy?'disabled':'')+'>Xóa</button></span></div>';}).join('');
+  return '<div class="scan-file'+(i===scanCurrent?' current':'')+'">'+(x.thumb?'<img alt="" src="'+x.thumb+'">':'<img alt="">')+'<div class="scan-file-main"><div class="scan-file-name" title="'+esc(x.name)+'">'+(i+1)+'. '+esc(x.name)+'</div><div class="scan-file-meta">'+esc(x.kind||'Ảnh scan')+(x.size?' · '+scanFmtSize(x.size):'')+' · '+x.canvas.width+'×'+x.canvas.height+'<br>📚 Môn: <b>'+esc(x.subject||scanSubject())+'</b><br>'+st+'</div></div><span style="display:grid;gap:5px"><button class="btn small alt" type="button" data-scan-view="'+i+'">Xem</button><button class="btn small alt" type="button" data-scan-remove="'+i+'" '+(scanBusy?'disabled':'')+'>Xóa</button></span></div>';}).join('');
  list.querySelectorAll('[data-scan-view]').forEach(b=>b.onclick=()=>{scanCurrent=+b.dataset.scanView;scanRefreshSelect();scanDraw();scanRenderQueue();sc('scan-canvas').scrollIntoView({behavior:'smooth',block:'center'});});
  list.querySelectorAll('[data-scan-remove]').forEach(b=>b.onclick=()=>{if(scanBusy)return;const i=+b.dataset.scanRemove;scanSheets.splice(i,1);scanResults=[];scanRenderResults();scanCurrent=Math.max(0,Math.min(scanCurrent,scanSheets.length-1));scanRefreshSelect();scanDraw();scanRenderQueue();scanStatus(scanSheets.length?'Đã xóa một phiếu. Còn <b>'+scanSheets.length+' phiếu</b> trong danh sách.':'Đã xóa hết file scan.');});
 }
@@ -3974,7 +4017,7 @@ sc('scan-key-from-exam').onclick=()=>{
  if(!exam)return alert('Chưa có đề. Tạo đề ở mục 2 hoặc nhập đáp án Phần I bằng tay nghen.');
  sc('scan-key1').value=exam.questions.map(q=>LETTERS[q.answer]).join('');
  if(parseInt(sc('scan-n1').value)!==exam.questions.length&&exam.questions.length<=40)sc('scan-n1').value=exam.questions.length;
- scanRenderSegments();scanStatus('Đã lấy đáp án Phần I từ đề <b>'+esc(exam.title)+'</b>: '+exam.questions.length+' câu.');
+ const inferredSubject=exam.subject||scanInferSubject((exam.grade||'')+' '+exam.title);if(inferredSubject)scanApplySubject(inferredSubject);scanRenderSegments();scanStatus('Đã lấy đáp án Phần I từ đề <b>'+esc(exam.title)+'</b>: '+exam.questions.length+' câu'+(inferredSubject?' · môn chấm: <b>'+esc(inferredSubject)+'</b>':'')+'.');
 };
 // Tải ảnh / PDF
 function scanCanvasFromImage(img){
@@ -3992,7 +4035,7 @@ async function scanLoadPdf(file){
   const page=await pdf.getPage(i),vp=page.getViewport({scale:2.2});
   const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
   await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-  out.push({id:++scanSeq,name:file.name+' — trang '+i,source:file.name,kind:'PDF · trang '+i+'/'+pdf.numPages,size:file.size,state:'ready',canvas:c,thumb:scanThumb(c)});
+  out.push({id:++scanSeq,name:file.name+' — trang '+i,source:file.name,kind:'PDF · trang '+i+'/'+pdf.numPages,size:file.size,state:'ready',subject:scanSubject(),canvas:c,thumb:scanThumb(c)});
  }
  return out;
 }
@@ -4009,7 +4052,7 @@ async function scanLoadFiles(fileList){
     const url=URL.createObjectURL(f);const img=new Image();
     try{await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error('ảnh không mở được'));img.src=url;});
      const canvas=scanCanvasFromImage(img);
-     scanSheets.push({id:++scanSeq,name:f.name,source:f.name,kind:'Ảnh scan',size:f.size,state:'ready',canvas,thumb:scanThumb(canvas)});added++;
+     scanSheets.push({id:++scanSeq,name:f.name,source:f.name,kind:'Ảnh scan',size:f.size,state:'ready',subject:scanSubject(),canvas,thumb:scanThumb(canvas)});added++;
     }finally{URL.revokeObjectURL(url);}
    }else errors.push(f.name+': định dạng chưa hỗ trợ');
   }catch(err){errors.push(f.name+': '+(err.message||err));}
@@ -4019,7 +4062,7 @@ async function scanLoadFiles(fileList){
  scanBusy=false;scanProgress(0,0);
  if(added)scanCurrent=scanSheets.length-added;
  scanAfterLoad();
- scanStatus((added?'✅ Đã tải thêm <b>'+added+' phiếu</b> từ '+files.length+' file. Tổng danh sách: <b>'+scanSheets.length+' phiếu</b>. Căn khung ở phiếu đầu rồi bấm <b>Chấm hàng loạt tất cả phiếu</b> nghen.':'⚠️ Chưa tải được phiếu nào.')
+ scanStatus((added?'✅ Đã tải thêm <b>'+added+' phiếu</b> môn <b>'+esc(scanSubject())+'</b> từ '+files.length+' file. Tổng danh sách: <b>'+scanSheets.length+' phiếu</b>. Căn khung ở phiếu đầu rồi bấm <b>Chấm hàng loạt tất cả phiếu</b> nghen.':'⚠️ Chưa tải được phiếu nào.')
   +(errors.length?'<br>⚠️ File lỗi/bỏ qua: '+errors.map(esc).join('; ')+'. PDF cần Internet để tải thư viện đọc PDF; thầy có thể xuất PDF thành ảnh JPG/PNG rồi tải lại.':''));
 }
 sc('scan-files').onchange=async e=>{await scanLoadFiles(e.target.files);e.target.value='';};
@@ -4037,7 +4080,7 @@ sc('scan-demo').onclick=()=>{
  x.fillText('PHIẾU TRẢ LỜI TRẮC NGHIỆM — MẪU THỬ BGD 2025',620,70);
  x.font='24px Arial';x.fillText('Số báo danh · Mã đề · Phần I · Phần II · Phần III',620,115);
  const key1='ABCDABCDABCD',key2=['DSDS','SSDD','DDDD','SDSD'],key3=['2','-1,5','0,25','10','3','-4'];
- sc('scan-preset').value='toan';sc('scan-preset').onchange({target:sc('scan-preset')});
+ scanApplySubject('Toán');sc('scan-preset').value='toan';sc('scan-preset').onchange({target:sc('scan-preset')});
  sc('scan-key1').value=key1;sc('scan-key2').value=key2.join('; ');sc('scan-key3').value=key3.join('; ');
  const filled=new Set();
  '01234567'.split('').forEach((d,i)=>filled.add('sbd-'+i+'-'+d));
@@ -4051,7 +4094,7 @@ sc('scan-demo').onclick=()=>{
   x.beginPath();x.arc(bb.x*1240,bb.y*1754,11,0,7);x.strokeStyle='#e91e63';x.lineWidth=2;x.stroke();
   if(filled.has(id)){x.beginPath();x.arc(bb.x*1240,bb.y*1754,10,0,7);x.fillStyle='#333';x.fill();}
  });
- scanSheets.push({id:++scanSeq,name:'Phiếu mẫu thử (tô đúng đáp án mẫu)',source:'Phiếu mẫu thử',kind:'Phiếu mẫu',state:'ready',canvas:c,thumb:scanThumb(c)});
+ scanSheets.push({id:++scanSeq,name:'Phiếu mẫu thử (tô đúng đáp án mẫu)',source:'Phiếu mẫu thử',kind:'Phiếu mẫu',state:'ready',subject:'Toán',canvas:c,thumb:scanThumb(c)});
  scanCurrent=scanSheets.length-1;scanAfterLoad();
  scanStatus('Đã tạo phiếu mẫu thử tô đúng đáp án mẫu (SBD 01234567, mã đề 0123). Bấm <b>Nhận dạng ô tô & chấm</b> — kết quả đúng phải là <b>10 điểm</b> nghen.');
 };
@@ -4091,7 +4134,7 @@ function scanReadSheet(sheet){
  const p2=[];for(let q=0;q<n2;q++){let row='';for(let sub=0;sub<4;sub++){const d=scanDecide(vals['p2-'+q+'-'+sub]||[],thr);row+=d.idx<0?'-':(d.idx===0?'D':'S');if(d.flag)flags.push('Phần II câu '+(q+1)+' ý '+'abcd'[sub]+': '+d.flag);}p2.push(row);}
  const syms=['-',',','0','1','2','3','4','5','6','7','8','9'],p3=[];
  for(let q=0;q<n3;q++){let s='';for(let ch=0;ch<4;ch++){const d=scanDecide(vals['p3-'+q+'-'+ch]||[],thr);s+=d.idx<0?'':syms[d.idx];if(d.flag)flags.push('Phần III câu '+(q+1)+': '+d.flag);}p3.push(s);}
- return{name:sheet.name,sbd:digits('sbd',8),code:digits('code',4),p1,p2:p2.join(';'),p3:p3.join(';'),flags};
+ return{name:sheet.name,subject:sheet.subject||scanSubject(),sbd:digits('sbd',8),code:digits('code',4),p1,p2:p2.join(';'),p3:p3.join(';'),flags};
 }
 function scanKeys(){
  const[n1,n2,n3]=scanCounts();
@@ -4117,8 +4160,10 @@ function scanScore(r){
 function scanRenderResults(){
  const box=sc('scan-results');
  if(!scanResults.length){box.innerHTML='';return;}
- box.innerHTML='<table class="tbl"><tr><th>Phiếu</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
+ const subjectSummary=scanSubjectsInResults().map(m=>'<b>'+esc(m)+'</b>: '+scanResults.filter(r=>scanResultSubject(r)===m).length+' phiếu').join(' · ');
+ box.innerHTML='<p class="note">📚 Kết quả theo môn: '+subjectSummary+'. Thầy sửa cột <b>Môn</b> từng phiếu nếu lẫn môn; lưu điểm và xuất Excel sẽ tách theo môn.</p><table class="tbl"><tr><th>Phiếu</th><th>Môn</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
  +scanResults.map((r,i)=>{const scv=scanScore(r);return '<tr><td>'+esc(r.name)+'</td>'
+ +'<td><input data-scan-f="subject" data-i="'+i+'" value="'+esc(scanResultSubject(r))+'" style="min-width:90px" aria-label="Môn của phiếu '+(i+1)+'"></td>'
  +'<td><input data-scan-f="sbd" data-i="'+i+'" value="'+esc(r.sbd)+'"></td>'
  +'<td><input data-scan-f="code" data-i="'+i+'" value="'+esc(r.code)+'" style="min-width:70px"></td>'
  +'<td><input data-scan-f="p1" data-i="'+i+'" value="'+esc(r.p1)+'"></td>'
@@ -4127,11 +4172,12 @@ function scanRenderResults(){
  +'<td><b>'+fmtScore(scv.score)+'</b>/'+fmtScore(scv.max)+'<br><span class="note">I: '+fmtScore(scv.s1)+' · II: '+fmtScore(scv.s2)+' · III: '+fmtScore(scv.s3)+'</span></td>'
  +'<td>'+(r.flags.length?'<span class="flag">⚠️ '+r.flags.map(esc).join('<br>')+'</span>':'—')+'</td></tr>';}).join('')
  +'</table><p class="note">Thầy sửa trực tiếp SBD/mã đề/đáp án đọc được trong bảng nếu ô bị gắn cờ, điểm tự tính lại. Xong bấm <b>Lưu điểm</b> hoặc xuất Excel/CSV/JSON.</p>';
- box.querySelectorAll('[data-scan-f]').forEach(inp=>inp.onchange=()=>{scanResults[+inp.dataset.i][inp.dataset.scanF]=inp.value.trim();scanRenderResults();});
+ box.querySelectorAll('[data-scan-f]').forEach(inp=>inp.onchange=()=>{const v=inp.value.trim();scanResults[+inp.dataset.i][inp.dataset.scanF]=(inp.dataset.scanF==='subject'&&!v)?scanSubject():v;scanRenderResults();});
 }
 sc('scan-grade').onclick=async()=>{
  if(scanBusy)return;
  if(!scanSheets.length)return alert('Tải nhiều ảnh/PDF scan phiếu trước, hoặc tạo phiếu mẫu thử nghen.');
+ if(!scanSubject())return alert('Chọn/nhập môn chấm trước nghen, để phân biệt kết quả khi chấm nhiều môn.');
  const{k1,k2,k3,n1,n2,n3}=scanKeys();
  if(n1&&k1.length<n1)return alert('Đáp án Phần I mới có '+k1.length+'/'+n1+' câu. Nhập đủ đáp án hoặc lấy từ đề đã chọn nghen.');
  if(n2&&k2.length<n2)return alert('Đáp án Phần II mới có '+k2.length+'/'+n2+' câu nghen.');
@@ -4148,32 +4194,40 @@ sc('scan-grade').onclick=async()=>{
  }
  scanBusy=false;sc('scan-grade').disabled=false;scanProgress(0,0);scanRenderResults();scanRenderQueue();
  const flagged=scanResults.filter(r=>r.flags.length).length;
- scanStatus('✅ Đã chấm hàng loạt <b>'+scanResults.length+' phiếu</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới nghen.');
+ scanStatus('✅ Đã chấm hàng loạt <b>'+scanResults.length+' phiếu</b> · môn: <b>'+scanSubjectsInResults().map(esc).join(', ')+'</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới, lưu điểm hoặc xuất Excel theo môn nghen.');
  sc('scan-results').scrollIntoView({behavior:'smooth',block:'start'});
 };
+function scanExportRows(list){const rows=[['Phiếu','Môn','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
+ (list||scanResults).forEach(r=>{const scv=scanScore(r);rows.push([r.name,scanResultSubject(r),String(r.sbd||''),String(r.code||''),r.p1,r.p2,r.p3,scv.s1,scv.s2,scv.s3,scv.score,scv.max,r.flags.join('; ')]);});return rows;}
+function scanExportBase(){const subjects=scanSubjectsInResults();return 'ket-qua-cham-scan-'+(subjects.length===1?scanSubjectSlug(subjects[0]):'nhieu-mon')+'-bgd2025';}
 sc('scan-export-csv').onclick=()=>{
  if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
- const rows=[['Phiếu','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
- scanResults.forEach(r=>{const s=scanScore(r);rows.push([r.name,r.sbd,r.code,r.p1,r.p2,r.p3,s.s1,s.s2,s.s3,s.score,s.max,r.flags.join('; ')]);});
- download('ket-qua-cham-scan-bgd2025.csv',csv(rows),'text/csv;charset=utf-8');
+ download(scanExportBase()+'.csv',csv(scanExportRows()),'text/csv;charset=utf-8');
+ scanStatus('✅ Đã xuất CSV kết quả môn <b>'+scanSubjectsInResults().map(esc).join(', ')+'</b> ('+scanResults.length+' phiếu), có cột Môn để lọc/tách theo môn nghen.');
 };
 sc('scan-export-excel').onclick=()=>{
  if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
  if(!window.XLSX)return alert('Chưa tải được thư viện Excel (cần Internet). Thầy xuất CSV trước rồi mở bằng Excel nghen.');
- const rows=[['Phiếu','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
- scanResults.forEach(r=>{const s=scanScore(r);rows.push([r.name,String(r.sbd||''),String(r.code||''),r.p1,r.p2,r.p3,s.s1,s.s2,s.s3,s.score,s.max,r.flags.join('; ')]);});
- const ws=XLSX.utils.aoa_to_sheet(rows);
- ws['!cols']=[{wch:28},{wch:14},{wch:10},{wch:22},{wch:24},{wch:24},{wch:12},{wch:12},{wch:12},{wch:11},{wch:12},{wch:36}];
- ws['!autofilter']={ref:ws['!ref']};
- ws['!freeze']={xSplit:0,ySplit:1};
- for(let i=2;i<=rows.length;i++){['B','C'].forEach(col=>{const cell=ws[col+i];if(cell){cell.t='s';cell.z='@';}});}
- const wb=XLSX.utils.book_new();
- XLSX.utils.book_append_sheet(wb,ws,'Kết quả chấm scan');
- XLSX.writeFile(wb,'ket-qua-cham-scan-bgd2025.xlsx');
+ const subjects=scanSubjectsInResults(),wb=XLSX.utils.book_new(),usedSheetNames=new Set();
+ subjects.forEach(subject=>{
+  const rows=scanExportRows(scanResults.filter(r=>scanResultSubject(r)===subject));
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols']=[{wch:28},{wch:16},{wch:14},{wch:10},{wch:22},{wch:24},{wch:24},{wch:12},{wch:12},{wch:12},{wch:11},{wch:12},{wch:36}];
+  ws['!autofilter']={ref:ws['!ref']};
+  ws['!freeze']={xSplit:0,ySplit:1};
+  for(let i=2;i<=rows.length;i++){['C','D'].forEach(col=>{const cell=ws[col+i];if(cell){cell.t='s';cell.z='@';}});}
+  let sheetName=subject.replace(/[\\\/\?\*\[\]:]/g,' ').trim().slice(0,31)||'Kết quả chấm scan';
+  if(usedSheetNames.has(sheetName.toLowerCase()))sheetName=(sheetName.slice(0,27)+' ('+(usedSheetNames.size+1)+')').slice(0,31);
+  usedSheetNames.add(sheetName.toLowerCase());
+  XLSX.utils.book_append_sheet(wb,ws,sheetName);
+ });
+ XLSX.writeFile(wb,scanExportBase()+'.xlsx');
+ scanStatus('✅ Đã xuất Excel theo môn: <b>'+subjects.map(esc).join(', ')+'</b> — mỗi môn một sheet riêng ('+scanResults.length+' phiếu) nghen.');
 };
 sc('scan-export-json').onclick=()=>{
  if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
- download('ket-qua-cham-scan-bgd2025.json',JSON.stringify(scanResults.map(r=>({...r,...scanScore(r)})),null,2),'application/json');
+ download(scanExportBase()+'.json',JSON.stringify(scanResults.map(r=>({...r,subject:scanResultSubject(r),...scanScore(r)})),null,2),'application/json');
+ scanStatus('✅ Đã xuất JSON kết quả môn <b>'+scanSubjectsInResults().map(esc).join(', ')+'</b>, mỗi phiếu có trường subject để phân biệt môn nghen.');
 };
 sc('scan-save').onclick=()=>{
  if(!scanResults.length)return alert('Chấm phiếu trước rồi mới lưu điểm nghen.');
@@ -4181,21 +4235,30 @@ sc('scan-save').onclick=()=>{
  if(!c)return alert('Chọn lớp để lưu điểm nghen. Học sinh được khớp theo Mã = Số báo danh trong danh sách lớp.');
  const exam=typeof examById==='function'?examById(sc('scan-exam').value):null;
  const destFolder=typeof azPickedFolder==='function'?azPickedFolder('scan-folder'):null;
+ const subjects=scanSubjectsInResults();
  if(exam&&destFolder){exam.folderId=destFolder.id;if(destFolder.grade)exam.grade=destFolder.grade;}
- const title=(exam?exam.title:'Đề thi')+' (chấm scan BGD 2025)';
- let a=gb.assignments.find(x=>x.classId===c.id&&x.title===title);if(a&&destFolder)a.folderId=destFolder.id;
- if(!a){a={id:uid(),classId:c.id,type:'exam',examId:exam?exam.id:'',folderId:destFolder?destFolder.id:undefined,title,mode:'class',studentIds:[],due:'',link:'',desc:'Chấm bằng file scan mẫu phiếu BGD 2025.',retake:true,review:true,createdAt:new Date().toISOString()};gb.assignments.push(a);}
- let ok=0;const miss=[];
- scanResults.forEach(r=>{
-  const st=c.students.find(x=>String(x.code||'').trim()===r.sbd.trim())||c.students.find(x=>x.name.toLowerCase()===r.sbd.trim().toLowerCase());
-  if(!st){miss.push(r.sbd||r.name);return;}
-  const s=scanScore(r);
-  const data={done:true,offline:true,scan:true,folderId:destFolder?destFolder.id:undefined,sbd:r.sbd,code:r.code,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:s.c1,total:scanCounts()[0],score:s.score,note:'Chấm scan BGD 2025 · Phần II: '+r.p2+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
-  const old=subOf(a.id,st.id);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:a.id,studentId:st.id,...data});
-  ok++;
+ if(exam&&subjects.length===1)exam.subject=subjects[0];
+ let ok=0;const miss=[],savedBySubject=[];
+ subjects.forEach(subject=>{
+  const title='['+subject+'] '+(exam?exam.title:'Đề thi')+' (chấm scan BGD 2025)';
+  const legacyTitle=(exam?exam.title:'Đề thi')+' (chấm scan BGD 2025)';
+  let a=gb.assignments.find(x=>x.classId===c.id&&x.title===title);
+  if(!a&&subject==='Toán')a=gb.assignments.find(x=>x.classId===c.id&&x.title===legacyTitle&&!x.subject);
+  if(a){a.title=title;a.subject=subject;if(destFolder)a.folderId=destFolder.id;if(exam)a.examId=exam.id;a.desc='Chấm bằng file scan mẫu phiếu BGD 2025 · Môn: '+subject+'.';}
+  if(!a){a={id:uid(),classId:c.id,type:'exam',examId:exam?exam.id:'',folderId:destFolder?destFolder.id:undefined,subject,title,mode:'class',studentIds:[],due:'',link:'',desc:'Chấm bằng file scan mẫu phiếu BGD 2025 · Môn: '+subject+'.',retake:true,review:true,createdAt:new Date().toISOString()};gb.assignments.push(a);}
+  let okSubject=0;
+  scanResults.filter(r=>scanResultSubject(r)===subject).forEach(r=>{
+   const st=c.students.find(x=>String(x.code||'').trim()===r.sbd.trim())||c.students.find(x=>x.name.toLowerCase()===r.sbd.trim().toLowerCase());
+   if(!st){miss.push(subject+' · '+(r.sbd||r.name));return;}
+   const scv=scanScore(r);
+   const data={done:true,offline:true,scan:true,subject,folderId:destFolder?destFolder.id:undefined,sbd:r.sbd,code:r.code,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:scv.c1,total:scanCounts()[0],score:scv.score,note:'Môn: '+subject+' · Chấm scan BGD 2025 · Phần II: '+r.p2+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
+   const old=subOf(a.id,st.id);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:a.id,studentId:st.id,...data});
+   ok++;okSubject++;
+  });
+  savedBySubject.push(subject+': '+okSubject+' học sinh');
  });
  gbSave();gbRender();
- scanStatus('✅ Đã lưu điểm <b>'+ok+' học sinh</b> vào danh sách đã thi (lớp '+esc(c.name)+')'+(destFolder?' · thư mục đích: <b>'+esc(azFolderPath(destFolder))+'</b>':'')+'.'+(miss.length?' Chưa khớp học sinh theo SBD: '+miss.map(esc).join(', ')+' — thầy thêm Mã = SBD cho các em trong danh sách lớp rồi lưu lại nghen.':''));
+ scanStatus('✅ Đã lưu điểm <b>'+ok+' học sinh</b> vào danh sách đã thi (lớp '+esc(c.name)+') theo môn — <b>'+savedBySubject.map(esc).join(' · ')+'</b>'+(destFolder?' · thư mục đích: <b>'+esc(azFolderPath(destFolder))+'</b>':'')+'. Mỗi môn là một bài riêng nên không lẫn điểm giữa các môn.'+(miss.length?' Chưa khớp học sinh theo SBD: '+miss.map(esc).join(', ')+' — thầy thêm Mã = SBD cho các em trong danh sách lớp rồi lưu lại nghen.':''));
 };
 const scanDrop=sc('scan-drop');
 if(scanDrop){const openFiles=()=>sc('scan-files').click();scanDrop.onclick=e=>{if(e.target.closest('button'))return;openFiles();};scanDrop.onkeydown=e=>{if(e.target!==scanDrop)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openFiles();}};
