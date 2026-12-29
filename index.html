@@ -350,43 +350,43 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .scan-tools .btn.active{outline:3px solid var(--gold)}
 .scan-add{width:34px;height:34px;padding:0!important;border-radius:50%!important;background:linear-gradient(135deg,#f59e0b,#dc2626)!important;border-color:#dc2626!important;color:#fff!important;font-size:22px!important;line-height:1;font-weight:900;box-shadow:0 4px 12px rgba(220,38,38,.28)}
 .scan-add:hover{filter:brightness(1.08)}
-.scan-segment-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-2px 0 9px}
+.scan-segment-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0}
 .scan-segment-tools .note{font-weight:700}
-.scan-seg-chip{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800;cursor:pointer}
+.scan-seg-chip{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:800;line-height:1.35;cursor:pointer;white-space:nowrap}
 .scan-seg-chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
 .scan-seg-chip.p2{border-color:#a7f3d0;background:#ecfdf5;color:#047857}.scan-seg-chip.p2.active{background:#059669;color:#fff;border-color:#059669}
 .scan-seg-chip.p3{border-color:#fde68a;background:#fffbeb;color:#b45309}.scan-seg-chip.p3.active{background:#d97706;color:#fff;border-color:#d97706}
-.scan-seg-remove{border:1px solid #fecaca;background:#fff1f2;color:#be123c;border-radius:999px;padding:5px 9px;font-size:12.5px;font-weight:800;cursor:pointer}
+.scan-seg-remove{border:1px solid #fecaca;background:#fff1f2;color:#be123c;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:800;line-height:1.35;cursor:pointer}
 .scan-seg-item{display:inline-flex;align-items:stretch}
 .scan-seg-item .scan-seg-chip{border-radius:999px 0 0 999px}
-.scan-seg-delete{border:1px solid #fecaca;border-left:0;background:#fff1f2;color:#be123c;border-radius:0 999px 999px 0;padding:5px 8px 5px 6px;font-size:13px;font-weight:900;line-height:1;cursor:pointer}
+.scan-seg-delete{border:1px solid #fecaca;border-left:0;background:#fff1f2;color:#be123c;border-radius:0 999px 999px 0;padding:3px 7px 3px 5px;font-size:12px;font-weight:900;line-height:1.35;cursor:pointer}
 .scan-seg-delete:hover,.scan-seg-remove:hover{background:#ffe4e6}
-.scan-seg-chip.focused{outline:3px solid #f59e0b;outline-offset:1px;box-shadow:0 0 0 4px rgba(245,158,11,.20)}
-.scan-seg-showall{border:1px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:900;cursor:pointer}
+.scan-seg-chip.focused{outline:2px solid #f59e0b;outline-offset:1px}
+.scan-seg-showall{border:1px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:900;line-height:1.35;cursor:pointer;white-space:nowrap}
 .scan-seg-showall:hover{background:#fef3c7}
 .scan-cov.focused{outline:2px solid #f59e0b;background:#fffbeb}
-.scan-coverage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-2px 0 9px}
-.scan-cov{border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:8px 10px;min-width:0}
+.scan-coverage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px;align-items:start}
+.scan-cov{border:1px solid #dbeafe;background:#f8fbff;border-radius:10px;padding:6px 8px;min-width:0;color:#1e3a5f}
 .scan-cov.p2{border-color:#a7f3d0;background:#f6fef9}.scan-cov.p3{border-color:#fde68a;background:#fffdf5}
-.scan-cov-head{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;justify-content:space-between}
-.scan-cov-head b{font-size:13.5px}.scan-cov-state{font-size:12.5px;font-weight:800}
+.scan-cov-head{display:flex;flex-wrap:wrap;gap:1px 6px;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+.scan-cov-head b{font-size:12.5px;color:#17233d}.scan-cov-state{font-size:11.5px;font-weight:800;white-space:nowrap}
 .scan-cov-state.ok{color:#047857}.scan-cov-state.miss{color:#b45309}.scan-cov-state.none{color:#64748b}
-.scan-cov-detail{font-size:12.5px;color:#475569;margin-top:2px;line-height:1.45}
-.scan-cov .scan-segment-tools{margin:7px 0 0}
+.scan-cov-detail{font-size:11.5px;color:#b45309;font-weight:700;margin-top:4px;line-height:1.35}
+.scan-cov .scan-segment-tools{margin:0}
 .scan-seg-static{cursor:default}
-.scan-grid-editor{border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:9px 10px;margin:-2px 0 9px;color:#1e3a5f}
+.scan-grid-editor{border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:7px 9px;margin:0 0 6px;color:#1e3a5f}
 .scan-grid-editor-head{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;justify-content:space-between}
-.scan-grid-editor-head b{font-size:14px}.scan-grid-editor-head span{font-size:12.5px;color:#475569}
-.scan-grid-fields{display:grid;grid-template-columns:repeat(6,minmax(92px,1fr));gap:7px;margin-top:8px}
+.scan-grid-editor-head b{font-size:13px}.scan-grid-editor-head span{font-size:11.5px;color:#475569}
+.scan-grid-fields{display:grid;grid-template-columns:repeat(6,minmax(92px,1fr));gap:5px;margin-top:6px}
 .scan-grid-fields label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:800;color:#334155}
-.scan-grid-fields input{width:100%;padding:7px 8px;border:1px solid #bfdbfe;border-radius:8px;background:#fff;color:#17233d;font:inherit}
+.scan-grid-fields input{width:100%;padding:5px 7px;border:1px solid #bfdbfe;border-radius:8px;background:#fff;color:#17233d;font:inherit}
 .scan-grid-fields input:disabled{background:#e2e8f0;color:#64748b}
-.scan-grid-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.scan-grid-note{font-size:12.5px;color:#475569;line-height:1.45;margin-top:7px}
+.scan-grid-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.scan-grid-note{font-size:11.5px;color:#475569;line-height:1.35;margin-top:5px}
 .scan-wrap canvas:focus{outline:3px solid #f59e0b;outline-offset:-3px}
 @media(max-width:900px){.scan-grid-fields{grid-template-columns:repeat(3,minmax(92px,1fr))}}
 @media(max-width:520px){.scan-grid-fields{grid-template-columns:repeat(2,minmax(92px,1fr))}}
-@media(max-width:760px){.scan-coverage{grid-template-columns:1fr}}
+@media(max-width:760px){.scan-coverage{grid-template-columns:1fr;gap:5px}.scan-cov{padding:5px 7px}}
 .scan-results{overflow:auto}
 .scan-results input{min-width:110px;padding:7px 8px}
 .scan-results td,.scan-results th{white-space:nowrap}
@@ -3630,24 +3630,22 @@ function scanRenderSegments(){
    :c.overlaps?'<span class="scan-cov-state miss">⚠️ Trùng câu '+c.overlaps+'</span>'
    :'<span class="scan-cov-state ok">✅ Đã phủ đủ câu 1–'+c.need+'</span>';
   const focusedHere=scanFocusValid()&&scanFocusSegment.sec===k;
-  const detail=(focusedHere?'<b>👁 Đang chỉ hiện lưới '+(scanFocusSegment.index===-1?'khung toàn phần':'Câu '+scanSegRange(k,scanFocusSegment.index))+' trên ảnh</b> để chỉnh sửa hoặc xóa; các lưới khác đang ẩn. Bấm lại chip đó hoặc nút <b>Hiện tất cả lưới</b> để xem mọi lưới.<br>':'')
-   +(c.segmented
-   ?'Lưới đã phủ: <b>'+c.ranges.map(r=>'Câu '+r).join(' · ')+'</b>'+(c.need?' · cần chấm câu 1–'+c.need:'')
-   :c.need?'Một khung toàn phần phủ <b>câu 1–'+c.need+'</b>. Bấm trực tiếp vào khung để di chuyển/đổi kích thước, bấm <b>✎ Tách lưới</b> để sửa khoảng câu từng lưới, hoặc bấm <b>+</b> để phủ lưới tiếp.'
-   :'Số câu của phần này đang là 0, chưa cần phủ lưới.')
-   +(c.overlaps?'<br>⚠️ Câu '+c.overlaps+' đang nằm trong nhiều lưới; khi chấm trang dùng <b>lưới sau cùng</b>. Thầy sửa Từ câu–Đến câu để hết trùng nghen.':'');
+  // Menu gọn: chip đã hiện lưới phủ câu nào tới câu nào; hướng dẫn dài để ở title, chỉ hiện cảnh báo trùng.
+  const detail=(c.overlaps&&c.missing)?'<div class="scan-cov-detail" title="Câu trùng nằm trong nhiều lưới; khi chấm trang dùng lưới sau cùng. Sửa Từ câu–Đến câu để hết trùng.">⚠️ Trùng câu '+c.overlaps+'</div>':'';
+  const covTitle=(focusedHere?'Đang chỉ hiện lưới '+(scanFocusSegment.index===-1?'khung toàn phần':'Câu '+scanSegRange(k,scanFocusSegment.index))+' trên ảnh. Bấm lại chip đó hoặc nút Hiện tất cả lưới để xem mọi lưới. ':'')
+   +(c.segmented?'Lưới đã phủ: '+c.ranges.map(r=>'Câu '+r).join(' · ')+(c.need?' · cần chấm câu 1–'+c.need:'')+'. Bấm chip để chỉ hiện lưới đó, × để xóa lưới.'
+   :c.need?'Khung toàn phần phủ câu 1–'+c.need+'. Bấm vào khung để di chuyển/đổi kích thước, ✎ Tách lưới để sửa khoảng câu, + để phủ lưới tiếp.'
+   :'Số câu của phần này đang là 0, chưa cần phủ lưới.');
   const showAllBtn=focusedHere?'<button type="button" class="scan-seg-showall" data-scan-show-all="1" title="Hiện lại tất cả lưới trên ảnh">👁 Hiện tất cả lưới</button>':'';
   const chips=(c.segmented
    ?scanSegments[k].map((seg,i)=>{const foc=focusedHere&&scanFocusSegment.index===i;return '<span class="scan-seg-item"><button type="button" class="scan-seg-chip '+k+(scanActiveBox===k&&scanActiveSegment[k]===i?' active':'')+(foc?' focused':'')+'" data-scan-seg="'+k+':'+i+'" aria-pressed="'+foc+'" title="'+(foc?'Đang chỉ hiện lưới này trên ảnh — bấm lại để hiện tất cả lưới':'Chỉ hiện lưới '+m.label+' câu '+scanSegRange(k,seg)+' trên ảnh để chỉnh sửa hoặc xóa')+'">'+(foc?'👁 ':'')+'Câu '+scanSegRange(k,seg)+'</button><button type="button" class="scan-seg-delete" data-scan-delete-seg="'+k+':'+i+'" title="Xóa lưới '+m.label+' câu '+scanSegRange(k,seg)+'" aria-label="Xóa lưới '+m.label+' câu '+scanSegRange(k,seg)+'">×</button></span>';}).join('')
     +(next&&scanSegments[k].length<m.maxSegs?'<button type="button" class="scan-seg-chip '+k+'" data-scan-add="'+k+'" title="Thêm lưới phủ câu '+next.from+'–'+next.to+'">+ Câu '+next.from+'–'+next.to+'</button>':'')
-    +'<button type="button" class="scan-seg-remove" data-scan-remove-seg="'+k+'" title="Xóa lưới '+m.label+' đang chọn">− Xóa lưới chọn</button>'
    :'<button type="button" class="scan-seg-chip '+k+(scanActiveBox===k?' active':'')+(focusedHere?' focused':'')+'" data-scan-full="'+k+'" aria-pressed="'+focusedHere+'" title="'+(focusedHere?'Đang chỉ hiện khung toàn phần này — bấm lại để hiện tất cả lưới':'Chỉ hiện khung toàn phần '+m.label+' trên ảnh để chỉnh sửa')+'">'+(focusedHere?'👁 ':'')+(c.need?'Khung toàn phần · Câu 1–'+c.need:'Chưa phủ lưới')+'</button>'
-    +'<button type="button" class="scan-seg-chip '+k+'" data-scan-split="'+k+'" title="Tách khung toàn phần thành một lưới để sửa Từ câu–Đến câu">✎ Tách lưới sửa câu</button>'
-    +'<button type="button" class="scan-seg-chip '+k+'" data-scan-add="'+k+'" title="Khung hiện tại thành lưới câu đầu, thêm lưới phủ các câu tiếp theo của '+m.label+'">+ Phủ lưới tiếp</button>')
+    +'<button type="button" class="scan-seg-chip '+k+'" data-scan-split="'+k+'" title="Tách khung toàn phần thành một lưới để sửa Từ câu–Đến câu">✎ Tách lưới</button>'
+    +'<button type="button" class="scan-seg-chip '+k+'" data-scan-add="'+k+'" title="Khung hiện tại thành lưới câu đầu, thêm lưới phủ các câu tiếp theo của '+m.label+'">+ Phủ tiếp</button>')
    +showAllBtn;
-  return '<div class="scan-cov '+k+(focusedHere?' focused':'')+'"><div class="scan-cov-head"><b>'+m.label+'</b>'+state+'</div>'
-   +'<div class="scan-cov-detail">'+detail+'</div>'
-   +'<div class="scan-segment-tools">'+chips+'</div></div>';
+  return '<div class="scan-cov '+k+(focusedHere?' focused':'')+'" title="'+covTitle+'"><div class="scan-cov-head"><b>'+m.label+'</b>'+state+'</div>'
+   +'<div class="scan-segment-tools">'+chips+'</div>'+detail+'</div>';
  }).join('');
  box.querySelectorAll('[data-scan-seg]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.scanSeg.split(':');const idx=+i;
   if(scanIsFocused(k,idx)){scanSelectRegion(k,idx);scanShowAllGrids('Đã hiện lại <b>tất cả lưới</b> trên ảnh. Đang chọn lưới <b>'+scanGridName(k,idx)+'</b> để chỉnh sửa nghen.');return;}
@@ -3748,11 +3746,10 @@ function scanRenderGridEditor(){
  const m=SCAN_SEG_META[a.sec],c=scanCoverage(a.sec),need=c.need;
  const from=a.seg?a.seg.from:1,to=a.seg?a.seg.to:(need||m.unit),pct=v=>Math.round(v*1000)/10;
  const layout=a.sec==='p3'?'Phần III xếp tối đa 3 câu trên một hàng trong mỗi lưới.':(a.sec==='p1'?'Phần I mỗi lưới là một cột câu, mỗi hàng một câu A/B/C/D.':'Phần II mỗi lưới là một cột câu, mỗi câu gồm 4 ý Đúng/Sai.');
- const note=(a.seg?layout+' Đổi Từ câu–Đến câu xong, lưới tự chia lại số hàng/cột câu.':'Khung toàn phần đang phủ câu 1–'+to+'. Muốn một lưới chỉ phủ một khoảng câu riêng, bấm <b>✎ Tách thành lưới</b> rồi sửa Từ câu–Đến câu.')
-  +(c.missing?' ⚠️ Còn thiếu câu <b>'+c.missing+'</b>.':'')
-  +(c.overlaps?' ⚠️ Trùng câu <b>'+c.overlaps+'</b>; khi chấm dùng lưới sau cùng.':'')
-  +' Phím mũi tên di chuyển lưới đang chọn, Shift + phím mũi tên đổi kích thước.'
-  +(scanFocusValid()?' 👁 Đang chỉ hiện lưới này trên ảnh; bấm lại chip của lưới hoặc nút Hiện tất cả lưới để xem mọi lưới.':' Bấm chip Câu … của một lưới để chỉ hiện lưới đó trên ảnh cho dễ chỉnh sửa/xóa.');
+ const note=((c.missing?'⚠️ Còn thiếu câu <b>'+c.missing+'</b>. ':'')+(c.overlaps?'⚠️ Trùng câu <b>'+c.overlaps+'</b>.':'')).trim();
+ const noteTitle=layout+' Kéo trong lưới để di chuyển, kéo ô vuông cạnh/góc hoặc Shift + phím mũi tên để đổi kích thước, phím mũi tên để di chuyển.'
+  +(a.seg?' Đổi Từ câu–Đến câu xong lưới tự chia lại.':' Khung toàn phần phủ câu 1–'+to+'; bấm ✎ Tách lưới để sửa khoảng câu riêng.')
+  +(scanFocusValid()?' Đang chỉ hiện lưới này; bấm lại chip hoặc Hiện tất cả lưới để xem mọi lưới.':' Bấm chip Câu … để chỉ hiện lưới đó.');
  el.innerHTML='<div class="scan-grid-editor-head"><b>✎ Đang sửa '+scanGridName(a.sec,a.index)+(a.seg?'':' · câu 1–'+to)+'</b><span>Kéo trong lưới để di chuyển · kéo ô vuông cạnh/góc để đổi kích thước</span></div>'
   +'<div class="scan-grid-fields">'
   +'<label>Từ câu<input id="scan-grid-from" type="number" min="1" max="'+m.maxQ+'" step="1" value="'+from+'" '+(a.seg?'':'disabled')+'></label>'
@@ -3762,12 +3759,12 @@ function scanRenderGridEditor(){
   +'<label>Rộng (%)<input id="scan-grid-w" type="number" min="2" max="100" step="0.1" value="'+pct(a.box.w)+'"></label>'
   +'<label>Cao (%)<input id="scan-grid-h" type="number" min="2" max="100" step="0.1" value="'+pct(a.box.h)+'"></label>'
   +'</div><div class="scan-grid-actions">'
-  +(a.seg?'':'<button type="button" class="btn small" data-grid-action="split">✎ Tách thành lưới sửa khoảng câu</button>')
-  +'<button type="button" class="btn small alt" data-grid-action="add">+ Thêm lưới tiếp</button>'
+  +(a.seg?'':'<button type="button" class="btn small" data-grid-action="split">✎ Tách lưới</button>')
+  +'<button type="button" class="btn small alt" data-grid-action="add">+ Phủ tiếp</button>'
   +'<button type="button" class="btn small alt" data-grid-action="duplicate">⧉ Nhân bản lưới</button>'
   +(a.seg?'<button type="button" class="btn small alt" data-grid-action="delete">🗑 Xóa lưới này</button>':'')
   +(scanFocusValid()?'<button type="button" class="btn small alt" data-grid-action="showall">👁 Hiện tất cả lưới</button>':'')
-  +'</div><div class="scan-grid-note">'+note+'</div>';
+  +'</div>'+(note?'<div class="scan-grid-note" title="'+noteTitle+'">'+note+'</div>':'');
  el.querySelectorAll('[data-grid-action]').forEach(b=>b.onclick=()=>{
   const action=b.dataset.gridAction;
   if(action==='split')scanSplitSegment(a.sec);
