@@ -326,6 +326,14 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .scan-drop{border:2px dashed #f59e0b;background:#fffbeb;color:#92400e;border-radius:14px;padding:18px;text-align:center;cursor:pointer;font-weight:800;margin:10px 0}
 .scan-drop.drag{background:#ffedd5;border-color:#dc2626}
 .scan-folder-workspace{border:1px solid #fed7aa;background:#fffaf3;border-radius:14px;padding:12px;margin:10px 0;color:#431407}
+/* Mũi tên quay lại rõ ràng ở trên cùng panel chấm scan */
+#az-scan-panel{scroll-margin-top:8px}
+.scan-panel-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;scroll-margin-top:8px}
+.scan-back-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border-radius:999px;padding:9px 18px 9px 13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+.scan-back-btn:hover{filter:brightness(1.08)}
+.scan-back-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.scan-back-btn .arrow{font-size:21px;line-height:1}
+#az-scan-panel>.scan-folder-workspace{margin-top:6px}
 .scan-folder-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin-bottom:9px}
 .scan-folder-head b{font-size:16px}.scan-folder-head span{font-size:13px;color:#7c2d12}
 .scan-folder-create{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -786,6 +794,12 @@ h1{letter-spacing:-.02em}
 button,.btn{min-height:36px}
 input,select,textarea{min-height:36px}
 @media(max-width:760px){.wrap{padding:12px}.cards,.grid,.menu-grid{gap:10px}.card{padding:12px}}
+/* ===== Mọi menu trang chủ: click menu nào chỉ hiện đúng phần đó + ← Quay về trên cùng ===== */
+[data-view-section].view-hidden{display:none!important}
+body.in-section [data-view-section]:not(.view-hidden)>.view-back{display:inline-flex!important;position:sticky;top:10px;z-index:80;margin:4px 0 10px}
+#giao-bai:not(.view-hidden)>.view-back{position:relative;top:auto;margin:10px 14px 8px}
+.azback{font-weight:800}
+@media(max-width:720px){body.in-section [data-view-section]:not(.view-hidden)>.view-back{top:6px;margin-bottom:8px}#giao-bai:not(.view-hidden)>.view-back{margin:8px 10px 6px}}
 </style>
 </head>
 <body>
@@ -898,7 +912,7 @@ input,select,textarea{min-height:36px}
 </aside>
 <div class="azmain">
 <div class="aztop">
-<button class="azback" type="button" id="az-back" aria-label="Quay về trang trước" title="Quay về trang trước">‹&nbsp; Quay về</button>
+<button class="azback" type="button" id="az-back" aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow" aria-hidden="true">←</span>&nbsp; Quay về</button>
 <div class="aztabs" role="tablist" aria-label="Đề thi và danh sách lớp">
 <button class="aztab active" type="button" id="az-tab-exams" role="tab" aria-selected="true">📄 Đề thi</button>
 <button class="aztab" type="button" id="az-tab-classes" role="tab" aria-selected="false">👥 Danh sách lớp <span class="cnt" id="az-class-count-badge">0</span></button>
@@ -1372,8 +1386,8 @@ input,select,textarea{min-height:36px}
 
 
 <div class="panel" id="az-scan-panel">
+<div class="scan-panel-top"><button class="scan-back-btn" type="button" id="scan-back-top" aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow" aria-hidden="true">←</span> <span id="scan-back-label">Quay về trang trước</span></button></div>
 <h3>🖨️ Chấm bài online bằng file scan — mẫu phiếu trả lời trắc nghiệm BGD 2025</h3>
-<div class="scan-hero"><div><b>1 · Chọn môn + đề + đáp án</b>Chọn môn để phân biệt kết quả; lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Thêm thư mục + tải scan</b>Thêm thư mục là tạo thư mục mới; vào trong thư mục đó mới tải lên file/thư mục scan.</div><div><b>3 · Căn khung ô tô</b>Bấm vào lưới Phần I/II/III để chọn, kéo trong lưới để di chuyển, kéo ô vuông ở cạnh/góc để đổi kích thước; bấm + để phủ lưới tiếp và sửa Từ câu–Đến câu.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất Excel/CSV/JSON.</div></div>
 <div class="scan-folder-workspace" id="scan-folder-workspace">
 <div class="scan-folder-head"><b>📁 Thư mục chấm</b><span><b>Thêm thư mục</b> là tạo thư mục mới. Tạo xong, thư mục tự mở ra và chức năng tải lên file/thư mục scan nằm ngay bên trong thư mục đó.</span></div>
 <div class="scan-folder-create">
@@ -1390,6 +1404,7 @@ input,select,textarea{min-height:36px}
 </div>
 </div>
 </div>
+<div class="scan-hero"><div><b>1 · Chọn môn + đề + đáp án</b>Chọn môn để phân biệt kết quả; lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Thêm thư mục + tải scan</b>Thêm thư mục là tạo thư mục mới; vào trong thư mục đó mới tải lên file/thư mục scan.</div><div><b>3 · Căn khung ô tô</b>Bấm vào lưới Phần I/II/III để chọn, kéo trong lưới để di chuyển, kéo ô vuông ở cạnh/góc để đổi kích thước; bấm + để phủ lưới tiếp và sửa Từ câu–Đến câu.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất Excel/CSV/JSON.</div></div>
 <p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả Excel/CSV/JSON.</p>
 <div class="warn"><b>Cách dùng:</b> 1) <b>Chọn môn chấm</b> (chấm nhiều môn thì đổi môn trước mỗi đợt; kết quả, bài lưu điểm và file Excel đều ghi/tách theo môn), chọn cấu trúc + nhập đáp án. 2) Bấm <b>Thêm thư mục</b> để tạo thư mục chấm mới (hoặc mở thư mục đã có), rồi <b>ngay bên trong thư mục đó</b> bấm tải lên file scan / thư mục scan hoặc kéo thả vào. 3) <b>Căn chỉnh:</b> bấm trực tiếp vào lưới Phần I/II/III trên ảnh để chọn; <b>kéo trong lưới</b> để di chuyển, <b>kéo 8 ô vuông ở cạnh/góc</b> để đổi kích thước, hoặc kéo ở vùng trống để vẽ lại khung. Sửa <b>Từ câu–Đến câu</b> và vị trí/kích thước (%) ở khung “Đang sửa lưới” phía trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
 <div class="form" style="margin-top:12px">
@@ -1642,6 +1657,10 @@ function showView(view,scrollTarget,grade){
  currentGrade=nextGrade;
  lastPageState=pageSnapshot();
  viewSections.forEach(sec=>sec.classList.toggle('view-hidden',sec.id!==currentView));
+ document.body.dataset.currentView=currentView;
+ const activeSec=document.getElementById(currentView);
+ if(activeSec){activeSec.classList.remove('view-hidden');const backBtn=activeSec.querySelector(':scope > .view-back');if(backBtn){backBtn.classList.remove('hidden','view-hidden');backBtn.removeAttribute('hidden');}}
+ if(!scrollTarget&&!navigatingBack)window.scrollTo({top:0,behavior:'auto'});
  // Vào mục Đề thi · Giao bài: hiện ngay danh sách thư mục/đề, không giữ trạng thái panel cũ gây trắng trang.
  if(currentView==='giao-bai'&&window.azEnsureDashView)window.azEnsureDashView('exams');
  document.querySelectorAll('.menu .group').forEach(group=>{
@@ -1688,10 +1707,16 @@ document.querySelectorAll('.menu a[href^="#"], a.home-card[href^="#"]').forEach(
   if(id===view)window.scrollTo({top:0,behavior:'smooth'});
  });
 });
-document.querySelectorAll('[data-back-home]').forEach(btn=>btn.addEventListener('click',()=>window.goBackPage()));
+document.addEventListener('click',event=>{const btn=event.target&&event.target.closest?event.target.closest('[data-back-home]'):null;if(!btn)return;event.preventDefault();window.goBackPage();});
 window.addEventListener('hashchange',()=>{q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-card').forEach(c=>c.classList.remove('hidden'));navigatingBack=true;showView(viewForHash(location.hash),null,gradeForHash(location.hash));navigatingBack=false;});
 q.oninput=apply;
 showView(viewForHash(location.hash),null,gradeForHash(location.hash));
+setInterval(()=>{try{
+ const visible=viewSections.filter(sec=>!sec.classList.contains('view-hidden'));
+ if(visible.length!==1||visible[0].id!==currentView){navigatingBack=true;showView(currentView,null,currentGrade);navigatingBack=false;return;}
+ const backBtn=visible[0].querySelector(':scope > .view-back');
+ if(currentView!=='trang-chu'&&backBtn&&(backBtn.classList.contains('hidden')||backBtn.classList.contains('view-hidden')))backBtn.classList.remove('hidden','view-hidden');
+}catch(err){}},500);
 // ===== Giao bài tập tương tác kiểu Azota (localStorage) =====
 const GB_KEY='congHocLieuGiaoBaiV1';
 let gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[],teachers:[],currentTeacherId:''};
@@ -2213,9 +2238,10 @@ $('az-back').onclick=()=>{
 };
 $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a).filter(st=>!subOf(a.id,st.id)?.done).length,0);
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
-window.azOpenScanOnline=function(examId){window.azScanFromHome=false;azFillFolderSelects();const scanFolder=$('scan-folder');if(scanFolder){const pickedExam=examId?examById(examId):null;scanFolder.value=(pickedExam&&pickedExam.folderId)||azDashFolder||'';scanFolder.dataset.touched='1';if(typeof azRender==='function')azRender();if(window.scanSyncFolderWorkspace)window.scanSyncFolderWorkspace();}const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;sel.dispatchEvent(new Event('change'));const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy bấm Thêm thư mục để tạo/mở thư mục chấm, tải file/thư mục scan vào trong thư mục đó rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}panel.scrollIntoView({behavior:'smooth',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
+window.azOpenScanOnline=function(examId){window.azScanFromHome=false;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về trang trước';const backBtn0=$('scan-back-top');if(backBtn0){backBtn0.setAttribute('aria-label','Quay về trang trước');backBtn0.title='Quay về trang trước';}azFillFolderSelects();const scanFolder=$('scan-folder');if(scanFolder){const pickedExam=examId?examById(examId):null;scanFolder.value=(pickedExam&&pickedExam.folderId)||azDashFolder||'';scanFolder.dataset.touched='1';if(typeof azRender==='function')azRender();if(window.scanSyncFolderWorkspace)window.scanSyncFolderWorkspace();}const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;sel.dispatchEvent(new Event('change'));const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy bấm Thêm thư mục để tạo/mở thư mục chấm, tải file/thư mục scan vào trong thư mục đó rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}const scanTop=$('scan-back-top')||panel;scanTop.scrollIntoView({behavior:'auto',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
 const azScanBtn=$('az-scan-online-btn');if(azScanBtn)azScanBtn.onclick=()=>window.azOpenScanOnline();
-const homeScanBtn=$('home-scan-btn');if(homeScanBtn)homeScanBtn.onclick=()=>{if(typeof currentTeacher==='function'){const t=currentTeacher();if(t&&(t.role==='view'||t.status==='disabled')){alert('Giáo viên đang dùng quyền Xem nên chưa chấm bài bằng file scan được nghen. Thầy/cô đổi sang quyền Sửa hoặc Quản trị trong mục Giáo viên nhé.');return;}}q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-card').forEach(c=>c.classList.remove('hidden'));history.pushState(null,'','#giao-bai');showView('giao-bai');window.azOpenScanOnline();window.azScanFromHome=true;};
+const homeScanBtn=$('home-scan-btn');if(homeScanBtn)homeScanBtn.onclick=()=>{if(typeof currentTeacher==='function'){const t=currentTeacher();if(t&&(t.role==='view'||t.status==='disabled')){alert('Giáo viên đang dùng quyền Xem nên chưa chấm bài bằng file scan được nghen. Thầy/cô đổi sang quyền Sửa hoặc Quản trị trong mục Giáo viên nhé.');return;}}q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-card').forEach(c=>c.classList.remove('hidden'));history.pushState(null,'','#giao-bai');showView('giao-bai');window.azOpenScanOnline();window.azScanFromHome=true;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về trang chủ';const scanBackBtn=$('scan-back-top');if(scanBackBtn)scanBackBtn.setAttribute('aria-label','Quay về trang chủ');};
+const scanBackTop=$('scan-back-top');if(scanBackTop)scanBackTop.onclick=()=>{const b=$('az-back');if(b){b.click();return;}if(window.goBackPage)window.goBackPage();else location.hash='#trang-chu';};
 function azBulkSelected(){return [...document.querySelectorAll('[data-az-check-exam]:checked')].map(c=>examById(c.dataset.azCheckExam)).filter(Boolean);}
 function azBulkRefresh(){const n=azBulkSelected().length,bar=$('az-bulkbar');if(bar)bar.classList.toggle('hidden',!n);const c=$('az-bulk-count');if(c)c.textContent='Đã chọn '+n+' đề';}
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-az-check-exam]'))azBulkRefresh();});
