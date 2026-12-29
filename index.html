@@ -136,6 +136,21 @@ tr.azcut{opacity:.45}
 .azcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.azcrumb button{border:0;background:transparent;padding:2px 1px;font:inherit;font-weight:800;color:#18233d;cursor:pointer}.azcrumb button:hover{color:#2436d8;text-decoration:underline}.azcrumb .sep{color:#8a94a8;font-weight:600}.azcrumb .cur{color:#2436d8}
 .azstatus{display:inline-block;padding:3px 10px;border-radius:999px;background:#e9f9f1;color:#087f4d;font-size:12px;font-weight:800}.azstatus.wait{background:#fff4df;color:#9a6200}
 .azdash.gridmode .azrecent{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Azota: tạo thư mục 3 kiểu, sắp xếp bảng, hiển thị lưới */
+.az-folder-wrap{position:relative;display:inline-flex}
+.az-create-folder-menu{position:absolute;z-index:320;top:calc(100% + 6px);right:0;width:300px;background:#fff;border:1px solid #e2e7f2;border-radius:14px;box-shadow:0 18px 44px rgba(24,35,61,.22);padding:7px;color:#2b3852}
+.az-create-folder-menu button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;padding:11px 12px;border-radius:9px;font:inherit;color:#2b3852;cursor:pointer}
+.az-create-folder-menu button:hover,.az-create-folder-menu button:focus-visible{background:#f2f4fa;outline:none}
+.az-create-folder-menu b{display:block;font-size:15px}.az-create-folder-menu small{display:block;color:#7a8699;font-size:12.5px;margin-top:2px;line-height:1.35}
+.azsort{border:0;background:transparent;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;white-space:nowrap}
+.azsort:hover{color:#2436d8}.azsort .arr{font-size:11px;opacity:.55}.azsort.active{color:#2436d8}.azsort.active .arr{opacity:1}
+.azgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.azgcard{position:relative;background:#fff;border:1px solid #e2e7f2;border-radius:14px;padding:18px 16px 14px;min-height:132px;color:#24304d}
+.azgcard:hover{border-color:#2636c9;box-shadow:0 8px 22px rgba(32,43,176,.12)}
+.azgcard .gicon{font-size:34px;line-height:1}.azgcard .gname{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 26px 4px 0;font:inherit;font-weight:800;color:#18233d;cursor:pointer;overflow-wrap:anywhere}
+.azgcard .gmeta{color:#7a8699;font-size:13px;line-height:1.5}
+.azgcard .azfolder-dots{position:absolute;top:8px;right:8px}
+.az-embed-code{width:100%;min-height:86px;font-family:ui-monospace,monospace;font-size:12.5px}
 @media(max-width:980px){.azrecent{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.azdash{grid-template-columns:52px minmax(0,1fr)}.azrail button{width:42px}.azrail button.active{width:47px;margin-left:5px}.azmain{padding:14px 12px}.azrecent{grid-template-columns:1fr}.azchip span{display:none}.aztools .azbtn{flex:1}}
 
@@ -637,7 +652,13 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <div class="aztools">
 <div class="azsearch"><input id="az-dash-q" type="search" placeholder="Tìm đề thi, thư mục"><i>⌕</i></div>
 <button class="azbtn" type="button" id="az-bank-btn">♜&nbsp; Tạo đề từ ngân hàng chung</button>
-<button class="azbtn" type="button" id="az-folder-btn">▱&nbsp; Tạo thư mục&nbsp; ⌄</button>
+<span class="az-folder-wrap"><button class="azbtn" type="button" id="az-folder-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="az-create-folder-menu">▱&nbsp; Tạo thư mục&nbsp; ⌄</button>
+<span class="az-create-folder-menu hidden" id="az-create-folder-menu" role="menu" aria-label="Tạo thư mục">
+<button type="button" role="menuitem" data-az-create-folder="normal"><span aria-hidden="true">📁</span><span><b>Thư mục thường</b><small>Tạo một thư mục trong thư mục đang mở</small></span></button>
+<button type="button" role="menuitem" data-az-create-folder="excel"><span aria-hidden="true">▤</span><span><b>Thư mục từ file Excel</b><small>Đọc .xlsx, .xls, .csv: cột Tên thư mục, Thư mục cha, Khối</small></span></button>
+<button type="button" role="menuitem" data-az-create-folder="book"><span aria-hidden="true">📚</span><span><b>Tạo thư mục theo sách</b><small>Tạo cây thư mục theo khối, bộ sách và số chương</small></span></button>
+</span></span>
+<input class="hidden" id="az-folder-excel-file" type="file" accept=".xlsx,.xls,.csv">
 <button class="azbtn primary" type="button" id="az-create-btn">＋&nbsp; Tạo đề thi</button>
 </div>
 <div class="azquick hidden" id="az-quick-exam-form">
@@ -660,14 +681,15 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <h3 class="azh azrecent-h">Mới tạo gần đây</h3>
 <div class="azrecent" id="az-recent"></div>
 <div class="azallhead"><h3 class="azh azcrumb" id="az-crumb" aria-label="Đường dẫn thư mục"><button type="button" data-az-crumb="">Tất cả</button></h3>
-<div class="azview" role="group" aria-label="Kiểu hiển thị"><button type="button" id="az-view-list" class="active" title="Danh sách">☰</button><button type="button" id="az-view-grid" title="Lưới">▦</button></div></div>
+<div class="azview" role="group" aria-label="Kiểu hiển thị"><button type="button" id="az-view-list" class="active" title="Danh sách" aria-label="Hiển thị danh sách" aria-pressed="true">☰</button><button type="button" id="az-view-grid" title="Lưới" aria-label="Hiển thị lưới" aria-pressed="false">▦</button></div></div>
 <div class="azfolderclip hidden" id="az-folder-clip" role="status"><span id="az-folder-clip-text"></span><button type="button" id="az-folder-paste">Dán vào cuối danh sách</button><button type="button" id="az-folder-cut-cancel">Hủy cắt</button></div>
-<div class="aztablewrap"><table class="aztable" id="az-table">
-<thead><tr><th><input type="checkbox" id="az-check-all" aria-label="Chọn tất cả"></th><th>Tên ⇅</th><th>Số bài đã nộp ⇅</th><th>Trạng thái</th><th>Đã giao cho</th><th>Thời gian giao đề ⇅</th><th>Thời gian tạo</th><th>Giá đề thi</th></tr></thead>
+<div class="aztablewrap" id="az-table-wrap"><table class="aztable" id="az-table">
+<thead><tr><th><input type="checkbox" id="az-check-all" aria-label="Chọn tất cả"></th><th><button type="button" class="azsort" data-az-sort="name" title="Sắp xếp theo Tên">Tên <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="submitted" title="Sắp xếp theo Số bài đã nộp">Số bài đã nộp <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="status" title="Sắp xếp theo Trạng thái">Trạng thái <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="assigned" title="Sắp xếp theo Đã giao cho">Đã giao cho <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="assignDate" title="Sắp xếp theo Thời gian giao đề">Thời gian giao đề <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="created" title="Sắp xếp theo Thời gian tạo">Thời gian tạo <span class="arr">⇅</span></button></th><th><button type="button" class="azsort" data-az-sort="price" title="Sắp xếp theo Giá đề thi">Giá đề thi <span class="arr">⇅</span></button></th></tr></thead>
 <tbody id="az-table-body"></tbody></table></div>
+<div class="azgrid hidden" id="az-grid" aria-label="Hiển thị lưới thư mục và đề thi"></div>
 <div class="azfolderclip hidden" id="az-exam-clip" role="status"><span id="az-exam-clip-text"></span><button type="button" id="az-exam-paste">Dán vào thư mục đang mở</button><button type="button" id="az-exam-cut-cancel">Hủy cắt</button></div>
 <div class="az-exam-detail hidden" id="az-exam-detail" aria-live="polite"></div>
-<p class="note" id="az-dash-status" style="color:#66738a;margin-top:10px">Bấm thư mục để mở thư mục con, bấm ⋮ ở đề để Xem nội dung đề, Danh sách đã làm, Sao chép link, Chia sẻ, Cài đặt, Chỉnh sửa, Xuất bản, Thống kê, Bảng xếp hạng, Sao chép, Cắt, Xóa hoặc Xem thêm. Dữ liệu lấy từ đề, lớp và bài nộp đã lưu trên trình duyệt này.</p>
+<p class="note" id="az-dash-status" style="color:#66738a;margin-top:10px">Bấm thư mục để mở thư mục con, bấm ⋮ ở đề để Xem nội dung đề, Danh sách đã làm, Sao chép link, Chia sẻ, Cài đặt, Chỉnh sửa, Xuất bản, Thống kê, Bảng xếp hạng, Sao chép, Cắt, Xóa; mục Xem thêm có Xem trước, Chuyển vào thư mục, Tạo bản sao, Chia sẻ, Di chuyển lên/xuống, Xem mã nhúng, Tạo bài tập về nhà, Xóa đề. Bấm tiêu đề cột để sắp xếp bảng, bấm ☰/▦ để đổi Danh sách/Lưới. Dữ liệu lấy từ đề, lớp và bài nộp đã lưu trên trình duyệt này.</p>
 <div class="azfolder-menu hidden" id="az-folder-menu" role="menu" aria-label="Menu thư mục">
 <button type="button" role="menuitem" data-az-folder-action="share"><span class="ic" aria-hidden="true">⌘</span>Chia sẻ</button>
 <hr>
@@ -694,6 +716,16 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 <hr>
 <button type="button" role="menuitem" data-az-exam-action="more" aria-expanded="false">Xem thêm<span class="more-arrow">›</span></button>
 <div class="hidden" id="az-exam-more">
+<button type="button" role="menuitem" data-az-exam-action="preview"><span class="ic">👁</span>Xem trước</button>
+<button type="button" role="menuitem" data-az-exam-action="move-folder"><span class="ic">📁</span>Chuyển vào thư mục</button>
+<button type="button" role="menuitem" data-az-exam-action="make-copy"><span class="ic">⧉</span>Tạo bản sao</button>
+<button type="button" role="menuitem" data-az-exam-action="share-more"><span class="ic">⌘</span>Chia sẻ</button>
+<button type="button" role="menuitem" data-az-exam-action="move-up"><span class="ic">↑</span>Di chuyển lên</button>
+<button type="button" role="menuitem" data-az-exam-action="move-down"><span class="ic">↓</span>Di chuyển xuống</button>
+<button type="button" role="menuitem" data-az-exam-action="embed"><span class="ic">&lt;/&gt;</span>Xem mã nhúng</button>
+<button type="button" role="menuitem" data-az-exam-action="homework"><span class="ic">🏠</span>Tạo bài tập về nhà</button>
+<button type="button" role="menuitem" class="danger" data-az-exam-action="delete-more"><span class="ic">🗑</span>Xóa đề</button>
+<hr>
 <button type="button" role="menuitem" data-az-exam-action="assign"><span class="ic">📌</span>Giao bài cho lớp</button>
 <button type="button" role="menuitem" data-az-exam-action="export-csv"><span class="ic">⬇</span>Xuất kết quả CSV</button>
 <button type="button" role="menuitem" data-az-exam-action="download"><span class="ic">⬇</span>Tải dữ liệu đề JSON</button>
@@ -1513,7 +1545,7 @@ async function azExamAction(action,id){const e=examById(id);if(action!=='more')a
  if(action==='view'){azShowExamDetail('<h3>ⓘ '+esc(e.title)+'</h3><p>'+esc(e.grade||'')+' · '+e.questions.length+' câu · '+(e.duration?e.duration+' phút':'Không giới hạn giờ')+' · '+(e.published?'Đã xuất bản':'Chưa xuất bản')+'</p>'+(e.questions.length?e.questions.map((q,i)=>'<div class="quiz-q"><h4>Câu '+(i+1)+'. '+esc(q.text)+'</h4>'+q.options.map((op,j)=>'<div class="opt '+(j===q.answer?'correct':'')+'"><b>'+LETTERS[j]+'.</b> '+esc(op)+(j===q.answer?' ✅ đáp án đúng':'')+'</div>').join('')+'</div>').join(''):'<p class="note">Đề này chưa nhập nội dung câu hỏi. Bấm ⋮ → Chỉnh sửa để nhập câu hỏi và đáp án nghen.</p>'));}
  else if(action==='done'){const rows=azExamRows(e);azShowExamDetail('<h3>👥 Danh sách đã làm — '+esc(e.title)+'</h3>'+(rows.length?'<table class="tbl"><tr><th>Học sinh</th><th>Lớp</th><th>Trạng thái</th><th>Điểm</th><th>Thời gian nộp</th></tr>'+rows.map(r=>'<tr><td>'+esc(r.st.name)+'</td><td>'+esc(r.c?r.c.name:'')+'</td><td>'+(r.x?.done?'✅ Đã làm':'⏳ Chưa làm')+'</td><td>'+(r.x?.score!=null?fmtScore(r.x.score):'—')+'</td><td>'+(r.x?.submittedAt?esc(new Date(r.x.submittedAt).toLocaleString('vi-VN')):'—')+'</td></tr>').join('')+'</table>':'<p class="note">Chưa giao đề này cho lớp nào nên chưa có danh sách đã làm.</p>'));}
  else if(action==='copy-link'){await azCopyText(azExamLink(e),'Đã sao chép link đề “'+e.title+'”, gửi cho học sinh mở làm bài nghen.');}
- else if(action==='share'){const url=azExamLink(e),text='Đề thi “'+e.title+'” — Cổng Học Liệu Số Toán của Thầy Tâm: '+url;
+ else if(action==='share'||action==='share-more'){const url=azExamLink(e),text='Đề thi “'+e.title+'” — Cổng Học Liệu Số Toán của Thầy Tâm: '+url;
   try{if(navigator.share){await navigator.share({title:e.title,text,url});st.textContent='Đã mở chia sẻ đề “'+e.title+'”.';}else await azCopyText(text,'Đã sao chép nội dung chia sẻ đề “'+e.title+'”.');}
   catch(err){if(err&&err.name!=='AbortError')st.textContent='Chưa chia sẻ được đề “'+e.title+'”.';}}
  else if(action==='settings'){const d=azShowExamDetail('<h3>⚙ Cài đặt đề — '+esc(e.title)+'</h3><div class="form"><label>Thời gian làm bài (phút, 0 = không giới hạn)<input id="az-es-duration" type="number" min="0" value="'+(e.duration||0)+'"></label><label>Giá đề thi<input id="az-es-price" value="'+esc(e.price||'Miễn phí')+'"></label><label>Cho làm lại<select id="az-es-retake"><option value="no">Không — nộp 1 lần</option><option value="yes">Có — lấy lần cuối</option></select></label><label>Xem đáp án sau khi nộp<select id="az-es-review"><option value="yes">Có</option><option value="no">Không — chỉ xem điểm</option></select></label></div><div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-es-save">Lưu cài đặt</button></div>');
@@ -1536,11 +1568,33 @@ async function azExamAction(action,id){const e=examById(id);if(action!=='more')a
   azShowExamDetail('<h3>📈 Thống kê — '+esc(e.title)+'</h3><p>Đã nộp: <b>'+done.length+'/'+rows.length+'</b> · Điểm trung bình: <b>'+(avg!=null?fmtScore(avg):'—')+'</b> · Cao nhất: <b>'+(scores.length?fmtScore(Math.max(...scores)):'—')+'</b> · Thấp nhất: <b>'+(scores.length?fmtScore(Math.min(...scores)):'—')+'</b></p>'+(e.questions.length&&done.length?'<table class="tbl"><tr><th>Câu</th><th>Đáp án</th><th>Số em đúng</th><th>Tỉ lệ đúng</th></tr>'+e.questions.map((q,i)=>{const n=done.filter(r=>(r.x.answers||[])[i]===q.answer).length;return '<tr><td>Câu '+(i+1)+'</td><td>'+LETTERS[q.answer]+'</td><td>'+n+'/'+done.length+'</td><td>'+Math.round(n/done.length*100)+'%</td></tr>';}).join('')+'</table>':'<p class="note">Chưa có bài nộp có đáp án để thống kê từng câu.</p>'));}
  else if(action==='ranking'){const rows=azExamRows(e).filter(r=>r.x?.done).sort((a,b)=>(b.x.score||0)-(a.x.score||0)||String(a.x.submittedAt||'').localeCompare(String(b.x.submittedAt||'')));
   azShowExamDetail('<h3>🏆 Bảng xếp hạng — '+esc(e.title)+'</h3>'+(rows.length?'<table class="tbl"><tr><th>Hạng</th><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Đúng</th><th>Thời gian nộp</th></tr>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.st.name)+'</td><td>'+esc(r.c?r.c.name:'')+'</td><td>'+(r.x.score!=null?fmtScore(r.x.score):'—')+'</td><td>'+(r.x.total?r.x.correct+'/'+r.x.total:'—')+'</td><td>'+(r.x.submittedAt?esc(new Date(r.x.submittedAt).toLocaleString('vi-VN')):'—')+'</td></tr>').join('')+'</table>':'<p class="note">Chưa có học sinh nộp bài nên bảng xếp hạng đang trống.</p>'));}
- else if(action==='copy'){let title=e.title+' - Bản sao',n=2;while(gb.exams.some(x=>x.title.toLowerCase()===title.toLowerCase()))title=e.title+' - Bản sao '+(n++);
+ else if(action==='copy'||action==='make-copy'){let title=e.title+' - Bản sao',n=2;while(gb.exams.some(x=>x.title.toLowerCase()===title.toLowerCase()))title=e.title+' - Bản sao '+(n++);
   const copy=JSON.parse(JSON.stringify(e));copy.id=uid();copy.title=title;copy.published=false;copy.createdAt=new Date().toISOString();copy.questions.forEach(q=>q.id=uid());gb.exams.push(copy);gbSave();gbRender();st.textContent='Đã sao chép đề thành “'+title+'”.';}
  else if(action==='cut'){gb.cutExamId=e.id;gbSave();azDashRender();st.textContent='Đã cắt đề “'+e.title+'”. Mở thư mục đích rồi bấm “Dán vào thư mục đang mở”, hoặc Hủy cắt.';}
- else if(action==='delete'){if(!confirm('Xóa đề “'+e.title+'”? Bài giao dùng đề này vẫn giữ nhưng học sinh không mở được đề.'))return;
+ else if(action==='delete'||action==='delete-more'){if(!confirm('Xóa đề “'+e.title+'”? Bài giao dùng đề này vẫn giữ nhưng học sinh không mở được đề.'))return;
   gb.exams=gb.exams.filter(x=>x.id!==e.id);if(gb.cutExamId===e.id)delete gb.cutExamId;gbSave();gbRender();st.textContent='Đã xóa đề “'+e.title+'”.';}
+ else if(action==='preview'){azShowExamDetail('<h3>👁 Xem trước — '+esc(e.title)+'</h3><p class="note">Bản xem trước như học sinh thấy, chưa hiện đáp án đúng. '+esc(e.grade||'')+' · '+e.questions.length+' câu · '+(e.duration?e.duration+' phút':'Không giới hạn giờ')+'</p>'+(e.questions.length?e.questions.map((q,i)=>'<div class="quiz-q"><h4>Câu '+(i+1)+'. '+esc(q.text)+'</h4>'+q.options.map((op,j)=>'<label class="opt"><input type="radio" name="az-preview-'+i+'" value="'+j+'"><span><b>'+LETTERS[j]+'.</b> '+esc(op)+'</span></label>').join('')+'</div>').join(''):'<p class="note">Đề này chưa nhập nội dung câu hỏi. Bấm ⋮ → Chỉnh sửa để nhập trước nghen.</p>'));}
+ else if(action==='move-folder'){const folders=azFolders();
+  const d=azShowExamDetail('<h3>📁 Chuyển vào thư mục — '+esc(e.title)+'</h3><div class="form"><label class="wide">Thư mục đích<select id="az-mv-folder"><option value="">Tất cả (không thuộc thư mục)</option>'+folders.map(f=>'<option value="'+f.id+'">'+esc(azFolderPath(f))+'</option>').join('')+'</select></label></div><div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-mv-save">Chuyển vào thư mục</button></div>');
+  $('az-mv-folder').value=e.folderId||'';
+  $('az-mv-save').onclick=()=>{const f=folders.find(x=>x.id===$('az-mv-folder').value);e.folderId=f?f.id:undefined;if(f&&f.grade)e.grade=f.grade;gbSave();gbRender();st.textContent='Đã chuyển đề “'+e.title+'” vào '+(f?'thư mục '+azFolderPath(f):'danh sách Tất cả')+'.';d.classList.add('hidden');};}
+ else if(action==='move-up'||action==='move-down'){const group=azSortedExams(gb.exams.filter(x=>(x.folderId||'')===(e.folderId||'')));
+  const i=group.findIndex(x=>x.id===e.id),j=action==='move-up'?i-1:i+1;
+  if(j<0||j>=group.length){st.textContent='Đề “'+e.title+'” đã ở '+(action==='move-up'?'đầu':'cuối')+' danh sách trong thư mục này rồi nghen.';}
+  else{[group[i],group[j]]=[group[j],group[i]];group.forEach((x,n)=>x.order=(n+1)*10);azSort={key:'order',dir:1};gbSave();gbRender();st.textContent='Đã di chuyển đề “'+e.title+'” '+(action==='move-up'?'lên':'xuống')+' một vị trí.';}}
+ else if(action==='embed'){const code='<iframe src="'+azExamLink(e)+'" width="100%" height="720" style="border:0" loading="lazy" title="'+esc(e.title)+'"></iframe>';
+  const d=azShowExamDetail('<h3>&lt;/&gt; Mã nhúng — '+esc(e.title)+'</h3><p class="note">Dán mã này vào trang web/blog của thầy để học sinh mở đề ngay trong trang đó.</p><textarea class="az-embed-code" id="az-embed-code" readonly>'+esc(code)+'</textarea><div class="row" style="margin-top:12px"><button class="azbtn primary" type="button" id="az-embed-copy">Sao chép mã nhúng</button></div>');
+  $('az-embed-copy').onclick=()=>azCopyText(code,'Đã sao chép mã nhúng của đề “'+e.title+'”.');}
+ else if(action==='homework'){if(!e.questions.length)return alert('Đề này chưa có câu hỏi. Bấm Chỉnh sửa để nhập nội dung trước khi tạo bài tập về nhà nghen.');
+  e.published=true;gbSave();gbRender();
+  $('gb-assign-type').value='exam';$('gb-assign-exam').value=e.id;$('gb-assign-title').value='Bài tập về nhà: '+e.title;
+  $('gb-assign-desc').value='Các em làm bài tập về nhà này trước buổi học tiếp theo nghen.';
+  const due=new Date(Date.now()+86400000);due.setHours(23,59,0,0);
+  const pad=n=>String(n).padStart(2,'0');
+  $('gb-assign-due').value=due.getFullYear()+'-'+pad(due.getMonth()+1)+'-'+pad(due.getDate())+'T23:59';
+  if(e.retake!==undefined)$('gb-assign-retake').value=e.retake?'yes':'no';if(e.review!==undefined)$('gb-assign-review').value=e.review?'yes':'no';
+  st.textContent='Đã tạo khung bài tập về nhà từ đề “'+e.title+'” (hạn nộp mặc định ngày mai 23:59). Chọn lớp ở mục Giao bài rồi bấm Giao bài nghen.';
+  document.getElementById('gb-assign-class').scrollIntoView({behavior:'smooth',block:'center'});}
  else if(action==='export-csv'){const rows=[['Đề thi','Lớp','Học sinh','Mã','Trạng thái','Điểm','Đúng/Tổng','Thời gian nộp']];
   azExamRows(e).forEach(r=>rows.push([e.title,r.c?r.c.name:'',r.st.name,r.st.code||'',r.x?.done?'Đã nộp':'Chưa nộp',r.x?.score!=null?fmtScore(r.x.score):'',r.x?.total?r.x.correct+'/'+r.x.total:'',r.x?.submittedAt||'']));
   download('ket-qua-de-thi.csv',csv(rows),'text/csv;charset=utf-8');st.textContent='Đã xuất kết quả CSV của đề “'+e.title+'”.';}
@@ -1554,10 +1608,26 @@ $('az-exam-cut-cancel').onclick=()=>{delete gb.cutExamId;gbSave();azDashRender()
 document.addEventListener('click',ev=>{const m=$('az-exam-menu');if(m&&!m.classList.contains('hidden')&&!m.contains(ev.target)&&!ev.target.closest('[data-az-exam-menu]'))azCloseExamMenu();});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')azCloseExamMenu();});
 addEventListener('scroll',()=>azCloseExamMenu(),true);addEventListener('resize',()=>azCloseExamMenu());
+let azSort={key:'created',dir:-1};
+function azExamStatusText(e){const as=azExamAssignments(e);return as.length?'Đã giao':(e.published?'Đã xuất bản':'Chưa giao');}
+function azExamAssignedText(e){return [...new Set(azExamAssignments(e).map(a=>classById(a.classId)?.name).filter(Boolean))].join(', ');}
+function azExamAssignDate(e){const as=azExamAssignments(e);return as.length?as.map(a=>a.createdAt||'').sort().slice(-1)[0]:'';}
+function azSortValueExam(e,key){
+ if(key==='name')return e.title.toLowerCase();
+ if(key==='submitted')return azExamSubmitted(e);
+ if(key==='status')return azExamStatusText(e);
+ if(key==='assigned')return azExamAssignedText(e).toLowerCase();
+ if(key==='assignDate')return azExamAssignDate(e);
+ if(key==='price')return parseFloat(String(e.price||'0').replace(/[^0-9.]/g,''))||0;
+ if(key==='order')return typeof e.order==='number'?e.order:Number.MAX_SAFE_INTEGER;
+ return e.createdAt||'';}
+function azCompare(a,b){return (typeof a==='number'&&typeof b==='number')?a-b:String(a).localeCompare(String(b),'vi',{numeric:true});}
+function azSortedExams(list){return [...list].sort((a,b)=>azSort.dir*azCompare(azSortValueExam(a,azSort.key),azSortValueExam(b,azSort.key))||String(b.createdAt||'').localeCompare(String(a.createdAt||'')));}
+function azFolderPath(f){const all=azFolders(),parts=[];let cur=f;while(cur){parts.unshift(cur.name);cur=all.find(x=>x.id===cur.parentId);}return parts.join(' › ');}
 function azDashRender(){azSeedTo12Phan1();
  const recentEl=$('az-recent'),body=$('az-table-body');if(!recentEl||!body)return;
  const q=($('az-dash-q').value||'').trim().toLowerCase();
- const exams=[...gb.exams].sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+ const exams=azSortedExams(gb.exams);
  const shown=exams.filter(e=>azExamMatches(e,q));
  recentEl.innerHTML=shown.length?shown.slice(0,4).map(e=>`<button type="button" class="azrcard" data-az-open-exam="${e.id}"><span class="azdoc">📄</span><span style="min-width:0"><b>${esc(e.title)}</b><span>${azRelTime(e.createdAt)} · ${azExamSubmitted(e)} lượt làm · ${e.questions.length} câu</span></span></button>`).join('')
   :'<div class="azempty">Chưa có đề nào ở mục này. Bấm <b>＋ Tạo đề thi</b> để tạo đề đầu tiên nghen.</div>';
@@ -1568,12 +1638,16 @@ function azDashRender(){azSeedTo12Phan1();
  if(crumb){const chain=[];let cur=activeFolder;while(cur){chain.unshift(cur);cur=allFolders.find(f=>f.id===cur.parentId);}
   crumb.innerHTML='<button type="button" data-az-crumb="">Tất cả</button>'+chain.map((f,i)=>'<span class="sep" aria-hidden="true">›</span>'+(i===chain.length-1?'<span class="cur" aria-current="page">'+esc(f.name)+'</span>':'<button type="button" data-az-crumb="'+f.id+'">'+esc(f.name)+'</button>')).join('');
   crumb.querySelectorAll('[data-az-crumb]').forEach(b=>b.onclick=()=>{azCloseFolderMenu();azDashFolder=b.dataset.azCrumb;azDashRender();});}
- const folderRows=allFolders.filter(f=>{
+ const visibleFolders=allFolders.filter(f=>{
    if(q)return f.name.toLowerCase().includes(q);
    if(!activeFolder)return !f.parentId;
    if(activeChildren.length)return f.parentId===activeFolder.id;
    return f.id===activeFolder.id;
- }).map(f=>{
+ }).sort((a,b)=>{
+   const va=azSort.key==='submitted'?exams.filter(e=>azExamInFolder(e,a)).reduce((n,e)=>n+azExamSubmitted(e),0):(azSort.key==='status'?exams.filter(e=>azExamInFolder(e,a)).length:a.name.toLowerCase());
+   const vb=azSort.key==='submitted'?exams.filter(e=>azExamInFolder(e,b)).reduce((n,e)=>n+azExamSubmitted(e),0):(azSort.key==='status'?exams.filter(e=>azExamInFolder(e,b)).length:b.name.toLowerCase());
+   return azSort.dir*azCompare(va,vb)||a.order-b.order;});
+ const folderRows=visibleFolders.map(f=>{
   const list=exams.filter(e=>azExamInFolder(e,f));
   const submitted=list.reduce((n,e)=>n+azExamSubmitted(e),0);
   return `<tr${gb.cutFolderId===f.id?' class="azcut"':''}><td><input type="checkbox" class="az-row-check" aria-label="Chọn ${esc(f.name)}"></td><td><div class="aznamecell"><button type="button" class="azname" data-az-folder="${f.id}"><span class="azfolder">${f.icon||'📁'}</span>${esc(f.name)}${f.tag?` <span class="aztag">${esc(f.tag)}</span>`:''}</button><button type="button" class="azfolder-dots" data-az-folder-menu="${f.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu thư mục ${esc(f.name)}: Chia sẻ, Sửa, Sao chép, Cắt, Xóa" title="Chia sẻ · Sửa · Sao chép · Cắt · Xóa">⋮</button></div></td><td>${submitted||''}</td><td>${list.length?'<span class="azstatus">Có '+list.length+' đề</span>':''}</td><td></td><td></td><td></td><td></td></tr>`;}).join('');
@@ -1581,6 +1655,18 @@ function azDashRender(){azSeedTo12Phan1();
   const lastAssign=[...as].sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')))[0];
   return `<tr${gb.cutExamId===e.id?' class="azcut-exam"':''}><td><input type="checkbox" class="az-row-check" aria-label="Chọn ${esc(e.title)}"></td><td><div class="aznamecell"><button type="button" class="azname" data-az-open-exam="${e.id}"><span class="azfolder">📄</span>${esc(e.title)} <span class="aztag">${esc(e.grade||'')}</span></button><button type="button" class="azfolder-dots" data-az-exam-menu="${e.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu đề ${esc(e.title)}" title="Xem nội dung đề · Danh sách đã làm · Sao chép link · Chia sẻ · Cài đặt · Chỉnh sửa · Xuất bản · Thống kê · Bảng xếp hạng · Sao chép · Cắt · Xóa · Xem thêm">⋮</button></div></td><td>${azExamSubmitted(e)}</td><td><span class="azstatus ${as.length||e.published?'':'wait'}">${as.length?'Đã giao':(e.published?'Đã xuất bản':'Chưa giao')}</span></td><td>${esc(classes.join(', ')||'—')}</td><td>${lastAssign?azDate(lastAssign.createdAt):'—'}</td><td>${azDate(e.createdAt)}</td><td>${e.price?esc(e.price):'Miễn phí'}</td></tr>`;}).join(''));
  body.innerHTML=folderRows+examRows||'<tr><td colspan="8">Không tìm thấy đề thi hay thư mục phù hợp.</td></tr>';
+ const gridMode=gb.azView==='grid';
+ $('az-dashboard').classList.toggle('gridmode',gridMode);
+ $('az-table-wrap').classList.toggle('hidden',gridMode);
+ const gridEl=$('az-grid');gridEl.classList.toggle('hidden',!gridMode);
+ $('az-view-list').classList.toggle('active',!gridMode);$('az-view-grid').classList.toggle('active',gridMode);
+ $('az-view-list').setAttribute('aria-pressed',String(!gridMode));$('az-view-grid').setAttribute('aria-pressed',String(gridMode));
+ document.querySelectorAll('[data-az-sort]').forEach(b=>{const on=b.dataset.azSort===azSort.key;b.classList.toggle('active',on);const arr=b.querySelector('.arr');if(arr)arr.textContent=on?(azSort.dir===1?'↑':'↓'):'⇅';b.setAttribute('aria-label','Sắp xếp theo '+b.textContent.replace(/[⇅↑↓]/g,'').trim()+(on?(azSort.dir===1?', đang tăng dần':', đang giảm dần'):''));});
+ const gridExams=(activeChildren.length&&!q)?[]:shown;
+ gridEl.innerHTML=(visibleFolders.map(f=>{const list=exams.filter(e=>azExamInFolder(e,f));const submitted=list.reduce((n,e)=>n+azExamSubmitted(e),0);
+   return `<div class="azgcard${gb.cutFolderId===f.id?' azcut':''}"><div class="gicon">${f.icon||'📁'}</div><button type="button" class="gname" data-az-folder="${f.id}">${esc(f.name)}</button><div class="gmeta">${list.length} đề${submitted?' · '+submitted+' bài đã nộp':''}${f.tag?' · '+esc(f.tag):''}</div><button type="button" class="azfolder-dots" data-az-folder-menu="${f.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu thư mục ${esc(f.name)}">⋮</button></div>`;}).join('')
+  +gridExams.map(e=>`<div class="azgcard${gb.cutExamId===e.id?' azcut-exam':''}"><div class="gicon">📄</div><button type="button" class="gname" data-az-open-exam="${e.id}">${esc(e.title)}</button><div class="gmeta">${esc(e.grade||'')} · ${e.questions.length} câu<br>${azExamStatusText(e)} · ${azExamSubmitted(e)} bài đã nộp<br>${azDate(e.createdAt)} · ${e.price?esc(e.price):'Miễn phí'}</div><button type="button" class="azfolder-dots" data-az-exam-menu="${e.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Menu đề ${esc(e.title)}">⋮</button></div>`).join('')
+  ||'<div class="azempty">Không tìm thấy đề thi hay thư mục phù hợp.</div>');
  const clip=$('az-folder-clip'),cutFolder=azFolders().find(f=>f.id===gb.cutFolderId);
  if(clip){clip.classList.toggle('hidden',!cutFolder);if(cutFolder)$('az-folder-clip-text').textContent='✂ Đã cắt thư mục “'+cutFolder.name+'”.';}
  document.querySelectorAll('[data-az-folder-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();azOpenFolderMenu(b.dataset.azFolderMenu,b);});
@@ -1602,15 +1688,68 @@ function azDashRender(){azSeedTo12Phan1();
 $('az-dash-q').oninput=azDashRender;
 $('az-create-btn').onclick=()=>azOpenQuickExam();
 $('az-bank-btn').onclick=()=>{azDashFolder='folder-kho-chung';azDashRender();azScroll('az-hub');azStatus('Ngân hàng chung: chọn file đề, soạn trực quan, theo ma trận hoặc từ Excel để tạo đề mới nghen.');};
-$('az-folder-btn').onclick=()=>{const name=(prompt('Tên thư mục mới:')||'').trim();if(!name)return;
- if(azFolders().some(f=>f.name.toLowerCase()===name.toLowerCase()))return alert('Thư mục này đã có rồi nghen.');
- const parent=azFolders().find(f=>f.id===azDashFolder);gb.folders.push({id:uid(),name:name.toUpperCase(),icon:'📁',filter:name.toLowerCase(),grade:parent?parent.grade:undefined,parentId:parent?parent.id:undefined});gbSave();azDashRender();};
+function azCloseCreateFolderMenu(){const m=$('az-create-folder-menu');if(m)m.classList.add('hidden');const b=$('az-folder-btn');if(b)b.setAttribute('aria-expanded','false');}
+function azAddFolder(name,parent,grade){name=String(name||'').trim();if(!name)return null;
+ const existing=azFolders().find(f=>f.name.toLowerCase()===name.toLowerCase()&&(f.parentId||'')===((parent&&parent.id)||''));
+ if(existing)return existing;
+ const maxOrder=Math.max(0,...azFolders().map(x=>x.order||0));
+ const folder={id:uid(),name:name.toUpperCase(),icon:'📁',filter:name.toLowerCase(),grade:grade||(parent?parent.grade:undefined),parentId:parent?parent.id:undefined,order:maxOrder+10};
+ gb.folders.push(folder);return folder;}
+function azCreateFolderNormal(){const name=(prompt('Tên thư mục mới:')||'').trim();if(!name)return;
+ const parent=azFolders().find(f=>f.id===azDashFolder);
+ if(azFolders().some(f=>f.name.toLowerCase()===name.toLowerCase()&&(f.parentId||'')===((parent&&parent.id)||'')))return alert('Thư mục này đã có rồi nghen.');
+ const f=azAddFolder(name,parent);gbSave();azDashRender();
+ $('az-dash-status').textContent='Đã tạo thư mục thường “'+f.name+'”'+(parent?' trong '+parent.name:'')+'.';}
+async function azCreateFoldersExcel(file){if(!file)return;const st=$('az-dash-status');
+ try{const rows=await azSheetRows(file);if(!rows.length)throw new Error('File trống, chưa đọc được thư mục nào.');
+  const norm=v=>String(v||'').trim().toLowerCase();
+  let start=0,nameCol=0,parentCol=-1,gradeCol=-1;
+  const head=rows[0].map(norm);
+  if(head.some(h=>/thư mục|thu muc|folder|tên|ten/.test(h))){start=1;
+   nameCol=Math.max(0,head.findIndex(h=>/tên thư mục|ten thu muc|thư mục|thu muc|folder/.test(h)&&!/cha|parent/.test(h)));
+   parentCol=head.findIndex(h=>/cha|parent/.test(h));
+   gradeCol=head.findIndex(h=>/khối|khoi|grade|lớp|lop/.test(h));}
+  const current=azFolders().find(f=>f.id===azDashFolder);
+  let created=0,skipped=0;
+  for(let i=start;i<rows.length;i++){const r=rows[i],name=String(r[nameCol]||'').trim();if(!name)continue;
+   let parent=current;
+   if(parentCol>=0&&String(r[parentCol]||'').trim()){const pname=String(r[parentCol]).trim();
+    parent=azFolders().find(f=>f.name.toLowerCase()===pname.toLowerCase())||azAddFolder(pname,current);}
+   let grade=parent?parent.grade:undefined;
+   if(gradeCol>=0){const g=String(r[gradeCol]||'').match(/1[0-2]/);if(g)grade='Toán '+g[0];}
+   const before=azFolders().length;azAddFolder(name,parent,grade);
+   if(azFolders().length>before)created++;else skipped++;}
+  gbSave();azDashRender();
+  st.textContent='Đã tạo thư mục từ file Excel “'+file.name+'”: tạo mới '+created+' thư mục'+(skipped?', bỏ qua '+skipped+' thư mục đã có':'')+'. Mẫu cột: Tên thư mục | Thư mục cha | Khối.';}
+ catch(e){st.textContent='⚠️ '+(e.message||e)+' Mẫu cột: Tên thư mục | Thư mục cha | Khối.';}}
+function azCreateFoldersBook(){const st=$('az-dash-status');
+ const gradeIn=(prompt('Tạo thư mục theo sách — khối (10, 11 hoặc 12):','12')||'').trim();if(!gradeIn)return;
+ const gm=gradeIn.match(/1[0-2]/);if(!gm)return alert('Nhập khối 10, 11 hoặc 12 nghen.');
+ const grade='Toán '+gm[0];
+ const book=(prompt('Tên bộ sách:','Kết nối tri thức')||'').trim();if(!book)return;
+ const chaptersIn=(prompt('Số chương cần tạo:','6')||'').trim();if(!chaptersIn)return;
+ const chapters=Math.min(30,Math.max(1,parseInt(chaptersIn)||0));if(!chapters)return alert('Nhập số chương từ 1 đến 30 nghen.');
+ const root=azAddFolder(grade+' - '+book,null,grade);
+ let created=0;
+ for(let i=1;i<=chapters;i++){const before=azFolders().length;azAddFolder('Chương '+i,root,grade);if(azFolders().length>before)created++;}
+ gbSave();azDashFolder=root.id;azDashRender();
+ st.textContent='Đã tạo thư mục theo sách “'+root.name+'” gồm '+chapters+' chương ('+created+' chương mới). Bấm từng chương để tạo thư mục con theo bài/tiết nghen.';}
+$('az-folder-btn').onclick=e=>{e.stopPropagation();const m=$('az-create-folder-menu');const open=m.classList.contains('hidden');
+ m.classList.toggle('hidden',!open);$('az-folder-btn').setAttribute('aria-expanded',String(open));};
+document.querySelectorAll('[data-az-create-folder]').forEach(b=>b.onclick=()=>{azCloseCreateFolderMenu();const k=b.dataset.azCreateFolder;
+ if(k==='normal')azCreateFolderNormal();else if(k==='excel')$('az-folder-excel-file').click();else if(k==='book')azCreateFoldersBook();});
+$('az-folder-excel-file').onchange=e=>{azCreateFoldersExcel(e.target.files[0]);e.target.value='';};
+document.addEventListener('click',e=>{const m=$('az-create-folder-menu');if(m&&!m.classList.contains('hidden')&&!m.contains(e.target)&&e.target.id!=='az-folder-btn')azCloseCreateFolderMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')azCloseCreateFolderMenu();});
+document.querySelectorAll('[data-az-sort]').forEach(b=>b.onclick=()=>{const key=b.dataset.azSort;
+ if(azSort.key===key)azSort.dir*=-1;else azSort={key,dir:key==='name'||key==='status'||key==='assigned'?1:-1};
+ azDashRender();});
 $('az-back').onclick=()=>{location.hash='#trang-chu';};
 $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a).filter(st=>!subOf(a.id,st.id)?.done).length,0);
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
 $('az-check-all').onchange=e=>document.querySelectorAll('.az-row-check').forEach(c=>c.checked=e.target.checked);
-$('az-view-list').onclick=()=>{$('az-dashboard').classList.remove('gridmode');$('az-view-list').classList.add('active');$('az-view-grid').classList.remove('active');};
-$('az-view-grid').onclick=()=>{$('az-dashboard').classList.add('gridmode');$('az-view-grid').classList.add('active');$('az-view-list').classList.remove('active');};
+$('az-view-list').onclick=()=>{gb.azView='list';gbSave();azDashRender();};
+$('az-view-grid').onclick=()=>{gb.azView='grid';gbSave();azDashRender();};
 document.querySelectorAll('[data-azrail]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-azrail]').forEach(x=>x.classList.toggle('active',x===b));
  const k=b.dataset.azrail;
