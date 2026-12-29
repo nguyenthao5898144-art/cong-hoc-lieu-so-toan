@@ -675,6 +675,22 @@ table.aztable{font-size:12.5px;min-width:700px}table.aztable th{padding:6px 8px}
  .azmain{padding:4px 7px 8px}.aztools{top:38px}.scan-hero{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){.home-grid{gap:7px}.home-card{flex-basis:calc(50% - 4px);height:76px;padding:8px 6px}.home-card .home-ic{font-size:23px}.home-card h3{font-size:13.5px}}
+/* Menu Chấm bài online bằng file scan ngay trang chủ: nút cam–đỏ như mẫu */
+.home-scan-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:min(640px,100%);min-height:52px;margin:8px auto 4px;padding:12px 22px;border:1px solid #dc2626;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#f97316 45%,#dc2626);color:#fff;font:inherit;font-size:19px;font-weight:900;line-height:1.25;text-align:center;cursor:pointer;box-shadow:0 8px 20px rgba(220,38,38,.32);transition:filter .15s,transform .15s}
+.home-scan-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.home-scan-btn:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.home-scan-btn .home-scan-ic{font-size:22px;line-height:1}
+@media(max-width:560px){.home-scan-btn{min-height:48px;padding:10px 14px;font-size:16.5px}.home-scan-btn .home-scan-ic{font-size:19px}}
+
+/* ===== Bản quyền nằm cuối chân trang giao diện (2026-12-29) ===== */
+html{min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.wrap{flex:1 0 auto;width:100%}
+footer.copyright-footer{display:block!important;flex:0 0 auto;width:100%;margin:auto 0 0!important;padding:12px 18px 14px;border-top:1px solid var(--line);background:rgba(4,7,15,.78);color:var(--mut);font-size:12.5px;line-height:1.55;text-align:center}
+footer.copyright-footer .copyright-owner{color:var(--ink);font-weight:800}
+footer.copyright-footer .copyright-note{display:block;max-width:980px;margin:2px auto 0}
+body.in-section footer.copyright-footer,body.in-giao-bai footer.copyright-footer{display:block!important;margin:auto 0 0!important}
+@media(max-width:720px){footer.copyright-footer{padding:10px 12px 12px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -704,6 +720,7 @@ table.aztable{font-size:12.5px;min-width:700px}table.aztable th{padding:6px 8px}
 </header>
 <section id="trang-chu" data-view-section>
 <h2>🏠 Trang chủ</h2>
+<button class="home-scan-btn" type="button" id="home-scan-btn" aria-label="Chấm bài online bằng file scan" title="Chấm bài online bằng file scan mẫu phiếu BGD 2025"><span class="home-scan-ic" aria-hidden="true">🖨</span><span>Chấm bài online bằng file scan</span></button>
 <div class="home-grid">
 <a class="home-card" href="#bai-giang" aria-label="Bài giảng"><span class="home-ic" aria-hidden="true">📚</span><h3>Bài giảng</h3></a>
 <a class="home-card" href="#luyen-tap" aria-label="Luyện tập"><span class="home-ic" aria-hidden="true">✏️</span><h3>Luyện tập</h3></a>
@@ -1356,11 +1373,11 @@ table.aztable{font-size:12.5px;min-width:700px}table.aztable th{padding:6px 8px}
 <article class="card" id="muc-khac-toan-12" data-grade="12" data-cat="toan12 muckhac" data-key="mục khác toán 12 học liệu bổ sung đang cập nhật"><span class="badge gold">TOÁN 12 · MỤC KHÁC</span><h3>Học liệu bổ sung Toán 12 — đang cập nhật</h3><p>Học liệu bổ sung Toán 12 cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
 </div>
 </section>
+</div>
 <footer class="copyright-footer" aria-label="Thông tin bản quyền">
 <div class="copyright-owner">© 2026 Thầy Tâm — Trường THPT Mai Thanh Thế, TP Cần Thơ. Bảo lưu mọi quyền.</div>
 <span class="copyright-note">Cổng Học Liệu Số Toán do Thầy Tâm xây dựng và quản lý. Nội dung bài giảng, đề thi, quiz và học liệu trên trang chỉ phục vụ mục đích học tập; vui lòng không sao chép, chỉnh sửa hoặc phát hành lại khi chưa được sự đồng ý của Thầy Tâm. Kênh TikTok Toán: <a href="https://www.tiktok.com/@quoctam103" target="_blank" rel="noopener">@quoctam103</a>.</span>
 </footer>
-</div>
 <script>
 /* Gom các panel chức năng vào khung Azota: chọn menu nào chỉ hiện đúng menu đó */
 (function(){
@@ -1423,7 +1440,7 @@ let pageStack=[],lastPageState=null,navigatingBack=false;
 function pageSnapshot(){return {view:currentView,grade:currentGrade,hash:location.hash||'#trang-chu',scrollY:window.scrollY||0};}
 window.goBackPage=function(){
  const prev=pageStack.pop();
- q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));
+ q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-btn').forEach(c=>c.classList.remove('hidden'));
  if(!prev){history.pushState(null,'','#trang-chu');navigatingBack=true;showView('trang-chu');navigatingBack=false;window.scrollTo({top:0,behavior:'smooth'});return;}
  history.pushState(null,'',prev.hash||('#'+prev.view));
  navigatingBack=true;showView(prev.view,null,prev.grade);navigatingBack=false;
@@ -1502,7 +1519,7 @@ function showView(view,scrollTarget,grade){
 function apply(){
  const s=q.value.trim().toLowerCase();
  // Ở trang chủ, ô tìm kiếm lọc thẻ menu; vào mục rồi menu ẩn, chỉ còn ← Trở về.
- if(currentView==='trang-chu'){document.querySelectorAll('.home-card').forEach(c=>c.classList.toggle('hidden',!!s&&!c.textContent.toLowerCase().includes(s)));return;}
+ if(currentView==='trang-chu'){document.querySelectorAll('.home-card,.home-scan-btn').forEach(c=>c.classList.toggle('hidden',!!s&&!c.textContent.toLowerCase().includes(s)));return;}
  // Tìm kiếm chỉ lọc thẻ trong mục đang mở, các mục khác vẫn ẩn.
  viewSections.forEach(sec=>sec.classList.toggle('view-hidden',sec.id!==currentView));
  cards.forEach(c=>{
@@ -1519,14 +1536,14 @@ document.querySelectorAll('.menu a[href^="#"], a.home-card[href^="#"]').forEach(
   const view=viewForHash('#'+id);
   event.preventDefault();
   q.value='';
-  cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));
+  cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-btn').forEach(c=>c.classList.remove('hidden'));
   history.pushState(null,'','#'+id);
   showView(view,id===view?null:id,gradeForHash('#'+id));
   if(id===view)window.scrollTo({top:0,behavior:'smooth'});
  });
 });
 document.querySelectorAll('[data-back-home]').forEach(btn=>btn.addEventListener('click',()=>window.goBackPage()));
-window.addEventListener('hashchange',()=>{q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));navigatingBack=true;showView(viewForHash(location.hash),null,gradeForHash(location.hash));navigatingBack=false;});
+window.addEventListener('hashchange',()=>{q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-btn').forEach(c=>c.classList.remove('hidden'));navigatingBack=true;showView(viewForHash(location.hash),null,gradeForHash(location.hash));navigatingBack=false;});
 q.oninput=apply;
 showView(viewForHash(location.hash),null,gradeForHash(location.hash));
 // ===== Giao bài tập tương tác kiểu Azota (localStorage) =====
@@ -2031,7 +2048,7 @@ document.querySelectorAll('[data-az-sort]').forEach(b=>b.onclick=()=>{const key=
  if(azSort.key===key)azSort.dir*=-1;else azSort={key,dir:key==='name'||key==='status'||key==='assigned'?1:-1};
  azDashRender();});
 $('az-back').onclick=()=>{
- if(window.azCurrentPanel){azShowDashView(window.azPrevDashView||'exams');$('az-dashboard').scrollIntoView({behavior:'smooth',block:'start'});return;}
+ if(window.azCurrentPanel){const fromHome=window.azScanFromHome;window.azScanFromHome=false;azShowDashView(window.azPrevDashView||'exams');if(fromHome&&window.goBackPage){window.goBackPage();return;}$('az-dashboard').scrollIntoView({behavior:'smooth',block:'start'});return;}
  const detail=$('az-exam-detail');
  if(detail&&!detail.classList.contains('hidden')){detail.classList.add('hidden');return;}
  const classView=$('az-class-view');
@@ -2044,8 +2061,9 @@ $('az-back').onclick=()=>{
 };
 $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a).filter(st=>!subOf(a.id,st.id)?.done).length,0);
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
-window.azOpenScanOnline=function(examId){const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy kéo thả file scan phiếu BGD 2025 vào ô phía trên rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}panel.scrollIntoView({behavior:'smooth',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
+window.azOpenScanOnline=function(examId){window.azScanFromHome=false;const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy kéo thả file scan phiếu BGD 2025 vào ô phía trên rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}panel.scrollIntoView({behavior:'smooth',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
 const azScanBtn=$('az-scan-online-btn');if(azScanBtn)azScanBtn.onclick=()=>window.azOpenScanOnline();
+const homeScanBtn=$('home-scan-btn');if(homeScanBtn)homeScanBtn.onclick=()=>{if(typeof currentTeacher==='function'){const t=currentTeacher();if(t&&(t.role==='view'||t.status==='disabled')){alert('Giáo viên đang dùng quyền Xem nên chưa chấm bài bằng file scan được nghen. Thầy/cô đổi sang quyền Sửa hoặc Quản trị trong mục Giáo viên nhé.');return;}}q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-btn').forEach(c=>c.classList.remove('hidden'));history.pushState(null,'','#giao-bai');showView('giao-bai');window.azOpenScanOnline();window.azScanFromHome=true;};
 function azBulkSelected(){return [...document.querySelectorAll('[data-az-check-exam]:checked')].map(c=>examById(c.dataset.azCheckExam)).filter(Boolean);}
 function azBulkRefresh(){const n=azBulkSelected().length,bar=$('az-bulkbar');if(bar)bar.classList.toggle('hidden',!n);const c=$('az-bulk-count');if(c)c.textContent='Đã chọn '+n+' đề';}
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-az-check-exam]'))azBulkRefresh();});
