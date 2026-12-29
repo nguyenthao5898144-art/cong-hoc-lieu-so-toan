@@ -1437,9 +1437,9 @@ body.az-panel-open #az-back{visibility:hidden}
 <span class="note" style="align-self:center"><b>Căn chỉnh vùng:</b></span>
 <button class="btn small alt" type="button" data-scan-box="sbd">Số báo danh</button>
 <button class="btn small alt" type="button" data-scan-box="code">Mã đề</button>
-<button class="btn small alt active" type="button" data-scan-box="p1">Phần I</button><button class="btn small scan-add" type="button" data-scan-add="p1" title="Thêm lưới Phần I — nhập Từ câu–Đến câu cho lưới mới" aria-label="Thêm lưới Phần I cho các câu tiếp theo">+</button>
-<button class="btn small alt" type="button" data-scan-box="p2">Phần II</button><button class="btn small scan-add" type="button" data-scan-add="p2" title="Thêm lưới Phần II — nhập Từ câu–Đến câu cho lưới mới" aria-label="Thêm lưới Phần II cho các câu tiếp theo">+</button>
-<button class="btn small alt" type="button" data-scan-box="p3">Phần III</button><button class="btn small scan-add" type="button" data-scan-add="p3" title="Thêm lưới Phần III — nhập Từ câu–Đến câu cho lưới mới" aria-label="Thêm lưới Phần III cho các câu tiếp theo">+</button>
+<button class="btn small alt active" type="button" data-scan-box="p1">Phần I</button><button class="btn small scan-add" type="button" data-scan-add="p1" title="Thêm lưới Phần I — nhập câu rồi tự kéo vẽ lưới trên ảnh" aria-label="Thêm lưới Phần I cho các câu tiếp theo">+</button>
+<button class="btn small alt" type="button" data-scan-box="p2">Phần II</button><button class="btn small scan-add" type="button" data-scan-add="p2" title="Thêm lưới Phần II — nhập câu rồi tự kéo vẽ lưới trên ảnh" aria-label="Thêm lưới Phần II cho các câu tiếp theo">+</button>
+<button class="btn small alt" type="button" data-scan-box="p3">Phần III</button><button class="btn small scan-add" type="button" data-scan-add="p3" title="Thêm lưới Phần III — nhập câu rồi tự kéo vẽ lưới trên ảnh" aria-label="Thêm lưới Phần III cho các câu tiếp theo">+</button>
 <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="scan-show-grid" checked style="width:auto"> Hiện lưới ô tô</label>
 <select id="scan-sheet-select" style="max-width:260px"></select><span class="scan-zoom" role="group" aria-label="Phóng to ảnh phiếu"><button class="btn small alt" type="button" id="scan-zoom-out" title="Thu nhỏ ảnh" aria-label="Thu nhỏ ảnh">−</button><b id="scan-zoom-val">100%</b><button class="btn small alt" type="button" id="scan-zoom-in" title="Phóng to ảnh" aria-label="Phóng to ảnh">+</button><button class="btn small alt" type="button" id="scan-zoom-fit" style="width:auto;border-radius:999px!important;padding:0 10px!important;font-size:12.5px!important" title="Vừa khung">Vừa khung</button></span>
 </div>
@@ -1447,7 +1447,7 @@ body.az-panel-open #az-back{visibility:hidden}
 <b id="scan-add-range-title">➕ Thêm lưới</b>
 <label>Từ câu<input id="scan-add-from" type="number" min="1" step="1" inputmode="numeric"></label>
 <label>Đến câu<input id="scan-add-to" type="number" min="1" step="1" inputmode="numeric"></label>
-<button class="btn small" id="scan-add-confirm" type="button">✓ Tạo lưới</button>
+<button class="btn small" id="scan-add-confirm" type="button">✓ Kéo vẽ lưới</button>
 <button class="btn small alt" id="scan-add-cancel" type="button">Hủy</button>
 </div>
 <div class="scan-grid-editor" id="scan-grid-editor" aria-label="Chỉnh sửa, di chuyển, đổi kích thước và khoảng câu của lưới đang chọn"></div>
@@ -3698,6 +3698,33 @@ function scanSplitSegment(sec){
  scanStatus('Đã tách <b>'+SCAN_SEG_META[sec].label+'</b> thành lưới câu <b>'+scanSegRange(sec,0)+'</b>. Thầy sửa <b>Từ câu–Đến câu</b>, kéo trong lưới để di chuyển, kéo ô vuông cạnh/góc để đổi kích thước, hoặc bấm <b>+</b> phủ lưới tiếp nghen.');
 }
 let scanPendingAdd=null;
+let scanPendingDraw=null; // {sec,from,to} — chờ thầy tự kéo vẽ khung lưới mới trên ảnh
+function scanCancelPendingDraw(status){scanPendingDraw=null;const cv=sc('scan-canvas');if(cv)cv.style.cursor='crosshair';scanDraw();if(status)scanStatus(status);}
+function scanStartPendingDraw(sec,from,to){
+ scanPendingDraw={sec,from,to};scanSelectRegion(sec,scanActiveSegment[sec]);
+ const cv=sc('scan-canvas');cv.style.cursor='crosshair';
+ scanStatus('✏️ Thầy <b>kéo chuột/tay trên ảnh</b> để vẽ khung lưới <b>'+SCAN_SEG_META[sec].label+' câu '+from+'–'+to+'</b> đúng chỗ nghen. Thả ra là lưới nằm đó; kéo trong lưới để di chuyển, kéo cạnh/góc để đổi kích thước. Nhấn <b>Esc</b> để hủy vẽ.');
+ scanDraw();
+ setTimeout(()=>{cv.scrollIntoView({behavior:'smooth',block:'center'});cv.focus({preventScroll:true});},0);
+}
+function scanCreateSegmentAt(sec,range,box){
+ const m=SCAN_SEG_META[sec];
+ if(!scanSegmented[sec]&&range.from===1){
+  scanSegmented[sec]=true;
+  scanSegments[sec]=[scanNormalizeSegment(sec,{...box,from:range.from,to:range.to},0)];
+  scanFocusSegment={sec,index:0};scanSelectRegion(sec,0);scanSaveBoxes();scanRenderSegments();scanDraw();
+ }else{
+  scanConvertToSegment(sec);
+  if(scanSegments[sec].length>=m.maxSegs){scanSelectRegion(sec,scanActiveSegment[sec]);scanStatus('<b>'+m.label+'</b> đã có '+m.maxSegs+' lưới. Thầy sửa khoảng câu hoặc xóa một lưới trước khi thêm nghen.');return false;}
+  scanSegments[sec].push(scanNormalizeSegment(sec,{...box,from:range.from,to:range.to},scanSegments[sec].length));
+  scanFocusSegment={sec,index:scanSegments[sec].length-1};scanSelectRegion(sec,scanSegments[sec].length-1);scanSaveBoxes();scanRenderSegments();scanDraw();
+ }
+ const c=scanCoverage(sec);
+ scanStatus('Đã vẽ lưới <b>'+scanGridName(sec,scanActiveSegment[sec])+'</b> đúng chỗ thầy kéo. Kéo trong lưới để di chuyển, kéo cạnh/góc để đổi kích thước, bấm <b>+</b> để tự kéo lưới tiếp nghen.'
+  +(c.missing?' Còn thiếu câu <b>'+c.missing+'</b>.':'')
+  +(c.overlaps?' ⚠️ Trùng câu <b>'+c.overlaps+'</b> với lưới khác; khi chấm trang dùng lưới sau cùng.':''));
+ return true;
+}
 function scanHideAddRange(){scanPendingAdd=null;const box=sc('scan-add-range');if(box)box.classList.add('hidden');}
 function scanPromptAddSegment(sec){
  const m=SCAN_SEG_META[sec];if(!m)return;
@@ -3709,7 +3736,7 @@ function scanPromptAddSegment(sec){
  const fromEl=sc('scan-add-from'),toEl=sc('scan-add-to');
  fromEl.max=m.maxQ;toEl.max=m.maxQ;fromEl.value=suggested.from;toEl.value=suggested.to;
  sc('scan-add-range').classList.remove('hidden');
- scanStatus('Thầy nhập <b>Từ câu</b> – <b>Đến câu</b> cho lưới <b>'+m.label+'</b> mới rồi bấm <b>✓ Tạo lưới</b> nghen.');
+ scanStatus('Thầy nhập <b>Từ câu</b> – <b>Đến câu</b> cho lưới <b>'+m.label+'</b> mới rồi bấm <b>✓ Kéo vẽ lưới</b> để tự kéo khung trên ảnh nghen.');
  setTimeout(()=>{fromEl.focus();fromEl.select();},0);
 }
 function scanConfirmAddSegment(){
@@ -3719,7 +3746,7 @@ function scanConfirmAddSegment(){
   scanStatus('⚠️ Thầy nhập khoảng câu hợp lệ cho <b>'+m.label+'</b>: Từ câu từ 1 đến '+m.maxQ+', Đến câu không nhỏ hơn Từ câu nghen.');
   const bad=(!isFinite(from)||from<1||from>m.maxQ)?sc('scan-add-from'):sc('scan-add-to');bad.focus();bad.select();return;
  }
- scanHideAddRange();scanCreateSegment(sec,{from,to});
+ scanHideAddRange();scanStartPendingDraw(sec,from,to);
 }
 function scanAddSegment(sec){scanPromptAddSegment(sec);}
 function scanCreateSegment(sec,range){
@@ -3977,7 +4004,20 @@ function scanDraw(){
    ctx.beginPath();ctx.arc(hx*cv.width,hy*cv.height,hs/2,0,7);ctx.fill();ctx.stroke();
    ctx.fillStyle=handleColors[scanActiveBox]||'#dc2626';ctx.beginPath();ctx.arc(hx*cv.width,hy*cv.height,hs/5,0,7);ctx.fill();
   });}
- if(scanDrag&&scanDrag.mode==='draw'){ctx.strokeStyle='#dc2626';ctx.lineWidth=3;ctx.strokeRect(scanDrag.x0*cv.width,scanDrag.y0*cv.height,(scanDrag.x1-scanDrag.x0)*cv.width,(scanDrag.y1-scanDrag.y0)*cv.height);}
+ if(scanDrag&&(scanDrag.mode==='draw'||scanDrag.mode==='draw-new')){
+  const dx=Math.min(scanDrag.x0,scanDrag.x1),dy=Math.min(scanDrag.y0,scanDrag.y1),dw=Math.abs(scanDrag.x1-scanDrag.x0),dh=Math.abs(scanDrag.y1-scanDrag.y0);
+  const col={sbd:'#7c3aed',code:'#db2777',p1:'#2563eb',p2:'#059669',p3:'#d97706'}[scanDrag.sec]||'#dc2626';
+  ctx.setLineDash([]);ctx.fillStyle=col+'22';ctx.fillRect(dx*cv.width,dy*cv.height,dw*cv.width,dh*cv.height);
+  ctx.strokeStyle=col;ctx.lineWidth=Math.max(3,cv.width*.004);ctx.strokeRect(dx*cv.width,dy*cv.height,dw*cv.width,dh*cv.height);
+  if(scanDrag.mode==='draw-new'&&dw>.01&&dh>.008){
+   // chấm ô tô xem trước trong khung đang kéo, không hiện chữ
+   const seg={x:dx,y:dy,w:dw,h:dh,from:scanDrag.from,to:scanDrag.to},count=seg.to-seg.from+1,pts=[];
+   if(scanDrag.sec==='p1'){for(let r=0;r<count;r++)for(let o=0;o<4;o++)pts.push([seg.x+(.27+(o+.5)/4*.71)*seg.w,seg.y+(r+.5)/count*seg.h]);}
+   else if(scanDrag.sec==='p2'){for(let qi=0;qi<count;qi++)for(let sub=0;sub<4;sub++)for(let o=0;o<2;o++)pts.push([seg.x+(.58+o*.24)*seg.w,seg.y+((qi*4+sub)+.5)/(count*4)*seg.h]);}
+   else if(scanDrag.sec==='p3'){const cols=Math.min(3,count),rows=Math.ceil(count/cols);for(let idx=0;idx<count;idx++){const bc=idx%cols,br=Math.floor(idx/cols);for(let ch=0;ch<4;ch++)for(let si=0;si<11;si++)pts.push([seg.x+(bc+(ch+.5)/4)/cols*seg.w,seg.y+(br+.06+(si+.5)/12*.92)/rows*seg.h]);}}
+   ctx.fillStyle=col+'99';pts.forEach(([px,py])=>{ctx.beginPath();ctx.arc(px*cv.width,py*cv.height,Math.max(2,cv.width*.003),0,7);ctx.fill();});
+  }
+ }
 }
 function scanRefreshSelect(){
  sc('scan-sheet-select').innerHTML=scanSheets.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('')||'<option value="">Chưa có phiếu</option>';
@@ -3996,6 +4036,7 @@ document.querySelectorAll('[data-scan-box]').forEach(b=>b.onclick=()=>{
  scanActiveBox=turningOff?'':b.dataset.scanBox;
  if(turningOff||(scanFocusSegment&&scanFocusSegment.sec!==b.dataset.scanBox))scanFocusSegment=null;
  if(scanPendingAdd&&scanPendingAdd!==b.dataset.scanBox)scanHideAddRange();
+ if(scanPendingDraw&&scanPendingDraw.sec!==b.dataset.scanBox)scanPendingDraw=null;
  document.querySelectorAll('[data-scan-box]').forEach(x=>x.classList.toggle('active',x.dataset.scanBox===scanActiveBox));
  const k=b.dataset.scanBox;
  scanStatus(scanActiveBox?(SCAN_SEG_META[k]
@@ -4043,8 +4084,14 @@ function scanHitGrid(p){
  return hitHandle(active)||hitEdge(active)||hitInside(active)||hitHandle(others)||hitEdge(others)||hitInside(others);
 }
 scanCv.addEventListener('pointerdown',e=>{
+ const p=scanPos(e);scanCv.focus();
+ if(scanPendingDraw){
+  scanDrag={mode:'draw-new',sec:scanPendingDraw.sec,from:scanPendingDraw.from,to:scanPendingDraw.to,x0:p.x,y0:p.y,x1:p.x,y1:p.y,moved:false};
+  e.preventDefault();try{scanCv.setPointerCapture(e.pointerId);}catch(err){}
+  scanDraw();return;
+ }
  if(!scanSheets.length)return;
- const p=scanPos(e),hit=scanHitGrid(p);scanCv.focus();
+ const hit=scanHitGrid(p);
  if(hit){
   if(SCAN_SEG_META[hit.sec])scanFocusSegment={sec:hit.sec,index:scanSegmented[hit.sec]?hit.index:-1};
   scanSelectRegion(hit.sec,hit.index);
@@ -4059,10 +4106,10 @@ scanCv.addEventListener('pointermove',e=>{
  const p=scanPos(e);
  if(!scanDrag){
   const hit=scanSheets.length?scanHitGrid(p):null;
-  scanCv.style.cursor=hit?hit.cursor:(scanActiveBox?'crosshair':'default');
+  scanCv.style.cursor=scanPendingDraw?'crosshair':(hit?hit.cursor:(scanActiveBox?'crosshair':'default'));
   return;
  }
- if(scanDrag.mode==='draw'){
+ if(scanDrag.mode==='draw'||scanDrag.mode==='draw-new'){
   scanDrag.x1=p.x;scanDrag.y1=p.y;
   scanDrag.moved=Math.abs(p.x-scanDrag.x0)>.002||Math.abs(p.y-scanDrag.y0)>.002;
  }else{
@@ -4086,8 +4133,20 @@ function scanFinishDrag(cancelled){
  if(!scanDrag)return;
  const drag=scanDrag;scanDrag=null;
  if(cancelled){
+  if(drag.mode==='draw-new'){scanCancelPendingDraw('Đã hủy vẽ lưới nghen. Bấm <b>+</b> để kéo vẽ lại nhé.');return;}
   if(drag.mode!=='draw')scanSetGridBox(drag.sec,drag.index,drag.orig);
   scanRenderSegments();scanDraw();return;
+ }
+ if(drag.mode==='draw-new'){
+  const x=Math.min(drag.x0,drag.x1),y=Math.min(drag.y0,drag.y1),w=Math.abs(drag.x1-drag.x0),h=Math.abs(drag.y1-drag.y0);
+  if(w>.01&&h>.008){
+   scanPendingDraw=null;scanCv.style.cursor='crosshair';
+   scanCreateSegmentAt(drag.sec,{from:drag.from,to:drag.to},{x,y,w,h});
+  }else{
+   scanStatus('Khung vừa kéo hơi nhỏ nghen. Thầy <b>kéo lại trên ảnh</b> cho khung bao đúng cột/hàng câu <b>'+drag.from+'–'+drag.to+'</b>, hoặc nhấn <b>Esc</b> để hủy.');
+   scanDraw();
+  }
+  return;
  }
  if(drag.mode==='draw'){
   const x=Math.min(drag.x0,drag.x1),y=Math.min(drag.y0,drag.y1),w=Math.abs(drag.x1-drag.x0),h=Math.abs(drag.y1-drag.y0);
@@ -4106,6 +4165,7 @@ function scanFinishDrag(cancelled){
 scanCv.addEventListener('pointerup',()=>scanFinishDrag(false));
 scanCv.addEventListener('pointercancel',()=>scanFinishDrag(true));
 scanCv.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&scanPendingDraw){e.preventDefault();scanCancelPendingDraw('Đã hủy vẽ lưới nghen. Bấm <b>+</b> để kéo vẽ lại nhé.');return;}
  if(!scanActiveBox||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
  e.preventDefault();
  const sec=scanActiveBox,index=SCAN_SEG_META[sec]?scanActiveSegment[sec]:0;
@@ -4120,7 +4180,8 @@ scanCv.addEventListener('keydown',e=>{
  }
  scanSetGridBox(sec,index,box);scanSaveBoxes();scanRenderSegments();scanDraw();
 });
-sc('scan-reset-boxes').onclick=()=>{scanBoxes=JSON.parse(JSON.stringify(SCAN_BOX_DEFAULT));scanSegments={p1:[scanNormalizeSegment('p1',scanBoxes.p1,0)],p2:[scanNormalizeSegment('p2',scanBoxes.p2,0)],p3:[scanNormalizeSegment('p3',scanBoxes.p3,0)]};scanSegmented={p1:false,p2:false,p3:false};scanActiveSegment={p1:0,p2:0,p3:0};scanFocusSegment=null;scanActiveBox='p1';document.querySelectorAll('[data-scan-box]').forEach(x=>x.classList.toggle('active',x.dataset.scanBox==='p1'));try{localStorage.removeItem('scan-bgd2025-boxes');localStorage.removeItem('scan-bgd2025-segments');}catch(e){}scanRenderSegments();scanDraw();scanStatus('Đã đặt lại khung căn chỉnh mặc định và bỏ các lưới + đã thêm. Bấm vào lưới Phần I/II/III để chọn, kéo di chuyển hoặc đổi kích thước nghen.');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scanPendingDraw&&document.activeElement!==scanCv)scanCancelPendingDraw('Đã hủy vẽ lưới nghen. Bấm <b>+</b> để kéo vẽ lại nhé.');});
+sc('scan-reset-boxes').onclick=()=>{scanBoxes=JSON.parse(JSON.stringify(SCAN_BOX_DEFAULT));scanSegments={p1:[scanNormalizeSegment('p1',scanBoxes.p1,0)],p2:[scanNormalizeSegment('p2',scanBoxes.p2,0)],p3:[scanNormalizeSegment('p3',scanBoxes.p3,0)]};scanSegmented={p1:false,p2:false,p3:false};scanActiveSegment={p1:0,p2:0,p3:0};scanFocusSegment=null;scanPendingDraw=null;scanActiveBox='p1';document.querySelectorAll('[data-scan-box]').forEach(x=>x.classList.toggle('active',x.dataset.scanBox==='p1'));try{localStorage.removeItem('scan-bgd2025-boxes');localStorage.removeItem('scan-bgd2025-segments');}catch(e){}scanRenderSegments();scanDraw();scanStatus('Đã đặt lại khung căn chỉnh mặc định và bỏ các lưới + đã thêm. Bấm vào lưới Phần I/II/III để chọn, kéo di chuyển hoặc đổi kích thước nghen.');};
 sc('scan-thr').oninput=e=>sc('scan-thr-val').textContent=e.target.value;
 sc('scan-preset').onchange=e=>{
  const v=e.target.value;
