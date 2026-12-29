@@ -581,6 +581,19 @@ footer.copyright-footer a{color:var(--cyan);font-weight:700;text-decoration:none
 footer.copyright-footer a:hover{text-decoration:underline}
 body.in-section footer.copyright-footer{margin-left:18px;margin-right:18px}
 @media(max-width:720px){footer.copyright-footer{font-size:12.5px;padding-left:8px;padding-right:8px}body.in-section footer.copyright-footer{margin-left:10px;margin-right:10px}}
+
+/* ===== Chỉ hiện đúng menu đã chọn, giống Azota (2026-12-29) ===== */
+#giao-bai>.panel,#giao-bai>.warn{display:none!important}
+#az-panel-host{display:none}
+#az-panel-host.az-panel-open{display:block}
+#az-panel-host>.az-subpanel{display:none!important;margin:8px 0}
+#az-panel-host>.az-subpanel.az-panel-active{display:block!important}
+#az-panel-host>.warn.az-panel-active{display:block!important}
+body.in-giao-bai footer.copyright-footer{display:none!important}
+body.in-giao-bai .wrap{padding-bottom:0}
+.az-panel-title{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:#18233d;font-size:15px;font-weight:800}
+.az-panel-title .hint{color:#66738a;font-weight:600;font-size:13px}
+@media(max-width:640px){#az-panel-host>.az-subpanel{margin:6px 0}}
 </style>
 </head>
 <body>
@@ -917,6 +930,7 @@ body.in-section footer.copyright-footer{margin-left:18px;margin-right:18px}
 </div>
 </div>
 
+<div id="az-panel-host" aria-live="polite"><div class="az-panel-title"><span id="az-panel-title-text"></span><span class="hint">Bấm ‹ Quay về để trở lại trang trước</span></div></div>
 <div class="az-modal-backdrop hidden" id="az-add-class-modal" role="dialog" aria-modal="true" aria-labelledby="az-add-class-title">
 <div class="az-modal">
 <div class="az-modal-head"><h3 id="az-add-class-title">Thêm lớp học</h3><button class="az-modal-close" type="button" id="az-add-class-x" aria-label="Đóng">×</button></div>
@@ -1262,6 +1276,58 @@ body.in-section footer.copyright-footer{margin-left:18px;margin-right:18px}
 </footer>
 </div>
 <script>
+/* Gom các panel chức năng vào khung Azota: chọn menu nào chỉ hiện đúng menu đó */
+(function(){
+ var sec=document.getElementById('giao-bai'),host=document.getElementById('az-panel-host');
+ if(!sec||!host)return;
+ var panels=[].slice.call(sec.querySelectorAll(':scope > .panel, :scope > .warn'));
+ panels.forEach(function(el,i){
+   el.classList.add('az-subpanel');
+   if(!el.id)el.id='az-subpanel-'+(i+1);
+   el.dataset.azPanel=el.id;
+   host.appendChild(el);
+ });
+ window.azCurrentPanel='';
+ window.azPrevDashView='exams';
+ window.azPanelRail={'az-hub':'bank','az-visual-panel':'bank','az-matrix-panel':'bank','az-scan-panel':'scan','az-history-panel':'exam','az-class-panel':'class'};
+ function panelTitle(el){
+   var h=el.querySelector(':scope > h3');
+   return h?h.textContent.trim():'';
+ }
+ window.azShowPanel=function(target){
+   var el=typeof target==='string'?document.getElementById(target):target;
+   if(!el)return false;
+   var panel=el.classList&&el.classList.contains('az-subpanel')?el:(el.closest?el.closest('.az-subpanel'):null);
+   if(!panel)return false;
+   ['az-exam-view','az-class-view','az-teacher-view'].forEach(function(id){var v=document.getElementById(id);if(v)v.classList.add('hidden');});
+   host.classList.add('az-panel-open');
+   panels.forEach(function(p){p.classList.toggle('az-panel-active',p===panel);if(p!==panel)p.classList.add('hidden');});
+   panel.classList.remove('hidden');
+   window.azCurrentPanel=panel.id;
+   var t=document.getElementById('az-panel-title-text');if(t)t.textContent=panelTitle(panel);
+   ['az-tab-exams','az-tab-classes','az-tab-teachers'].forEach(function(id){var b=document.getElementById(id);if(b){b.classList.remove('active');b.setAttribute('aria-selected','false');}});
+   var rail=window.azPanelRail[panel.id]||'folder';
+   document.querySelectorAll('[data-azrail]').forEach(function(x){x.classList.toggle('active',x.dataset.azrail===rail);});
+   return true;
+ };
+ window.azHidePanels=function(){
+   host.classList.remove('az-panel-open');
+   panels.forEach(function(p){p.classList.remove('az-panel-active');p.classList.add('hidden');});
+   window.azCurrentPanel='';
+ };
+ /* Mọi lệnh cuộn tới phần tử trong panel đều mở đúng panel đó, ẩn phần còn lại */
+ var nativeScroll=Element.prototype.scrollIntoView;
+ Element.prototype.scrollIntoView=function(opts){
+   try{
+     if(this.closest&&this.closest('.az-subpanel')&&!this.closest('.az-subpanel').classList.contains('az-panel-active')){
+       window.azShowPanel(this);
+     }
+   }catch(e){}
+   return nativeScroll.call(this,opts);
+ };
+})();
+</script>
+<script>
 const cards=document.querySelectorAll('.card'),secs=document.querySelectorAll('[data-sec]'),q=document.getElementById('q');
 const viewSections=[...document.querySelectorAll('[data-view-section]')];
 const viewIds=viewSections.map(sec=>sec.id);
@@ -1325,6 +1391,7 @@ function showView(view,scrollTarget,grade){
  // Trang chủ mới hiện menu; vào mục nào ẩn menu + tiêu đề, chỉ còn nội dung mục đó và mũi tên ← Trở về.
  document.body.classList.toggle('in-section',currentView!=='trang-chu');
  document.body.classList.toggle('on-home',currentView==='trang-chu');
+ document.body.classList.toggle('in-giao-bai',currentView==='giao-bai');
  currentGrade=nextGrade;
  lastPageState=pageSnapshot();
  viewSections.forEach(sec=>sec.classList.toggle('view-hidden',sec.id!==currentView));
@@ -1530,7 +1597,7 @@ const azVisual=[];let azMatrix=[];
 let azDetailClassId='',azDetailTab='students',azDetailAddOpen=false,azDetailShareOpen=false,azToastTimer=null,azClassCollapsed=false;
 let azDetailStudentQuery='',azDetailEditStudentId='';const azDetailSelectedStudents=new Set();
 function azStatus(msg){const el=$('az-file-status');if(el)el.innerHTML=msg;}
-function azScroll(id){const el=$(id);if(el){el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'start'});}}
+function azScroll(id){const el=$(id);if(!el)return;if(id==='giao-bai'||id==='az-dashboard'){azShowDashView(window.azPrevDashView||'exams');$('az-dashboard').scrollIntoView({behavior:'smooth',block:'start'});return;}if(window.azShowPanel&&window.azShowPanel(el)){el.scrollIntoView({behavior:'smooth',block:'start'});return;}el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'start'});}
 function azFillExamText(text,title){$('gb-exam-questions').value=text;if(title&&!$('gb-exam-title').value)$('gb-exam-title').value=title;azScroll('gb-exam-questions');const{qs,errors}=parseQuestions(text);azStatus('Đã đưa nội dung vào ô soạn đề: đọc được <b>'+qs.length+' câu</b>'+(errors.length?', khối lỗi: '+errors.join(', '):'')+'. Kiểm tra rồi bấm <b>Tạo đề</b> ở mục 2 nghen.');}
 function azCsvRows(text){return text.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==='"'){if(l[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}else if(c==='"')q=true;else if(c===','||c===';'){out.push(cur.trim());cur='';}else cur+=c;}out.push(cur.trim());return out;});}
 async function azSheetRows(file){const ext=file.name.split('.').pop().toLowerCase();
@@ -1878,6 +1945,7 @@ document.querySelectorAll('[data-az-sort]').forEach(b=>b.onclick=()=>{const key=
  if(azSort.key===key)azSort.dir*=-1;else azSort={key,dir:key==='name'||key==='status'||key==='assigned'?1:-1};
  azDashRender();});
 $('az-back').onclick=()=>{
+ if(window.azCurrentPanel){azShowDashView(window.azPrevDashView||'exams');$('az-dashboard').scrollIntoView({behavior:'smooth',block:'start'});return;}
  const detail=$('az-exam-detail');
  if(detail&&!detail.classList.contains('hidden')){detail.classList.add('hidden');return;}
  const classView=$('az-class-view');
@@ -1890,7 +1958,7 @@ $('az-back').onclick=()=>{
 };
 $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a).filter(st=>!subOf(a.id,st.id)?.done).length,0);
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
-window.azOpenScanOnline=function(examId){azShowDashView('exams');const panel=document.getElementById('az-scan-panel');if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy kéo thả file scan phiếu BGD 2025 vào ô phía trên rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}panel.scrollIntoView({behavior:'smooth',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
+window.azOpenScanOnline=function(examId){const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy kéo thả file scan phiếu BGD 2025 vào ô phía trên rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}panel.scrollIntoView({behavior:'smooth',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
 const azScanBtn=$('az-scan-online-btn');if(azScanBtn)azScanBtn.onclick=()=>window.azOpenScanOnline();
 function azBulkSelected(){return [...document.querySelectorAll('[data-az-check-exam]:checked')].map(c=>examById(c.dataset.azCheckExam)).filter(Boolean);}
 function azBulkRefresh(){const n=azBulkSelected().length,bar=$('az-bulkbar');if(bar)bar.classList.toggle('hidden',!n);const c=$('az-bulk-count');if(c)c.textContent='Đã chọn '+n+' đề';}
@@ -1935,6 +2003,8 @@ azDashRender();azClassDashRender();
 // ===== Danh sách lớp (Azota) + tạo nhanh lớp/đề =====
 function azShowDashView(view,keepDetail){
  const exams=view==='exams'||!view,classes=view==='classes',teachers=view==='teachers';
+ if(window.azHidePanels)window.azHidePanels();
+ window.azPrevDashView=teachers?'teachers':classes?'classes':'exams';
  if(!keepDetail)azCloseClassDetail(false);
  $('az-exam-view').classList.toggle('hidden',!exams);
  $('az-class-view').classList.toggle('hidden',!classes);
