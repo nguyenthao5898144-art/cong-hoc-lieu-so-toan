@@ -1437,9 +1437,9 @@ body.az-panel-open #az-back{visibility:hidden}
 <span class="note" style="align-self:center"><b>Căn chỉnh vùng:</b></span>
 <button class="btn small alt" type="button" data-scan-box="sbd">Số báo danh</button>
 <button class="btn small alt" type="button" data-scan-box="code">Mã đề</button>
-<button class="btn small alt active" type="button" data-scan-box="p1">Phần I</button><button class="btn small scan-add" type="button" data-scan-add="p1" title="Thêm lưới Phần I — nhập câu rồi tự kéo vẽ lưới trên ảnh" aria-label="Thêm lưới Phần I cho các câu tiếp theo">+</button>
-<button class="btn small alt" type="button" data-scan-box="p2">Phần II</button><button class="btn small scan-add" type="button" data-scan-add="p2" title="Thêm lưới Phần II — nhập câu rồi tự kéo vẽ lưới trên ảnh" aria-label="Thêm lưới Phần II cho các câu tiếp theo">+</button>
-<button class="btn small alt" type="button" data-scan-box="p3">Phần III</button><button class="btn small scan-add" type="button" data-scan-add="p3" title="Thêm lưới Phần III — nhập câu rồi tự kéo vẽ lưới trên ảnh" aria-label="Thêm lưới Phần III cho các câu tiếp theo">+</button>
+<button class="btn small alt active" type="button" data-scan-box="p1">Phần I</button><button class="btn small scan-add" type="button" data-scan-add="p1" aria-label="Thêm lưới Phần I cho các câu tiếp theo">+</button>
+<button class="btn small alt" type="button" data-scan-box="p2">Phần II</button><button class="btn small scan-add" type="button" data-scan-add="p2" aria-label="Thêm lưới Phần II cho các câu tiếp theo">+</button>
+<button class="btn small alt" type="button" data-scan-box="p3">Phần III</button><button class="btn small scan-add" type="button" data-scan-add="p3" aria-label="Thêm lưới Phần III cho các câu tiếp theo">+</button>
 <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="scan-show-grid" checked style="width:auto"> Hiện lưới ô tô</label>
 <select id="scan-sheet-select" style="max-width:260px"></select><span class="scan-zoom" role="group" aria-label="Phóng to ảnh phiếu"><button class="btn small alt" type="button" id="scan-zoom-out" title="Thu nhỏ ảnh" aria-label="Thu nhỏ ảnh">−</button><b id="scan-zoom-val">100%</b><button class="btn small alt" type="button" id="scan-zoom-in" title="Phóng to ảnh" aria-label="Phóng to ảnh">+</button><button class="btn small alt" type="button" id="scan-zoom-fit" style="width:auto;border-radius:999px!important;padding:0 10px!important;font-size:12.5px!important" title="Vừa khung">Vừa khung</button></span>
 </div>
@@ -3654,7 +3654,7 @@ try{const savedSeg=JSON.parse(localStorage.getItem('scan-bgd2025-segments')||'nu
  if(savedSeg&&savedSeg.segments){['p1','p2','p3'].forEach(k=>{const arr=savedSeg.segments[k];if(Array.isArray(arr)&&arr.length&&arr.every(b=>b&&isFinite(b.x)&&isFinite(b.y)&&isFinite(b.w)&&isFinite(b.h)))scanSegments[k]=arr.slice(0,SCAN_SEG_META[k].maxSegs).map((b,i)=>scanNormalizeSegment(k,b,i));scanSegmented[k]=!!(savedSeg.segmented&&savedSeg.segmented[k]);scanBoxes[k]=scanBoxGeometry(scanSegments[k][0]);});}
 }catch(e){}
 function scanSegRange(sec,i){const seg=(i&&typeof i==='object')?i:scanSegments[sec][i];if(seg&&seg.from&&seg.to)return seg.from+'–'+seg.to;const m=SCAN_SEG_META[sec];return (i*m.unit+1)+'–'+Math.min(m.maxQ,(i+1)*m.unit);}
-function scanGridName(sec,index){if(SCAN_SEG_META[sec])return SCAN_SEG_META[sec].label+(scanSegmented[sec]?' · lưới '+(index+1)+' · câu '+scanSegRange(sec,index):' · khung toàn phần');return sec==='sbd'?'Số báo danh':'Mã đề';}
+function scanGridName(sec,index){if(SCAN_SEG_META[sec])return SCAN_SEG_META[sec].label;return sec==='sbd'?'Số báo danh':'Mã đề';}
 function scanSaveBoxes(){['p1','p2','p3'].forEach(k=>{if(scanSegments[k][0])scanBoxes[k]=scanBoxGeometry(scanSegments[k][0]);});
  try{localStorage.setItem('scan-bgd2025-boxes',JSON.stringify(scanBoxes));localStorage.setItem('scan-bgd2025-segments',JSON.stringify({segmented:scanSegmented,segments:scanSegments}));}catch(e){}}
 function scanSetGridBox(sec,index,box){const g=scanClampBox(box);if(SCAN_SEG_META[sec]&&scanSegmented[sec]){const seg=scanSegments[sec][index]||scanNormalizeSegment(sec,g,index);scanSegments[sec][index]={...seg,...g};}else scanBoxes[sec]=g;return g;}
@@ -3829,7 +3829,7 @@ function scanRenderGridEditor(){
  const noteTitle=layout+' Kéo trong lưới để di chuyển, kéo ô vuông cạnh/góc hoặc Shift + phím mũi tên để đổi kích thước, phím mũi tên để di chuyển.'
   +(a.seg?' Đổi Từ câu–Đến câu xong lưới tự chia lại.':' Khung toàn phần phủ câu 1–'+to+'; bấm ✎ Tách lưới để sửa khoảng câu riêng.')
   +(scanFocusValid()?' Đang chỉ hiện lưới này; bấm lại chip hoặc Hiện tất cả lưới để xem mọi lưới.':' Bấm chip Câu … để chỉ hiện lưới đó.');
- el.innerHTML='<div class="scan-grid-editor-head"><b>✎ Đang sửa '+scanGridName(a.sec,a.index)+(a.seg?'':' · câu 1–'+to)+'</b></div>'
+ el.innerHTML='<div class="scan-grid-editor-head"><b>✎ Đang sửa lưới</b></div>'
   +'<div class="scan-grid-fields">'
   +'<label>Từ câu<input id="scan-grid-from" type="number" min="1" max="'+m.maxQ+'" step="1" value="'+from+'" '+(a.seg?'':'disabled')+'></label>'
   +'<label>Đến câu<input id="scan-grid-to" type="number" min="1" max="'+m.maxQ+'" step="1" value="'+to+'" '+(a.seg?'':'disabled')+'></label>'
@@ -3838,14 +3838,14 @@ function scanRenderGridEditor(){
   +'<label>Rộng (%)<input id="scan-grid-w" type="number" min="2" max="100" step="0.1" value="'+pct(a.box.w)+'"></label>'
   +'<label>Cao (%)<input id="scan-grid-h" type="number" min="2" max="100" step="0.1" value="'+pct(a.box.h)+'"></label>'
   +'</div><div class="scan-grid-actions">'
-  +(a.seg?scanSegments[a.sec].map((seg,i)=>{const foc=scanIsFocused(a.sec,i);return '<span class="scan-seg-item"><button type="button" class="scan-seg-chip '+a.sec+(a.index===i?' active':'')+(foc?' focused':'')+'" data-grid-seg="'+i+'" aria-pressed="'+foc+'" title="'+(foc?'Đang chỉ hiện lưới này trên ảnh — bấm lại để hiện tất cả lưới':'Chỉ hiện lưới '+m.label+' câu '+scanSegRange(a.sec,seg)+' trên ảnh để chỉnh sửa hoặc xóa')+'">'+(foc?'👁 ':'')+'Câu '+scanSegRange(a.sec,seg)+'</button><button type="button" class="scan-seg-delete" data-grid-delete-seg="'+i+'" title="Xóa lưới '+m.label+' câu '+scanSegRange(a.sec,seg)+'" aria-label="Xóa lưới '+m.label+' câu '+scanSegRange(a.sec,seg)+'">×</button></span>';}).join('')
-    :'<button type="button" class="scan-seg-chip '+a.sec+' active'+(scanIsFocused(a.sec,-1)?' focused':'')+'" data-grid-full="1" aria-pressed="'+scanIsFocused(a.sec,-1)+'" title="'+(scanIsFocused(a.sec,-1)?'Đang chỉ hiện khung toàn phần này — bấm lại để hiện tất cả lưới':'Chỉ hiện khung toàn phần '+m.label+' trên ảnh để chỉnh sửa')+'">'+(scanIsFocused(a.sec,-1)?'👁 ':'')+(need?'Khung toàn phần · Câu 1–'+need:'Chưa phủ lưới')+'</button>')
+  +(a.seg?scanSegments[a.sec].map((seg,i)=>{const foc=scanIsFocused(a.sec,i);return '<span class="scan-seg-item"><button type="button" class="scan-seg-chip '+a.sec+(a.index===i?' active':'')+(foc?' focused':'')+'" data-grid-seg="'+i+'" aria-pressed="'+foc+'" aria-label="Chỉ hiện lưới câu '+scanSegRange(a.sec,seg)+'">'+(foc?'👁 ':'')+'Câu '+scanSegRange(a.sec,seg)+'</button><button type="button" class="scan-seg-delete" data-grid-delete-seg="'+i+'" aria-label="Xóa lưới '+m.label+' câu '+scanSegRange(a.sec,seg)+'">×</button></span>';}).join('')
+    :'<button type="button" class="scan-seg-chip '+a.sec+' active'+(scanIsFocused(a.sec,-1)?' focused':'')+'" data-grid-full="1" aria-pressed="'+scanIsFocused(a.sec,-1)+'" aria-label="Chỉ hiện khung toàn phần">'+(scanIsFocused(a.sec,-1)?'👁 ':'')+(need?'Khung toàn phần':'Chưa phủ lưới')+'</button>')
   +(a.seg?'':'<button type="button" class="btn small" data-grid-action="split">✎ Tách lưới</button>')
   +'<button type="button" class="btn small alt" data-grid-action="add">+ Phủ tiếp</button>'
   +'<button type="button" class="btn small alt" data-grid-action="duplicate">⧉ Nhân bản lưới</button>'
   +(a.seg?'<button type="button" class="btn small alt" data-grid-action="delete">🗑 Xóa lưới này</button>':'')
   +(scanFocusValid()?'<button type="button" class="btn small alt" data-grid-action="showall">👁 Hiện tất cả lưới</button>':'')
-  +'</div>'+(note?'<div class="scan-grid-note" title="'+noteTitle+'">'+note+'</div>':'');
+  +'</div>'+(note?'<div class="scan-grid-note">'+note+'</div>':'');
  el.querySelectorAll('[data-grid-action]').forEach(b=>b.onclick=()=>{
   const action=b.dataset.gridAction;
   if(action==='split')scanSplitSegment(a.sec);
@@ -3977,7 +3977,7 @@ function scanDraw(){
  const cv=sc('scan-canvas'),ctx=cv.getContext('2d'),sheet=scanSheets[scanCurrent];
  ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
  if(sheet){cv.width=sheet.canvas.width;cv.height=sheet.canvas.height;ctx.drawImage(sheet.canvas,0,0);}
- else{cv.width=900;cv.height=1273;ctx.fillStyle='#eef2f8';ctx.fillRect(0,0,900,1273);ctx.fillStyle='#66738a';ctx.font='28px Arial';ctx.textAlign='center';ctx.fillText('Ảnh phiếu scan sẽ hiện ở đây',450,620);}
+ else{cv.width=900;cv.height=1273;ctx.fillStyle='#eef2f8';ctx.fillRect(0,0,900,1273);}
  if(sc('scan-show-grid').checked){
   const colors={sbd:'#7c3aed',code:'#db2777',p1:'#2563eb',p2:'#059669',p3:'#d97706'};
   const focusOn=scanFocusValid();
