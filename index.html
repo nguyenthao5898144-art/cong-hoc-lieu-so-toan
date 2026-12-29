@@ -335,6 +335,15 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .scan-results{overflow:auto}
 .scan-results input{min-width:110px;padding:7px 8px}
 .scan-results td,.scan-results th{white-space:nowrap}
+.scan-queue{border:1px solid #fed7aa;background:#fffdf7;border-radius:14px;padding:12px;margin:10px 0}
+.scan-queue-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.scan-queue-head b{font-size:15px}.scan-file-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px;margin-top:10px;max-height:360px;overflow:auto;padding-right:2px}
+.scan-file{display:flex;gap:9px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;min-width:0}
+.scan-file.current{outline:3px solid #f59e0b}.scan-file img{width:44px;height:58px;object-fit:cover;border:1px solid var(--line);border-radius:6px;background:#eef2f8;flex:0 0 auto}
+.scan-file-main{min-width:0;flex:1}.scan-file-name{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan-file-meta{font-size:12px;color:var(--mut);line-height:1.35}.scan-file-state{font-weight:800}.scan-file-state.ok{color:#047857}.scan-file-state.warn{color:#b45309}
+.scan-progress{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:10px;display:none}.scan-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#dc2626);transition:width .2s}
+.scan-empty{color:var(--mut);font-size:13px;padding:10px;border:1px dashed var(--line);border-radius:10px;text-align:center;margin-top:10px}
 .flag{color:var(--gold);font-weight:800}
 input[type=range]{padding:0}
 
@@ -1178,7 +1187,12 @@ body.in-giao-bai .wrap{padding-bottom:0}
 <div class="panel" id="az-scan-panel">
 <h3>🖨️ Chấm bài online bằng file scan — mẫu phiếu trả lời trắc nghiệm BGD 2025</h3>
 <div class="scan-hero"><div><b>1 · Chọn đề + đáp án</b>Lấy đáp án Phần I từ đề đã tạo hoặc nhập tay.</div><div><b>2 · Tải / kéo thả scan</b>Ảnh JPG, PNG hoặc PDF nhiều phiếu cùng lúc.</div><div><b>3 · Căn khung ô tô</b>Kéo khung khớp SBD, mã đề, Phần I/II/III một lần.</div><div><b>4 · Chấm + lưu điểm</b>Sửa ô gắn cờ ⚠️, lưu vào danh sách đã thi, xuất CSV/JSON.</div></div>
-<div class="scan-drop" id="scan-drop" role="button" tabindex="0" aria-label="Kéo thả hoặc bấm để chọn file scan phiếu BGD 2025">📂 Kéo thả file scan vào đây hoặc bấm để chọn file<small>Chấp nhận ảnh JPG/PNG và PDF · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ</small></div>
+<div class="scan-drop" id="scan-drop" role="button" tabindex="0" aria-label="Kéo thả nhiều file scan hoặc bấm để chọn nhiều ảnh PDF scan phiếu BGD 2025">📂 Kéo thả nhiều file scan vào đây hoặc bấm để chọn nhiều file<small>Chọn cùng lúc nhiều ảnh JPG/PNG/WebP và nhiều PDF · mỗi trang PDF là một phiếu · xử lý ngay trên trình duyệt, ảnh không tải lên máy chủ</small></div>
+<div class="scan-queue" id="scan-queue">
+<div class="scan-queue-head"><b>🗂️ Danh sách file scan đã tải</b><span class="note" id="scan-queue-summary">Chưa có file nào.</span><span class="row" style="margin:0"><button class="btn small alt" id="scan-add-more" type="button">＋ Thêm file</button><button class="btn small alt" id="scan-clear-files" type="button">🗑️ Xóa tất cả</button></span></div>
+<div class="scan-progress" id="scan-progress" aria-hidden="true"><i id="scan-progress-bar"></i></div>
+<div class="scan-file-list" id="scan-file-list"></div>
+</div>
 <p class="note">Mẫu phiếu theo Công văn 1239/BGDĐT-QLCL: <b>Phần I</b> tối đa 40 câu A/B/C/D · <b>Phần II</b> tối đa 8 câu Đúng/Sai (mỗi câu 4 ý) · <b>Phần III</b> tối đa 6 câu trả lời ngắn · <b>Số báo danh 8 chữ số</b> · <b>Mã đề 4 chữ số</b>. Trang đọc ô tô ngay trên trình duyệt (ảnh không tải lên máy chủ), chấm theo thang tốt nghiệp THPT 2025 và xuất kết quả CSV/JSON.</p>
 <div class="warn"><b>Cách dùng:</b> 1) Chọn cấu trúc + nhập đáp án. 2) Tải ảnh/PDF scan (nhiều phiếu cùng lúc được). 3) <b>Căn chỉnh:</b> bấm chọn từng vùng (SBD, Mã đề, Phần I/II/III) rồi kéo chuột vẽ khung bao đúng vùng ô tô trên ảnh — các chấm tròn phải nằm giữa các ô. Căn một lần, trang nhớ cho lần sau. 4) Bấm Nhận dạng &amp; chấm, kiểm tra/sửa các ô bị gắn cờ ⚠️ rồi lưu/xuất kết quả.</div>
 <div class="form" style="margin-top:12px">
@@ -1198,7 +1212,7 @@ body.in-giao-bai .wrap{padding-bottom:0}
 </div>
 <div class="row" style="margin-top:10px">
 <button class="btn alt" id="scan-key-from-exam" type="button">⬇ Lấy đáp án Phần I từ đề đã chọn</button>
-<label class="btn" style="cursor:pointer">📂 Tải ảnh/PDF scan phiếu<input id="scan-files" type="file" class="hidden" accept="image/*,.pdf" multiple></label>
+<label class="btn" style="cursor:pointer">📂 Tải nhiều ảnh/PDF scan<input id="scan-files" type="file" class="hidden" accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.pdf" multiple></label>
 <button class="btn alt" id="scan-demo" type="button">🧪 Tạo phiếu mẫu thử</button>
 <button class="btn alt" id="scan-reset-boxes" type="button">↺ Đặt lại khung căn chỉnh</button>
 </div>
@@ -1215,7 +1229,7 @@ body.in-giao-bai .wrap{padding-bottom:0}
 </div>
 <div class="scan-wrap"><canvas id="scan-canvas" width="900" height="1273"></canvas></div>
 <div class="row" style="margin-top:10px">
-<button class="btn" id="scan-grade" type="button">🔍 Nhận dạng ô tô &amp; chấm tất cả phiếu</button>
+<button class="btn" id="scan-grade" type="button">🔍 Chấm hàng loạt tất cả phiếu</button>
 <button class="btn alt" id="scan-save" type="button">💾 Lưu điểm vào danh sách đã thi</button>
 <button class="btn alt" id="scan-export-csv" type="button">⬇ Xuất kết quả CSV</button>
 <button class="btn alt" id="scan-export-json" type="button">⬇ Xuất kết quả JSON</button>
@@ -3348,6 +3362,21 @@ let scanCurrent=0, scanActiveBox='', scanDrag=null;
 const sc=id=>document.getElementById(id);
 function scanCounts(){return[Math.min(40,Math.max(0,parseInt(sc('scan-n1').value)||0)),Math.min(8,Math.max(0,parseInt(sc('scan-n2').value)||0)),Math.min(6,Math.max(0,parseInt(sc('scan-n3').value)||0))];}
 function scanStatus(m){sc('scan-status').innerHTML=m;}
+let scanBusy=false,scanSeq=0;
+function scanFmtSize(n){if(!n)return'';if(n<1024)return n+' B';if(n<1048576)return Math.round(n/102.4)/10+' KB';return Math.round(n/104857.6)/10+' MB';}
+function scanThumb(canvas){try{const c=document.createElement('canvas');const k=Math.min(1,120/Math.max(canvas.width,canvas.height));c.width=Math.max(1,Math.round(canvas.width*k));c.height=Math.max(1,Math.round(canvas.height*k));c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72);}catch(e){return'';}}
+function scanProgress(done,total,label){const box=sc('scan-progress'),bar=sc('scan-progress-bar');if(!box||!bar)return;if(!total){box.style.display='none';bar.style.width='0';return;}box.style.display='block';bar.style.width=Math.round(done/total*100)+'%';if(label)scanStatus(label+' <b>'+done+'/'+total+'</b> ('+Math.round(done/total*100)+'%)');}
+function scanRenderQueue(){
+ const list=sc('scan-file-list'),sum=sc('scan-queue-summary');if(!list||!sum)return;
+ const files=new Set(scanSheets.map(x=>x.source||x.name)).size,graded=scanSheets.filter(x=>x.state==='graded'||x.state==='warn').length;
+ sum.textContent=scanSheets.length?files+' file · '+scanSheets.length+' phiếu'+(graded?' · đã chấm '+graded+'/'+scanSheets.length:' · chưa chấm'):'Chưa có file nào.';
+ if(!scanSheets.length){list.innerHTML='<div class="scan-empty">Chưa có file scan. Thầy kéo thả nhiều ảnh/PDF vào ô phía trên hoặc bấm “Thêm file” nghen.</div>';return;}
+ list.innerHTML=scanSheets.map((x,i)=>{const st=x.state==='graded'?'<span class="scan-file-state ok">✅ Đã chấm</span>':x.state==='warn'?'<span class="scan-file-state warn">⚠️ Đã chấm, cần kiểm tra</span>':x.state==='grading'?'<span class="scan-file-state warn">⏳ Đang chấm…</span>':'<span class="scan-file-state">Chưa chấm</span>';
+  return '<div class="scan-file'+(i===scanCurrent?' current':'')+'">'+(x.thumb?'<img alt="" src="'+x.thumb+'">':'<img alt="">')+'<div class="scan-file-main"><div class="scan-file-name" title="'+esc(x.name)+'">'+(i+1)+'. '+esc(x.name)+'</div><div class="scan-file-meta">'+esc(x.kind||'Ảnh scan')+(x.size?' · '+scanFmtSize(x.size):'')+' · '+x.canvas.width+'×'+x.canvas.height+'<br>'+st+'</div></div><span style="display:grid;gap:5px"><button class="btn small alt" type="button" data-scan-view="'+i+'">Xem</button><button class="btn small alt" type="button" data-scan-remove="'+i+'" '+(scanBusy?'disabled':'')+'>Xóa</button></span></div>';}).join('');
+ list.querySelectorAll('[data-scan-view]').forEach(b=>b.onclick=()=>{scanCurrent=+b.dataset.scanView;scanRefreshSelect();scanDraw();scanRenderQueue();sc('scan-canvas').scrollIntoView({behavior:'smooth',block:'center'});});
+ list.querySelectorAll('[data-scan-remove]').forEach(b=>b.onclick=()=>{if(scanBusy)return;const i=+b.dataset.scanRemove;scanSheets.splice(i,1);scanResults=[];scanRenderResults();scanCurrent=Math.max(0,Math.min(scanCurrent,scanSheets.length-1));scanRefreshSelect();scanDraw();scanRenderQueue();scanStatus(scanSheets.length?'Đã xóa một phiếu. Còn <b>'+scanSheets.length+' phiếu</b> trong danh sách.':'Đã xóa hết file scan.');});
+}
+function scanAfterLoad(){scanRefreshSelect();scanDraw();scanRenderQueue();}
 // Lưới ô tô theo mẫu phiếu: trả về [{sec,q,sub,opt,x,y}] tọa độ chuẩn hoá 0..1
 function scanBubbles(){
  const[n1,n2,n3]=scanCounts(),out=[],B=scanBoxes;
@@ -3376,7 +3405,7 @@ function scanRefreshSelect(){
  sc('scan-sheet-select').innerHTML=scanSheets.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('')||'<option value="">Chưa có phiếu</option>';
  sc('scan-sheet-select').value=String(scanCurrent);
 }
-sc('scan-sheet-select').onchange=e=>{scanCurrent=parseInt(e.target.value)||0;scanDraw();};
+sc('scan-sheet-select').onchange=e=>{scanCurrent=parseInt(e.target.value)||0;scanDraw();scanRenderQueue();};
 sc('scan-show-grid').onchange=scanDraw;
 document.querySelectorAll('[data-scan-box]').forEach(b=>b.onclick=()=>{
  scanActiveBox=scanActiveBox===b.dataset.scanBox?'':b.dataset.scanBox;
@@ -3428,24 +3457,39 @@ async function scanLoadPdf(file){
   const page=await pdf.getPage(i),vp=page.getViewport({scale:2.2});
   const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
   await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-  out.push({name:file.name+' — trang '+i,canvas:c});
+  out.push({id:++scanSeq,name:file.name+' — trang '+i,source:file.name,kind:'PDF · trang '+i+'/'+pdf.numPages,size:file.size,state:'ready',canvas:c,thumb:scanThumb(c)});
  }
  return out;
 }
-sc('scan-files').onchange=async e=>{
- const files=[...e.target.files];if(!files.length)return;
- scanStatus('Đang đọc '+files.length+' file scan…');
- try{
-  for(const f of files){
-   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name))scanSheets.push(...await scanLoadPdf(f));
-   else{const url=URL.createObjectURL(f);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});
-    scanSheets.push({name:f.name,canvas:scanCanvasFromImage(img)});URL.revokeObjectURL(url);}
-  }
-  scanCurrent=scanSheets.length-1;scanRefreshSelect();scanDraw();
-  scanStatus('Đã tải <b>'+scanSheets.length+' phiếu</b>. Căn khung lưới khớp ô tô ở phiếu đầu tiên rồi bấm <b>Nhận dạng ô tô & chấm tất cả phiếu</b> nghen.');
- }catch(err){scanStatus('⚠️ Không đọc được file scan: '+esc(err.message||err)+'. PDF cần Internet để tải thư viện đọc PDF; thầy thử xuất PDF thành ảnh JPG/PNG rồi tải lại nghen.');}
- e.target.value='';
-};
+async function scanLoadFiles(fileList){
+ const files=[...fileList].sort((a,b)=>a.name.localeCompare(b.name,'vi',{numeric:true}));
+ if(!files.length||scanBusy)return;
+ scanBusy=true;scanProgress(0,files.length,'Đang đọc file scan…');scanRenderQueue();
+ let added=0;const errors=[];
+ for(let fi=0;fi<files.length;fi++){
+  const f=files[fi];
+  try{
+   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const pages=await scanLoadPdf(f);scanSheets.push(...pages);added+=pages.length;}
+   else if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|bmp|tiff?)$/i.test(f.name)){
+    const url=URL.createObjectURL(f);const img=new Image();
+    try{await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error('ảnh không mở được'));img.src=url;});
+     const canvas=scanCanvasFromImage(img);
+     scanSheets.push({id:++scanSeq,name:f.name,source:f.name,kind:'Ảnh scan',size:f.size,state:'ready',canvas,thumb:scanThumb(canvas)});added++;
+    }finally{URL.revokeObjectURL(url);}
+   }else errors.push(f.name+': định dạng chưa hỗ trợ');
+  }catch(err){errors.push(f.name+': '+(err.message||err));}
+  scanProgress(fi+1,files.length,'Đang đọc file scan…');scanRenderQueue();
+  await new Promise(r=>setTimeout(r,0));
+ }
+ scanBusy=false;scanProgress(0,0);
+ if(added)scanCurrent=scanSheets.length-added;
+ scanAfterLoad();
+ scanStatus((added?'✅ Đã tải thêm <b>'+added+' phiếu</b> từ '+files.length+' file. Tổng danh sách: <b>'+scanSheets.length+' phiếu</b>. Căn khung ở phiếu đầu rồi bấm <b>Chấm hàng loạt tất cả phiếu</b> nghen.':'⚠️ Chưa tải được phiếu nào.')
+  +(errors.length?'<br>⚠️ File lỗi/bỏ qua: '+errors.map(esc).join('; ')+'. PDF cần Internet để tải thư viện đọc PDF; thầy có thể xuất PDF thành ảnh JPG/PNG rồi tải lại.':''));
+}
+sc('scan-files').onchange=async e=>{await scanLoadFiles(e.target.files);e.target.value='';};
+sc('scan-add-more').onclick=()=>sc('scan-files').click();
+sc('scan-clear-files').onclick=()=>{if(scanBusy||!scanSheets.length)return;if(!confirm('Xóa tất cả '+scanSheets.length+' phiếu scan khỏi danh sách?'))return;scanSheets=[];scanResults=[];scanCurrent=0;scanRenderResults();scanAfterLoad();scanStatus('Đã xóa tất cả file scan khỏi danh sách.');};
 // Phiếu mẫu thử: vẽ phiếu + tô sẵn đáp án mẫu để kiểm tra bộ nhận dạng
 sc('scan-demo').onclick=()=>{
  const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');
@@ -3467,8 +3511,8 @@ sc('scan-demo').onclick=()=>{
   x.beginPath();x.arc(bb.x*1240,bb.y*1754,11,0,7);x.strokeStyle='#e91e63';x.lineWidth=2;x.stroke();
   if(filled.has(id)){x.beginPath();x.arc(bb.x*1240,bb.y*1754,10,0,7);x.fillStyle='#333';x.fill();}
  });
- scanSheets.push({name:'Phiếu mẫu thử (tô đúng đáp án mẫu)',canvas:c});
- scanCurrent=scanSheets.length-1;scanRefreshSelect();scanDraw();
+ scanSheets.push({id:++scanSeq,name:'Phiếu mẫu thử (tô đúng đáp án mẫu)',source:'Phiếu mẫu thử',kind:'Phiếu mẫu',state:'ready',canvas:c,thumb:scanThumb(c)});
+ scanCurrent=scanSheets.length-1;scanAfterLoad();
  scanStatus('Đã tạo phiếu mẫu thử tô đúng đáp án mẫu (SBD 01234567, mã đề 0123). Bấm <b>Nhận dạng ô tô & chấm</b> — kết quả đúng phải là <b>10 điểm</b> nghen.');
 };
 // Nhận dạng ô tô
@@ -3544,16 +3588,27 @@ function scanRenderResults(){
  +'</table><p class="note">Thầy sửa trực tiếp SBD/mã đề/đáp án đọc được trong bảng nếu ô bị gắn cờ, điểm tự tính lại. Xong bấm <b>Lưu điểm</b> hoặc xuất CSV/JSON.</p>';
  box.querySelectorAll('[data-scan-f]').forEach(inp=>inp.onchange=()=>{scanResults[+inp.dataset.i][inp.dataset.scanF]=inp.value.trim();scanRenderResults();});
 }
-sc('scan-grade').onclick=()=>{
- if(!scanSheets.length)return alert('Tải ảnh/PDF scan phiếu trước, hoặc tạo phiếu mẫu thử nghen.');
+sc('scan-grade').onclick=async()=>{
+ if(scanBusy)return;
+ if(!scanSheets.length)return alert('Tải nhiều ảnh/PDF scan phiếu trước, hoặc tạo phiếu mẫu thử nghen.');
  const{k1,k2,k3,n1,n2,n3}=scanKeys();
  if(n1&&k1.length<n1)return alert('Đáp án Phần I mới có '+k1.length+'/'+n1+' câu. Nhập đủ đáp án hoặc lấy từ đề đã chọn nghen.');
  if(n2&&k2.length<n2)return alert('Đáp án Phần II mới có '+k2.length+'/'+n2+' câu nghen.');
  if(n3&&k3.length<n3)return alert('Đáp án Phần III mới có '+k3.length+'/'+n3+' câu nghen.');
- scanResults=scanSheets.map(scanReadSheet);
- scanRenderResults();
+ scanBusy=true;sc('scan-grade').disabled=true;scanResults=[];
+ scanSheets.forEach(x=>x.state='ready');scanRenderQueue();
+ for(let i=0;i<scanSheets.length;i++){
+  scanCurrent=i;scanSheets[i].state='grading';scanRefreshSelect();scanDraw();scanRenderQueue();
+  scanProgress(i,scanSheets.length,'Đang chấm hàng loạt phiếu scan…');
+  await new Promise(r=>setTimeout(r,0));
+  const result=scanReadSheet(scanSheets[i]);scanResults.push(result);
+  scanSheets[i].state=result.flags.length?'warn':'graded';
+  scanProgress(i+1,scanSheets.length,'Đang chấm hàng loạt phiếu scan…');scanRenderQueue();
+ }
+ scanBusy=false;sc('scan-grade').disabled=false;scanProgress(0,0);scanRenderResults();scanRenderQueue();
  const flagged=scanResults.filter(r=>r.flags.length).length;
- scanStatus('✅ Đã nhận dạng & chấm <b>'+scanResults.length+' phiếu</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới nghen.');
+ scanStatus('✅ Đã chấm hàng loạt <b>'+scanResults.length+' phiếu</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới nghen.');
+ sc('scan-results').scrollIntoView({behavior:'smooth',block:'start'});
 };
 sc('scan-export-csv').onclick=()=>{
  if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
@@ -3592,7 +3647,7 @@ if(scanDrop){const openFiles=()=>sc('scan-files').click();scanDrop.onclick=openF
  scanDrop.addEventListener('drop',e=>{const files=e.dataTransfer&&e.dataTransfer.files;if(!files||!files.length)return;const input=sc('scan-files');try{input.files=files;}catch(err){}input.dispatchEvent(new Event('change',{bubbles:true}));});}
 document.querySelectorAll('[data-az="off-scan"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>sc('az-scan-panel').scrollIntoView({behavior:'smooth',block:'start'}),60)));
 if(typeof azRender==='function')azRender();
-scanRefreshSelect();scanDraw();
+scanAfterLoad();
 })();
 </script>
 <script>
