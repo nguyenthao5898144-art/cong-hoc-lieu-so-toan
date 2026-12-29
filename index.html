@@ -1422,6 +1422,12 @@ body.az-panel-open #az-back{visibility:hidden}
 <label>Điểm mỗi câu Phần III<input id="scan-pt3" type="number" step="0.05" min="0" value="0.5"></label>
 <label>Chọn đề (lấy đáp án Phần I)<select class="az-exam" id="scan-exam"></select></label>
 <label>Chọn lớp (để lưu điểm)<select class="az-class" id="scan-class"></select></label>
+<div class="wide row" style="margin:0;align-items:end">
+<label class="btn alt" style="cursor:pointer">📂 Tải file đáp án<input id="scan-key-file" type="file" class="hidden" accept=".xlsx,.xls,.csv,.txt,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain,application/json"></label>
+<button class="btn alt" id="scan-key-template" type="button">⬇ Tải file Excel mẫu</button>
+<label style="flex:1;min-width:230px">Mã đề đáp án<select id="scan-key-code"><option value="__manual">Nhập tay bên dưới</option></select></label>
+<span class="note" id="scan-key-file-status" style="flex-basis:100%">File Excel .xlsx/.xls nhiều mã đề: mỗi dòng một mã (cột Mã đề · Phần I · Phần II · Phần III) hoặc mỗi sheet một mã đề. Cũng nhận CSV/TXT/JSON.</span>
+</div>
 <label class="wide">Đáp án Phần I (chuỗi ABCD…)<input id="scan-key1" placeholder="Ví dụ: ABCDABCDABCD"></label>
 <label class="wide">Đáp án Phần II — mỗi câu 4 ý Đ/S, ngăn cách bằng dấu ; (D = Đúng, S = Sai)<input id="scan-key2" placeholder="Ví dụ: DSDS; SSDD; DDDD; SDSD"></label>
 <label class="wide">Đáp án Phần III — trả lời ngắn, ngăn cách bằng dấu ;<input id="scan-key3" placeholder="Ví dụ: 2; -1,5; 0,25; 10; 3; -4"></label>
@@ -4198,6 +4204,255 @@ sc('scan-key-from-exam').onclick=()=>{
  if(parseInt(sc('scan-n1').value)!==exam.questions.length&&exam.questions.length<=40)sc('scan-n1').value=exam.questions.length;
  const inferredSubject=exam.subject||scanInferSubject((exam.grade||'')+' '+exam.title);if(inferredSubject)scanApplySubject(inferredSubject);scanRenderSegments();scanStatus('Đã lấy đáp án Phần I từ đề <b>'+esc(exam.title)+'</b>: '+exam.questions.length+' câu'+(inferredSubject?' · môn chấm: <b>'+esc(inferredSubject)+'</b>':'')+'.');
 };
+
+// ===== Tải file đáp án nhiều mã đề (Excel .xlsx/.xls ưu tiên, CSV/TXT/JSON) =====
+let scanAnswerCodes={}; // khóa: mã đã chuẩn hóa -> {code,k1,k2:[],k3:[]}
+function scanKeyNorm(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function scanCodeNorm(v){let c=String(v??'').trim().toUpperCase().replace(/\s+/g,'');const m=c.match(/^(?:MÃĐỀ|MADE|MÃ|MA|CODE|ĐỀ|DE)[:.\-]?(.+)$/);if(m)c=m[1];if(/^\d+$/.test(c))c=c.replace(/^0+(?=\d)/,'');return c;}
+function scanCodeDisplay(v){let c=String(v??'').trim().replace(/^(?:mã\s*đề|ma\s*de|mã|ma|code)\s*[:.\-]?\s*/i,'').trim();return c||String(v??'').trim();}
+function scanParseP1(v){
+ if(Array.isArray(v))return v.map(x=>scanParseP1(x)).join('');
+ const t=String(v??'').toUpperCase();
+ const pairs=[...t.matchAll(/(?:^|[\s;,|])(\d{1,2})\s*[.\):\-]\s*([A-D])(?=$|[\s;,|])/g)];
+ if(pairs.length>=3){const arr=[];pairs.forEach(m=>{arr[parseInt(m[1])-1]=m[2];});return arr.map(x=>x||'-').join('').replace(/-+$/,'');}
+ return t.replace(/[^A-D]/g,'');
+}
+function scanParseP2(v){
+ if(Array.isArray(v)){const out=[];v.forEach(x=>{if(Array.isArray(x))out.push(scanParseP2(x.join(''))[0]||'');else out.push(...scanParseP2(x));});return out.filter(Boolean);}
+ let t=String(v??'').toUpperCase().replace(/ĐÚNG/g,'D').replace(/DUNG/g,'D').replace(/SAI/g,'S').replace(/TRUE/g,'D').replace(/FALSE/g,'S').replace(/Đ/g,'D');
+ t=t.replace(/[^DS]/g,'');
+ const out=[];for(let i=0;i+4<=t.length;i+=4)out.push(t.slice(i,i+4));
+ return out;
+}
+function scanFmtP3(v){const t=String(v??'').trim().replace(/\s+/g,'');const m=t.match(/-?\d+(?:[.,]\d+)?/);return m?m[0].replace('.',','):'';}
+function scanParseP3(v){
+ if(Array.isArray(v))return v.map(scanFmtP3).filter(x=>x!=='');
+ const t=String(v??'').trim();if(!t)return[];
+ let parts=t.split(/[;|\n]/).map(x=>x.trim()).filter(Boolean);
+ if(parts.length===1&&/\s/.test(parts[0])&&!/[a-zA-ZÀ-ỹ]/.test(parts[0]))parts=parts[0].split(/\s+/);
+ return parts.map(scanFmtP3).filter(x=>x!=='');
+}
+function scanKeyEntry(map,codeRaw){
+ const code=scanCodeDisplay(codeRaw),key=scanCodeNorm(codeRaw)||'__single';
+ if(!map[key])map[key]={code:code||'',k1:'',k2:[],k3:[]};
+ return map[key];
+}
+function scanKeyMerge(map,codeRaw,part){
+ const e=scanKeyEntry(map,codeRaw);if(!part)return e;
+ if(part.k1&&part.k1.length>=e.k1.length)e.k1=part.k1;
+ if(part.k2&&part.k2.length>=e.k2.length)e.k2=part.k2;
+ if(part.k3&&part.k3.length>=e.k3.length)e.k3=part.k3;
+ return e;
+}
+function scanParseSections(text){
+ const out={k1:'',k2:[],k3:[]};const t=String(text||'');
+ const re=/(?:phần|phan|part)\s*(iii|ii|i|3|2|1)\b\s*[:.\-]?\s*/gi;let m;const hits=[];
+ while((m=re.exec(t)))hits.push({part:m[1].toLowerCase(),start:m.index,end:re.lastIndex});
+ hits.forEach((h,i)=>{
+  const body=t.slice(h.end,i+1<hits.length?hits[i+1].start:undefined);
+  if(h.part==='i'||h.part==='1'){const v=scanParseP1(body);if(v.length>out.k1.length)out.k1=v;}
+  else if(h.part==='ii'||h.part==='2'){const v=scanParseP2(body);if(v.length>out.k2.length)out.k2=v;}
+  else{const v=scanParseP3(body);if(v.length>out.k3.length)out.k3=v;}
+ });
+ return out;
+}
+function scanPartOf(v){const n=' '+scanKeyNorm(v)+' ';if(/ phan iii | phan 3 | part iii | part 3 /.test(n))return 3;if(/ phan ii | phan 2 | part ii | part 2 /.test(n))return 2;if(/ phan i | phan 1 | part i | part 1 /.test(n))return 1;const t=String(v??'').trim();if(t==='1'||t==='2'||t==='3')return parseInt(t);return 0;}
+function scanSheetCode(name){
+ const n=scanKeyNorm(name);
+ if(!n||/^(sheet|trang|dap an|answer|mau|huong dan|guide)/.test(n))return'';
+ const m=String(name).match(/(?:mã\s*đề|ma\s*de|mã|ma|code|đề|de)\s*[:.\-]?\s*([A-Za-z0-9]+)/i);
+ if(m)return m[1];
+ if(/^[A-Za-z]?\d{2,6}$/.test(String(name).trim()))return String(name).trim();
+ return'';
+}
+function scanParseAnswerSheets(sheets){
+ const map={},warnings=[];
+ sheets.forEach(sheet=>{
+  const rows=(sheet.rows||[]).map(r=>(Array.isArray(r)?r:[r]).map(x=>String(x??'').trim())).filter(r=>r.some(Boolean));
+  if(!rows.length)return;
+  if(/huong dan|guide/.test(scanKeyNorm(sheet.name)))return;
+  const sheetCode=scanSheetCode(sheet.name);
+  // Tìm dòng tiêu đề
+  let hi=-1,head=[];
+  for(let i=0;i<Math.min(rows.length,12);i++){const h=rows[i].map(scanKeyNorm);if(h.some(x=>/ma de|^ma$|code/.test(x))||h.some(x=>/dap an|answer/.test(x))||h.filter(x=>/phan (i|ii|iii|1|2|3)/.test(x)).length>=2){hi=i;head=h;break;}}
+  const col=(re)=>head.findIndex(h=>re.test(h));
+  const cCode=col(/ma de|^ma$|code/),cPart=col(/^phan$|^part$/),cQ=col(/^(cau|question|stt|so cau)/),cAns=col(/^(dap an|answer|key)$/);
+  const cP=[-1,-1,-1];head.forEach((h,j)=>{const p=scanPartOf(h);if(p&&(/dap an|phan|part/.test(h)))cP[p-1]=j;});
+  const cIdea=['a','b','c','d'].map(x=>head.findIndex(h=>h===x||h==='y '+x||h==='cau '+x));
+  let handled=false;
+  if(hi>=0){
+   const body=rows.slice(hi+1);
+   if(cCode>=0&&cQ<0&&cP.some(j=>j>=0)){
+    // Mỗi dòng một mã đề: Mã đề | Phần I | Phần II | Phần III
+    body.forEach(r=>{if(!r[cCode])return;handled=true;scanKeyMerge(map,r[cCode],{k1:cP[0]>=0?scanParseP1(r[cP[0]]):'',k2:cP[1]>=0?scanParseP2(r[cP[1]]):[],k3:cP[2]>=0?scanParseP3(r[cP[2]]):[]});});
+   }else if(cQ>=0&&(cAns>=0||cP.some(j=>j>=0))||cIdea.every(j=>j>=0)){
+    // Bảng dài: (Mã đề) | (Phần) | Câu | Đáp án — hoặc Câu | Phần I | Phần II | Phần III — hoặc ý a b c d
+    let curPart=0;
+    body.forEach(r=>{
+     const joined=r.join(' ');const pOnly=scanPartOf(joined);
+     if(pOnly&&r.filter(Boolean).length<=2&&!/^[A-D]$/i.test(r[cAns]||'')){curPart=pOnly;return;}
+     const code=cCode>=0?r[cCode]:sheetCode;
+     const q=parseInt(String(r[cQ]||'').replace(/\D/g,''));if(!q)return;
+     const e=scanKeyEntry(map,code);handled=true;
+     const part=cPart>=0?scanPartOf(r[cPart]):curPart;
+     if(cIdea.every(j=>j>=0)&&(part===2||cAns<0)){const g=scanParseP2(cIdea.map(j=>r[j]).join(''));if(g[0])e.k2[q-1]=g[0];}
+     else if(cAns>=0){
+      const v=r[cAns];let p=part;
+      if(!p){if(/^[A-D]$/i.test(v.trim()))p=1;else if(scanParseP2(v).length&&/^[ĐDStTfF\s;,]+$/.test(v.trim()))p=2;else if(scanFmtP3(v)!=='')p=3;}
+      if(p===1){const a=scanParseP1(v);if(a)e.k1=e.k1.padEnd(q-1,'-')+a[0]+e.k1.slice(q);}
+      else if(p===2){const g=scanParseP2(v);if(g[0])e.k2[q-1]=g[0];}
+      else if(p===3){const a=scanFmtP3(v);if(a!=='')e.k3[q-1]=a;}
+     }else{
+      if(cP[0]>=0&&r[cP[0]]){const a=scanParseP1(r[cP[0]]);if(a)e.k1=e.k1.padEnd(q-1,'-')+a[0]+e.k1.slice(q);}
+      if(cP[1]>=0&&r[cP[1]]){const g=scanParseP2(r[cP[1]]);if(g[0])e.k2[q-1]=g[0];}
+      if(cP[2]>=0&&r[cP[2]]){const a=scanFmtP3(r[cP[2]]);if(a!=='')e.k3[q-1]=a;}
+     }
+    });
+   }else if(cP.filter(j=>j>=0&&head[j]).length>=2){
+    // Một dòng đáp án 3 phần (sheet là một mã đề)
+    body.forEach(r=>{handled=true;scanKeyMerge(map,sheetCode,{k1:cP[0]>=0?scanParseP1(r[cP[0]]):'',k2:cP[1]>=0?scanParseP2(r[cP[1]]):[],k3:cP[2]>=0?scanParseP3(r[cP[2]]):[]});});
+   }
+  }
+  if(!handled){
+   // Khối văn bản: Mã đề: 101 / Phần I: ... lặp lại, hoặc sheet là một mã
+   const text=rows.map(r=>r.join('\t')).join('\n');
+   const codeRe=/(?:mã\s*đề|ma\s*de|code)\s*[:.\-]?\s*([A-Za-z0-9]+)/gi;let m;const hits=[];
+   while((m=codeRe.exec(text)))hits.push({code:m[1],start:m.index,end:codeRe.lastIndex});
+   if(hits.length>1||(hits.length===1&&!sheetCode)){
+    hits.forEach((h,i)=>{const body=text.slice(h.end,i+1<hits.length?hits[i+1].start:undefined);scanKeyMerge(map,h.code,scanParseSections(body));});
+   }else{
+    let part=scanParseSections(text);
+    if(!part.k1&&!part.k2.length&&!part.k3.length){
+     // Không nhãn: chuỗi ABCD dài nhất, nhóm Đ/S, dòng số ngăn ;
+     const cells=rows.flat();
+     cells.forEach(c=>{const a=c.toUpperCase().replace(/[^A-D]/g,'');if(/^[A-D\s;,|]+$/.test(c.toUpperCase())&&a.length>part.k1.length)part.k1=a;const g=scanParseP2(c);if(/^[ĐDStTfF\s;,|]+$/.test(c)&&g.length>part.k2.length)part.k2=g;});
+     const numLine=cells.find(c=>/;/.test(c)&&scanParseP3(c).length>=2&&!/[A-DĐ]/i.test(c.replace(/-?\d/g,'')));
+     if(numLine)part.k3=scanParseP3(numLine);
+    }
+    if(part.k1||part.k2.length||part.k3.length)scanKeyMerge(map,sheetCode,part);
+   }
+  }
+ });
+ // Dọn mảng thưa, bỏ mã trống
+ Object.keys(map).forEach(k=>{const e=map[k];e.k2=Array.from(e.k2,x=>x||'----');e.k3=Array.from(e.k3,x=>x??'');if(!e.k1&&!e.k2.length&&!e.k3.length)delete map[k];});
+ return{map,warnings};
+}
+function scanParseAnswerJson(data){
+ const map={};
+ const fromObj=(code,obj)=>{
+  if(!obj||typeof obj!=='object')return;
+  const get=(names)=>{for(const k of Object.keys(obj)){if(names.includes(scanKeyNorm(k).replace(/ /g,'')))return obj[k];}return undefined;};
+  const p1=get(['phan1','phani','part1','parti','p1','key1','dapanphan1','dapan1']);
+  const p2=get(['phan2','phanii','part2','partii','p2','key2','dapanphan2','dapan2']);
+  const p3=get(['phan3','phaniii','part3','partiii','p3','key3','dapanphan3','dapan3']);
+  if(p1!==undefined||p2!==undefined||p3!==undefined){scanKeyMerge(map,code,{k1:scanParseP1(p1||''),k2:scanParseP2(p2||[]),k3:scanParseP3(p3||[])});return;}
+  Object.entries(obj).forEach(([k,v])=>{if(v&&typeof v==='object')fromObj(k,v);});
+ };
+ if(Array.isArray(data)){
+  if(data.length&&data.every(x=>x&&typeof x==='object'&&!Array.isArray(x))){
+   const keys=[...new Set(data.flatMap(x=>Object.keys(x)))];
+   return scanParseAnswerSheets([{name:'JSON',rows:[keys,...data.map(x=>keys.map(k=>x[k]??''))]}]);
+  }
+  fromObj('',{p1:data});return{map,warnings:[]};
+ }
+ fromObj('',data);return{map,warnings:[]};
+}
+function scanKeyCsvRows(text){
+ const lines=String(text||'').split(/\r?\n/).filter(l=>l.trim());
+ if(!lines.length)return[];
+ const count=(l,d)=>{let n=0,q=false;for(const c of l){if(c==='"')q=!q;else if(c===d&&!q)n++;}return n;};
+ const first=lines[0];const delim=['\t',';',','].sort((a,b)=>count(first,b)-count(first,a))[0];
+ return lines.map(l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==='"'){if(l[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}else if(c==='"')q=true;else if(c===delim){out.push(cur.trim());cur='';}else cur+=c;}out.push(cur.trim());return out;});
+}
+async function scanReadAnswerFile(file){
+ const ext=file.name.split('.').pop().toLowerCase();
+ if(ext==='xlsx'||ext==='xls'){
+  if(!window.XLSX)throw new Error('Chưa tải được thư viện đọc Excel (cần Internet). Thầy lưu file sang CSV rồi tải lại nghen.');
+  const wb=XLSX.read(await file.arrayBuffer(),{cellDates:true});
+  const sheets=wb.SheetNames.map(name=>({name,rows:XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',raw:true}).map(r=>r.map(x=>x instanceof Date?String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear():String(x??'').trim()))}));
+  return scanParseAnswerSheets(sheets);
+ }
+ let text=await file.text();
+ if(text.includes('\uFFFD')){try{text=new TextDecoder('windows-1258').decode(await file.arrayBuffer());}catch(e){}}
+ if(ext==='json'){try{return scanParseAnswerJson(JSON.parse(text));}catch(e){throw new Error('File JSON không đúng định dạng: '+e.message);}}
+ if(ext==='csv')return scanParseAnswerSheets([{name:file.name,rows:scanKeyCsvRows(text)}]);
+ if(ext==='txt')return scanParseAnswerSheets([{name:file.name,rows:text.split(/\r?\n/).map(l=>[l])}]);
+ throw new Error('Chỉ nhận file đáp án .xlsx, .xls, .csv, .txt hoặc .json nghen.');
+}
+function scanFillKeyInputs(e){
+ if(!e)return;
+ if(e.k1)sc('scan-key1').value=e.k1;
+ if(e.k2.length)sc('scan-key2').value=e.k2.join('; ');
+ if(e.k3.length)sc('scan-key3').value=e.k3.join('; ');
+}
+function scanKeyFileStatus(html){const el=sc('scan-key-file-status');if(el)el.innerHTML=html;}
+sc('scan-key-file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  scanKeyFileStatus('Đang đọc file đáp án <b>'+esc(file.name)+'</b>…');
+  const{map}=await scanReadAnswerFile(file);
+  const entries=Object.values(map);
+  if(!entries.length)throw new Error('Không đọc được đáp án nào. File Excel cần cột Mã đề · Phần I · Phần II · Phần III (mỗi dòng một mã), hoặc mỗi sheet một mã đề có Phần I/II/III nghen.');
+  scanAnswerCodes=map;
+  const sel=sc('scan-key-code');
+  sel.innerHTML='<option value="__auto">Tự động theo mã đề trên phiếu</option>'+entries.map(x=>'<option value="'+esc(scanCodeNorm(x.code)||'__single')+'">Mã đề '+(esc(x.code)||'(không ghi mã)')+'</option>').join('')+'<option value="__manual">Nhập tay bên dưới</option>';
+  sel.value=entries.length>1||entries[0].code?'__auto':'__single';
+  const n1=Math.max(...entries.map(x=>x.k1.length)),n2=Math.max(...entries.map(x=>x.k2.length)),n3=Math.max(...entries.map(x=>x.k3.length));
+  if(n1)sc('scan-n1').value=Math.min(40,n1);if(n2)sc('scan-n2').value=Math.min(8,n2);if(n3)sc('scan-n3').value=Math.min(6,n3);
+  if(!((n1===12&&n2===4&&n3===6)||(n1===40&&n2===8&&n3===6)))sc('scan-preset').value='custom';
+  scanFillKeyInputs(entries[0]);
+  const list=entries.map(x=>'<b>'+(x.code?'Mã '+esc(x.code):'Không ghi mã')+'</b>: Phần I '+x.k1.length+' câu · Phần II '+x.k2.length+' câu · Phần III '+x.k3.length+' câu').join(' &nbsp;|&nbsp; ');
+  const warn=[];
+  if(entries.some(x=>x.k1.length!==n1||x.k2.length!==n2||x.k3.length!==n3))warn.push('⚠️ Các mã chưa đủ số câu như nhau, thầy kiểm tra lại file nghen.');
+  if(n1>40||n2>8||n3>6)warn.push('⚠️ File có số câu vượt phiếu BGD 2025 (40·8·6), trang chỉ chấm trong giới hạn phiếu.');
+  const msg='✅ Đã nạp <b>'+entries.length+' mã đề</b> từ <b>'+esc(file.name)+'</b>: '+list+'. Khi chấm, phiếu mã nào trang tự dùng đáp án mã đó; muốn ép một mã thì chọn ở ô Mã đề đáp án.'+(warn.length?'<br>'+warn.join('<br>'):'');
+  scanKeyFileStatus(msg);scanStatus(msg);
+  scanDraw();scanRenderSegments();if(scanResults.length)scanRenderResults();
+ }catch(err){
+  const msg='⚠️ '+esc(err.message||err);
+  scanKeyFileStatus(msg);scanStatus(msg);alert(err.message||err);
+ }
+};
+sc('scan-key-code').onchange=e=>{
+ const v=e.target.value;
+ if(v==='__manual'){scanKeyFileStatus('Đang dùng đáp án <b>nhập tay</b> bên dưới cho mọi phiếu nghen.');if(scanResults.length)scanRenderResults();return;}
+ if(v==='__auto'){const first=Object.values(scanAnswerCodes)[0];scanFillKeyInputs(first);scanKeyFileStatus('✅ <b>Tự động theo mã đề trên phiếu</b>: đã nạp '+Object.keys(scanAnswerCodes).length+' mã đề ('+Object.values(scanAnswerCodes).map(x=>esc(x.code||'không ghi mã')).join(', ')+'). Ô đáp án bên dưới đang hiện mã đầu tiên để thầy xem.');if(scanResults.length)scanRenderResults();return;}
+ const entry=scanAnswerCodes[v];scanFillKeyInputs(entry);
+ scanKeyFileStatus('✅ Đang chọn tay <b>mã đề '+esc(entry?entry.code:v)+'</b> cho mọi phiếu: Phần I '+(entry?entry.k1.length:0)+' câu · Phần II '+(entry?entry.k2.length:0)+' câu · Phần III '+(entry?entry.k3.length:0)+' câu.');
+ if(scanResults.length)scanRenderResults();
+};
+['scan-key1','scan-key2','scan-key3'].forEach(id=>sc(id).addEventListener('input',()=>{
+ if(Object.keys(scanAnswerCodes).length&&sc('scan-key-code').value!=='__manual'){sc('scan-key-code').value='__manual';scanKeyFileStatus('Thầy vừa sửa đáp án bằng tay nên trang chuyển sang <b>nhập tay</b> cho mọi phiếu. Muốn tự động theo mã đề thì chọn lại ở ô Mã đề đáp án nghen.');}
+}));
+sc('scan-key-template').onclick=()=>{
+ const rows=[['Mã đề','Phần I','Phần II','Phần III'],
+  ['101','ABCDABCDABCD','DSDS; SSDD; DDDD; SDSD','2; -1,5; 0,25; 10; 3; -4'],
+  ['102','BACDBACDBACD','SDSD; DDSS; SSDD; DSDS','5; 0,5; -2; 7; 1,25; 0'],
+  ['103','CDABCDABCDAB','DDSD; SDDS; DSSD; SSDD','-3; 4; 0,75; 12; -0,5; 9']];
+ if(window.XLSX){
+  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols']=[{wch:12},{wch:24},{wch:34},{wch:34}];
+  XLSX.utils.book_append_sheet(wb,ws,'Đáp án');
+  const guide=XLSX.utils.aoa_to_sheet([['Hướng dẫn'],['Mỗi dòng là một mã đề. Phần I: chuỗi ABCD. Phần II: mỗi câu 4 ý Đ/S (D=Đúng, S=Sai), ngăn cách bằng dấu ; . Phần III: đáp án ngắn ngăn cách bằng dấu ; , số thập phân dùng dấu phẩy.'],['Cũng có thể để mỗi sheet là một mã đề (tên sheet là mã, ví dụ 101) với các dòng Phần I / Phần II / Phần III.']]);
+  guide['!cols']=[{wch:110}];XLSX.utils.book_append_sheet(wb,guide,'Hướng dẫn');
+  XLSX.writeFile(wb,'mau-dap-an-nhieu-ma-de.xlsx');
+ }else{
+  download('mau-dap-an-nhieu-ma-de.csv',csv(rows),'text/csv;charset=utf-8');
+  alert('Chưa tải được thư viện Excel (cần Internet) nên trang tải bản CSV mẫu thay thế nghen.');
+ }
+};
+function scanKeysFor(r){
+ const[n1,n2,n3]=scanCounts();
+ const sel=sc('scan-key-code')?sc('scan-key-code').value:'__manual';
+ const manual=()=>{const k=scanKeys();return{...k,answerCode:'',answerCodeLabel:'Nhập tay',answerCodeMatched:true};};
+ if(!Object.keys(scanAnswerCodes).length||sel==='__manual')return manual();
+ let entry=null;
+ if(sel==='__auto')entry=scanAnswerCodes[scanCodeNorm(r&&r.code)]||null;
+ else entry=scanAnswerCodes[sel]||null;
+ if(!entry){const k=scanKeys();return{...k,answerCode:'',answerCodeLabel:'Chưa khớp mã '+(r&&r.code?r.code:'(trống)'),answerCodeMatched:false};}
+ return{k1:entry.k1,k2:entry.k2,k3:entry.k3,n1,n2,n3,answerCode:entry.code,answerCodeLabel:entry.code?'Mã '+entry.code:'Không ghi mã',answerCodeMatched:true};
+}
+
 // Tải ảnh / PDF
 function scanCanvasFromImage(img){
  const max=2000,scale=Math.min(1,max/Math.max(img.width,img.height));
@@ -4328,7 +4583,7 @@ function scanKeys(){
  return{k1,k2,k3,n1,n2,n3};
 }
 function scanScore(r){
- const{k1,k2,k3,n1,n2,n3}=scanKeys();
+ const{k1,k2,k3,n1,n2,n3,answerCode,answerCodeLabel,answerCodeMatched}=scanKeysFor(r);
  const pt1=parseFloat(sc('scan-pt1').value)||0,pt3=parseFloat(sc('scan-pt3').value)||0;
  let s1=0,c1=0;for(let i=0;i<n1;i++)if(k1[i]&&r.p1[i]===k1[i]){c1++;s1+=pt1;}
  const scale=[0,0.1,0.25,0.5,1];let s2=0,c2=0;const p2=String(r.p2||'').split(';'),p2Detail=[];
@@ -4347,7 +4602,7 @@ function scanScore(r){
  const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;};
  for(let q=0;q<n3;q++){const a=num(p3[q]),b=num(k3[q]);if(b!==null&&a!==null&&Math.abs(a-b)<1e-9){c3++;s3+=pt3;}}
  const max=n1*pt1+n2*1+n3*pt3;
- return{score:Math.round((s1+s2+s3)*100)/100,max:Math.round(max*100)/100,s1:Math.round(s1*100)/100,s2:Math.round(s2*100)/100,s3:Math.round(s3*100)/100,c1,c2,c3,p2Detail};
+ return{score:Math.round((s1+s2+s3)*100)/100,max:Math.round(max*100)/100,s1:Math.round(s1*100)/100,s2:Math.round(s2*100)/100,s3:Math.round(s3*100)/100,c1,c2,c3,p2Detail,answerCode,answerCodeLabel,answerCodeMatched};
 }
 function scanFmtPoint(x){return Number(x||0).toFixed(4).replace(/0+$/,'').replace(/\.$/,'').replace('.',',');}
 function scanP2DetailText(scv){
@@ -4363,7 +4618,7 @@ function scanRenderResults(){
  +scanResults.map((r,i)=>{const scv=scanScore(r);return '<tr><td>'+esc(r.name)+'<br><span class="note">🗂️ '+esc(r.folderPath||'Chưa gắn thư mục chấm')+(r.sourceFolder?'<br>📁 '+esc(r.sourceFolder):'')+'</span></td>'
  +'<td><input data-scan-f="subject" data-i="'+i+'" value="'+esc(scanResultSubject(r))+'" style="min-width:90px" aria-label="Môn của phiếu '+(i+1)+'"></td>'
  +'<td><input data-scan-f="sbd" data-i="'+i+'" value="'+esc(r.sbd)+'"></td>'
- +'<td><input data-scan-f="code" data-i="'+i+'" value="'+esc(r.code)+'" style="min-width:70px"></td>'
+ +'<td><input data-scan-f="code" data-i="'+i+'" value="'+esc(r.code)+'" style="min-width:70px"><div class="note" style="margin-top:4px">'+(scv.answerCodeMatched?'Đáp án: <b>'+esc(scv.answerCodeLabel)+'</b>':'<span class="flag">⚠️ '+esc(scv.answerCodeLabel)+'</span>')+'</div></td>'
  +'<td><input data-scan-f="p1" data-i="'+i+'" value="'+esc(r.p1)+'"></td>'
  +'<td><input data-scan-f="p2" data-i="'+i+'" value="'+esc(r.p2)+'"><div class="note" style="margin-top:6px;white-space:nowrap">'+scanP2DetailText(scv)+'</div></td>'
  +'<td><input data-scan-f="p3" data-i="'+i+'" value="'+esc(r.p3)+'"></td>'
@@ -4377,9 +4632,16 @@ sc('scan-grade').onclick=async()=>{
  if(!scanSheets.length)return alert('Tải nhiều ảnh/PDF scan phiếu trước, hoặc tạo phiếu mẫu thử nghen.');
  if(!scanSubject())return alert('Chọn/nhập môn chấm trước nghen, để phân biệt kết quả khi chấm nhiều môn.');
  const{k1,k2,k3,n1,n2,n3}=scanKeys();
- if(n1&&k1.length<n1)return alert('Đáp án Phần I mới có '+k1.length+'/'+n1+' câu. Nhập đủ đáp án hoặc lấy từ đề đã chọn nghen.');
- if(n2&&k2.length<n2)return alert('Đáp án Phần II mới có '+k2.length+'/'+n2+' câu nghen.');
- if(n3&&k3.length<n3)return alert('Đáp án Phần III mới có '+k3.length+'/'+n3+' câu nghen.');
+ const keySel=sc('scan-key-code').value;
+ if(Object.keys(scanAnswerCodes).length&&keySel!=='__manual'){
+  const check=keySel==='__auto'?Object.values(scanAnswerCodes):[scanAnswerCodes[keySel]].filter(Boolean);
+  const bad=check.filter(x=>(n1&&x.k1.length<n1)||(n2&&x.k2.length<n2)||(n3&&x.k3.length<n3));
+  if(bad.length)return alert('Đáp án các mã '+bad.map(x=>x.code||'(không ghi mã)').join(', ')+' chưa đủ số câu (cần Phần I '+n1+' · Phần II '+n2+' · Phần III '+n3+'). Thầy kiểm tra lại file đáp án nghen.');
+ }else{
+  if(n1&&k1.length<n1)return alert('Đáp án Phần I mới có '+k1.length+'/'+n1+' câu. Nhập đủ đáp án, tải file đáp án hoặc lấy từ đề đã chọn nghen.');
+  if(n2&&k2.length<n2)return alert('Đáp án Phần II mới có '+k2.length+'/'+n2+' câu nghen.');
+  if(n3&&k3.length<n3)return alert('Đáp án Phần III mới có '+k3.length+'/'+n3+' câu nghen.');
+ }
  scanBusy=true;sc('scan-grade').disabled=true;scanResults=[];
  scanSheets.forEach(x=>x.state='ready');scanRenderQueue();
  for(let i=0;i<scanSheets.length;i++){
@@ -4392,20 +4654,20 @@ sc('scan-grade').onclick=async()=>{
  }
  scanBusy=false;sc('scan-grade').disabled=false;scanProgress(0,0);scanRenderResults();scanRenderQueue();
  const flagged=scanResults.filter(r=>r.flags.length).length;
- scanStatus('✅ Đã chấm hàng loạt <b>'+scanResults.length+' phiếu</b> · môn: <b>'+scanSubjectsInResults().map(esc).join(', ')+'</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới, lưu điểm hoặc xuất Excel theo môn nghen.');
+ const unmatched=scanResults.filter(r=>!scanScore(r).answerCodeMatched).length;scanStatus('✅ Đã chấm hàng loạt <b>'+scanResults.length+' phiếu</b>'+(Object.keys(scanAnswerCodes).length&&sc('scan-key-code').value==='__auto'?' · đáp án tự động theo mã đề trên phiếu':'')+(unmatched?' · <b>'+unmatched+' phiếu chưa khớp mã đề đáp án</b> ⚠️':'')+' · môn: <b>'+scanSubjectsInResults().map(esc).join(', ')+'</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới, lưu điểm hoặc xuất Excel theo môn nghen.');
  sc('scan-results').scrollIntoView({behavior:'smooth',block:'start'});
 };
 function scanExportRows(list){
  const items=list||scanResults,n2=scanCounts()[1];
  const p2Headers=[];for(let q=1;q<=n2;q++){p2Headers.push('Phần II Câu '+q+' ý a','Phần II Câu '+q+' ý b','Phần II Câu '+q+' ý c','Phần II Câu '+q+' ý d','Phần II Câu '+q+' số ý đúng','Điểm Phần II Câu '+q);}
- const rows=[['Phiếu','Môn','Thư mục chấm','Thư mục scan đã tải','Số báo danh','Mã đề','Phần I','Phần II','Phần III',...p2Headers,'Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
+ const rows=[['Phiếu','Môn','Thư mục chấm','Thư mục scan đã tải','Số báo danh','Mã đề','Mã đề đáp án đã dùng','Phần I','Phần II','Phần III',...p2Headers,'Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
  items.forEach(r=>{
   const scv=scanScore(r),p2Cells=[];
   scv.p2Detail.forEach(d=>{
    d.ideas.forEach(x=>p2Cells.push(x.answer+' ('+(x.correct?'đúng':'sai')+', '+scanFmtPoint(x.points)+'đ)'));
    p2Cells.push(d.correctCount+'/4',d.score);
   });
-  rows.push([r.name,scanResultSubject(r),r.folderPath||'Chưa gắn thư mục chấm',r.sourceFolder||'',String(r.sbd||''),String(r.code||''),r.p1,r.p2,r.p3,...p2Cells,scv.s1,scv.s2,scv.s3,scv.score,scv.max,r.flags.join('; ')]);
+  rows.push([r.name,scanResultSubject(r),r.folderPath||'Chưa gắn thư mục chấm',r.sourceFolder||'',String(r.sbd||''),String(r.code||''),scv.answerCode||scv.answerCodeLabel,r.p1,r.p2,r.p3,...p2Cells,scv.s1,scv.s2,scv.s3,scv.score,scv.max,(scv.answerCodeMatched?'':'Chưa khớp mã đề đáp án; ')+r.flags.join('; ')]);
  });
  return rows;
 }
@@ -4422,10 +4684,10 @@ sc('scan-export-excel').onclick=()=>{
  subjects.forEach(subject=>{
   const rows=scanExportRows(scanResults.filter(r=>scanResultSubject(r)===subject));
   const ws=XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols']=rows[0].map((h,j)=>({wch:j<9?[28,16,28,24,14,10,22,24,24][j]:(h==='Cảnh báo'?36:(h.includes('ý ')?18:16))}));
+  ws['!cols']=rows[0].map((h,j)=>({wch:j<10?[28,16,28,24,14,10,16,22,24,24][j]:(h==='Cảnh báo'?36:(h.includes('ý ')?18:16))}));
   ws['!autofilter']={ref:ws['!ref']};
   ws['!freeze']={xSplit:0,ySplit:1};
-  for(let i=2;i<=rows.length;i++){['E','F'].forEach(col=>{const cell=ws[col+i];if(cell){cell.t='s';cell.z='@';}});}
+  for(let i=2;i<=rows.length;i++){['E','F','G'].forEach(col=>{const cell=ws[col+i];if(cell){cell.t='s';cell.z='@';}});}
   let sheetName=subject.replace(/[\\\/\?\*\[\]:]/g,' ').trim().slice(0,31)||'Kết quả chấm scan';
   if(usedSheetNames.has(sheetName.toLowerCase()))sheetName=(sheetName.slice(0,27)+' ('+(usedSheetNames.size+1)+')').slice(0,31);
   usedSheetNames.add(sheetName.toLowerCase());
@@ -4475,7 +4737,7 @@ sc('scan-save').onclick=()=>{
    const st=c.students.find(x=>String(x.code||'').trim()===r.sbd.trim())||c.students.find(x=>x.name.toLowerCase()===r.sbd.trim().toLowerCase());
    if(!st){miss.push(subject+(folderPath?' · '+folderPath:'')+' · '+(r.sbd||r.name));return;}
    const scv=scanScore(r);
-   const data={done:true,offline:true,scan:true,subject,folderId:folderId||undefined,folderPath:folderPath||undefined,sourceFolder:r.sourceFolder||undefined,sbd:r.sbd,code:r.code,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:scv.c1,total:scanCounts()[0],score:scv.score,note:'Môn: '+subject+(folderPath?' · Thư mục chấm: '+folderPath:'')+(r.sourceFolder?' · Thư mục scan: '+r.sourceFolder:'')+' · Chấm scan BGD 2025 · Phần II: '+r.p2+' ('+scv.p2Detail.map(d=>'Câu '+d.question+' '+d.ideas.map(x=>x.label+') '+(x.correct?'đúng':'sai')+' '+scanFmtPoint(x.points)+'đ').join(', ')+' = '+d.score+'đ').join('; ')+')'+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
+   const data={done:true,offline:true,scan:true,subject,folderId:folderId||undefined,folderPath:folderPath||undefined,sourceFolder:r.sourceFolder||undefined,sbd:r.sbd,code:r.code,answerCode:scv.answerCode||undefined,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:scv.c1,total:scanCounts()[0],score:scv.score,note:'Môn: '+subject+(folderPath?' · Thư mục chấm: '+folderPath:'')+(r.sourceFolder?' · Thư mục scan: '+r.sourceFolder:'')+' · Chấm scan BGD 2025 · Đáp án: '+scv.answerCodeLabel+' · Phần II: '+r.p2+' ('+scv.p2Detail.map(d=>'Câu '+d.question+' '+d.ideas.map(x=>x.label+') '+(x.correct?'đúng':'sai')+' '+scanFmtPoint(x.points)+'đ').join(', ')+' = '+d.score+'đ').join('; ')+')'+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
    const old=subOf(a.id,st.id);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:a.id,studentId:st.id,...data});
    ok++;okGroup++;
   });
