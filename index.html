@@ -348,8 +348,9 @@ a.lesson-item.posted:hover{border-color:var(--cyan);filter:brightness(1.15)}
 .scan-drop small{display:block;font-weight:600;margin-top:4px}
 .az-folder-select{min-width:180px;max-width:100%}.az-bulkbar select{border:1px solid #b9c6f5;border-radius:9px;padding:7px 9px;font:inherit;background:#fff;color:#26336b}.az-bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eef1ff;border:1px solid #c9d4ff;border-radius:12px;padding:9px 12px;margin:8px 0;color:#26336b}
 @media(max-width:760px){.aztools .azbtn.scan{flex:1 1 100%}}
-.scan-wrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.scan-wrap canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.scan-wrap{position:relative;background:#fff;border-radius:14px;overflow:auto;border:1px solid var(--line);max-height:88vh;scrollbar-gutter:stable}
+.scan-zoom{display:inline-flex;align-items:center;gap:4px;margin-left:auto}.scan-zoom button{width:34px;height:34px;padding:0!important;border-radius:50%!important;font-size:19px!important;font-weight:900;line-height:1}.scan-zoom b{min-width:48px;text-align:center;font-size:13px}
+.scan-wrap canvas{display:block;width:100%;max-width:none;height:auto;cursor:crosshair;touch-action:none}
 .scan-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .scan-tools .btn.active{outline:3px solid var(--gold)}
 .scan-add{width:34px;height:34px;padding:0!important;border-radius:50%!important;background:linear-gradient(135deg,#f59e0b,#dc2626)!important;border-color:#dc2626!important;color:#fff!important;font-size:22px!important;line-height:1;font-weight:900;box-shadow:0 4px 12px rgba(220,38,38,.28)}
@@ -1440,7 +1441,7 @@ body.az-panel-open #az-back{visibility:hidden}
 <button class="btn small alt" type="button" data-scan-box="p2">Phần II</button><button class="btn small scan-add" type="button" data-scan-add="p2" title="Thêm lưới Phần II — nhập Từ câu–Đến câu cho lưới mới" aria-label="Thêm lưới Phần II cho các câu tiếp theo">+</button>
 <button class="btn small alt" type="button" data-scan-box="p3">Phần III</button><button class="btn small scan-add" type="button" data-scan-add="p3" title="Thêm lưới Phần III — nhập Từ câu–Đến câu cho lưới mới" aria-label="Thêm lưới Phần III cho các câu tiếp theo">+</button>
 <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="scan-show-grid" checked style="width:auto"> Hiện lưới ô tô</label>
-<select id="scan-sheet-select" style="max-width:260px"></select>
+<select id="scan-sheet-select" style="max-width:260px"></select><span class="scan-zoom" role="group" aria-label="Phóng to ảnh phiếu"><button class="btn small alt" type="button" id="scan-zoom-out" title="Thu nhỏ ảnh" aria-label="Thu nhỏ ảnh">−</button><b id="scan-zoom-val">100%</b><button class="btn small alt" type="button" id="scan-zoom-in" title="Phóng to ảnh" aria-label="Phóng to ảnh">+</button><button class="btn small alt" type="button" id="scan-zoom-fit" style="width:auto;border-radius:999px!important;padding:0 10px!important;font-size:12.5px!important" title="Vừa khung">Vừa khung</button></span>
 </div>
 <div class="scan-add-range hidden" id="scan-add-range" role="group" aria-label="Nhập khoảng câu cho lưới mới">
 <b id="scan-add-range-title">➕ Thêm lưới</b>
@@ -3959,24 +3960,22 @@ function scanDraw(){
    const boxes=focusOn?allBoxes.filter((seg,i)=>scanFocusSegment.index===-1?i===0:i===scanFocusSegment.index):allBoxes;
    const boxIdx=focusOn?(scanFocusSegment.index===-1?0:scanFocusSegment.index):null;
    boxes.forEach((seg,bi)=>{const i=focusOn?boxIdx:bi;const isActive=k===scanActiveBox&&(!SCAN_SEG_META[k]||!scanSegmented[k]||scanActiveSegment[k]===i);
-    ctx.strokeStyle=colors[k];ctx.lineWidth=Math.max(2,cv.width*.0025);ctx.setLineDash(isActive?[]:[8,6]);
+    ctx.strokeStyle=colors[k];ctx.lineWidth=isActive?Math.max(3.5,cv.width*.004):Math.max(2,cv.width*.0025);ctx.setLineDash(isActive?[]:[8,6]);
+    if(isActive){ctx.fillStyle=colors[k]+'14';ctx.fillRect(seg.x*cv.width,seg.y*cv.height,seg.w*cv.width,seg.h*cv.height);}
     ctx.strokeRect(seg.x*cv.width,seg.y*cv.height,seg.w*cv.width,seg.h*cv.height);
-    if(SCAN_SEG_META[k]){ctx.setLineDash([]);ctx.font='bold '+Math.max(13,cv.width*.016)+'px Arial';ctx.textAlign='left';
-     const need=scanCounts()[['p1','p2','p3'].indexOf(k)];const label=SCAN_SEG_META[k].label+(scanSegmented[k]?' · Câu '+scanSegRange(k,i):(need?' · Câu 1–'+need:'')),tw=ctx.measureText(label).width+12;
-     ctx.fillStyle=colors[k];ctx.fillRect(seg.x*cv.width,Math.max(0,seg.y*cv.height-Math.max(20,cv.width*.024)),tw,Math.max(20,cv.width*.024));
-     ctx.fillStyle='#fff';ctx.fillText(label,seg.x*cv.width+6,Math.max(0,seg.y*cv.height-Math.max(20,cv.width*.024))+Math.max(15,cv.width*.018));}
    });});
   ctx.setLineDash([]);
   const fSeg=scanFocusSeg();
   scanBubbles().filter(bb=>!focusOn||(bb.sec===scanFocusSegment.sec&&(!fSeg||(bb.q>=fSeg.from-1&&bb.q<=fSeg.to-1))))
-   .forEach(bb=>{ctx.beginPath();ctx.arc(bb.x*cv.width,bb.y*cv.height,Math.max(2.2,cv.width*.0035),0,7);ctx.fillStyle=colors[bb.sec]+'cc';ctx.fill();});
+   .forEach(bb=>{ctx.beginPath();ctx.arc(bb.x*cv.width,bb.y*cv.height,Math.max(2,cv.width*.003),0,7);ctx.fillStyle=colors[bb.sec]+'99';ctx.fill();});
  }
  const activeRegion=(scanFocusValid()&&scanActiveBox!==scanFocusSegment.sec)?null:(SCAN_SEG_META[scanActiveBox]?(scanSegmented[scanActiveBox]?scanSegments[scanActiveBox][scanActiveSegment[scanActiveBox]]:scanBoxes[scanActiveBox]):scanBoxes[scanActiveBox]);
- if(activeRegion){const handleColors={sbd:'#7c3aed',code:'#db2777',p1:'#2563eb',p2:'#059669',p3:'#d97706'},hs=Math.max(9,cv.width*.012);
+ if(activeRegion){const handleColors={sbd:'#7c3aed',code:'#db2777',p1:'#2563eb',p2:'#059669',p3:'#d97706'},hs=Math.max(18,cv.width*.022);
   ctx.setLineDash([]);
   [[activeRegion.x,activeRegion.y],[activeRegion.x+activeRegion.w/2,activeRegion.y],[activeRegion.x+activeRegion.w,activeRegion.y],[activeRegion.x+activeRegion.w,activeRegion.y+activeRegion.h/2],[activeRegion.x+activeRegion.w,activeRegion.y+activeRegion.h],[activeRegion.x+activeRegion.w/2,activeRegion.y+activeRegion.h],[activeRegion.x,activeRegion.y+activeRegion.h],[activeRegion.x,activeRegion.y+activeRegion.h/2]].forEach(([hx,hy])=>{
-   ctx.fillStyle='#fff';ctx.strokeStyle=handleColors[scanActiveBox]||'#dc2626';ctx.lineWidth=Math.max(2,cv.width*.0025);
-   ctx.fillRect(hx*cv.width-hs/2,hy*cv.height-hs/2,hs,hs);ctx.strokeRect(hx*cv.width-hs/2,hy*cv.height-hs/2,hs,hs);
+   ctx.fillStyle='#fff';ctx.strokeStyle=handleColors[scanActiveBox]||'#dc2626';ctx.lineWidth=Math.max(3,cv.width*.0035);
+   ctx.beginPath();ctx.arc(hx*cv.width,hy*cv.height,hs/2,0,7);ctx.fill();ctx.stroke();
+   ctx.fillStyle=handleColors[scanActiveBox]||'#dc2626';ctx.beginPath();ctx.arc(hx*cv.width,hy*cv.height,hs/5,0,7);ctx.fill();
   });}
  if(scanDrag&&scanDrag.mode==='draw'){ctx.strokeStyle='#dc2626';ctx.lineWidth=3;ctx.strokeRect(scanDrag.x0*cv.width,scanDrag.y0*cv.height,(scanDrag.x1-scanDrag.x0)*cv.width,(scanDrag.y1-scanDrag.y0)*cv.height);}
 }
@@ -3986,6 +3985,12 @@ function scanRefreshSelect(){
 }
 sc('scan-sheet-select').onchange=e=>{scanCurrent=parseInt(e.target.value)||0;scanDraw();scanRenderQueue();};
 sc('scan-show-grid').onchange=scanDraw;
+let scanZoom=1;
+function scanApplyZoom(){scanZoom=Math.min(3,Math.max(.5,scanZoom));const cv=sc('scan-canvas');cv.style.width=(scanZoom*100)+'%';const v=sc('scan-zoom-val');if(v)v.textContent=Math.round(scanZoom*100)+'%';}
+sc('scan-zoom-in').onclick=()=>{scanZoom+=.25;scanApplyZoom();};
+sc('scan-zoom-out').onclick=()=>{scanZoom-=.25;scanApplyZoom();};
+sc('scan-zoom-fit').onclick=()=>{scanZoom=1;scanApplyZoom();const w=document.querySelector('.scan-wrap');if(w){w.scrollLeft=0;w.scrollTop=0;}};
+document.querySelector('.scan-wrap').addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();scanZoom+=(e.deltaY<0?.25:-.25);scanApplyZoom();},{passive:false});
 document.querySelectorAll('[data-scan-box]').forEach(b=>b.onclick=()=>{
  const turningOff=scanActiveBox===b.dataset.scanBox;
  scanActiveBox=turningOff?'':b.dataset.scanBox;
@@ -4028,13 +4033,14 @@ function scanHandlePoints(box){
  ];
 }
 function scanHitGrid(p){
- const r=scanCv.getBoundingClientRect(),tx=Math.max(.012,14/Math.max(1,r.width)),ty=Math.max(.012,14/Math.max(1,r.height));
+ const r=scanCv.getBoundingClientRect(),tx=Math.max(.02,28/Math.max(1,r.width)),ty=Math.max(.02,28/Math.max(1,r.height));
  const regions=scanGridRegions();
  const isActive=x=>x.sec===scanActiveBox&&(!SCAN_SEG_META[x.sec]||!scanSegmented[x.sec]||x.index===scanActiveSegment[x.sec]);
  const active=regions.filter(isActive),others=regions.filter(x=>!isActive(x));
  const hitHandle=list=>{for(const region of list){const handle=scanHandlePoints(region.box).find(h=>Math.abs(p.x-h.x)<=tx&&Math.abs(p.y-h.y)<=ty);if(handle)return{...region,handle:handle.name,cursor:handle.cursor};}return null;};
+ const hitEdge=list=>{for(const region of list){const b=region.box;if(p.x<b.x-tx||p.x>b.x+b.w+tx||p.y<b.y-ty||p.y>b.y+b.h+ty)continue;const nearW=Math.abs(p.x-b.x)<=tx,nearE=Math.abs(p.x-(b.x+b.w))<=tx,nearN=Math.abs(p.y-b.y)<=ty,nearS=Math.abs(p.y-(b.y+b.h))<=ty;if(!(nearW||nearE||nearN||nearS))continue;const handle=(nearN?'n':nearS?'s':'')+(nearW?'w':nearE?'e':'');const cursor=(handle==='n'||handle==='s')?'ns-resize':(handle==='e'||handle==='w')?'ew-resize':(handle==='nw'||handle==='se')?'nwse-resize':'nesw-resize';return{...region,handle,cursor};}return null;};
  const hitInside=list=>{for(const region of list){const b=region.box;if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)return{...region,handle:'',cursor:'move'};}return null;};
- return hitHandle(active)||hitInside(active)||hitHandle(others)||hitInside(others);
+ return hitHandle(active)||hitEdge(active)||hitInside(active)||hitHandle(others)||hitEdge(others)||hitInside(others);
 }
 scanCv.addEventListener('pointerdown',e=>{
  if(!scanSheets.length)return;
