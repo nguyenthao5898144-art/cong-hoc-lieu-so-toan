@@ -387,6 +387,25 @@ body.quiz-open{overflow:hidden}
  .menu input.search{height:40px}
 }
 @media print{.menu{display:none!important}.wrap{padding-left:20px;padding-right:20px}}
+
+/* ===== Trang chủ hiện menu; vào mục nào chỉ hiện mục đó + mũi tên quay lại ===== */
+body.in-section .hero{display:none!important}
+body.in-section .menu{display:none!important}
+body.in-section .wrap{padding-left:20px;padding-right:20px;padding-top:14px}
+@media(max-width:720px){body.in-section .wrap{padding:12px 12px 44px}}
+.view-back{position:sticky;top:12px;z-index:70;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.home-card{background:linear-gradient(180deg,var(--panel),#0a1a33);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.home-card:hover{border-color:var(--cyan)}
+.home-card .home-ic{font-size:34px;line-height:1}
+.home-card h3{margin:0;font-size:20px}
+.home-card h3 a{color:var(--ink);text-decoration:none}
+.home-card h3 a:hover{color:var(--cyan)}
+.home-card p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.home-grades{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.home-grades a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:13.5px;color:var(--cyan);border:1px solid var(--line);background:#081830;border-radius:10px;padding:9px 6px;white-space:nowrap}
+.home-grades a:hover{border-color:var(--cyan);filter:brightness(1.3)}
+@media(max-width:560px){.home-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -396,7 +415,7 @@ body.quiz-open{overflow:hidden}
 <div class="hero-sub"><b>Thầy Tâm</b> — Trường THPT Mai Thanh Thế, TP Cần Thơ</div>
 <p>Thầy Tâm chào các em nghen! Đây là kho học liệu số Toán 10, Toán 11 và Toán 12: video bài giảng từng tiết, luyện tập 10 câu tương tác, đề thi làm bài trực tuyến và mô phỏng học bằng trải nghiệm. Chọn môn, tìm bài, bấm mở học liệu là học ngay.</p>
 <nav class="menu" aria-label="Menu chính">
-<a class="nav-logo" href="#bai-giang" aria-label="Trang chủ — Bài giảng" title="Trang chủ"><span aria-hidden="true">△</span></a>
+<a class="nav-logo" href="#trang-chu" aria-label="Trang chủ" title="Trang chủ"><span aria-hidden="true">△</span></a>
 <div class="group" data-label="Bài giảng"><a class="nav-main" href="#bai-giang" aria-label="Bài giảng — Toán 10, 11, 12" title="Bài giảng"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="nav-label">Bài giảng</span><span class="sub">Toán 10 · 11 · 12</span></a>
 <div class="drop"><span class="drop-title">Bài giảng<small>Chọn đúng khối</small></span><a href="#bai-giang-toan-10">📘 Toán 10</a><a href="#bai-giang-toan-11">📗 Toán 11</a><a href="#bai-giang-toan-12">📙 Toán 12</a></div></div>
 <div class="group" data-label="Luyện tập"><a class="nav-main" href="#luyen-tap" aria-label="Luyện tập — Toán 10, 11, 12" title="Luyện tập"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="nav-label">Luyện tập</span><span class="sub">Toán 10 · 11 · 12</span></a>
@@ -414,7 +433,21 @@ body.quiz-open{overflow:hidden}
 <input class="search" id="q" type="search" placeholder="🔎 Tìm…" aria-label="Tìm trong mục đang mở" title="Tìm trong mục đang mở">
 </nav>
 </header>
+<section id="trang-chu" data-view-section>
+<h2>🏠 Trang chủ <small>· chọn mục, chọn đúng khối nghen các em</small></h2>
+<div class="home-grid">
+<article class="home-card"><div class="home-ic" aria-hidden="true">📚</div><h3><a href="#bai-giang">Bài giảng</a></h3><p>Video bài giảng từng tiết Toán 10, 11, 12.</p><div class="home-grades" aria-label="Chọn đúng khối — Bài giảng"><a href="#bai-giang-toan-10">Toán 10</a><a href="#bai-giang-toan-11">Toán 11</a><a href="#bai-giang-toan-12">Toán 12</a></div></article>
+<article class="home-card"><div class="home-ic" aria-hidden="true">✏️</div><h3><a href="#luyen-tap">Luyện tập</a></h3><p>Quiz trắc nghiệm làm trực tuyến, chấm điểm tự động.</p><div class="home-grades" aria-label="Chọn đúng khối — Luyện tập"><a href="#luyen-tap-toan-10">Toán 10</a><a href="#luyen-tap-toan-11">Toán 11</a><a href="#luyen-tap-toan-12">Toán 12</a></div></article>
+<article class="home-card"><div class="home-ic" aria-hidden="true">📝</div><h3><a href="#de-kiem-tra">Đề kiểm tra định kỳ</a></h3><p>Đề giữa kì, cuối kì làm bài trực tuyến.</p><div class="home-grades" aria-label="Chọn đúng khối — Đề kiểm tra định kỳ"><a href="#de-kiem-tra-toan-10">Toán 10</a><a href="#de-kiem-tra-toan-11">Toán 11</a><a href="#de-kiem-tra-toan-12">Toán 12</a></div></article>
+<article class="home-card"><div class="home-ic" aria-hidden="true">🎓</div><h3><a href="#on-tn-thpt">Ôn TN THPT</a></h3><p>Ôn thi tốt nghiệp THPT môn Toán.</p><div class="home-grades" aria-label="Chọn đúng khối — Ôn TN THPT"><a href="#on-tn-toan-10">Toán 10</a><a href="#on-tn-toan-11">Toán 11</a><a href="#on-tn-toan-12">Toán 12</a></div></article>
+<article class="home-card"><div class="home-ic" aria-hidden="true">🔬</div><h3><a href="#stem">STEM</a></h3><p>Mô phỏng, thí nghiệm ảo, học bằng trải nghiệm.</p><div class="home-grades" aria-label="Chọn đúng khối — STEM"><a href="#stem-toan-10">Toán 10</a><a href="#stem-toan-11">Toán 11</a><a href="#stem-toan-12">Toán 12</a></div></article>
+<article class="home-card"><div class="home-ic" aria-hidden="true">📌</div><h3><a href="#giao-bai">Đề thi · Giao bài</a></h3><p>Quản lý đề thi, lớp học và bài nộp giống Azota.</p><div class="home-grades" aria-label="Chọn đúng khối — Đề thi · Giao bài"><a href="#giao-bai-toan-10">Toán 10</a><a href="#giao-bai-toan-11">Toán 11</a><a href="#giao-bai-toan-12">Toán 12</a></div></article>
+<article class="home-card"><div class="home-ic" aria-hidden="true">📂</div><h3><a href="#muc-khac">Mục khác</a></h3><p>Học liệu bổ sung theo từng khối.</p><div class="home-grades" aria-label="Chọn đúng khối — Mục khác"><a href="#muc-khac-toan-10">Toán 10</a><a href="#muc-khac-toan-11">Toán 11</a><a href="#muc-khac-toan-12">Toán 12</a></div></article>
+</div>
+</section>
+
 <section data-sec id="bai-giang" data-view-section>
+<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
 <h2>📚 Bài giảng</h2>
 <div class="grid lecture-grid">
 <a class="card lecture-card" id="bai-giang-toan-10" data-grade="10" data-cat="toan10 video baigiang" data-key="bài giảng toán 10 bài 15 hàm số bài 16 bậc hai bài 17 dấu tam thức quy tắc đếm tổ hợp xác suất" href="https://www.tiktok.com/@quoctam103" target="_blank" rel="noopener"><h3>Toán 10</h3></a>
@@ -424,7 +457,7 @@ body.quiz-open{overflow:hidden}
 </section>
 
 <section data-sec id="luyen-tap" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
 <h2>✏️ Luyện tập <small>· quiz trắc nghiệm làm trực tuyến, chấm điểm tự động — không đăng video luyện tập</small></h2>
 <div class="grid">
 <article class="card" id="luyen-tap-toan-10" data-grade="10" data-cat="toan10 luyentap quiz" data-key="quiz luyện tập toán 10 hàm số bậc hai tam thức đường thẳng đường tròn đếm xác suất"><span class="badge gold">TOÁN 10 · QUIZ LUYỆN TẬP</span><h3>Quiz Toán 10 — 10 câu</h3><p>Hàm số, hàm số bậc hai, dấu tam thức, đường thẳng, đường tròn, quy tắc đếm và xác suất. Làm trực tuyến, nộp bài chấm điểm ngay.</p><div class="meta">10 câu · thang điểm 10 · làm lại được</div><button class="btn" type="button" data-lt-quiz="10">▶ Làm quiz Toán 10</button></article>
@@ -435,7 +468,7 @@ body.quiz-open{overflow:hidden}
 </section>
 
 <section data-sec id="de-kiem-tra" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
 <h2>📝 Đề kiểm tra định kỳ <small>· đề giữa kì, cuối kì làm bài trực tuyến</small></h2>
 <div class="grid">
 <article class="card" id="de-kiem-tra-toan-10" data-grade="10" data-cat="toan10 dekiemtra de" data-key="đề kiểm tra định kỳ toán 10 cuối kì 1 minh họa kntt"><span class="badge gold">TOÁN 10 · ĐỀ KIỂM TRA ĐỊNH KỲ</span><h3>Đề minh họa cuối kì 1 Toán 10 KNTT</h3><p>Làm bài trực tuyến với 4 chế độ: Bài giảng, Luyện tập, Làm bài và Trình chiếu. Có lời giải để ôn tập.</p><div class="meta">Trang web đề thi · 90 phút · không thu điểm</div><a class="btn" href="https://nguyenthao5898144-art.github.io/de-toan-10-ck1/" target="_blank" rel="noopener">Mở đề Toán 10 CK1</a></article>
@@ -445,7 +478,7 @@ body.quiz-open{overflow:hidden}
 </section>
 
 <section data-sec id="on-tn-thpt" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
 <h2>🎓 Ôn TN THPT <small>· ôn thi tốt nghiệp THPT môn Toán</small></h2>
 <div class="grid">
 <article class="card" id="on-tn-toan-10" data-grade="10" data-cat="toan10 ontnthpt" data-key="ôn tn thpt toán 10 nền tảng ôn tập đang cập nhật"><span class="badge ">TOÁN 10 · ÔN TN THPT</span><h3>Ôn nền tảng Toán 10 — đang cập nhật</h3><p>Chuyên đề nền tảng Toán 10 phục vụ ôn thi tốt nghiệp cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
@@ -455,7 +488,7 @@ body.quiz-open{overflow:hidden}
 </section>
 
 <section data-sec id="stem" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
 <h2>🔬 STEM <small>· mô phỏng, thí nghiệm ảo và học bằng trải nghiệm</small></h2>
 <div class="grid">
 <article class="card" id="stem-toan-10" data-grade="10" data-cat="toan10 stem mophong" data-key="stem mô phỏng toán 10 tập 2 hàm số parabol đường tròn conic xác suất"><span class="badge green">TOÁN 10 · STEM · MÔ PHỎNG</span><h3>Mô phỏng Toán 10 — Tập 2</h3><p>Học Toán 10 bằng mô phỏng tương tác theo chương/bài: kéo, thay đổi số liệu và quan sát kết quả ngay.</p><div class="meta">Trang web · điện thoại và máy tính</div><a class="btn" href="https://nguyenthao5898144-art.github.io/mo-phong-toan-10-tap-2/" target="_blank" rel="noopener">Mở mô phỏng Toán 10</a></article>
@@ -465,7 +498,7 @@ body.quiz-open{overflow:hidden}
 </section>
 
 <section id="giao-bai" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
 <span id="giao-bai-toan-10"></span><span id="giao-bai-toan-11"></span><span id="giao-bai-toan-12"></span>
 <h2>📌 Đề thi · Giao bài <small>· quản lý đề thi, thư mục, lớp học và bài nộp giống Azota</small></h2>
 
@@ -929,7 +962,7 @@ body.quiz-open{overflow:hidden}
 
 
 <section data-sec id="muc-khac" data-view-section>
-<button class="view-back" type="button" data-back-home aria-label="Trở về trang chính"><span class="arrow">←</span> Trở về</button>
+<button class="view-back" type="button" data-back-home aria-label="Quay lại trang chủ, hiện lại menu"><span class="arrow">←</span> Trở về</button>
 <h2>📂 Mục khác <small>· học liệu bổ sung</small></h2>
 <div class="grid">
 <article class="card" id="muc-khac-toan-10" data-grade="10" data-cat="toan10 muckhac" data-key="mục khác toán 10 học liệu bổ sung đang cập nhật"><span class="badge ">TOÁN 10 · MỤC KHÁC</span><h3>Học liệu bổ sung Toán 10 — đang cập nhật</h3><p>Học liệu bổ sung Toán 10 cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
@@ -945,7 +978,7 @@ Cổng Học Liệu Số Toán — Thầy Tâm. Bài giảng đăng theo lịch 
 const cards=document.querySelectorAll('.card'),secs=document.querySelectorAll('[data-sec]'),q=document.getElementById('q');
 const viewSections=[...document.querySelectorAll('[data-view-section]')];
 const viewIds=viewSections.map(sec=>sec.id);
-let currentView='bai-giang';
+let currentView='trang-chu';
 let currentGrade=''; // '' = xem cả 3 khối; '10'/'11'/'12' = chỉ bài của khối đó
 function gradeForHash(hash){
  const id=decodeURIComponent((hash||'').replace(/^#/,''));
@@ -983,10 +1016,13 @@ function viewForHash(hash){
  if(viewIds.includes(id))return id;
  const target=document.getElementById(id);
  const owner=target&&target.closest('[data-view-section]');
- return owner?owner.id:'bai-giang';
+ return owner?owner.id:'trang-chu';
 }
 function showView(view,scrollTarget,grade){
- currentView=viewIds.includes(view)?view:'bai-giang';
+ currentView=viewIds.includes(view)?view:'trang-chu';
+ // Trang chủ mới hiện menu; vào mục nào ẩn menu + tiêu đề, chỉ còn nội dung mục đó và mũi tên ← Trở về.
+ document.body.classList.toggle('in-section',currentView!=='trang-chu');
+ document.body.classList.toggle('on-home',currentView==='trang-chu');
  currentGrade=['10','11','12'].includes(grade)?grade:'';
  viewSections.forEach(sec=>sec.classList.toggle('view-hidden',sec.id!==currentView));
  document.querySelectorAll('.menu .group').forEach(group=>{
@@ -1009,6 +1045,8 @@ function showView(view,scrollTarget,grade){
 }
 function apply(){
  const s=q.value.trim().toLowerCase();
+ // Ở trang chủ, ô tìm kiếm lọc thẻ menu; vào mục rồi menu ẩn, chỉ còn ← Trở về.
+ if(currentView==='trang-chu'){document.querySelectorAll('.home-card').forEach(c=>c.classList.toggle('hidden',!!s&&!c.textContent.toLowerCase().includes(s)));return;}
  // Tìm kiếm chỉ lọc thẻ trong mục đang mở, các mục khác vẫn ẩn.
  viewSections.forEach(sec=>sec.classList.toggle('view-hidden',sec.id!==currentView));
  cards.forEach(c=>{
@@ -1019,25 +1057,25 @@ function apply(){
   c.classList.toggle('hidden',wrongGrade||(!!s&&(!inView||!(c.textContent+' '+(c.dataset.key||'')).toLowerCase().includes(s))));
  });
 }
-document.querySelectorAll('.menu a[href^="#"]').forEach(link=>{
+document.querySelectorAll('.menu a[href^="#"], .home-card a[href^="#"]').forEach(link=>{
  link.addEventListener('click',event=>{
   const id=link.getAttribute('href').slice(1);
   const view=viewForHash('#'+id);
   event.preventDefault();
   q.value='';
-  cards.forEach(c=>c.classList.remove('hidden'));
+  cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));
   history.pushState(null,'','#'+id);
   showView(view,id===view?null:id,gradeForHash('#'+id));
   if(id===view)window.scrollTo({top:0,behavior:'smooth'});
  });
 });
 document.querySelectorAll('[data-back-home]').forEach(btn=>btn.addEventListener('click',()=>{
- q.value='';cards.forEach(c=>c.classList.remove('hidden'));
- history.pushState(null,'','#bai-giang');
- showView('bai-giang');
+ q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));
+ history.pushState(null,'','#trang-chu');
+ showView('trang-chu');
  window.scrollTo({top:0,behavior:'smooth'});
 }));
-window.addEventListener('hashchange',()=>{q.value='';cards.forEach(c=>c.classList.remove('hidden'));showView(viewForHash(location.hash),null,gradeForHash(location.hash));});
+window.addEventListener('hashchange',()=>{q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card').forEach(c=>c.classList.remove('hidden'));showView(viewForHash(location.hash),null,gradeForHash(location.hash));});
 q.oninput=apply;
 showView(viewForHash(location.hash),null,gradeForHash(location.hash));
 // ===== Giao bài tập tương tác kiểu Azota (localStorage) =====
@@ -1292,7 +1330,7 @@ $('az-bank-btn').onclick=()=>{azDashFolder='folder-kho-chung';azDashRender();azS
 $('az-folder-btn').onclick=()=>{const name=(prompt('Tên thư mục mới:')||'').trim();if(!name)return;
  if(azFolders().some(f=>f.name.toLowerCase()===name.toLowerCase()))return alert('Thư mục này đã có rồi nghen.');
  gb.folders.push({id:uid(),name:name.toUpperCase(),icon:'📁',filter:name.toLowerCase()});gbSave();azDashRender();};
-$('az-back').onclick=()=>{location.hash='#bai-giang';};
+$('az-back').onclick=()=>{location.hash='#trang-chu';};
 $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a).filter(st=>!subOf(a.id,st.id)?.done).length,0);
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
 $('az-check-all').onchange=e=>document.querySelectorAll('.az-row-check').forEach(c=>c.checked=e.target.checked);
@@ -1301,7 +1339,7 @@ $('az-view-grid').onclick=()=>{$('az-dashboard').classList.add('gridmode');$('az
 document.querySelectorAll('[data-azrail]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-azrail]').forEach(x=>x.classList.toggle('active',x===b));
  const k=b.dataset.azrail;
- if(k==='home')location.hash='#bai-giang';
+ if(k==='home')location.hash='#trang-chu';
  else if(k==='create')azOpenQuickExam();
  else if(k==='bank')azScroll('az-hub');
  else if(k==='folder'){azShowDashView('exams');$('az-dashboard').scrollIntoView({behavior:'smooth'});}
