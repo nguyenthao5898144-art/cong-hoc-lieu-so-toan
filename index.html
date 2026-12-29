@@ -800,6 +800,14 @@ body.in-section [data-view-section]:not(.view-hidden)>.view-back{display:inline-
 #giao-bai:not(.view-hidden)>.view-back{position:relative;top:auto;margin:10px 14px 8px}
 .azback{font-weight:800}
 @media(max-width:720px){body.in-section [data-view-section]:not(.view-hidden)>.view-back{top:6px;margin-bottom:8px}#giao-bai:not(.view-hidden)>.view-back{margin:8px 10px 6px}}
+/* ===== Sửa chưa ổn theo video 29/12: panel chấm nằm trong khung Azota, không trắng trang/chồng chữ ===== */
+#giao-bai>.view-back{display:none!important}
+.az-panel-title{display:none!important}
+.azmain>#az-panel-host{margin:6px 0 0}
+body.az-panel-open #az-back{visibility:hidden}
+#az-scan-panel{scroll-margin-top:54px}
+.scan-panel-top{scroll-margin-top:54px}
+.scan-wrap{max-width:780px;margin-inline:auto}
 </style>
 </head>
 <body>
@@ -1509,6 +1517,11 @@ body.in-section [data-view-section]:not(.view-hidden)>.view-back{display:inline-
 (function(){
  var sec=document.getElementById('giao-bai'),host=document.getElementById('az-panel-host');
  if(!sec||!host)return;
+ /* Panel chức năng phải nằm TRONG cột chính Azota (dưới thanh trên), không nằm sau
+    khung .azdash cao 100vh — nếu không, mở chấm scan sẽ thấy một màn hình trắng
+    rồi phải cuộn xuống mới thấy nội dung (lỗi trong video Nguyễn gửi). */
+ var azMain=sec.querySelector('.azmain'),azTop=sec.querySelector('.aztop');
+ if(azMain&&host.parentNode!==azMain){if(azTop&&azTop.parentNode===azMain)azTop.after(host);else azMain.appendChild(host);}
  var panels=[].slice.call(sec.querySelectorAll(':scope > .panel, :scope > .warn'));
  panels.forEach(function(el,i){
    el.classList.add('az-subpanel');
@@ -1529,7 +1542,7 @@ body.in-section [data-view-section]:not(.view-hidden)>.view-back{display:inline-
    var panel=el.classList&&el.classList.contains('az-subpanel')?el:(el.closest?el.closest('.az-subpanel'):null);
    if(!panel)return false;
    ['az-exam-view','az-class-view','az-teacher-view'].forEach(function(id){var v=document.getElementById(id);if(v)v.classList.add('hidden');});
-   host.classList.add('az-panel-open');
+   host.classList.add('az-panel-open');document.body.classList.add('az-panel-open');
    panels.forEach(function(p){p.classList.toggle('az-panel-active',p===panel);if(p!==panel)p.classList.add('hidden');});
    panel.classList.remove('hidden');
    window.azCurrentPanel=panel.id;
@@ -1540,7 +1553,7 @@ body.in-section [data-view-section]:not(.view-hidden)>.view-back{display:inline-
    return true;
  };
  window.azHidePanels=function(){
-   host.classList.remove('az-panel-open');
+   host.classList.remove('az-panel-open');document.body.classList.remove('az-panel-open');
    panels.forEach(function(p){p.classList.remove('az-panel-active');p.classList.add('hidden');});
    window.azCurrentPanel='';
  };
