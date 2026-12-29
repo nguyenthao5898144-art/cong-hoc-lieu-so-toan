@@ -603,6 +603,78 @@ body.in-giao-bai .wrap{padding-bottom:0}
 .az-panel-title{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:#18233d;font-size:15px;font-weight:800}
 .az-panel-title .hint{color:#66738a;font-weight:600;font-size:13px}
 @media(max-width:640px){#az-panel-host>.az-subpanel{margin:6px 0}}
+
+/* ===== Gọn như Azota: tiết kiệm không gian, chỉ hiện menu đã chọn (2026-12-29) ===== */
+html{font-size:14px}body{line-height:1.4}
+.wrap{max-width:1180px;padding:6px 12px 18px 84px}
+body.in-section .wrap{padding:6px 12px 18px}
+.hero{padding:4px 2px 0}.hero h1{font-size:clamp(21px,3vw,29px);margin:0}.hero-sub{font-size:13px;margin:1px 0 4px}
+.menu{width:64px;gap:4px;padding:8px 0;border-radius:0 14px 14px 0}
+.menu .nav-logo{width:42px;height:42px;margin-bottom:7px;font-size:20px;border-width:2px}
+.menu .group{width:64px}.menu a.nav-main{width:44px;height:38px;border-radius:11px}.menu .nav-icon{width:21px;height:21px}
+.menu .group.active>a.nav-main{width:70px;border-radius:0 13px 13px 0}
+.menu input.search{width:40px;height:38px;margin-left:12px;border-radius:11px;font-size:15px}
+.menu .drop{min-width:172px;padding:7px;border-radius:12px}.menu .drop-title{padding:2px 8px 6px;font-size:14px}.menu .drop a{padding:7px 8px;font-size:13px}
+.home-grid{gap:8px;margin-top:7px}.home-card{height:88px;padding:10px 8px;gap:5px;border-radius:12px;flex-basis:calc(25% - 6px)}
+.home-card .home-ic{font-size:27px}.home-card h3{font-size:15px}
+h2{margin:6px 0 6px;font-size:18px}h2 small{font-size:12.5px}
+.view-back{top:6px;padding:5px 12px 5px 9px;font-size:13.5px;margin:2px 0}
+.grid{gap:8px}.card{padding:10px;gap:4px;border-radius:11px}.card h3{font-size:15.5px}.card p{font-size:13.5px}.badge{font-size:11px;padding:2px 8px}.meta{font-size:12px}
+.panel{padding:10px;margin:7px 0;border-radius:11px}.panel h3{margin-bottom:7px;font-size:15.5px}
+.btn{padding:7px 11px;border-radius:9px;font-size:13.5px}.btn.small{padding:5px 9px;font-size:12.5px}
+.form{gap:7px}label{font-size:13px;gap:4px}input,select,textarea{padding:7px 9px;border-radius:8px;font-size:13.5px}textarea{min-height:68px}
+.row{gap:6px}.note{font-size:13px}.warn{padding:8px 10px;border-radius:10px;font-size:13.5px}
+.list{gap:7px;margin-top:8px}.item{padding:10px;border-radius:10px}.item h4{margin-bottom:4px}
+.lesson-menu{gap:4px;max-height:calc(100vh - 150px)}.lesson-item{padding:5px 8px;font-size:13px;border-radius:8px}
+.lecture-card h3{font-size:24px}.lecture-note{font-size:12px!important}
+.quiz-q{padding:10px;margin:7px 0;border-radius:10px}.quiz-q h4{font-size:15px;margin-bottom:7px}.opt{padding:7px 9px;margin:5px 0;border-radius:8px}
+table.tbl{font-size:13px;margin:7px 0}table.tbl th,table.tbl td{padding:6px}
+footer.copyright-footer{margin-top:14px;padding:9px 10px 2px;font-size:12px;line-height:1.45}
+/* Đề thi · Giao bài tràn ngang, thanh trái 52px, thanh trên/công cụ dính gọn */
+.wrap:has(>#giao-bai:not(.view-hidden)){max-width:none;padding:0}
+.azdash{grid-template-columns:52px minmax(0,1fr);min-height:100vh}
+.azrail{padding:7px 0;gap:2px}.azrail .logo{width:34px;height:34px;font-size:17px;margin-bottom:6px}
+.azrail button{width:40px;height:36px;font-size:17px;border-radius:10px}.azrail button.active{width:46px;margin-left:6px;border-radius:11px 0 0 11px}
+.azmain{padding:5px 10px 10px;font-size:13.5px}
+.aztop{padding:3px 0;gap:7px}.azback{font-size:14px}.aztab{padding:5px 11px;font-size:13px}.aztabs .azbtn{padding:5px 9px;font-size:12.5px}
+.azuser .bell{width:30px;height:30px}.azchip{padding:2px 9px 2px 3px}.azchip .ava{width:25px;height:25px;font-size:11px}.azchip b{font-size:13px}.azchip span{font-size:11px}
+.aztools{top:40px;gap:6px;padding:3px 0 6px}.azsearch input{padding:7px 34px 7px 11px;font-size:13.5px;border-radius:9px}
+.azbtn{padding:7px 11px;font-size:13px;border-radius:9px}.azbtn.small{padding:5px 8px;font-size:12.5px}
+.azmain h3.azh{margin:5px 0 4px;font-size:14.5px}.azview button{padding:4px 8px;font-size:13px}
+table.aztable{font-size:12.5px;min-width:700px}table.aztable th{padding:6px 8px}table.aztable td{padding:6px 8px}
+.azfolder{font-size:16px}.azname{gap:7px}.azfolder-dots{width:27px;height:27px;font-size:15px;border-radius:7px}
+.azgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.azgcard{padding:11px 11px 9px;min-height:96px;border-radius:11px}.azgcard .gicon{font-size:25px}.azgcard .gname{padding:6px 24px 2px 0}.azgcard .gmeta{font-size:12px}
+.azfolder-menu{width:210px;padding:5px;border-radius:11px}.azfolder-menu button{padding:8px 9px;font-size:13.5px;gap:9px}
+.az-exam-menu{width:260px}.az-exam-detail{margin-top:8px;padding:11px;border-radius:12px}
+.azquick,.azclassform,.az-group-panel{padding:9px;margin:6px 0;border-radius:10px}.azquick h3,.azclassform h3{font-size:15px;margin-bottom:2px}.azquick p,.azclassform p{font-size:13px;margin-bottom:6px}
+.azclasshead h3{font-size:17px}.azclasshead .sub{font-size:12.5px}.azclass-tools{margin:7px 0 4px;gap:6px}.azclass-tools select{padding:7px 9px;border-radius:9px;font-size:13px}
+.azgroup{margin:8px 0 5px;font-size:13.5px}.azclassgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.azclasscard{padding:9px;border-radius:10px}.azclasscard b{font-size:14.5px}.azclasscard .meta2{margin-top:7px;font-size:12px}
+.az-detail-layout{grid-template-columns:172px minmax(0,1fr);gap:9px;margin-top:8px}.az-detail-nav{padding:5px;border-radius:10px}.az-detail-nav button{padding:7px 8px;font-size:13px}
+.az-detail-main{padding:10px;border-radius:10px}.az-detail-head{padding-bottom:7px}.az-detail-head h3{font-size:19px}
+.az-student-table th,.az-student-table td{padding:6px 7px;font-size:13px}
+.az-drop{padding:13px 10px;border-radius:11px}.az-drop .ic{font-size:24px}.az-drop h3{font-size:16px;margin:4px 0}
+.az-side h4{margin:9px 0 5px;font-size:12.5px}.az-item{padding:7px 9px;margin:4px 0;border-radius:9px;font-size:13.5px}
+.az-mode{padding:9px;margin:7px 0;border-radius:11px}.az-mode>h3{font-size:14.5px;margin:0 0 7px}
+.az-teacher-head{margin:2px 0 8px}.az-teacher-head h3{font-size:18px}.az-teacher-head .sub{font-size:13px}
+.az-teacher-tools{gap:6px;margin:7px 0}.az-teacher-tools select,.az-teacher-form input,.az-teacher-form select,.az-teacher-form textarea,.az-invite-box input,.az-invite-box select{padding:7px 9px;border-radius:9px;font-size:13px}
+.az-teacher-grid{gap:9px}.az-teacher-card{padding:10px;border-radius:12px}.az-teacher-form{gap:7px}.az-role-note{padding:8px;font-size:12.5px;border-radius:10px}
+.az-teacher-list{gap:7px}.az-teacher-item{padding:9px;border-radius:12px;gap:9px}.az-teacher-ava{width:38px;height:38px}.az-teacher-meta{font-size:12.5px}
+/* Chấm scan gọn: 4 bước một hàng thấp, ô kéo thả thấp */
+.scan-hero{gap:6px;margin:7px 0}.scan-hero div{padding:7px 9px;border-radius:9px;font-size:12px}.scan-hero b{font-size:13.5px}
+.scan-drop{padding:11px;border-radius:11px;font-size:14px;margin:7px 0}.scan-drop small{font-size:12px}
+.scan-queue{padding:9px;border-radius:11px;margin:7px 0}.scan-file-list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px;margin-top:7px;max-height:260px}
+.scan-file{padding:6px;border-radius:9px}.scan-file img{width:36px;height:47px}.scan-tools{gap:6px;margin:7px 0}
+#az-panel-host>.az-subpanel{margin:5px 0}.az-panel-title{margin:3px 0 1px;font-size:14px}.az-panel-title .hint{font-size:12px}
+@media(max-width:900px){.home-card{flex-basis:calc(33.333% - 6px)}}
+@media(max-width:720px){
+ .wrap{padding:5px 8px 14px 58px}body.in-section .wrap{padding:5px 8px 14px}
+ .menu{width:52px}.menu .group{width:52px}.menu .nav-logo{width:38px;height:38px}.menu a.nav-main{width:40px;height:36px}.menu .group.active>a.nav-main{width:59px}
+ .menu input.search{width:36px;height:36px;margin-left:8px}.menu input.search:focus{width:200px}
+ .home-card{height:80px}.home-card .home-ic{font-size:24px}.home-card h3{font-size:14px}
+ .azdash{grid-template-columns:44px minmax(0,1fr)}.azrail button{width:36px;height:34px;font-size:16px}.azrail button.active{width:41px;margin-left:3px}.azrail .logo{width:30px;height:30px}
+ .azmain{padding:4px 7px 8px}.aztools{top:38px}.scan-hero{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.home-grid{gap:7px}.home-card{flex-basis:calc(50% - 4px);height:76px;padding:8px 6px}.home-card .home-ic{font-size:23px}.home-card h3{font-size:13.5px}}
 </style>
 </head>
 <body>
