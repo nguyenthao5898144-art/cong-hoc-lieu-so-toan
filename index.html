@@ -1418,6 +1418,7 @@ body.az-panel-open #az-back{visibility:hidden}
 <label>Số câu Phần II<input id="scan-n2" type="number" min="0" max="8" value="4"></label>
 <label>Số câu Phần III<input id="scan-n3" type="number" min="0" max="6" value="6"></label>
 <label>Điểm mỗi câu Phần I<input id="scan-pt1" type="number" step="0.05" min="0" value="0.25"></label>
+<label>Điểm Phần II mỗi câu (BGD)<input value="1 ý đúng: 0,1 · 2 ý: 0,25 · 3 ý: 0,5 · 4 ý: 1,0" readonly aria-label="Thang điểm Phần II: một ý đúng 0,1 điểm, hai ý 0,25, ba ý 0,5, bốn ý 1,0"></label>
 <label>Điểm mỗi câu Phần III<input id="scan-pt3" type="number" step="0.05" min="0" value="0.5"></label>
 <label>Chọn đề (lấy đáp án Phần I)<select class="az-exam" id="scan-exam"></select></label>
 <label>Chọn lớp (để lưu điểm)<select class="az-class" id="scan-class"></select></label>
@@ -4330,26 +4331,41 @@ function scanScore(r){
  const{k1,k2,k3,n1,n2,n3}=scanKeys();
  const pt1=parseFloat(sc('scan-pt1').value)||0,pt3=parseFloat(sc('scan-pt3').value)||0;
  let s1=0,c1=0;for(let i=0;i<n1;i++)if(k1[i]&&r.p1[i]===k1[i]){c1++;s1+=pt1;}
- const scale=[0,0.1,0.25,0.5,1];let s2=0;const p2=r.p2.split(';');
- for(let q=0;q<n2;q++){let ok=0;for(let sub=0;sub<4;sub++)if(k2[q]&&p2[q]&&p2[q][sub]===k2[q][sub])ok++;s2+=scale[ok];}
+ const scale=[0,0.1,0.25,0.5,1];let s2=0,c2=0;const p2=String(r.p2||'').split(';'),p2Detail=[];
+ for(let q=0;q<n2;q++){
+  const ideas='abcd'.split('').map((label,sub)=>{
+   const answer=(p2[q]&&p2[q][sub])||'-',key=(k2[q]&&k2[q][sub])||'-',correct=!!(k2[q]&&p2[q]&&answer===key);
+   return{label,answer,key,correct};
+  });
+  const correctCount=ideas.filter(x=>x.correct).length,questionScore=scale[correctCount];
+  // Điểm câu Phần II theo thang BGD là phi tuyến; điểm từng ý đúng được phân bổ đều từ điểm câu để cộng đúng tổng.
+  ideas.forEach(x=>x.points=correctCount&&x.correct?Math.round((questionScore/correctCount)*10000)/10000:0);
+  c2+=correctCount;s2+=questionScore;
+  p2Detail.push({question:q+1,ideas,correctCount,score:questionScore});
+ }
  let s3=0,c3=0;const p3=r.p3.split(';');
  const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;};
  for(let q=0;q<n3;q++){const a=num(p3[q]),b=num(k3[q]);if(b!==null&&a!==null&&Math.abs(a-b)<1e-9){c3++;s3+=pt3;}}
  const max=n1*pt1+n2*1+n3*pt3;
- return{score:Math.round((s1+s2+s3)*100)/100,max:Math.round(max*100)/100,s1:Math.round(s1*100)/100,s2:Math.round(s2*100)/100,s3:Math.round(s3*100)/100,c1,c3};
+ return{score:Math.round((s1+s2+s3)*100)/100,max:Math.round(max*100)/100,s1:Math.round(s1*100)/100,s2:Math.round(s2*100)/100,s3:Math.round(s3*100)/100,c1,c2,c3,p2Detail};
+}
+function scanFmtPoint(x){return Number(x||0).toFixed(4).replace(/0+$/,'').replace(/\.$/,'').replace('.',',');}
+function scanP2DetailText(scv){
+ if(!scv.p2Detail.length)return '—';
+ return scv.p2Detail.map(d=>'Câu '+d.question+': '+d.ideas.map(x=>x.label+') '+(x.correct?'✓':'✗')+' '+scanFmtPoint(x.points)+'đ').join(' · ')+' → '+d.correctCount+'/4 ý đúng = <b>'+fmtScore(d.score)+'đ</b>').join('<br>');
 }
 function scanRenderResults(){
  const box=sc('scan-results');
  if(!scanResults.length){box.innerHTML='';return;}
  const subjectSummary=scanSubjectsInResults().map(m=>'<b>'+esc(m)+'</b>: '+scanResults.filter(r=>scanResultSubject(r)===m).length+' phiếu').join(' · ');
  const folderSummary=[...new Set(scanResults.map(r=>r.folderPath||'Chưa gắn thư mục chấm'))].map(k=>'<b>'+esc(k)+'</b>: '+scanResults.filter(r=>(r.folderPath||'Chưa gắn thư mục chấm')===k).length+' phiếu').join(' · ');
- box.innerHTML='<p class="note">📚 Kết quả theo môn: '+subjectSummary+'.<br>🗂️ Kết quả theo thư mục chấm: '+folderSummary+'. Thầy sửa cột <b>Môn</b> từng phiếu nếu lẫn môn; lưu điểm và xuất Excel sẽ tách theo môn/thư mục chấm.</p><table class="tbl"><tr><th>Phiếu</th><th>Môn</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
+ box.innerHTML='<p class="note">📚 Kết quả theo môn: '+subjectSummary+'.<br>🗂️ Kết quả theo thư mục chấm: '+folderSummary+'. Thầy sửa cột <b>Môn</b> từng phiếu nếu lẫn môn; lưu điểm và xuất Excel sẽ tách theo môn/thư mục chấm.<br><b>Điểm Phần II từng câu:</b> 1 ý đúng = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · 4 ý = 1,0đ; điểm ghi cạnh ý a) b) c) d) là phần điểm phân bổ đều cho các ý đúng trong câu.</p><table class="tbl"><tr><th>Phiếu</th><th>Môn</th><th>Số báo danh</th><th>Mã đề</th><th>Phần I</th><th>Phần II (D/S)</th><th>Phần III</th><th>Điểm</th><th>Cảnh báo</th></tr>'
  +scanResults.map((r,i)=>{const scv=scanScore(r);return '<tr><td>'+esc(r.name)+'<br><span class="note">🗂️ '+esc(r.folderPath||'Chưa gắn thư mục chấm')+(r.sourceFolder?'<br>📁 '+esc(r.sourceFolder):'')+'</span></td>'
  +'<td><input data-scan-f="subject" data-i="'+i+'" value="'+esc(scanResultSubject(r))+'" style="min-width:90px" aria-label="Môn của phiếu '+(i+1)+'"></td>'
  +'<td><input data-scan-f="sbd" data-i="'+i+'" value="'+esc(r.sbd)+'"></td>'
  +'<td><input data-scan-f="code" data-i="'+i+'" value="'+esc(r.code)+'" style="min-width:70px"></td>'
  +'<td><input data-scan-f="p1" data-i="'+i+'" value="'+esc(r.p1)+'"></td>'
- +'<td><input data-scan-f="p2" data-i="'+i+'" value="'+esc(r.p2)+'"></td>'
+ +'<td><input data-scan-f="p2" data-i="'+i+'" value="'+esc(r.p2)+'"><div class="note" style="margin-top:6px;white-space:nowrap">'+scanP2DetailText(scv)+'</div></td>'
  +'<td><input data-scan-f="p3" data-i="'+i+'" value="'+esc(r.p3)+'"></td>'
  +'<td><b>'+fmtScore(scv.score)+'</b>/'+fmtScore(scv.max)+'<br><span class="note">I: '+fmtScore(scv.s1)+' · II: '+fmtScore(scv.s2)+' · III: '+fmtScore(scv.s3)+'</span></td>'
  +'<td>'+(r.flags.length?'<span class="flag">⚠️ '+r.flags.map(esc).join('<br>')+'</span>':'—')+'</td></tr>';}).join('')
@@ -4379,8 +4395,20 @@ sc('scan-grade').onclick=async()=>{
  scanStatus('✅ Đã chấm hàng loạt <b>'+scanResults.length+' phiếu</b> · môn: <b>'+scanSubjectsInResults().map(esc).join(', ')+'</b>'+(flagged?', trong đó <b>'+flagged+' phiếu</b> có ô cần kiểm tra ⚠️':'')+'. Kiểm tra bảng kết quả bên dưới, lưu điểm hoặc xuất Excel theo môn nghen.');
  sc('scan-results').scrollIntoView({behavior:'smooth',block:'start'});
 };
-function scanExportRows(list){const rows=[['Phiếu','Môn','Thư mục chấm','Thư mục scan đã tải','Số báo danh','Mã đề','Phần I','Phần II','Phần III','Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
- (list||scanResults).forEach(r=>{const scv=scanScore(r);rows.push([r.name,scanResultSubject(r),r.folderPath||'Chưa gắn thư mục chấm',r.sourceFolder||'',String(r.sbd||''),String(r.code||''),r.p1,r.p2,r.p3,scv.s1,scv.s2,scv.s3,scv.score,scv.max,r.flags.join('; ')]);});return rows;}
+function scanExportRows(list){
+ const items=list||scanResults,n2=scanCounts()[1];
+ const p2Headers=[];for(let q=1;q<=n2;q++){p2Headers.push('Phần II Câu '+q+' ý a','Phần II Câu '+q+' ý b','Phần II Câu '+q+' ý c','Phần II Câu '+q+' ý d','Phần II Câu '+q+' số ý đúng','Điểm Phần II Câu '+q);}
+ const rows=[['Phiếu','Môn','Thư mục chấm','Thư mục scan đã tải','Số báo danh','Mã đề','Phần I','Phần II','Phần III',...p2Headers,'Điểm Phần I','Điểm Phần II','Điểm Phần III','Tổng điểm','Điểm tối đa','Cảnh báo']];
+ items.forEach(r=>{
+  const scv=scanScore(r),p2Cells=[];
+  scv.p2Detail.forEach(d=>{
+   d.ideas.forEach(x=>p2Cells.push(x.answer+' ('+(x.correct?'đúng':'sai')+', '+scanFmtPoint(x.points)+'đ)'));
+   p2Cells.push(d.correctCount+'/4',d.score);
+  });
+  rows.push([r.name,scanResultSubject(r),r.folderPath||'Chưa gắn thư mục chấm',r.sourceFolder||'',String(r.sbd||''),String(r.code||''),r.p1,r.p2,r.p3,...p2Cells,scv.s1,scv.s2,scv.s3,scv.score,scv.max,r.flags.join('; ')]);
+ });
+ return rows;
+}
 function scanExportBase(){const subjects=scanSubjectsInResults();return 'ket-qua-cham-scan-'+(subjects.length===1?scanSubjectSlug(subjects[0]):'nhieu-mon')+'-bgd2025';}
 sc('scan-export-csv').onclick=()=>{
  if(!scanResults.length)return alert('Chấm phiếu trước rồi mới xuất kết quả nghen.');
@@ -4394,7 +4422,7 @@ sc('scan-export-excel').onclick=()=>{
  subjects.forEach(subject=>{
   const rows=scanExportRows(scanResults.filter(r=>scanResultSubject(r)===subject));
   const ws=XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols']=[{wch:28},{wch:16},{wch:28},{wch:24},{wch:14},{wch:10},{wch:22},{wch:24},{wch:24},{wch:12},{wch:12},{wch:12},{wch:11},{wch:12},{wch:36}];
+  ws['!cols']=rows[0].map((h,j)=>({wch:j<9?[28,16,28,24,14,10,22,24,24][j]:(h==='Cảnh báo'?36:(h.includes('ý ')?18:16))}));
   ws['!autofilter']={ref:ws['!ref']};
   ws['!freeze']={xSplit:0,ySplit:1};
   for(let i=2;i<=rows.length;i++){['E','F'].forEach(col=>{const cell=ws[col+i];if(cell){cell.t='s';cell.z='@';}});}
@@ -4447,7 +4475,7 @@ sc('scan-save').onclick=()=>{
    const st=c.students.find(x=>String(x.code||'').trim()===r.sbd.trim())||c.students.find(x=>x.name.toLowerCase()===r.sbd.trim().toLowerCase());
    if(!st){miss.push(subject+(folderPath?' · '+folderPath:'')+' · '+(r.sbd||r.name));return;}
    const scv=scanScore(r);
-   const data={done:true,offline:true,scan:true,subject,folderId:folderId||undefined,folderPath:folderPath||undefined,sourceFolder:r.sourceFolder||undefined,sbd:r.sbd,code:r.code,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:scv.c1,total:scanCounts()[0],score:scv.score,note:'Môn: '+subject+(folderPath?' · Thư mục chấm: '+folderPath:'')+(r.sourceFolder?' · Thư mục scan: '+r.sourceFolder:'')+' · Chấm scan BGD 2025 · Phần II: '+r.p2+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
+   const data={done:true,offline:true,scan:true,subject,folderId:folderId||undefined,folderPath:folderPath||undefined,sourceFolder:r.sourceFolder||undefined,sbd:r.sbd,code:r.code,answers:r.p1.split('').map(ch=>'ABCD'.indexOf(ch)),correct:scv.c1,total:scanCounts()[0],score:scv.score,note:'Môn: '+subject+(folderPath?' · Thư mục chấm: '+folderPath:'')+(r.sourceFolder?' · Thư mục scan: '+r.sourceFolder:'')+' · Chấm scan BGD 2025 · Phần II: '+r.p2+' ('+scv.p2Detail.map(d=>'Câu '+d.question+' '+d.ideas.map(x=>x.label+') '+(x.correct?'đúng':'sai')+' '+scanFmtPoint(x.points)+'đ').join(', ')+' = '+d.score+'đ').join('; ')+')'+' · Phần III: '+r.p3+(r.flags.length?' · ⚠️ '+r.flags.join('; '):''),submittedAt:new Date().toISOString()};
    const old=subOf(a.id,st.id);if(old)Object.assign(old,data);else gb.submissions.push({id:uid(),assignmentId:a.id,studentId:st.id,...data});
    ok++;okGroup++;
   });
