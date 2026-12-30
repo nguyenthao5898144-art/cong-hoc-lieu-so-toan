@@ -12,6 +12,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Toán Thầy Tâm">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nguyenthao5898144-art.github.io/cong-hoc-lieu-so-toan/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Cổng Học Liệu Số Toán — Thầy Tâm">
+<meta property="og:title" content="Cổng Học Liệu Số Toán — Thầy Tâm">
+<meta property="og:description" content="Bài giảng, luyện tập, đề thi, giao bài và chấm bài Toán 10, 11, 12 của Thầy Tâm — Trường THPT Mai Thanh Thế, TP Cần Thơ. Cài như app trên điện thoại, đăng nhập để nhận bài giao.">
+<meta property="og:url" content="https://nguyenthao5898144-art.github.io/cong-hoc-lieu-so-toan/">
+<meta property="og:image" content="https://nguyenthao5898144-art.github.io/cong-hoc-lieu-so-toan/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cổng Học Liệu Số Toán — Thầy Tâm">
+<meta name="twitter:description" content="Học liệu số Toán 10, 11, 12: bài giảng, luyện tập, đề thi, giao bài, chấm scan.">
+<meta name="twitter:image" content="https://nguyenthao5898144-art.github.io/cong-hoc-lieu-so-toan/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Cổng Học Liệu Số Toán — Thầy Tâm","url":"https://nguyenthao5898144-art.github.io/cong-hoc-lieu-so-toan/","inLanguage":"vi","author":{"@type":"Person","name":"Thầy Tâm","affiliation":"Trường THPT Mai Thanh Thế, TP Cần Thơ"}}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -833,6 +847,16 @@ body.in-section .pwa-install{display:none!important}
 .assign-link-main{flex:1;min-width:240px}.assign-link-main input{width:100%}
 .incoming-banner{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(46,230,168,.6);border-radius:12px;background:rgba(46,230,168,.1)}
 @media(max-width:640px){.assign-qr{margin:auto}.pwa-install .btn{width:100%}}
+
+.auth-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(13,34,68,.75)}
+.auth-bar .who{flex:1;min-width:180px;color:var(--mut);font-size:14px}.auth-bar .who b{color:var(--ink)}
+.auth-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(2,6,16,.72);padding:16px}
+.auth-modal.open{display:flex}.auth-box{width:min(560px,100%);max-height:92vh;overflow:auto;background:#0a1a33;border:1px solid var(--line);border-radius:18px;padding:20px}
+.auth-box h3{margin:0 0 6px}.auth-box label{display:grid;gap:4px;margin:10px 0;font-weight:700;font-size:14px}
+.auth-box input,.auth-box select,.auth-box textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#071224;color:var(--ink);font:inherit}
+.auth-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.auth-status{color:var(--mut);font-size:14px;white-space:pre-line}
+.auth-perm{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}.auth-perm.expired{opacity:.6}
+#share-qr{display:flex;justify-content:center;margin:12px}#share-qr img,#share-qr canvas{background:#fff;padding:8px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -841,6 +865,60 @@ body.in-section .pwa-install{display:none!important}
 <h1>Cổng Học Liệu Số <span class="hl">Toán</span></h1>
 <div class="hero-sub"><b>Thầy Tâm</b> — Trường THPT Mai Thanh Thế, TP Cần Thơ</div>
 <div class="pwa-install" id="pwa-install"><b>📱 Cài app Toán Thầy Tâm</b><span class="note" id="pwa-install-note">Android: bấm Cài app. iPhone: bấm Chia sẻ ⬆ rồi chọn “Thêm vào Màn hình chính”.</span><button class="btn small" type="button" id="pwa-install-btn">Cài app</button></div>
+
+<div class="auth-bar" id="auth-bar">
+<span class="who" id="auth-who">🔐 <b>Đăng nhập thật</b> để nhận bài giao và dùng quyền được cấp.</span>
+<button class="btn small" type="button" id="auth-open">Đăng nhập</button>
+<button class="btn small alt hidden" type="button" id="auth-logout">Đăng xuất</button>
+<button class="btn small alt" type="button" id="share-open">↗ Chia sẻ trang</button>
+</div>
+<div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-label="Đăng nhập">
+<div class="auth-box">
+<h3>🔐 Đăng nhập Cổng Học Liệu Số Toán</h3>
+<p class="auth-status" id="auth-status">Đang kiểm tra kết nối…</p>
+<div class="auth-row"><button class="btn" type="button" id="auth-google">Đăng nhập bằng Google</button></div>
+<label>Email<input id="auth-email" type="email" autocomplete="email" placeholder="email@example.com"></label>
+<label>Mật khẩu<input id="auth-pass" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự"></label>
+<div class="auth-row">
+<button class="btn" type="button" id="auth-login">Đăng nhập</button>
+<button class="btn alt" type="button" id="auth-register">Tạo tài khoản</button>
+<button class="btn alt" type="button" id="auth-reset">Quên mật khẩu</button>
+<button class="btn alt" type="button" id="auth-close">Đóng</button>
+</div>
+<div id="auth-admin" class="hidden">
+<h3>👑 Cấp quyền có thời hạn (chủ trang)</h3>
+<p class="auth-status">Quyền lưu trên Firestore, hết hạn tự ngưng. Phạm vi: thư mục chấm bài, thư mục thi, quản lý học sinh.</p>
+<label>Email người được cấp<input id="fb-perm-email" type="email" placeholder="giaovien@example.com"></label>
+<label>Phạm vi<select id="fb-perm-scope"><option value="scan">🗂️ Thư mục chấm bài</option><option value="exam">📁 Thư mục thi</option><option value="students">👥 Quản lý học sinh</option></select></label>
+<label>Thư mục / lớp cụ thể (để trống = tất cả)<input id="fb-perm-target" placeholder="Tên hoặc mã thư mục/lớp"></label>
+<label>Quyền<select id="fb-perm-role"><option value="view">Xem</option><option value="edit" selected>Sửa</option><option value="admin">Quản trị</option></select></label>
+<label>Bắt đầu<input id="fb-perm-start" type="datetime-local"></label>
+<label>Kết thúc (hết hạn tự ngưng)<input id="fb-perm-end" type="datetime-local"></label>
+<div class="auth-row"><button class="btn" type="button" id="fb-perm-add">✓ Thêm quyền</button><button class="btn alt" type="button" id="fb-perm-refresh">↻ Tải danh sách quyền</button></div>
+<div id="fb-perm-list"></div>
+</div>
+<details id="auth-config-box">
+<summary><b>Kết nối Firebase (chủ trang làm 1 lần)</b></summary>
+<p class="auth-status">1) Vào console.firebase.google.com bằng Gmail chủ trang, tạo project miễn phí (Spark). 2) Thêm Web app, sao chép firebaseConfig. 3) Authentication → bật Google và Email/Password. 4) Firestore Database → tạo database, dán quy tắc trong file firestore.rules kèm theo. 5) Dán cấu hình vào ô dưới rồi bấm Lưu kết nối. Chưa kết nối thì trang vẫn mở công khai như thường.</p>
+<label>Cấu hình Firebase (dán nguyên đoạn firebaseConfig)<textarea id="auth-config" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea></label>
+<div class="auth-row"><button class="btn" type="button" id="auth-config-save">Lưu kết nối</button><button class="btn alt" type="button" id="auth-config-clear">Xóa kết nối trên máy này</button></div>
+</details>
+</div>
+</div>
+<div class="auth-modal" id="share-modal" role="dialog" aria-modal="true" aria-label="Chia sẻ trang">
+<div class="auth-box">
+<h3>↗ Chia sẻ Cổng Học Liệu Số Toán</h3>
+<p class="auth-status">Gửi link hoặc cho học sinh quét mã QR để mở trang và cài app.</p>
+<div id="share-qr"></div>
+<label>Link trang<input id="share-url" readonly value="https://nguyenthao5898144-art.github.io/cong-hoc-lieu-so-toan/"></label>
+<div class="auth-row">
+<button class="btn" type="button" id="share-native">Chia sẻ…</button>
+<button class="btn alt" type="button" id="share-copy">Sao chép link</button>
+<button class="btn alt" type="button" id="share-close">Đóng</button>
+</div>
+<p class="auth-status" id="share-status"></p>
+</div>
+</div>
 <p>Thầy Tâm chào các em nghen! Đây là kho học liệu số Toán 10, Toán 11 và Toán 12: video bài giảng từng tiết, luyện tập 10 câu tương tác, đề thi làm bài trực tuyến và mô phỏng học bằng trải nghiệm. Chọn môn, tìm bài, bấm mở học liệu là học ngay.</p>
 <nav class="menu" aria-label="Menu chính">
 <a class="nav-logo" href="#trang-chu" aria-label="Trang chủ" title="Trang chủ"><span aria-hidden="true">△</span></a>
@@ -5371,6 +5449,161 @@ syncScan();syncRenderStatus();setTimeout(syncFlush,600);
 
 window.addEventListener('hashchange',openIncomingAssignment);
 openIncomingAssignment();
+})();
+</script>
+<script>
+/* ===== Đăng nhập thật Firebase + quyền Firestore có thời hạn =====
+   CẤU HÌNH DÁN MỘT CHỖ: sau khi tạo Firebase project, dán firebaseConfig
+   vào FIREBASE_CONFIG bên dưới (hoặc dán trong hộp Đăng nhập → Kết nối
+   Firebase, lưu trên máy chủ trang). Chưa có cấu hình: trang mở công khai. */
+var FIREBASE_CONFIG=null;
+var OWNER_EMAIL='nguyenthao5898144@gmail.com';
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var cfg=FIREBASE_CONFIG;
+try{var saved=JSON.parse(localStorage.getItem('cong-firebase-config')||'null');if(saved&&saved.apiKey)cfg=saved;}catch(e){}
+var auth=null,db=null,user=null,myPerms=[],lastSyncHash='';
+function status(t){var el=$('auth-status');if(el)el.textContent=t;}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function isOwner(){return !!(user&&user.email&&user.email.toLowerCase()===OWNER_EMAIL);}
+function permState(g){var now=Date.now();if(g.startsAt&&now<new Date(g.startsAt).getTime())return'future';if(g.endsAt&&now>new Date(g.endsAt).getTime())return'expired';return'active';}
+window.fbHasPerm=function(scope,target,need){
+ if(isOwner())return true;
+ var rank={view:1,edit:2,admin:3};
+ return myPerms.some(function(g){return g.scope===scope&&permState(g)==='active'&&(!g.targetId||g.targetId==='*'||!target||g.targetId===target||String(g.targetName||'')===String(target))&&(rank[g.role]||0)>=(rank[need]||1);});
+};
+function renderWho(){
+ var who=$('auth-who'),open=$('auth-open'),out=$('auth-logout'),adm=$('auth-admin');
+ if(user){
+  who.innerHTML='👋 <b>'+esc(user.displayName||user.email)+'</b> · '+esc(user.email)+(isOwner()?' · 👑 Chủ trang, toàn quyền':' · '+myPerms.filter(function(g){return permState(g)==='active';}).length+' quyền còn hạn');
+  open.classList.add('hidden');out.classList.remove('hidden');
+  if(adm)adm.classList.toggle('hidden',!isOwner());
+ }else{
+  who.innerHTML=cfg?'🔐 <b>Đăng nhập thật</b> để nhận bài giao và dùng quyền được cấp.':'🔐 Đăng nhập thật: <b>chưa kết nối Firebase</b>, trang vẫn mở công khai. Chủ trang bấm Đăng nhập → Kết nối Firebase để bật.';
+  open.classList.remove('hidden');out.classList.add('hidden');if(adm)adm.classList.add('hidden');
+ }
+}
+function loadSdk(cb){
+ if(window.firebase&&firebase.auth)return cb();
+ var base='https://www.gstatic.com/firebasejs/10.12.2/';
+ var files=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];
+ (function next(i){if(i>=files.length)return cb();var sc=document.createElement('script');sc.src=base+files[i];sc.onload=function(){next(i+1);};sc.onerror=function(){status('Không tải được thư viện Firebase, kiểm tra mạng rồi thử lại nghen.');};document.head.appendChild(sc);})(0);
+}
+function mergePermsIntoLocal(perms){
+ /* Đưa quyền Firestore vào danh sách quyền sẵn có để các nút thư mục
+    chấm/thi/học sinh kiểm tra như cũ; hết hạn là tự ngưng. */
+ try{
+  if(typeof gb==='undefined')return;
+  if(!Array.isArray(gb.teachers))gb.teachers=[];
+  if(!Array.isArray(gb.permissions))gb.permissions=[];
+  perms.forEach(function(g){
+   var t=gb.teachers.find(function(x){return String(x.email||'').toLowerCase()===String(g.email||'').toLowerCase();});
+   if(!t){t={id:'fb-'+g.email,name:g.email,email:g.email,role:'teacher',status:'active'};gb.teachers.push(t);}
+   var old=gb.permissions.find(function(x){return x.id===g.id;});
+   var rec={id:g.id,teacherId:t.id,scope:g.scope,targetId:g.targetId||'*',targetName:g.targetName||'',role:g.role,startsAt:g.startsAt||'',endsAt:g.endsAt||'',note:'Quyền Firebase'};
+   if(old)Object.assign(old,rec);else gb.permissions.push(rec);
+   if(!t.permissionScopes)t.permissionScopes={};t.permissionScopes[g.scope]=true;
+  });
+  if(typeof gbSave==='function')gbSave();
+  if(window.azTeacherRender)window.azTeacherRender();
+ }catch(e){}
+}
+function pullPerms(){
+ if(!db||!user)return Promise.resolve();
+ var q=isOwner()?db.collection('permissions'):db.collection('permissions').where('email','==',user.email.toLowerCase());
+ return q.get().then(function(snap){
+  var all=[];snap.forEach(function(d){var g=d.data();g.id=d.id;all.push(g);});
+  myPerms=isOwner()?all:all;
+  mergePermsIntoLocal(all);renderWho();renderPermList(all);
+ }).catch(function(e){status('Đã đăng nhập nhưng chưa đọc được quyền: '+e.message);});
+}
+function pushLocalPerms(){
+ /* Chủ trang cấp quyền ở khung Giáo viên sẵn có thì đồng bộ lên Firestore. */
+ if(!db||!isOwner()||typeof gb==='undefined')return;
+ try{
+  var hash=JSON.stringify(gb.permissions||[]);
+  if(hash===lastSyncHash)return;lastSyncHash=hash;
+  (gb.permissions||[]).forEach(function(g){
+   var t=(gb.teachers||[]).find(function(x){return x.id===g.teacherId;});
+   if(!t||!t.email)return;
+   db.collection('permissions').doc(String(g.id)).set({email:String(t.email).toLowerCase(),scope:g.scope,targetId:g.targetId||'*',targetName:g.targetName||'',role:g.role,startsAt:g.startsAt||'',endsAt:g.endsAt||'',note:g.note||'',updatedAt:new Date().toISOString(),updatedBy:user.email},{merge:true}).catch(function(){});
+  });
+ }catch(e){}
+}
+setInterval(pushLocalPerms,5000);
+setInterval(function(){if(user)pullPerms();},60000);
+function renderPermList(perms){
+ var box=$('fb-perm-list');if(!box||!isOwner())return;
+ var list=perms||myPerms;
+ box.innerHTML=list.length?list.map(function(g){
+  var st=permState(g);
+  return '<div class="auth-perm '+st+'"><b>'+esc(g.email)+'</b> · '+esc(g.scope)+' · '+esc(g.targetName||g.targetId||'Tất cả')+' · '+esc(g.role)+'<br>⏰ '+esc(g.startsAt||'ngay')+' → '+esc(g.endsAt||'không hạn')+' · '+(st==='active'?'Còn hạn':st==='future'?'Chưa bắt đầu':'Đã hết hạn, tự ngưng')+'<div class="auth-row"><button class="btn small alt" type="button" data-fb-extend="'+esc(g.id)+'">⏳ Gia hạn 30 ngày</button><button class="btn small alt" type="button" data-fb-delete="'+esc(g.id)+'">Xóa quyền</button></div></div>';
+ }).join(''):'<p class="auth-status">Chưa có quyền nào trên Firestore.</p>';
+ box.querySelectorAll('[data-fb-delete]').forEach(function(b){b.onclick=function(){if(!confirm('Xóa quyền này? Người được cấp sẽ bị ngưng ngay.'))return;db.collection('permissions').doc(b.dataset.fbDelete).delete().then(pullPerms);};});
+ box.querySelectorAll('[data-fb-extend]').forEach(function(b){b.onclick=function(){var g=myPerms.find(function(x){return x.id===b.dataset.fbExtend;});var base=g&&g.endsAt&&new Date(g.endsAt)>new Date()?new Date(g.endsAt):new Date();db.collection('permissions').doc(b.dataset.fbExtend).update({endsAt:new Date(base.getTime()+30*86400000).toISOString()}).then(pullPerms);};});
+}
+function init(){
+ renderWho();
+ if(!cfg||!cfg.apiKey){status('Chưa kết nối Firebase nên chưa đăng nhập thật được. Trang vẫn mở công khai. Chủ trang mở mục “Kết nối Firebase” bên dưới, làm theo 5 bước rồi dán cấu hình vào.');return;}
+ loadSdk(function(){
+  try{
+   if(!firebase.apps.length)firebase.initializeApp(cfg);
+   auth=firebase.auth();db=firebase.firestore();
+   status('Đã kết nối Firebase. Đăng nhập bằng Google hoặc email/mật khẩu nghen.');
+   auth.onAuthStateChanged(function(u){
+    user=u;renderWho();
+    if(u){
+     status('Xin chào '+(u.displayName||u.email)+' nghen!'+(isOwner()?' Bạn là chủ trang, toàn quyền.':''));
+     db.collection('users').doc(u.uid).set({email:(u.email||'').toLowerCase(),name:u.displayName||'',photoURL:u.photoURL||'',role:isOwner()?'owner':'member',lastLoginAt:new Date().toISOString()},{merge:true}).catch(function(){});
+     pullPerms();
+    }
+   });
+  }catch(e){status('Kết nối Firebase lỗi: '+e.message);}
+ });
+}
+function needAuth(){if(auth)return true;status('Chưa kết nối Firebase. Chủ trang dán cấu hình ở mục Kết nối Firebase bên dưới trước nghen.');return false;}
+function authErr(e){status('Chưa đăng nhập được: '+e.message);}
+$('auth-open').onclick=function(){$('auth-modal').classList.add('open');};
+$('auth-close').onclick=function(){$('auth-modal').classList.remove('open');};
+$('auth-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+$('auth-google').onclick=function(){if(!needAuth())return;auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(authErr);};
+$('auth-login').onclick=function(){if(!needAuth())return;auth.signInWithEmailAndPassword($('auth-email').value.trim(),$('auth-pass').value).catch(authErr);};
+$('auth-register').onclick=function(){if(!needAuth())return;auth.createUserWithEmailAndPassword($('auth-email').value.trim(),$('auth-pass').value).then(function(){status('Tạo tài khoản xong, đã đăng nhập nghen.');}).catch(authErr);};
+$('auth-reset').onclick=function(){if(!needAuth())return;var em=$('auth-email').value.trim();if(!em)return status('Nhập email trước rồi bấm Quên mật khẩu nghen.');auth.sendPasswordResetEmail(em).then(function(){status('Đã gửi thư đặt lại mật khẩu tới '+em);}).catch(authErr);};
+$('auth-logout').onclick=function(){if(auth)auth.signOut();};
+$('auth-config-save').onclick=function(){
+ var raw=$('auth-config').value.trim();if(!raw)return status('Dán cấu hình Firebase vào ô trước nghen.');
+ var parsed=null;
+ try{parsed=JSON.parse(raw);}catch(e){
+  parsed={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(function(k){var m=raw.match(new RegExp(k+'\\s*[:=]\\s*["\']([^"\']+)["\']'));if(m)parsed[k]=m[1];});
+ }
+ if(!parsed.apiKey||!parsed.projectId)return status('Cấu hình thiếu apiKey/projectId, sao chép lại nguyên đoạn firebaseConfig nghen.');
+ localStorage.setItem('cong-firebase-config',JSON.stringify(parsed));
+ status('Đã lưu kết nối Firebase trên máy này, đang tải lại trang…');setTimeout(function(){location.reload();},600);
+};
+$('auth-config-clear').onclick=function(){localStorage.removeItem('cong-firebase-config');location.reload();};
+function toLocalInput(d){var p=function(n){return String(n).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());}
+var now=new Date();$('fb-perm-start').value=toLocalInput(now);$('fb-perm-end').value=toLocalInput(new Date(now.getTime()+30*86400000));
+$('fb-perm-add').onclick=function(){
+ if(!db||!isOwner())return status('Chỉ chủ trang đăng nhập mới cấp quyền được nghen.');
+ var email=$('fb-perm-email').value.trim().toLowerCase();if(!email)return status('Nhập email người được cấp quyền nghen.');
+ var target=$('fb-perm-target').value.trim();
+ db.collection('permissions').add({email:email,scope:$('fb-perm-scope').value,targetId:target||'*',targetName:target,role:$('fb-perm-role').value,startsAt:$('fb-perm-start').value?new Date($('fb-perm-start').value).toISOString():'',endsAt:$('fb-perm-end').value?new Date($('fb-perm-end').value).toISOString():'',createdAt:new Date().toISOString(),createdBy:user.email}).then(function(){status('Đã cấp quyền cho '+email+', hết hạn tự ngưng.');pullPerms();}).catch(authErr);
+};
+$('fb-perm-refresh').onclick=function(){pullPerms();};
+/* Chia sẻ trang + QR */
+var shareUrl='https://nguyenthao5898144-art.github.io/cong-hoc-lieu-so-toan/';
+$('share-open').onclick=function(){
+ $('share-modal').classList.add('open');
+ var qr=$('share-qr');qr.innerHTML='';
+ try{if(typeof QRCode!=='undefined')new QRCode(qr,{text:shareUrl,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});}catch(e){}
+};
+$('share-close').onclick=function(){$('share-modal').classList.remove('open');};
+$('share-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+$('share-copy').onclick=function(){var done=function(){$('share-status').textContent='Đã sao chép link, gửi Zalo/Facebook cho học sinh nghen.';};if(navigator.clipboard)navigator.clipboard.writeText(shareUrl).then(done);else{$('share-url').select();document.execCommand('copy');done();}};
+$('share-native').onclick=function(){if(navigator.share)navigator.share({title:'Cổng Học Liệu Số Toán — Thầy Tâm',text:'Bài giảng, luyện tập, đề thi Toán 10, 11, 12 của Thầy Tâm nghen!',url:shareUrl}).catch(function(){});else $('share-copy').click();};
+init();
 })();
 </script>
 </body>
