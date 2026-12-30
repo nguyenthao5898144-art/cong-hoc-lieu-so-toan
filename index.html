@@ -949,7 +949,6 @@ body.gate-locked #giao-bai{display:none!important}
 <a class="home-card" href="#stem" aria-label="STEM"><span class="home-ic" aria-hidden="true">🔬</span><h3>STEM</h3></a>
 <a class="home-card" href="#giao-bai" aria-label="Đề thi · Giao bài"><span class="home-ic" aria-hidden="true">📌</span><h3>Đề thi · Giao bài</h3></a>
 <a class="home-card" href="#muc-khac" aria-label="Mục khác"><span class="home-ic" aria-hidden="true">📂</span><h3>Mục khác</h3></a>
-<button class="home-card hidden" type="button" id="home-renluyen-btn" aria-label="Quản lý rèn luyện và thi đua" title="Quản lý rèn luyện và thi đua — chỉ chủ trang"><span class="home-ic" aria-hidden="true">🏆</span><span class="home-card-title">Quản lý rèn luyện và thi đua</span></button>
 </div>
 </section>
 
@@ -1653,6 +1652,7 @@ body.gate-locked #giao-bai{display:none!important}
 <button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <h2>📂 Mục khác <small>· học liệu bổ sung</small></h2>
 <div class="grid">
+<article class="card hidden" id="muc-khac-renluyen-card"><span class="badge gold">CHỈ CHỦ TRANG</span><h3>🏆 Quản lý rèn luyện và thi đua</h3><p>App rèn luyện và thi đua của trường, chỉ chủ trang mở được nghen.</p><button class="btn" type="button" id="home-renluyen-btn">Mở app rèn luyện</button></article>
 <article class="card" id="muc-khac-toan-10" data-grade="10" data-cat="toan10 muckhac" data-key="mục khác toán 10 học liệu bổ sung đang cập nhật"><span class="badge ">TOÁN 10 · MỤC KHÁC</span><h3>Học liệu bổ sung Toán 10 — đang cập nhật</h3><p>Học liệu bổ sung Toán 10 cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
 <article class="card" id="muc-khac-toan-11" data-grade="11" data-cat="toan11 muckhac" data-key="mục khác toán 11 học liệu bổ sung đang cập nhật"><span class="badge green">TOÁN 11 · MỤC KHÁC</span><h3>Học liệu bổ sung Toán 11 — đang cập nhật</h3><p>Học liệu bổ sung Toán 11 cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
 <article class="card" id="muc-khac-toan-12" data-grade="12" data-cat="toan12 muckhac" data-key="mục khác toán 12 học liệu bổ sung đang cập nhật"><span class="badge gold">TOÁN 12 · MỤC KHÁC</span><h3>Học liệu bổ sung Toán 12 — đang cập nhật</h3><p>Học liệu bổ sung Toán 12 cập nhật tại đây sau nghen các em.</p><div class="meta">Sắp ra mắt</div></article>
@@ -5546,7 +5546,7 @@ if(typeof showView==='function'&&!window.__gateShowView){
 document.addEventListener('click',function(e){
  var b=e.target&&e.target.closest?e.target.closest('#home-renluyen-btn'):null;if(!b)return;
  e.preventDefault();e.stopPropagation();
- if(!isOwner()){b.classList.add('hidden');openLogin('exam','🔒 Mục Quản lý rèn luyện và thi đua chỉ dành cho chủ trang nghen.');return;}
+ if(!isOwner()){var c=document.getElementById('muc-khac-renluyen-card');if(c)c.classList.add('hidden');openLogin('exam','🔒 Mục Quản lý rèn luyện và thi đua chỉ dành cho chủ trang nghen.');return;}
  window.open('https://script.google.com/macros/s/'+'AKfycbyj1pZD80CNo9QTf-vMqD_aITVhRPOc4bJ4xYOv94zd8ADaUxAHrMmiyz1JAAGMToHR'+'/exec','_blank','noopener');
 },true);
 /* Bấm menu: chưa đủ quyền thì chỉ hiện hộp đăng nhập */
@@ -5587,11 +5587,11 @@ function renderWho(){
   who.classList.remove('hidden');
   open.classList.add('hidden');out.classList.remove('hidden');
   if(adm)adm.classList.toggle('hidden',!isOwner());
-  var rl=$('home-renluyen-btn');if(rl)rl.classList.toggle('hidden',!isOwner());
+  var rl=$('muc-khac-renluyen-card');if(rl)rl.classList.toggle('hidden',!isOwner());
  }else{
   who.innerHTML='';who.classList.add('hidden');
   open.classList.remove('hidden');out.classList.add('hidden');if(adm)adm.classList.add('hidden');
-  var rl2=$('home-renluyen-btn');if(rl2)rl2.classList.add('hidden');
+  var rl2=$('muc-khac-renluyen-card');if(rl2)rl2.classList.add('hidden');
  }
 }
 function loadSdk(cb){
