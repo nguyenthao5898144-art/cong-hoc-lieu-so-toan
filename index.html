@@ -5971,8 +5971,13 @@ function init(){
   try{
    if(!firebase.apps.length)firebase.initializeApp(cfg);
    auth=firebase.auth();db=firebase.firestore();
-   status('Đã kết nối Firebase. Đăng nhập bằng Google hoặc email/mật khẩu nghen.');
-   auth.getRedirectResult().then(function(r){if(r&&r.user){status('Đăng nhập Google xong nghen!');try{var h=sessionStorage.getItem('auth-return-hash');sessionStorage.removeItem('auth-return-hash');if(h&&location.hash!==h)location.hash=h;}catch(e){}}}).catch(function(e){var m=$('auth-modal');if(m)m.classList.add('open');status('Đăng nhập Google chưa được: '+(e&&e.message?e.message:e)+' ('+(e&&e.code?e.code:'không rõ mã lỗi')+')');});
+   status('Đang kiểm tra phiên đăng nhập nghen…');
+   auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){}).then(function(){return auth.getRedirectResult();}).then(function(r){
+    var pending=false;try{pending=sessionStorage.getItem('auth-google-pending')==='1';sessionStorage.removeItem('auth-google-pending');}catch(e){}
+    if(r&&r.user){user=r.user;authReady=true;renderWho();$('auth-modal').classList.remove('open');status('Đăng nhập Google xong nghen!');try{var h=sessionStorage.getItem('auth-return-hash');sessionStorage.removeItem('auth-return-hash');if(h&&location.hash!==h)location.hash=h;}catch(e){}}
+    else if(pending&&!auth.currentUser){$('auth-modal').classList.add('open');status('Google đã quay lại nhưng trình duyệt chưa ghi nhận phiên. Bấm Đăng nhập bằng Google lần nữa nghen, bản này dùng cửa sổ Google trực tiếp.');}
+    else status('Đã kết nối Firebase. Đăng nhập bằng Google hoặc email/mật khẩu nghen.');
+   }).catch(function(e){var m=$('auth-modal');if(m)m.classList.add('open');status('Đăng nhập Google chưa được: '+(e&&e.message?e.message:e)+' ('+(e&&e.code?e.code:'không rõ mã lỗi')+')');}).then(function(){
     auth.onAuthStateChanged(function(u){
     user=u;authReady=true;renderWho();
     if(!u){myPerms=[];permsReady=true;enforceGate();}
@@ -5981,6 +5986,7 @@ function init(){
      db.collection('users').doc(u.uid).set({email:(u.email||'').toLowerCase(),name:u.displayName||'',photoURL:u.photoURL||'',role:isOwner()?'owner':'member',lastLoginAt:new Date().toISOString()},{merge:true}).catch(function(){});
      pullPerms();
     }
+    });
    });
   }catch(e){status('Kết nối Firebase lỗi: '+e.message);}
  });
@@ -5993,7 +5999,7 @@ if($('gate-notice-modal'))$('gate-notice-modal').addEventListener('click',functi
 $('auth-open').onclick=function(){$('auth-modal').classList.add('open');};
 $('auth-close').onclick=function(){$('auth-modal').classList.remove('open');};
 $('auth-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
-$('auth-google').onclick=function(){if(!needAuth())return;try{sessionStorage.setItem('auth-return-hash',location.hash||'');}catch(e){}status('Đang chuyển sang Google để đăng nhập nghen…');var prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});auth.signInWithRedirect(prov).catch(function(e){status('Đăng nhập Google chưa được: '+(e&&e.message?e.message:e)+' ('+(e&&e.code?e.code:'không rõ mã lỗi')+')');});};
+$('auth-google').onclick=function(){if(!needAuth())return;try{sessionStorage.setItem('auth-return-hash',location.hash||'');}catch(e){}status('Đang mở Google để đăng nhập nghen…');var prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){}).then(function(){return auth.signInWithPopup(prov);}).then(function(r){if(r&&r.user){user=r.user;authReady=true;renderWho();$('auth-modal').classList.remove('open');status('Đăng nhập Google xong nghen!');pullPerms();enforceGate();}}).catch(function(e){if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){try{sessionStorage.setItem('auth-google-pending','1');}catch(x){}status('Cửa sổ Google bị chặn, đang chuyển sang Google nghen…');auth.signInWithRedirect(prov).catch(function(e2){status('Đăng nhập Google chưa được: '+(e2&&e2.message?e2.message:e2)+' ('+(e2&&e2.code?e2.code:'không rõ mã lỗi')+')');});}else if(e&&e.code==='auth/popup-closed-by-user'){status('Bạn đã đóng cửa sổ Google, bấm Đăng nhập bằng Google để thử lại nghen.');}else status('Đăng nhập Google chưa được: '+(e&&e.message?e.message:e)+' ('+(e&&e.code?e.code:'không rõ mã lỗi')+')');});};
 $('auth-login').onclick=function(){if(!needAuth())return;auth.signInWithEmailAndPassword($('auth-email').value.trim(),$('auth-pass').value).catch(authErr);};
 $('auth-create').onclick=function(){if(!needAuth())return;var em=$('auth-email').value.trim(),pw=$('auth-pass').value;if(!em)return status('Nhập email trước nghen.');if(pw.length<6)return status('Mật khẩu ít nhất 6 ký tự nghen.');auth.createUserWithEmailAndPassword(em,pw).then(function(){status('Tạo tài khoản xong, đã tự đăng nhập nghen.');}).catch(authErr);};
 $('auth-reset').onclick=function(){if(!needAuth())return;var em=$('auth-email').value.trim();if(!em)return status('Nhập email trước rồi bấm Quên mật khẩu nghen.');auth.sendPasswordResetEmail(em).then(function(){status('Đã gửi thư đặt lại mật khẩu tới '+em);}).catch(authErr);};
@@ -6019,7 +6025,7 @@ $('fb-perm-add').onclick=function(){
 };
 $('fb-perm-refresh').onclick=function(){pullPerms();};
 /* Chia sẻ trang + QR */
-var shareUrl='https://nguyenthao5898144-art.github.io/cong-hoc-lieu-so-toan/';
+var shareUrl='https://nguyenquoctam-mtt.github.io/cong-hoc-lieu-so-toan/';
 $('share-open').onclick=function(){
  $('share-modal').classList.add('open');
  var qr=$('share-qr');qr.innerHTML='';
