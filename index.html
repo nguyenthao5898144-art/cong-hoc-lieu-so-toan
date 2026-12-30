@@ -886,7 +886,7 @@ body.gate-locked #giao-bai{display:none!important}
 @media(max-width:820px){.pub-layout{grid-template-columns:1fr}.pub-qr{margin:auto}}
 #muc-khac-scan-card .home-scan-card{width:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;cursor:pointer;font:inherit}
 #muc-khac-exam-card .muc-khac-exam-btn{width:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;text-decoration:none}
-.auth-tabs{display:flex;gap:8px;margin:12px 0}.auth-tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;color:inherit;font:inherit;font-weight:800;cursor:pointer}.auth-tabs button.active{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+
 </style>
 </head>
 <body>
@@ -904,22 +904,12 @@ body.gate-locked #giao-bai{display:none!important}
 </div>
 <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-label="Đăng nhập">
 <div class="auth-box">
-<h3>🔐 Tài khoản Cổng Học Liệu Số Toán</h3>
+<h3>🔐 Đăng nhập Cổng Học Liệu Số Toán</h3>
 <p class="auth-status" id="auth-status">Đang kiểm tra kết nối…</p>
-<div class="auth-tabs" role="tablist"><button type="button" id="auth-tab-login" class="active">Đăng nhập</button><button type="button" id="auth-tab-register">Đăng ký</button></div>
 <div class="auth-row"><button class="btn" type="button" id="auth-google">Đăng nhập bằng Google</button></div>
-<div id="auth-login-pane">
 <label>Email<input id="auth-email" type="email" autocomplete="email" placeholder="email@example.com"></label>
 <label>Mật khẩu<input id="auth-pass" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự"></label>
-<div class="auth-row"><button class="btn" type="button" id="auth-login">Đăng nhập</button><button class="btn alt" type="button" id="auth-reset">Quên mật khẩu</button></div>
-</div>
-<div id="auth-register-pane" class="hidden">
-<label>Họ tên<input id="auth-reg-name" autocomplete="name" placeholder="Họ và tên"></label>
-<label>Email<input id="auth-reg-email" type="email" autocomplete="email" placeholder="email@example.com"></label>
-<label>Mật khẩu<input id="auth-reg-pass" type="password" autocomplete="new-password" placeholder="Ít nhất 6 ký tự"></label>
-<label>Nhập lại mật khẩu<input id="auth-reg-pass2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></label>
-<div class="auth-row"><button class="btn" type="button" id="auth-register">Đăng ký tài khoản</button></div>
-</div>
+<div class="auth-row"><button class="btn" type="button" id="auth-login">Đăng nhập</button><button class="btn alt" type="button" id="auth-create">Tạo tài khoản</button><button class="btn alt" type="button" id="auth-reset">Quên mật khẩu</button></div>
 <div class="auth-row"><button class="btn alt" type="button" id="auth-close">Đóng</button></div>
 <div id="auth-admin" class="hidden">
 <h3>👑 Cấp quyền có thời hạn (chủ trang)</h3>
@@ -5730,9 +5720,7 @@ $('auth-close').onclick=function(){$('auth-modal').classList.remove('open');};
 $('auth-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
 $('auth-google').onclick=function(){if(!needAuth())return;auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(authErr);};
 $('auth-login').onclick=function(){if(!needAuth())return;auth.signInWithEmailAndPassword($('auth-email').value.trim(),$('auth-pass').value).catch(authErr);};
-function authTab(reg){$('auth-tab-login').classList.toggle('active',!reg);$('auth-tab-register').classList.toggle('active',reg);$('auth-login-pane').classList.toggle('hidden',reg);$('auth-register-pane').classList.toggle('hidden',!reg);}
-$('auth-tab-login').onclick=function(){authTab(false);};$('auth-tab-register').onclick=function(){authTab(true);};
-$('auth-register').onclick=function(){if(!needAuth())return;var name=$('auth-reg-name').value.trim(),em=$('auth-reg-email').value.trim(),pw=$('auth-reg-pass').value,pw2=$('auth-reg-pass2').value;if(!name)return status('Nhập họ tên trước nghen.');if(!em)return status('Nhập email trước nghen.');if(pw.length<6)return status('Mật khẩu ít nhất 6 ký tự nghen.');if(pw!==pw2)return status('Mật khẩu nhập lại chưa khớp nghen.');auth.createUserWithEmailAndPassword(em,pw).then(function(c){return c.user.updateProfile({displayName:name}).then(function(){if(db)return db.collection('users').doc(c.user.uid).set({email:em.toLowerCase(),name:name,role:'member',createdAt:new Date().toISOString(),lastLoginAt:new Date().toISOString()},{merge:true});});}).then(function(){status('Đăng ký xong, đã tự đăng nhập nghen.');}).catch(authErr);};
+$('auth-create').onclick=function(){if(!needAuth())return;var em=$('auth-email').value.trim(),pw=$('auth-pass').value;if(!em)return status('Nhập email trước nghen.');if(pw.length<6)return status('Mật khẩu ít nhất 6 ký tự nghen.');auth.createUserWithEmailAndPassword(em,pw).then(function(){status('Tạo tài khoản xong, đã tự đăng nhập nghen.');}).catch(authErr);};
 $('auth-reset').onclick=function(){if(!needAuth())return;var em=$('auth-email').value.trim();if(!em)return status('Nhập email trước rồi bấm Quên mật khẩu nghen.');auth.sendPasswordResetEmail(em).then(function(){status('Đã gửi thư đặt lại mật khẩu tới '+em);}).catch(authErr);};
 $('auth-logout').onclick=function(){if(auth)auth.signOut();};
 if($('auth-config-save'))$('auth-config-save').onclick=function(){
