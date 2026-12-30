@@ -856,6 +856,34 @@ body.in-section #pwa-install-btn{display:none!important}
 .auth-perm{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}.auth-perm.expired{opacity:.6}
 #share-qr{display:flex;justify-content:center;margin:12px}#share-qr img,#share-qr canvas{background:#fff;padding:8px;border-radius:12px}
 body.gate-locked #giao-bai{display:none!important}
+
+/* ===== Công bố điểm chấm scan cho học sinh tra cứu ===== */
+.scan-publish-box{margin-top:14px;padding:14px;border:1px dashed rgba(46,230,168,.6);border-radius:14px;background:rgba(6,32,28,.55)}
+.scan-publish-box h4{margin:0 0 8px}
+.scan-publish-out{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:10px}
+.pub-qr{width:220px;min-height:220px;padding:10px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#123;text-align:center}
+.pub-qr img,.pub-qr canvas{max-width:200px!important;height:auto!important}
+.pub-link-main{flex:1;min-width:240px}.pub-link-main input{width:100%}
+.pub-overlay{position:fixed;inset:0;z-index:300;overflow:auto;background:#071224;color:#eaf4ff;padding:18px}
+.pub-overlay .pub-card{max-width:1240px;margin:0 auto;background:#0a1a33;border:1px solid rgba(87,230,255,.35);border-radius:18px;padding:20px}
+.pub-overlay h2{margin:0 0 6px}.pub-overlay label{display:grid;gap:4px;margin:10px 0;font-weight:700}
+.pub-overlay input{width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#071224;color:#eaf4ff;font:inherit}
+.pub-login{max-width:460px;margin:24px auto}
+.pub-score-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0}
+.pub-total{font-size:30px;font-weight:900;color:#2ee6a8}
+.pub-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);gap:18px;align-items:start}
+.pub-scan{background:#fff;border-radius:14px;padding:10px}.pub-scan img{width:100%;height:auto;display:block;border-radius:8px}
+.pub-answer{background:#fff;color:#111;border-radius:14px;padding:14px;overflow:auto}
+.pub-answer table{width:100%;border-collapse:collapse;font-size:16px}
+.pub-answer th,.pub-answer td{border:1px solid #cbd5e1;padding:7px 9px;text-align:center}
+.pub-answer th{background:#eef2f8}
+.pub-answer .pub-part td{background:#dbeafe;font-weight:900;text-align:left}
+.pub-ok{color:#078647;font-weight:900;background:#dcfce7}
+.pub-bad{color:#c81e1e;font-weight:900;background:#fee2e2}
+.pub-mark-ok{color:#078647;font-size:20px;font-weight:900}
+.pub-mark-bad{color:#dc2626;font-size:20px;font-weight:900}
+.pub-err{color:#fda4af;font-weight:700}
+@media(max-width:820px){.pub-layout{grid-template-columns:1fr}.pub-qr{margin:auto}}
 </style>
 </head>
 <body>
@@ -1610,6 +1638,25 @@ body.gate-locked #giao-bai{display:none!important}
 <button class="btn alt" id="scan-export-json" type="button">⬇ Xuất kết quả JSON</button>
 </div>
 <div id="scan-results" class="scan-results"></div>
+
+<div class="scan-publish-box" id="scan-publish-box">
+<h4>📣 Công bố điểm cho học sinh tra cứu</h4>
+<p class="note">Chấm xong trong thư mục đang mở, thầy nạp SBD/SĐT rồi bấm <b>Công bố điểm</b> để tạo link + mã QR gửi lớp. Học sinh nhập đúng <b>SBD + SĐT</b> mới xem được điểm, ảnh scan bài làm của mình bên trái và bảng đáp án/bài làm bên phải.</p>
+<div class="form">
+<label>Tên trường<input id="scan-pub-school" value="Trường THPT Mai Thanh Thế" placeholder="Ví dụ: Trường THPT Mai Thanh Thế"></label>
+<label>Tỉnh/TP<input id="scan-pub-province" value="TP Cần Thơ" placeholder="Ví dụ: TP Cần Thơ"></label>
+<label>Tiêu đề công bố<input id="scan-pub-title" placeholder="Ví dụ: Điểm kiểm tra Toán 12 — CK1"></label>
+<label>Link hết hạn sau<select id="scan-pub-days"><option value="7">7 ngày</option><option value="14">14 ngày</option><option value="30" selected>30 ngày</option><option value="90">90 ngày</option><option value="0">Không hết hạn</option></select></label>
+<label class="wide">SBD ; SĐT ; Họ tên học sinh (mỗi dòng một em — bấm nút nạp từ lớp để trang tự điền)<textarea id="scan-pub-map" rows="5" placeholder="01234567; 0901234567; Nguyễn Văn A"></textarea></label>
+<div class="row"><button class="btn alt" type="button" id="scan-pub-fill">⬇ Nạp SBD/SĐT từ lớp đã chọn</button><button class="btn" type="button" id="scan-pub-create">📣 Công bố điểm — tạo link + QR</button><button class="btn alt" type="button" id="scan-pub-copy">Sao chép link</button><button class="btn alt" type="button" id="scan-pub-share">Chia sẻ…</button><button class="btn danger" type="button" id="scan-pub-off">⛔ Tắt công bố</button></div>
+</div>
+<div class="scan-publish-out">
+<div class="pub-qr" id="scan-pub-qr">Mã QR công bố điểm sẽ hiện ở đây</div>
+<div class="pub-link-main"><label>Link tra cứu điểm gửi học sinh<input id="scan-pub-url" readonly placeholder="Bấm Công bố điểm để tạo link"></label>
+<p class="note" id="scan-pub-status">Chưa công bố. Chỉ phiếu đã chấm trong thư mục chấm đang mở mới được đưa vào link; chưa mở thư mục thì lấy tất cả phiếu đã chấm.</p>
+<p class="note">⚠️ Ảnh scan được nén nhỏ rồi mã hóa ngay trong link như link giao bài, không có máy chủ lưu bài. Lớp đông/ảnh lớn thì link rất dài, mã QR có thể không tạo được — khi đó sao chép link gửi Zalo, hoặc chia nhỏ theo lớp/thư mục. Chỉ gửi link đúng lớp được công bố; học sinh vẫn phải nhập đúng SBD + SĐT của mình mới mở được bài.</p></div>
+</div>
+</div>
 </div>
 
 <div class="panel" id="az-class-panel">
@@ -5489,7 +5536,7 @@ window.fbHasPerm=function(scope,target,need){
    xóa quyền là tự khóa lại. Link bài giao cho học sinh (#bai=, #de=)
    vẫn mở để học sinh làm bài. Menu khác công khai như cũ. */
 function canOpen(scope){return isOwner()||window.fbHasPerm(scope,'*','view');}
-function studentHash(){return location.hash.indexOf('#bai=')===0||location.hash.indexOf('#de=')===0;}
+function studentHash(){return location.hash.indexOf('#bai=')===0||location.hash.indexOf('#de=')===0||location.hash.indexOf('#diem=')===0;}
 function scopeName(scope){return scope==='scan'?'Chấm bài online bằng file scan':'Đề thi · Giao bài';}
 function openLogin(scope,msg){
  pendingScope=scope||pendingScope||'exam';
@@ -5715,6 +5762,196 @@ $('share-copy').onclick=function(){var done=function(){$('share-status').textCon
 $('share-native').onclick=function(){if(navigator.share)navigator.share({title:'Cổng Học Liệu Số Toán — Thầy Tâm',text:'Bài giảng, luyện tập, đề thi Toán 10, 11, 12 của Thầy Tâm nghen!',url:shareUrl}).catch(function(){});else $('share-copy').click();};
 init();
 if(location.hash.indexOf('#giao-bai')===0&&!studentHash()){pendingScope='exam';document.body.classList.add('gate-locked');openLogin('exam');}
+})();
+</script>
+
+<script>
+/* ===== Công bố điểm chấm scan: link mã hóa, học sinh tra SBD+SĐT ===== */
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+function esc(x){return String(x==null?'':x).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c];});}
+function digits(v){return String(v||'').replace(/\D/g,'');}
+function normSbd(v){var d=digits(v).replace(/^0+(?=\d)/,'');return d;}
+function normPhone(v){var d=digits(v);if(d.indexOf('84')===0&&d.length>9)d='0'+d.slice(2);return d;}
+function encodePayload(data){var bytes=new TextEncoder().encode(JSON.stringify(data)),bin='';for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function decodePayload(text){text=String(text||'').replace(/-/g,'+').replace(/_/g,'/');while(text.length%4)text+='=';var bin=atob(text),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(bytes));}
+/* Mã hóa từng bài bằng khóa SBD+SĐT: đúng cặp mới giải được bài của mình */
+function keyStream(seed,len){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<seed.length;i++){var ch=seed.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}var out=new Uint8Array(len),x=(h1^h2)>>>0;for(var j=0;j<len;j++){x^=x<<13;x^=x>>>17;x^=x<<5;x>>>=0;out[j]=(x>>>((j%4)*8))&255;}return out;}
+function xorCrypt(text,seed){var bytes=new TextEncoder().encode(text),ks=keyStream(seed,bytes.length),out=new Uint8Array(bytes.length);for(var i=0;i<bytes.length;i++)out[i]=bytes[i]^ks[i];var bin='';for(var j=0;j<out.length;j+=0x8000)bin+=String.fromCharCode.apply(null,out.subarray(j,j+0x8000));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function xorDecrypt(code,seed){code=String(code||'').replace(/-/g,'+').replace(/_/g,'/');while(code.length%4)code+='=';var bin=atob(code),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var ks=keyStream(seed,bytes.length),out=new Uint8Array(bytes.length);for(var j=0;j<bytes.length;j++)out[j]=bytes[j]^ks[j];return new TextDecoder().decode(out);}
+function pubStatus(html){var el=$('scan-pub-status');if(el)el.innerHTML=html;}
+function pubSchool(){var el=$('scan-pub-school');var v=el?(el.value||'').trim():'';return v||'Trường THPT Mai Thanh Thế';}
+function pubProvince(){var el=$('scan-pub-province');var v=el?(el.value||'').trim():'';return v||'TP Cần Thơ';}
+function pubSchoolLine(){return pubSchool()+' — '+pubProvince();}
+try{var savedSchool=localStorage.getItem('scan-publish-school');if(savedSchool&&$('scan-pub-school'))$('scan-pub-school').value=savedSchool;var savedProvince=localStorage.getItem('scan-publish-province');if(savedProvince&&$('scan-pub-province'))$('scan-pub-province').value=savedProvince;}catch(e){}
+function parseMap(){
+ var map={};
+ String(($('scan-pub-map')||{}).value||'').split(/\r?\n/).forEach(function(line){
+  var p=line.split(/[;,\t]/).map(function(x){return x.trim();}).filter(Boolean);
+  if(p.length>=2)map[normSbd(p[0])]={sbd:p[0],phone:normPhone(p[1]),name:p.slice(2).join(' ')||''};
+ });
+ return map;
+}
+function fillMap(){
+ if(typeof scanResults==='undefined'||!scanResults.length){alert('Chấm phiếu trước rồi mới nạp SBD/SĐT nghen.');return;}
+ var cls=null;try{cls=classById($('scan-class').value);}catch(e){}
+ var bySbd={};
+ if(cls)(cls.students||[]).forEach(function(st){[st.sbd,st.code,st.username].forEach(function(k){if(k)bySbd[normSbd(k)]=st;});});
+ var old=parseMap(),lines=[],seen={};
+ scanResults.forEach(function(r){
+  var k=normSbd(r.sbd);if(!k||seen[k])return;seen[k]=1;
+  var st=bySbd[k]||{},o=old[k]||{};
+  lines.push([r.sbd,o.phone||normPhone(st.phone||st.parentPhone||''),o.name||st.name||''].join('; '));
+ });
+ $('scan-pub-map').value=lines.join('\n');
+ var missing=lines.filter(function(l){return !normPhone(l.split(';')[1]);}).length;
+ pubStatus('Đã nạp <b>'+lines.length+' SBD</b> từ phiếu đã chấm'+(cls?' và lớp <b>'+esc(cls.name)+'</b>':'')+(missing?'. Còn <b>'+missing+' em chưa có SĐT</b> — thầy bổ sung SĐT vào các dòng đó trước khi công bố nghen.':'. Đủ SĐT, bấm Công bố điểm được rồi nghen.'));
+}
+function sheetImage(sheet){
+ if(!sheet||!sheet.canvas)return '';
+ try{
+  var max=900,k=Math.min(1,max/Math.max(sheet.canvas.width,sheet.canvas.height));
+  var c=document.createElement('canvas');c.width=Math.max(1,Math.round(sheet.canvas.width*k));c.height=Math.max(1,Math.round(sheet.canvas.height*k));
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(sheet.canvas,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.62);
+ }catch(e){return '';}
+}
+function fmt(x){return x==null?'—':String(Math.round(x*10000)/10000).replace('.',',');}
+function createPublish(){
+ if(typeof scanResults==='undefined'||!scanResults.length){alert('Chấm phiếu trước rồi mới công bố điểm nghen.');return;}
+ var folder=null;try{folder=scanGradingFolder();}catch(e){}
+ if(folder&&window.azPermRequire&&!window.azPermRequire('scan','edit',folder.id,'thư mục chấm này'))return;
+ var list=scanResults.map(function(r,i){return {r:r,i:i};}).filter(function(x){return !folder||x.r.folderId===folder.id;});
+ if(!list.length){alert('Thư mục chấm đang mở chưa có phiếu đã chấm. Thầy chấm phiếu trong thư mục này trước nghen.');return;}
+ var map=parseMap();
+ var missing=list.filter(function(x){var m=map[normSbd(x.r.sbd)];return !m||!m.phone;});
+ if(missing.length){alert('Còn '+missing.length+' phiếu chưa có SĐT tra cứu (SBD: '+missing.map(function(x){return x.r.sbd;}).join(', ')+'). Thầy bấm “Nạp SBD/SĐT từ lớp đã chọn” rồi bổ sung SĐT nghen.');return;}
+ var days=parseInt($('scan-pub-days').value)||0;
+ var pubId=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ var entries=list.map(function(x){
+  var r=x.r,m=map[normSbd(r.sbd)],keys=scanKeysFor(r),scv=scanScore(r);
+  var detail={
+   name:m.name||'',school:pubSchool(),province:pubProvince(),sbd:r.sbd,phone:m.phone,code:r.code,subject:scanResultSubject(r),
+   folder:r.folderPath||'',p1:r.p1,p2:r.p2,p3:r.p3,k1:keys.k1,k2:keys.k2,k3:keys.k3,
+   n1:keys.n1,n2:keys.n2,n3:keys.n3,score:scv.score,max:scv.max,s1:scv.s1,s2:scv.s2,s3:scv.s3,
+   img:sheetImage(scanSheets[x.i])
+  };
+  return {k:normSbd(r.sbd),d:xorCrypt(JSON.stringify(detail),pubId+'|'+normSbd(r.sbd)+'|'+m.phone)};
+ });
+ var school=pubSchool(),province=pubProvince();try{localStorage.setItem('scan-publish-school',school);localStorage.setItem('scan-publish-province',province);}catch(e){}
+ var payload={v:1,kind:'scan-scores',id:pubId,school:school,province:province,
+  title:($('scan-pub-title').value||'').trim()||('Công bố điểm '+(folder?scanFolderLabel(folder):'chấm bài online')),
+  createdAt:new Date().toISOString(),expiresAt:days?new Date(Date.now()+days*86400000).toISOString():'',
+  entries:entries};
+ var link=location.origin+location.pathname+'#diem='+encodePayload(payload);
+ $('scan-pub-url').value=link;
+ try{localStorage.setItem('scan-publish-active',JSON.stringify({id:pubId,school:school,province:province,title:payload.title,at:payload.createdAt,count:entries.length}));}catch(e){}
+ var qr=$('scan-pub-qr');qr.innerHTML='';
+ var kb=Math.round(link.length/102.4)/10;
+ try{
+  if(typeof QRCode==='undefined')throw new Error('no qr');
+  new QRCode(qr,{text:link,width:200,height:200,correctLevel:QRCode.CorrectLevel.L});
+  pubStatus('✅ Đã công bố điểm <b>'+esc(school)+' — '+esc(province)+'</b> — <b>'+entries.length+' phiếu</b> — mã tra cứu <b>'+esc(pubId)+'</b>, link dài khoảng <b>'+kb+' KB</b>. Gửi link/QR cho lớp, học sinh nhập đúng SBD + SĐT mới xem được bài của mình nghen.');
+ }catch(e){
+  qr.textContent='Link dài (ảnh scan nhiều) nên mã QR chưa tạo được — sao chép link gửi học sinh nghen.';
+  pubStatus('✅ Đã công bố điểm <b>'+esc(school)+' — '+esc(province)+'</b> — <b>'+entries.length+' phiếu</b> — mã tra cứu <b>'+esc(pubId)+'</b>, link dài khoảng <b>'+kb+' KB</b> nên QR chưa tạo được. Thầy sao chép link gửi Zalo/lớp học; muốn QR thì chia nhỏ theo lớp/thư mục rồi công bố từng đợt nghen.');
+ }
+}
+function turnOff(){
+ var active=null;try{active=JSON.parse(localStorage.getItem('scan-publish-active')||'null');}catch(e){}
+ try{
+  var off=JSON.parse(localStorage.getItem('scan-publish-off')||'[]');
+  if(active&&active.id&&off.indexOf(active.id)<0)off.push(active.id);
+  localStorage.setItem('scan-publish-off',JSON.stringify(off));
+  localStorage.removeItem('scan-publish-active');
+ }catch(e){}
+ $('scan-pub-url').value='';var qr=$('scan-pub-qr');if(qr)qr.textContent='Đã tắt công bố điểm.';
+ pubStatus('⛔ Đã tắt công bố trên máy này và xóa link/QR. Lưu ý: link đã gửi đi chứa dữ liệu mã hóa trong chính link nên máy học sinh đã lưu link vẫn mở được tới khi hết hạn — thầy đặt hạn ngắn khi công bố và không gửi lại link cũ nghen.');
+}
+function copyPublish(){
+ var link=$('scan-pub-url').value;if(!link){alert('Bấm Công bố điểm tạo link trước nghen.');return;}
+ function done(){pubStatus('Đã sao chép link tra cứu điểm, thầy dán gửi lớp nghen.');}
+ if(navigator.clipboard)navigator.clipboard.writeText(link).then(done).catch(function(){$('scan-pub-url').select();prompt('Sao chép link tra cứu điểm:',link);});
+ else{$('scan-pub-url').select();prompt('Sao chép link tra cứu điểm:',link);}
+}
+if($('scan-pub-create')){
+ $('scan-pub-fill').onclick=fillMap;
+ $('scan-pub-create').onclick=createPublish;
+ $('scan-pub-off').onclick=turnOff;
+ $('scan-pub-copy').onclick=copyPublish;
+ $('scan-pub-share').onclick=function(){
+  var link=$('scan-pub-url').value;if(!link){alert('Bấm Công bố điểm tạo link trước nghen.');return;}
+  var text='Tra cứu điểm '+pubSchoolLine()+': nhập đúng SBD + SĐT để xem điểm và bài làm của mình nghen!\n'+link;
+  if(navigator.share)navigator.share({title:'Công bố điểm '+pubSchoolLine()+' — Thầy Tâm',text:text,url:link}).catch(function(){});
+  else copyPublish();
+ };
+}
+/* ----- Học sinh mở link công bố điểm ----- */
+function answerTable(d){
+ function cell(ok,text){return '<td class="'+(ok?'pub-ok':'pub-bad')+'">'+esc(text==null||text===''?'—':text)+'</td>';}
+ function mark(ok){return '<td class="'+(ok?'pub-mark-ok':'pub-mark-bad')+'" aria-label="'+(ok?'Đúng':'Sai')+'">'+(ok?'✓':'✗')+'</td>';}
+ var h='<table>'+(d.school?'<tr><th colspan="2">Trường</th><td colspan="2"><b>'+esc(d.school)+(d.province?' — '+esc(d.province):'')+'</b></td></tr>':'')+'<tr><th colspan="2">SBD</th><td colspan="2"><b>'+esc(d.sbd)+'</b></td></tr>'
+  +'<tr><th colspan="2">SĐT</th><td colspan="2"><b>'+esc(d.phone)+'</b></td></tr>'
+  +'<tr><th>phần</th><th>câu</th><th>đáp án</th><th>hs</th></tr>';
+ h+='<tr class="pub-part"><td colspan="4">phần 1 — '+fmt(d.s1)+' điểm</td></tr>';
+ for(var i=0;i<d.n1;i++){var a=(d.p1||'')[i]||'-',k=(d.k1||'')[i]||'-',ok=a===k&&k!=='-';
+  h+='<tr>'+(i===0?'<td rowspan="'+d.n1+'">phần 1</td>':'')+'<td>'+(i+1)+'</td>'+cell(ok,k)+'<td class="'+(ok?'pub-ok':'pub-bad')+'">'+esc(a==='-'?'—':a)+' <span class="'+(ok?'pub-mark-ok':'pub-mark-bad')+'">'+(ok?'✓':'✗')+'</span></td></tr>';}
+ h+='<tr class="pub-part"><td colspan="4">phần 2 — '+fmt(d.s2)+' điểm</td></tr>';
+ var p2=String(d.p2||'').split(';');
+ for(var q=0;q<d.n2;q++){var row=p2[q]||'',krow=(d.k2||[])[q]||'';
+  for(var sub=0;sub<4;sub++){var av=row[sub]||'-',kv=krow[sub]||'-',ok2=av===kv&&kv!=='-';
+   var show=function(v){return v==='D'?'Đúng':v==='S'?'Sai':'—';};
+   h+='<tr>'+(q===0&&sub===0?'<td rowspan="'+(d.n2*4)+'">phần 2</td>':'')+'<td>'+(q+1)+' '+'abcd'[sub]+')</td>'+cell(ok2,show(kv))+'<td class="'+(ok2?'pub-ok':'pub-bad')+'">'+esc(show(av))+' <span class="'+(ok2?'pub-mark-ok':'pub-mark-bad')+'">'+(ok2?'✓':'✗')+'</span></td></tr>';}}
+ h+='<tr class="pub-part"><td colspan="4">phần 3 — '+fmt(d.s3)+' điểm</td></tr>';
+ var p3=String(d.p3||'').split(';');
+ for(var j=0;j<d.n3;j++){var av3=(p3[j]||'').trim(),kv3=String((d.k3||[])[j]==null?'':d.k3[j]).trim();
+  var na=parseFloat(av3.replace(',','.')),nk=parseFloat(kv3.replace(',','.')),ok3=!isNaN(na)&&!isNaN(nk)&&Math.abs(na-nk)<1e-9;
+  h+='<tr>'+(j===0?'<td rowspan="'+d.n3+'">phần 3</td>':'')+'<td>'+(j+1)+'</td>'+cell(ok3,kv3)+'<td class="'+(ok3?'pub-ok':'pub-bad')+'">'+esc(av3||'—')+' <span class="'+(ok3?'pub-mark-ok':'pub-mark-bad')+'">'+(ok3?'✓':'✗')+'</span></td></tr>';}
+ return h+'</table>';
+}
+function openPublish(){
+ if(location.hash.indexOf('#diem=')!==0)return;
+ var data=null;
+ try{data=decodePayload(location.hash.slice(6));}catch(e){}
+ var box=document.createElement('div');box.className='pub-overlay';box.id='pub-overlay';
+ if(!data||data.kind!=='scan-scores'||!Array.isArray(data.entries)){
+  box.innerHTML='<div class="pub-card"><h2>📣 Công bố điểm</h2><p class="pub-err">Link tra cứu điểm chưa đọc được. Em kiểm tra lại link thầy gửi nghen.</p></div>';
+  document.body.appendChild(box);return;
+ }
+ var off=[];try{off=JSON.parse(localStorage.getItem('scan-publish-off')||'[]');}catch(e){}
+ var expired=data.expiresAt&&new Date(data.expiresAt)<new Date();
+ box.innerHTML='<div class="pub-card"><h2>📣 '+esc(data.title||'Công bố điểm')+'</h2>'+(data.school?'<p><b>'+esc(data.school)+(data.province?' — '+esc(data.province):'')+'</b></p>':'')
+  +'<p>Nhập đúng <b>SBD + SĐT</b> của em để xem điểm, bản scan bài làm và bảng đáp án nghen.</p>'
+  +(expired?'<p class="pub-err">Link công bố điểm đã hết hạn. Em liên hệ Thầy Tâm nghen.</p>':'')
+  +(off.indexOf(data.id)>=0?'<p class="pub-err">Thầy đã tắt công bố điểm đợt này nghen.</p>':'')
+  +'<div class="pub-login" id="pub-login"><label>SBD<input id="pub-sbd" inputmode="numeric" autocomplete="off" placeholder="Số báo danh của em"></label>'
+  +'<label>SĐT<input id="pub-phone" inputmode="tel" autocomplete="off" placeholder="Số điện thoại đã đăng ký"></label>'
+  +'<button class="btn" type="button" id="pub-lookup" style="width:100%">Xem điểm của em</button>'
+  +'<p class="pub-err" id="pub-err"></p></div><div id="pub-result"></div></div>';
+ document.body.appendChild(box);
+ if(expired||off.indexOf(data.id)>=0)return;
+ $('pub-lookup').onclick=function(){
+  var sbd=normSbd($('pub-sbd').value),phone=normPhone($('pub-phone').value),err=$('pub-err');
+  var entry=data.entries.find(function(x){return x.k===sbd;});
+  if(!sbd||!phone||!entry){err.textContent='Chưa đúng SBD/SĐT nghen. Em kiểm tra lại số báo danh và số điện thoại đã đăng ký nhé.';return;}
+  var detail=null;
+  try{detail=JSON.parse(xorDecrypt(entry.d,data.id+'|'+sbd+'|'+phone));}catch(e){}
+  if(!detail||normPhone(detail.phone)!==phone){err.textContent='Chưa đúng SBD/SĐT nghen. Em kiểm tra lại số báo danh và số điện thoại đã đăng ký nhé.';return;}
+  err.textContent='';$('pub-login').style.display='none';
+  $('pub-result').innerHTML='<div class="pub-score-head"><div><b>'+esc(detail.name||'Học sinh')+'</b> · SBD '+esc(detail.sbd)+(detail.code?' · Mã đề '+esc(detail.code):'')+(detail.school?'<br>'+esc(detail.school)+(detail.province?' — '+esc(detail.province):''):'')+'<br>Môn '+esc(detail.subject||'')+(detail.folder?' · '+esc(detail.folder):'')+'</div>'
+   +'<div class="pub-total">'+fmt(detail.score)+' / '+fmt(detail.max)+' điểm</div></div>'
+   +'<div class="pub-layout"><div class="pub-scan"><h3 style="color:#123;margin:0 0 8px">Bản scan bài làm của em</h3>'
+   +(detail.img?'<img alt="Ảnh scan bài làm của học sinh" src="'+detail.img+'">':'<p style="color:#123">Chưa có ảnh scan trong link này nghen.</p>')
+   +'</div><div class="pub-answer"><h3 style="margin:0 0 8px">Đáp án và bài làm của em</h3>'+answerTable(detail)
+   +'<p><span class="pub-mark-ok">✓</span> đúng · <span class="pub-mark-bad">✗</span> sai. Phần 1: '+fmt(detail.s1)+'đ · Phần 2: '+fmt(detail.s2)+'đ · Phần 3: '+fmt(detail.s3)+'đ · <b>Tổng: '+fmt(detail.score)+' / '+fmt(detail.max)+' điểm</b></p></div></div>';
+  box.scrollTop=0;
+ };
+ ['pub-sbd','pub-phone'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')$('pub-lookup').click();});});
+ setTimeout(function(){var el=$('pub-sbd');if(el)el.focus();},80);
+}
+openPublish();
+window.addEventListener('hashchange',function(){var old=$('pub-overlay');if(old)old.remove();openPublish();});
 })();
 </script>
 </body>
