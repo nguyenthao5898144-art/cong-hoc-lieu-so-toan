@@ -884,6 +884,8 @@ body.gate-locked #giao-bai{display:none!important}
 .pub-mark-bad{color:#dc2626;font-size:20px;font-weight:900}
 .pub-err{color:#fda4af;font-weight:700}
 @media(max-width:820px){.pub-layout{grid-template-columns:1fr}.pub-qr{margin:auto}}
+#muc-khac-scan-card .home-scan-card{width:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;cursor:pointer;font:inherit}
+#muc-khac-exam-card .muc-khac-exam-btn{width:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -969,13 +971,11 @@ body.gate-locked #giao-bai{display:none!important}
 <section id="trang-chu" data-view-section>
 <h2>🏠 Trang chủ</h2>
 <div class="home-grid">
-<button class="home-card home-scan-card" type="button" id="home-scan-btn" aria-label="Chấm bài online bằng file scan" title="Chấm bài online bằng file scan mẫu phiếu BGD 2025"><span class="home-ic" aria-hidden="true">🖨</span><span class="home-card-title">Chấm bài online bằng file scan</span></button>
 <a class="home-card" href="#bai-giang" aria-label="Bài giảng"><span class="home-ic" aria-hidden="true">📚</span><h3>Bài giảng</h3></a>
 <a class="home-card" href="#luyen-tap" aria-label="Luyện tập"><span class="home-ic" aria-hidden="true">✏️</span><h3>Luyện tập</h3></a>
 <a class="home-card" href="#de-kiem-tra" aria-label="Đề kiểm tra định kỳ"><span class="home-ic" aria-hidden="true">📝</span><h3>Đề kiểm tra định kỳ</h3></a>
 <a class="home-card" href="#on-tn-thpt" aria-label="Ôn TN THPT"><span class="home-ic" aria-hidden="true">🎓</span><h3>Ôn TN THPT</h3></a>
 <a class="home-card" href="#stem" aria-label="STEM"><span class="home-ic" aria-hidden="true">🔬</span><h3>STEM</h3></a>
-<a class="home-card" href="#giao-bai" aria-label="Đề thi · Giao bài"><span class="home-ic" aria-hidden="true">📌</span><h3>Đề thi · Giao bài</h3></a>
 <a class="home-card" href="#muc-khac" aria-label="Mục khác"><span class="home-ic" aria-hidden="true">📂</span><h3>Mục khác</h3></a>
 </div>
 </section>
@@ -1699,6 +1699,8 @@ body.gate-locked #giao-bai{display:none!important}
 <button class="view-back" type="button" data-back-home aria-label="Quay về trang trước" title="Quay về trang trước"><span class="arrow">←</span> Quay về</button>
 <h2>📂 Mục khác</h2>
 <div class="grid">
+<article class="card" id="muc-khac-exam-card"><span class="badge">CHỈ NGƯỜI ĐƯỢC CẤP QUYỀN</span><h3>📌 Đề thi · Giao bài</h3><p>Tạo đề thi, quản lý lớp và giao bài, chỉ chủ trang hoặc người được cấp quyền còn hạn mở được nghen.</p><a class="home-card muc-khac-exam-btn" href="#giao-bai" aria-label="Đề thi · Giao bài"><span class="home-ic" aria-hidden="true">📌</span><h3>Đề thi · Giao bài</h3></a></article>
+<article class="card" id="muc-khac-scan-card"><span class="badge">CHỈ NGƯỜI ĐƯỢC CẤP QUYỀN</span><h3>🖨 Chấm bài online bằng file scan</h3><p>Chấm phiếu trả lời trắc nghiệm BGD 2025, chỉ chủ trang hoặc người được cấp quyền còn hạn mở được nghen.</p><button class="home-card home-scan-card" type="button" id="home-scan-btn" aria-label="Chấm bài online bằng file scan" title="Chấm bài online bằng file scan mẫu phiếu BGD 2025"><span class="home-ic" aria-hidden="true">🖨</span><span class="home-card-title">Chấm bài online bằng file scan</span></button></article>
 <article class="card hidden" id="muc-khac-renluyen-card"><span class="badge gold">CHỈ CHỦ TRANG</span><h3>🏆 Quản lý rèn luyện và thi đua</h3><p>App rèn luyện và thi đua của trường, chỉ chủ trang mở được nghen.</p><button class="btn" type="button" id="home-renluyen-btn">Mở app rèn luyện</button></article>
 </div>
 </section>
@@ -2449,7 +2451,7 @@ $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
 window.azOpenScanOnline=function(examId){if(window.azPermRequire&&!window.azPermRequire('scan','view',examId&&examById(examId)?(examById(examId).folderId||'*'):'*','chấm bài bằng file scan'))return;window.azScanFromHome=false;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về trang trước';const backBtn0=$('scan-back-top');if(backBtn0){backBtn0.setAttribute('aria-label','Quay về trang trước');backBtn0.title='Quay về trang trước';}azFillFolderSelects();const scanFolder=$('scan-folder');if(scanFolder){const pickedExam=examId?examById(examId):null;scanFolder.value=(pickedExam&&pickedExam.folderId)||azDashFolder||'';scanFolder.dataset.touched='1';if(typeof azRender==='function')azRender();if(window.scanSyncFolderWorkspace)window.scanSyncFolderWorkspace();}const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;sel.dispatchEvent(new Event('change'));const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy bấm Thêm thư mục để tạo/mở thư mục chấm, tải file/thư mục scan vào trong thư mục đó rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}const scanTop=$('scan-back-top')||panel;scanTop.scrollIntoView({behavior:'auto',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
 const azScanBtn=$('az-scan-online-btn');if(azScanBtn)azScanBtn.onclick=()=>window.azOpenScanOnline();
-const homeScanBtn=$('home-scan-btn');if(homeScanBtn)homeScanBtn.onclick=()=>{if(window.azPermRequire&&!window.azPermRequire('scan','view','*','chấm bài bằng file scan'))return;q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-card').forEach(c=>c.classList.remove('hidden'));history.pushState(null,'','#giao-bai');showView('giao-bai');window.azOpenScanOnline();window.azScanFromHome=true;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về trang chủ';const scanBackBtn=$('scan-back-top');if(scanBackBtn)scanBackBtn.setAttribute('aria-label','Quay về trang chủ');};
+const homeScanBtn=$('home-scan-btn');if(homeScanBtn)homeScanBtn.onclick=()=>{if(window.azPermRequire&&!window.azPermRequire('scan','view','*','chấm bài bằng file scan'))return;q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-card').forEach(c=>c.classList.remove('hidden'));history.pushState(null,'','#giao-bai');showView('giao-bai');window.azOpenScanOnline();window.azScanFromHome=true;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về Mục khác';const scanBackBtn=$('scan-back-top');if(scanBackBtn){scanBackBtn.setAttribute('aria-label','Quay về Mục khác');scanBackBtn.title='Quay về Mục khác';};};
 const scanBackTop=$('scan-back-top');if(scanBackTop)scanBackTop.onclick=()=>{const b=$('az-back');if(b){b.click();return;}if(window.goBackPage)window.goBackPage();else location.hash='#trang-chu';};
 function azBulkSelected(){return [...document.querySelectorAll('[data-az-check-exam]:checked')].map(c=>examById(c.dataset.azCheckExam)).filter(Boolean);}
 function azBulkRefresh(){const n=azBulkSelected().length,bar=$('az-bulkbar');if(bar)bar.classList.toggle('hidden',!n);const c=$('az-bulk-count');if(c)c.textContent='Đã chọn '+n+' đề';}
