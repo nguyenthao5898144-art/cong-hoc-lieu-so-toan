@@ -856,6 +856,9 @@ body.in-section #pwa-install-btn{display:none!important}
 .auth-perm{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}.auth-perm.expired{opacity:.6}
 #share-qr{display:flex;justify-content:center;margin:12px}#share-qr img,#share-qr canvas{background:#fff;padding:8px;border-radius:12px}
 body.gate-locked #giao-bai{display:none!important}
+.gate-notice-box{text-align:left}.gate-notice-box .gate-lock-ic{font-size:42px;line-height:1;margin-bottom:8px}
+.gate-notice-msg{font-size:16px;line-height:1.55;color:var(--ink);white-space:pre-line;margin:8px 0 4px}
+.gate-notice-box .auth-row{margin-top:16px}.gate-back-btn{font-weight:800}
 
 /* ===== Công bố điểm chấm scan cho học sinh tra cứu ===== */
 .scan-publish-box{margin-top:14px;padding:14px;border:1px dashed rgba(46,230,168,.6);border-radius:14px;background:rgba(6,32,28,.55)}
@@ -924,6 +927,14 @@ body.gate-locked #giao-bai{display:none!important}
 <div id="fb-perm-list"></div>
 </div>
 
+</div>
+</div>
+<div class="auth-modal" id="gate-notice-modal" role="dialog" aria-modal="true" aria-label="Thông báo chưa có quyền">
+<div class="auth-box gate-notice-box">
+<div class="gate-lock-ic" aria-hidden="true">🔒</div>
+<h3 id="gate-notice-title">Mục này đang khóa</h3>
+<p class="gate-notice-msg" id="gate-notice-msg">Bạn chưa có quyền vào mục này nghen.</p>
+<div class="auth-row"><button class="btn gate-back-btn" type="button" id="gate-notice-back">← Quay lại trang trước</button><button class="btn alt" type="button" id="gate-notice-login">Đăng nhập</button></div>
 </div>
 </div>
 <div class="auth-modal" id="share-modal" role="dialog" aria-modal="true" aria-label="Chia sẻ trang">
@@ -1693,7 +1704,7 @@ body.gate-locked #giao-bai{display:none!important}
 <div class="grid">
 <article class="card" id="muc-khac-exam-card"><a class="home-card muc-khac-exam-btn" href="#giao-bai" aria-label="Đề thi · Giao bài"><span class="home-ic" aria-hidden="true">📌</span><h3>Đề thi · Giao bài</h3></a></article>
 <article class="card" id="muc-khac-scan-card"><button class="home-card home-scan-card" type="button" id="home-scan-btn" aria-label="Chấm bài online bằng file scan" title="Chấm bài online bằng file scan mẫu phiếu BGD 2025"><span class="home-ic" aria-hidden="true">🖨</span><span class="home-card-title">Chấm bài online bằng file scan</span></button></article>
-<article class="card hidden" id="muc-khac-renluyen-card"><button class="home-card" type="button" id="home-renluyen-btn" aria-label="Quản lý rèn luyện và thi đua"><span class="home-ic" aria-hidden="true">🏆</span><span class="home-card-title">Quản lý rèn luyện và thi đua</span></button></article>
+<article class="card" id="muc-khac-renluyen-card"><button class="home-card" type="button" id="home-renluyen-btn" aria-label="Quản lý rèn luyện và thi đua"><span class="home-ic" aria-hidden="true">🏆</span><span class="home-card-title">Quản lý rèn luyện và thi đua</span></button></article>
 </div>
 </section>
 </div>
@@ -5529,20 +5540,54 @@ window.fbHasPerm=function(scope,target,need){
    (scan = thư mục chấm, exam = thư mục thi) mới mở được; hết hạn hoặc
    xóa quyền là tự khóa lại. Link bài giao cho học sinh (#bai=, #de=)
    vẫn mở để học sinh làm bài. Menu khác công khai như cũ. */
-function canOpen(scope){return isOwner()||window.fbHasPerm(scope,'*','view');}
+function canOpen(scope){if(scope==='renluyen')return isOwner();return isOwner()||window.fbHasPerm(scope,'*','view');}
 function studentHash(){return location.hash.indexOf('#bai=')===0||location.hash.indexOf('#de=')===0||location.hash.indexOf('#diem=')===0;}
 function scopeName(scope){return scope==='scan'?'Chấm bài online bằng file scan':'Đề thi · Giao bài';}
+var gateBackHash='#muc-khac';
+function rememberGateBack(){
+ var h=location.hash||'';
+ if(h&&h.indexOf('#giao-bai')!==0&&h.indexOf('#bai=')!==0&&h.indexOf('#de=')!==0&&h.indexOf('#diem=')!==0)gateBackHash=h;
+}
+function gateTitle(scope){
+ if(scope==='renluyen')return 'Quản lý rèn luyện và thi đua';
+ return scopeName(scope);
+}
 function openLogin(scope,msg){
  pendingScope=scope||pendingScope||'exam';
- var m=$('auth-modal');if(m)m.classList.add('open');
- if(msg)status(msg);
- else if(!authReady)status('Đang kiểm tra đăng nhập… Mục '+scopeName(pendingScope)+' chỉ mở cho chủ trang hoặc người được cấp quyền còn hạn nghen.');
- else if(!user)status('🔒 Mục '+scopeName(pendingScope)+' đã khóa. Đăng nhập bằng tài khoản được Thầy Tâm cấp quyền để mở nghen.');
- else status('🔒 Tài khoản '+(user.email||'')+' chưa có quyền còn hạn cho mục '+scopeName(pendingScope)+' (quyền hết hạn hoặc đã bị xóa sẽ tự ngưng). Liên hệ Thầy Tâm để được cấp/gia hạn quyền, hoặc đăng xuất rồi đăng nhập tài khoản khác nghen.');
+ rememberGateBack();
+ var title=gateTitle(pendingScope),text='';
+ if(msg)text=msg;
+ else if(!authReady)text='Đang kiểm tra đăng nhập… Mục '+title+' chỉ mở cho chủ trang hoặc người được cấp quyền còn hạn nghen.';
+ else if(!user)text='Mục '+title+' đã khóa. Bạn cần đăng nhập bằng tài khoản được Thầy Tâm cấp quyền còn hạn mới vào được nghen.';
+ else text='Tài khoản '+(user.email||'')+' chưa có quyền còn hạn cho mục '+title+' (quyền hết hạn hoặc đã bị xóa sẽ tự ngưng). Liên hệ Thầy Tâm để được cấp hoặc gia hạn quyền nghen.';
+ status(text);
+ var t=$('gate-notice-title');if(t)t.textContent='🔒 '+title+' — chưa có quyền';
+ var g=$('gate-notice-msg');if(g)g.textContent=text;
+ var loginBtn=$('gate-notice-login');if(loginBtn)loginBtn.textContent=user?'Đăng nhập tài khoản khác':'Đăng nhập';
+ var gm=$('gate-notice-modal');if(gm)gm.classList.add('open');
+ var m=$('auth-modal');if(m)m.classList.remove('open');
+}
+function closeGateNotice(){
+ var gm=$('gate-notice-modal');if(gm)gm.classList.remove('open');
+}
+function gateGoBack(){
+ closeGateNotice();
+ pendingScope='';
+ document.body.classList.remove('gate-locked');
+ var h=gateBackHash||'#muc-khac';
+ var view=h.replace(/^#/,'')||'muc-khac';
+ history.pushState(null,'',h);
+ if(window.__gateShowView)window.__gateShowView(view);
+ else if(typeof showView==='function')showView(view);
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 function gotoScope(scope){
  document.body.classList.remove('gate-locked');
- var m=$('auth-modal');if(m)m.classList.remove('open');
+ var m=$('auth-modal');if(m)m.classList.remove('open');closeGateNotice();
+ if(scope==='renluyen'){
+  if(isOwner())window.open('https://script.google.com/macros/s/'+'AKfycbyj1pZD80CNo9QTf-vMqD_aITVhRPOc4bJ4xYOv94zd8ADaUxAHrMmiyz1JAAGMToHR'+'/exec','_blank','noopener');
+  return;
+ }
  if(scope==='scan'){
   history.pushState(null,'','#giao-bai');
   if(typeof showView==='function')showView('giao-bai');
@@ -5563,7 +5608,7 @@ function enforceGate(){
   return;
  }
  if(pendingScope&&canOpen(pendingScope)){var sc=pendingScope;pendingScope='';gotoScope(sc);}
- else if(pendingScope&&authReady&&permsReady){var m=$('auth-modal');if(m&&m.classList.contains('open'))openLogin(pendingScope);}
+ else if(pendingScope&&authReady&&permsReady){var m=$('auth-modal'),gm=$('gate-notice-modal');if((m&&m.classList.contains('open'))||(gm&&gm.classList.contains('open')))openLogin(pendingScope);}
 }
 window.__gateCanOpen=canOpen;window.__gateOpenLogin=openLogin;window.__gateEnforce=enforceGate;
 /* Chặn mọi đường vào mục giao bài qua showView (menu, hash, quay lại) */
@@ -5584,7 +5629,7 @@ if(typeof showView==='function'&&!window.__gateShowView){
 document.addEventListener('click',function(e){
  var b=e.target&&e.target.closest?e.target.closest('#home-renluyen-btn'):null;if(!b)return;
  e.preventDefault();e.stopPropagation();
- if(!isOwner()){var c=document.getElementById('muc-khac-renluyen-card');if(c)c.classList.add('hidden');openLogin('exam','🔒 Mục Quản lý rèn luyện và thi đua chỉ dành cho chủ trang nghen.');return;}
+ if(!isOwner()){openLogin('renluyen','Mục Quản lý rèn luyện và thi đua chỉ dành cho chủ trang nghen. Bạn đăng nhập đúng tài khoản chủ trang mới vào được nhé.');return;}
  window.open('https://script.google.com/macros/s/'+'AKfycbyj1pZD80CNo9QTf-vMqD_aITVhRPOc4bJ4xYOv94zd8ADaUxAHrMmiyz1JAAGMToHR'+'/exec','_blank','noopener');
 },true);
 /* Bấm menu: chưa đủ quyền thì chỉ hiện hộp đăng nhập */
@@ -5625,11 +5670,11 @@ function renderWho(){
   who.classList.remove('hidden');
   open.classList.add('hidden');out.classList.remove('hidden');
   if(adm)adm.classList.toggle('hidden',!isOwner());
-  var rl=$('muc-khac-renluyen-card');if(rl)rl.classList.toggle('hidden',!isOwner());
+  var rl=$('muc-khac-renluyen-card');if(rl)rl.classList.remove('hidden');
  }else{
   who.innerHTML='';who.classList.add('hidden');
   open.classList.remove('hidden');out.classList.add('hidden');if(adm)adm.classList.add('hidden');
-  var rl2=$('muc-khac-renluyen-card');if(rl2)rl2.classList.add('hidden');
+  var rl2=$('muc-khac-renluyen-card');if(rl2)rl2.classList.remove('hidden');
  }
 }
 function loadSdk(cb){
@@ -5715,6 +5760,9 @@ function init(){
 }
 function needAuth(){if(auth)return true;status('Chưa kết nối Firebase. Thử lại sau nghen.');return false;}
 function authErr(e){status('Chưa đăng nhập được: '+e.message);}
+if($('gate-notice-back'))$('gate-notice-back').onclick=gateGoBack;
+if($('gate-notice-login'))$('gate-notice-login').onclick=function(){closeGateNotice();var m=$('auth-modal');if(m)m.classList.add('open');};
+if($('gate-notice-modal'))$('gate-notice-modal').addEventListener('click',function(e){if(e.target===this)gateGoBack();});
 $('auth-open').onclick=function(){$('auth-modal').classList.add('open');};
 $('auth-close').onclick=function(){$('auth-modal').classList.remove('open');};
 $('auth-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
