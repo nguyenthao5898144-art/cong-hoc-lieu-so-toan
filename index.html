@@ -890,6 +890,16 @@ body.gate-locked #giao-bai{display:none!important}
 #muc-khac-scan-card .home-scan-card{width:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;cursor:pointer;font:inherit}
 #muc-khac-exam-card .muc-khac-exam-btn{width:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;text-decoration:none}
 
+/* ===== Cân chỉnh chân trang: dòng bản quyền không bị khuất/cắt (30/12/2026) ===== */
+footer.copyright-footer{box-sizing:border-box;width:100%;max-width:100%;overflow:visible;padding:16px 28px calc(30px + env(safe-area-inset-bottom,0px)) 96px;font-size:12.5px;line-height:1.65}
+footer.copyright-footer .copyright-owner,footer.copyright-footer .copyright-note{max-width:980px;margin-inline:auto;overflow-wrap:break-word;text-wrap:balance}
+footer.copyright-footer .copyright-note{margin-top:4px}
+body.in-section footer.copyright-footer,body.in-giao-bai footer.copyright-footer{padding-left:28px;padding-right:28px}
+@media(max-width:720px){
+ footer.copyright-footer{padding:14px 16px calc(26px + env(safe-area-inset-bottom,0px)) 68px;font-size:12px;line-height:1.6}
+ body.in-section footer.copyright-footer,body.in-giao-bai footer.copyright-footer{padding-left:16px;padding-right:16px}
+}
+@media(max-width:420px){footer.copyright-footer{font-size:11.5px}}
 </style>
 </head>
 <body>
