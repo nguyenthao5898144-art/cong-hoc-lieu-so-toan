@@ -855,9 +855,11 @@ body.in-section #pwa-install-btn{display:none!important}
 .auth-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.auth-status{color:var(--mut);font-size:14px;white-space:pre-line}
 .auth-perm{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}.auth-perm.expired{opacity:.6}
 #share-qr{display:flex;justify-content:center;margin:12px}#share-qr img,#share-qr canvas{background:#fff;padding:8px;border-radius:12px}
+body.gate-locked #giao-bai{display:none!important}
 </style>
 </head>
 <body>
+<script>if(location.hash.indexOf("#giao-bai")===0)document.body.classList.add("gate-locked");</script>
 <div class="wrap">
 <header class="hero">
 <h1>Cổng Học Liệu Số <span class="hl">Toán</span></h1>
@@ -896,7 +898,7 @@ body.in-section #pwa-install-btn{display:none!important}
 </div>
 <details id="auth-config-box">
 <summary><b>Kết nối Firebase (chủ trang làm 1 lần)</b></summary>
-<p class="auth-status">1) Vào console.firebase.google.com bằng Gmail chủ trang, tạo project miễn phí (Spark). 2) Thêm Web app, sao chép firebaseConfig. 3) Authentication → bật Google và Email/Password. 4) Firestore Database → tạo database, dán quy tắc trong file firestore.rules kèm theo. 5) Dán cấu hình vào ô dưới rồi bấm Lưu kết nối. Chưa kết nối thì trang vẫn mở công khai như thường.</p>
+<p class="auth-status">1) Vào console.firebase.google.com bằng Gmail chủ trang, tạo project miễn phí (Spark). 2) Thêm Web app, sao chép firebaseConfig. 3) Authentication → bật Google và Email/Password. 4) Firestore Database → tạo database, dán quy tắc trong file firestore.rules kèm theo. 5) Dán cấu hình vào ô dưới rồi bấm Lưu kết nối. Chưa kết nối thì hai menu Chấm bài online và Đề thi · Giao bài vẫn khóa, các menu khác mở công khai.</p>
 <label>Cấu hình Firebase (dán nguyên đoạn firebaseConfig)<textarea id="auth-config" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea></label>
 <div class="auth-row"><button class="btn" type="button" id="auth-config-save">Lưu kết nối</button><button class="btn alt" type="button" id="auth-config-clear">Xóa kết nối trên máy này</button></div>
 </details>
@@ -5461,15 +5463,115 @@ var $=function(id){return document.getElementById(id);};
 var cfg=FIREBASE_CONFIG;
 try{var saved=JSON.parse(localStorage.getItem('cong-firebase-config')||'null');if(saved&&saved.apiKey)cfg=saved;}catch(e){}
 var auth=null,db=null,user=null,myPerms=[],lastSyncHash='';
+var authReady=false,permsReady=false,pendingScope='';
 function status(t){var el=$('auth-status');if(el)el.textContent=t;}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function isOwner(){return !!(user&&user.email&&user.email.toLowerCase()===OWNER_EMAIL);}
 function permState(g){var now=Date.now();if(g.startsAt&&now<new Date(g.startsAt).getTime())return'future';if(g.endsAt&&now>new Date(g.endsAt).getTime())return'expired';return'active';}
 window.fbHasPerm=function(scope,target,need){
  if(isOwner())return true;
+ if(!user)return false;
  var rank={view:1,edit:2,admin:3};
- return myPerms.some(function(g){return g.scope===scope&&permState(g)==='active'&&(!g.targetId||g.targetId==='*'||!target||g.targetId===target||String(g.targetName||'')===String(target))&&(rank[g.role]||0)>=(rank[need]||1);});
+ var chain=['*'];
+ if(target&&target!=='*'){
+  chain.push(target);
+  try{var folders=(typeof gb!=='undefined'&&gb.folders)||[];var cur=folders.find(function(f){return f.id===target;});var guard=0;
+   while(cur&&cur.parentId&&guard++<20){chain.push(cur.parentId);cur=folders.find(function(f){return f.id===cur.parentId;});}}catch(e){}
+ }
+ return myPerms.some(function(g){
+  if(g.scope!==scope||permState(g)!=='active'||(rank[g.role]||0)<(rank[need]||1))return false;
+  if(!target||target==='*')return true;
+  return !g.targetId||g.targetId==='*'||chain.indexOf(g.targetId)>=0||String(g.targetName||'')===String(target);
+ });
 };
+/* ===== Khóa thật menu Chấm bài online + Đề thi · Giao bài =====
+   Chưa đăng nhập: bấm vào chỉ hiện hộp đăng nhập, không hiện nội dung.
+   Đã đăng nhập: chỉ chủ trang hoặc người có quyền còn hạn đúng phạm vi
+   (scan = thư mục chấm, exam = thư mục thi) mới mở được; hết hạn hoặc
+   xóa quyền là tự khóa lại. Link bài giao cho học sinh (#bai=, #de=)
+   vẫn mở để học sinh làm bài. Menu khác công khai như cũ. */
+function canOpen(scope){return isOwner()||window.fbHasPerm(scope,'*','view');}
+function studentHash(){return location.hash.indexOf('#bai=')===0||location.hash.indexOf('#de=')===0;}
+function scopeName(scope){return scope==='scan'?'Chấm bài online bằng file scan':'Đề thi · Giao bài';}
+function openLogin(scope,msg){
+ pendingScope=scope||pendingScope||'exam';
+ var m=$('auth-modal');if(m)m.classList.add('open');
+ if(msg)status(msg);
+ else if(!authReady)status('Đang kiểm tra đăng nhập… Mục '+scopeName(pendingScope)+' chỉ mở cho chủ trang hoặc người được cấp quyền còn hạn nghen.');
+ else if(!user)status('🔒 Mục '+scopeName(pendingScope)+' đã khóa. Đăng nhập bằng tài khoản được Thầy Tâm cấp quyền để mở nghen.');
+ else status('🔒 Tài khoản '+(user.email||'')+' chưa có quyền còn hạn cho mục '+scopeName(pendingScope)+' (quyền hết hạn hoặc đã bị xóa sẽ tự ngưng). Liên hệ Thầy Tâm để được cấp/gia hạn quyền, hoặc đăng xuất rồi đăng nhập tài khoản khác nghen.');
+}
+function gotoScope(scope){
+ document.body.classList.remove('gate-locked');
+ var m=$('auth-modal');if(m)m.classList.remove('open');
+ if(scope==='scan'){
+  history.pushState(null,'','#giao-bai');
+  if(typeof showView==='function')showView('giao-bai');
+  if(window.azOpenScanOnline)window.azOpenScanOnline();
+ }else{
+  history.pushState(null,'','#giao-bai');
+  if(typeof showView==='function')showView('giao-bai');
+ }
+}
+function enforceGate(){
+ var sec=document.getElementById('giao-bai');
+ var inLocked=sec&&!sec.classList.contains('view-hidden')&&!studentHash();
+ if(inLocked&&!canOpen('exam')&&!canOpen('scan')){
+  document.body.classList.add('gate-locked');
+  if(window.__gateShowView)window.__gateShowView('trang-chu');
+  history.replaceState(null,'','#trang-chu');
+  openLogin(pendingScope||'exam');
+  return;
+ }
+ if(pendingScope&&canOpen(pendingScope)){var sc=pendingScope;pendingScope='';gotoScope(sc);}
+ else if(pendingScope&&authReady&&permsReady){var m=$('auth-modal');if(m&&m.classList.contains('open'))openLogin(pendingScope);}
+}
+window.__gateCanOpen=canOpen;window.__gateOpenLogin=openLogin;window.__gateEnforce=enforceGate;
+/* Chặn mọi đường vào mục giao bài qua showView (menu, hash, quay lại) */
+if(typeof showView==='function'&&!window.__gateShowView){
+ window.__gateShowView=showView;
+ window.showView=function(view,scrollTarget,grade){
+  if(view==='giao-bai'&&!studentHash()&&!canOpen('exam')&&!canOpen('scan')){
+   document.body.classList.add('gate-locked');
+   window.__gateShowView('trang-chu');
+   openLogin(pendingScope||'exam');
+   return;
+  }
+  document.body.classList.remove('gate-locked');
+  return window.__gateShowView(view,scrollTarget,grade);
+ };
+}
+/* Bấm menu: chưa đủ quyền thì chỉ hiện hộp đăng nhập */
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+ var scanBtn=t.closest('#home-scan-btn');
+ var examLink=t.closest('a[href^="#giao-bai"]');
+ if(scanBtn&&!canOpen('scan')){e.preventDefault();e.stopPropagation();openLogin('scan');return;}
+ if(examLink&&!canOpen('exam')){e.preventDefault();e.stopPropagation();openLogin('exam');return;}
+ /* Trong mục giao bài: khóa từng phần theo đúng phạm vi quyền */
+ var rail=t.closest('[data-azrail]');
+ if(rail){
+  var k=rail.dataset.azrail;
+  if(k==='scan'&&!canOpen('scan')){e.preventDefault();e.stopPropagation();openLogin('scan');return;}
+  if(['create','folder','bank','exam','saved','book'].indexOf(k)>=0&&!canOpen('exam')){e.preventDefault();e.stopPropagation();openLogin('exam');return;}
+  if(k==='class'&&!window.fbHasPerm('students','*','view')){e.preventDefault();e.stopPropagation();alert('Tài khoản chưa có quyền còn hạn quản lý học sinh nghen. Liên hệ Thầy Tâm để được cấp quyền.');return;}
+  if(k==='teacher'&&!isOwner()&&!window.fbHasPerm('exam','*','admin')&&!window.fbHasPerm('scan','*','admin')){e.preventDefault();e.stopPropagation();alert('Chỉ chủ trang hoặc người có quyền Quản trị còn hạn mới mở được mục Giáo viên và phân quyền nghen.');return;}
+ }
+ if(t.closest('#az-tab-exams')&&!canOpen('exam')){e.preventDefault();e.stopPropagation();openLogin('exam');return;}
+ if(t.closest('#az-scan-online-btn')&&!canOpen('scan')){e.preventDefault();e.stopPropagation();openLogin('scan');return;}
+},true);
+/* Kiểm tra quyền thật theo Firebase cho mọi nút thư mục chấm/thi/học sinh,
+   thay cho vai trò giáo viên lưu trên thiết bị (mặc định chủ trang). */
+window.azPermCan=function(scope,need,targetId){return window.fbHasPerm(scope,targetId||'*',need);};
+window.azPermIsAdmin=function(){return isOwner()||window.fbHasPerm('exam','*','admin')||window.fbHasPerm('scan','*','admin')||window.fbHasPerm('students','*','admin');};
+window.azPermRequire=function(scope,need,targetId,label){
+ if(window.fbHasPerm(scope,targetId||'*',need))return true;
+ if(scope==='scan'||scope==='exam'){openLogin(scope);return false;}
+ alert('Quyền chưa đủ hoặc đã hết hạn nghen.\n\nCần quyền '+(need==='admin'?'Quản trị':need==='edit'?'Sửa':'Xem')+' cho '+(label||'mục này')+'. Liên hệ Thầy Tâm để được cấp hoặc gia hạn quyền nhé.');
+ return false;
+};
+/* Hết hạn quyền là tự khóa ngay cả khi đang mở mục */
+setInterval(function(){if(authReady)enforceGate();},20000);
 function renderWho(){
  var who=$('auth-who'),open=$('auth-open'),out=$('auth-logout'),adm=$('auth-admin');
  if(user){
@@ -5495,6 +5597,8 @@ function mergePermsIntoLocal(perms){
   if(typeof gb==='undefined')return;
   if(!Array.isArray(gb.teachers))gb.teachers=[];
   if(!Array.isArray(gb.permissions))gb.permissions=[];
+  var liveIds={};perms.forEach(function(g){liveIds[g.id]=1;});
+  gb.permissions=gb.permissions.filter(function(x){return x.note!=='Quyền Firebase'||liveIds[x.id];});
   perms.forEach(function(g){
    var t=gb.teachers.find(function(x){return String(x.email||'').toLowerCase()===String(g.email||'').toLowerCase();});
    if(!t){t={id:'fb-'+g.email,name:g.email,email:g.email,role:'teacher',status:'active'};gb.teachers.push(t);}
@@ -5513,7 +5617,7 @@ function pullPerms(){
  return q.get().then(function(snap){
   var all=[];snap.forEach(function(d){var g=d.data();g.id=d.id;all.push(g);});
   myPerms=isOwner()?all:all;
-  mergePermsIntoLocal(all);renderWho();renderPermList(all);
+  mergePermsIntoLocal(all);renderWho();renderPermList(all);permsReady=true;enforceGate();
  }).catch(function(e){status('Đã đăng nhập nhưng chưa đọc được quyền: '+e.message);});
 }
 function pushLocalPerms(){
@@ -5522,7 +5626,7 @@ function pushLocalPerms(){
  try{
   var hash=JSON.stringify(gb.permissions||[]);
   if(hash===lastSyncHash)return;lastSyncHash=hash;
-  (gb.permissions||[]).forEach(function(g){
+  (gb.permissions||[]).filter(function(g){return g.note!=='Quyền Firebase';}).forEach(function(g){
    var t=(gb.teachers||[]).find(function(x){return x.id===g.teacherId;});
    if(!t||!t.email)return;
    db.collection('permissions').doc(String(g.id)).set({email:String(t.email).toLowerCase(),scope:g.scope,targetId:g.targetId||'*',targetName:g.targetName||'',role:g.role,startsAt:g.startsAt||'',endsAt:g.endsAt||'',note:g.note||'',updatedAt:new Date().toISOString(),updatedBy:user.email},{merge:true}).catch(function(){});
@@ -5543,14 +5647,15 @@ function renderPermList(perms){
 }
 function init(){
  renderWho();
- if(!cfg||!cfg.apiKey){status('Chưa kết nối Firebase nên chưa đăng nhập thật được. Trang vẫn mở công khai. Chủ trang mở mục “Kết nối Firebase” bên dưới, làm theo 5 bước rồi dán cấu hình vào.');return;}
+ if(!cfg||!cfg.apiKey){authReady=true;status('Chưa kết nối Firebase nên chưa đăng nhập thật được. Hai menu Chấm bài online và Đề thi · Giao bài đang khóa; menu khác mở công khai. Chủ trang mở mục “Kết nối Firebase” bên dưới, làm theo 5 bước rồi dán cấu hình vào.');enforceGate();return;}
  loadSdk(function(){
   try{
    if(!firebase.apps.length)firebase.initializeApp(cfg);
    auth=firebase.auth();db=firebase.firestore();
    status('Đã kết nối Firebase. Đăng nhập bằng Google hoặc email/mật khẩu nghen.');
    auth.onAuthStateChanged(function(u){
-    user=u;renderWho();
+    user=u;authReady=true;renderWho();
+    if(!u){myPerms=[];permsReady=true;enforceGate();}
     if(u){
      status('Xin chào '+(u.displayName||u.email)+' nghen!'+(isOwner()?' Bạn là chủ trang, toàn quyền.':''));
      db.collection('users').doc(u.uid).set({email:(u.email||'').toLowerCase(),name:u.displayName||'',photoURL:u.photoURL||'',role:isOwner()?'owner':'member',lastLoginAt:new Date().toISOString()},{merge:true}).catch(function(){});
@@ -5602,6 +5707,7 @@ $('share-modal').addEventListener('click',function(e){if(e.target===this)this.cl
 $('share-copy').onclick=function(){var done=function(){$('share-status').textContent='Đã sao chép link, gửi Zalo/Facebook cho học sinh nghen.';};if(navigator.clipboard)navigator.clipboard.writeText(shareUrl).then(done);else{$('share-url').select();document.execCommand('copy');done();}};
 $('share-native').onclick=function(){if(navigator.share)navigator.share({title:'Cổng Học Liệu Số Toán — Thầy Tâm',text:'Bài giảng, luyện tập, đề thi Toán 10, 11, 12 của Thầy Tâm nghen!',url:shareUrl}).catch(function(){});else $('share-copy').click();};
 init();
+if(location.hash.indexOf('#giao-bai')===0&&!studentHash()){pendingScope='exam';document.body.classList.add('gate-locked');openLogin('exam');}
 })();
 </script>
 </body>
