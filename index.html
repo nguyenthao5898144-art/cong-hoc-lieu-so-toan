@@ -643,6 +643,9 @@ input,select,textarea{padding:9px 11px;border-radius:9px}
 #az-dashboard.teacher-edit-only .teacher-admin-only{opacity:.45;pointer-events:none}
 @media(max-width:900px){.az-teacher-grid{grid-template-columns:1fr}.az-teacher-item{flex-wrap:wrap}.az-teacher-actions{justify-content:flex-start}}
 @media(max-width:560px){.az-teacher-form .two{grid-template-columns:1fr}.az-invite-link{flex-direction:column}}
+/* Phân quyền theo phạm vi + thời hạn */
+.az-perm-card{margin-top:14px}.az-perm-form{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:9px}.az-perm-form label{display:grid;gap:4px;font-weight:700;color:#33415e;font-size:13px}.az-perm-form input,.az-perm-form select{background:#fff;color:#18233d;border:1px solid #cfd7e8;border-radius:10px;padding:9px 10px;font:inherit;width:100%}.az-perm-list{display:grid;gap:8px;margin-top:10px}.az-perm-item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border:1px solid #dbe3f2;border-radius:12px;padding:10px;background:#fbfcff}.az-perm-item.expired{opacity:.62;background:#f6f7fb}.az-perm-item.future{border-color:#f2cf8b;background:#fffaf0}.az-perm-meta{color:#66738a;font-size:13px;line-height:1.55}.az-perm-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.az-badge.active{background:#dcfce7;color:#166534}.az-badge.expired{background:#fee2e2;color:#991b1b}.az-badge.future{background:#fef3c7;color:#92400e}
+@media(max-width:900px){.az-perm-form{grid-template-columns:1fr 1fr}}@media(max-width:560px){.az-perm-form{grid-template-columns:1fr}.az-perm-item{flex-wrap:wrap}.az-perm-actions{justify-content:flex-start}}
 /* ===== Chân trang bản quyền ===== */
 footer.copyright-footer{display:block!important;margin:34px 0 0;padding:16px 18px 4px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.65;text-align:center}
 footer.copyright-footer .copyright-owner{color:var(--txt);font-weight:800}
@@ -1121,7 +1124,7 @@ body.in-section .pwa-install{display:none!important}
 <button class="azbtn primary teacher-allow" type="button" id="az-teacher-share-btn">🔗 Mời chia sẻ trang</button>
 </div>
 </div>
-<div class="az-role-note"><b>Quyền trên trang:</b> <b>Xem</b> chỉ xem đề/lớp/kết quả, không tạo-sửa-xóa; <b>Sửa</b> tạo và chỉnh sửa đề, lớp, giao bài, chấm bài nhưng không quản lý giáo viên; <b>Quản trị</b> toàn quyền gồm mời giáo viên và phân quyền. Chọn giáo viên đang dùng ở ô bên dưới để áp dụng quyền trên thiết bị này. Trang tĩnh chưa có máy chủ đăng nhập nên quyền là quy ước quản lý trên từng thiết bị, chưa phải khóa truy cập tuyệt đối như Azota thật.</div>
+<div class="az-role-note"><b>Quyền trên trang:</b> <b>Xem</b> chỉ xem, <b>Sửa</b> tạo/chỉnh sửa, <b>Quản trị</b> toàn quyền trong phạm vi được cấp. Bên dưới cấp quyền riêng theo <b>thư mục chấm bài, thư mục thi, quản lý học sinh</b> kèm thời hạn; hết hạn tự ngưng, có gia hạn/sửa/xóa quyền. Chọn giáo viên đang dùng ở ô bên dưới để áp dụng quyền trên thiết bị này. Trang tĩnh chưa có máy chủ đăng nhập nên quyền là quy ước quản lý trên từng thiết bị, chưa phải khóa truy cập tuyệt đối như Azota thật.</div>
 <div class="az-teacher-tools">
 <div class="azsearch"><input id="az-teacher-q" type="search" placeholder="Tìm giáo viên theo tên, email, trường"><i>⌕</i></div>
 <select id="az-teacher-role-filter" aria-label="Lọc theo quyền"><option value="">Tất cả quyền</option><option value="view">Xem</option><option value="edit">Sửa</option><option value="admin">Quản trị</option></select>
@@ -1164,6 +1167,26 @@ body.in-section .pwa-install{display:none!important}
 <div class="az-teacher-status" id="az-teacher-status" aria-live="polite"></div>
 </div>
 <div class="az-teacher-list" id="az-teacher-list"></div>
+</div>
+<div class="az-teacher-card az-perm-card teacher-admin-only" id="az-perm-card">
+<h4>🔐 Thêm quyền theo thư mục / quản lý học sinh</h4>
+<div class="note" style="margin-bottom:9px">Cấp quyền <b>Xem / Sửa / Quản trị</b> riêng cho từng phạm vi. Quyền có <b>thời gian bắt đầu – kết thúc</b>; tới hạn trang tự ngưng quyền (không cần xóa), thầy có thể <b>gia hạn, sửa hoặc xóa quyền</b> bất cứ lúc nào. Chủ trang Thầy Tâm luôn toàn quyền. Dữ liệu quyền lưu trên thiết bị này, chưa có máy chủ đăng nhập nên chưa khóa tuyệt đối như hệ thống có tài khoản/mật khẩu.</div>
+<div class="az-perm-form">
+<label>Người dùng / giáo viên *<select id="az-perm-teacher"></select></label>
+<label>Phạm vi *<select id="az-perm-scope"><option value="scan">🗂️ Thư mục chấm bài</option><option value="exam">📁 Thư mục thi</option><option value="students">👥 Quản lý học sinh</option></select></label>
+<label>Thư mục / lớp cụ thể<select id="az-perm-target"></select></label>
+<label>Quyền<select id="az-perm-role"><option value="view">Xem</option><option value="edit" selected>Sửa</option><option value="admin">Quản trị</option></select></label>
+<label>Bắt đầu<input id="az-perm-start" type="datetime-local"></label>
+<label>Kết thúc (hết hạn tự ngưng)<input id="az-perm-end" type="datetime-local"></label>
+<label>Ghi chú<input id="az-perm-note" placeholder="Ví dụ: Chấm CK1 khối 12"></label>
+<label>Gia hạn nhanh<select id="az-perm-quick"><option value="">Tự chọn ngày kết thúc</option><option value="7">7 ngày</option><option value="30">30 ngày</option><option value="90">90 ngày</option><option value="365">1 năm</option></select></label>
+<div style="align-self:end" class="row"><button class="azbtn primary" type="button" id="az-perm-save">✓ Thêm quyền</button><button class="azbtn hidden" type="button" id="az-perm-cancel">Hủy sửa</button></div>
+</div>
+<div class="az-teacher-tools">
+<select id="az-perm-filter" aria-label="Lọc quyền"><option value="all">Tất cả quyền</option><option value="active">Còn hạn</option><option value="future">Chưa bắt đầu</option><option value="expired">Đã hết hạn</option></select>
+<span class="note" id="az-perm-count"></span>
+</div>
+<div class="az-perm-list" id="az-perm-list"></div>
 </div>
 </div>
 </div>
@@ -1782,7 +1805,7 @@ setInterval(()=>{try{
 }catch(err){}},500);
 // ===== Giao bài tập tương tác kiểu Azota (localStorage) =====
 const GB_KEY='congHocLieuGiaoBaiV1';
-let gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[],teachers:[],currentTeacherId:''};
+let gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[],teachers:[],permissions:[],currentTeacherId:''};
 try{const raw=localStorage.getItem(GB_KEY);if(raw)gb=Object.assign(gb,JSON.parse(raw));}catch(e){}
 ['classes','exams','assignments','submissions','folders','groups','teachers'].forEach(k=>{if(!Array.isArray(gb[k]))gb[k]=[];});
 const $=id=>document.getElementById(id);
@@ -1920,7 +1943,7 @@ $('gb-export-scores').onclick=()=>{const a=gb.assignments.find(x=>x.id===$('gb-s
 $('gb-export').onclick=()=>download('giao-bai-tap-du-lieu.json',JSON.stringify(gb,null,2),'application/json');
 $('gb-import').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);['classes','exams','assignments','submissions','folders','groups','teachers'].forEach(k=>{(d[k]||[]).forEach(x=>{if(!gb[k].some(y=>y.id===x.id))gb[k].push(x);});});gbSave();gbRender();alert('Đã nhập dữ liệu.');}catch(err){alert('File JSON không đúng định dạng.');}});};
 $('gb-export-csv').onclick=()=>{const rows=[['Lớp','Bài tập','Học sinh','Mã','Trạng thái','Điểm','Đúng/Tổng','Ghi chú/link nộp','Thời gian nộp']];gb.assignments.forEach(a=>{const c=classById(a.classId);targets(a).forEach(st=>{const x=subOf(a.id,st.id);rows.push([c?c.name:'',a.title,st.name,st.code||'',x?.done?'Đã nộp':'Chưa nộp',x?.score!=null?fmtScore(x.score):'',x?.total?x.correct+'/'+x.total:'',x?.note||'',x?.submittedAt||'']);});});download('ket-qua-nop-bai.csv',csv(rows),'text/csv;charset=utf-8');};
-$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gbQuizFocusClose();gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[],teachers:[],currentTeacherId:''};gbSave();gbRender();if(window.azTeacherRender)window.azTeacherRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
+$('gb-clear').onclick=()=>{if(confirm('Xoá toàn bộ lớp, đề, bài giao và bài nộp trên trình duyệt này?')){stopTimer();gbQuizFocusClose();gb={classes:[],exams:[],assignments:[],submissions:[],folders:[],groups:[],teachers:[],permissions:[],currentTeacherId:''};gbSave();gbRender();if(window.azTeacherRender)window.azTeacherRender();$('gb-student-tasks').innerHTML='';$('gb-quiz').innerHTML='';$('gb-stats').innerHTML='';}};
 gbRender();
 
 </script>
@@ -2012,7 +2035,7 @@ function azOpenFolderMenu(id,btn){const m=$('az-folder-menu');if(!m)return;
  m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
  m.style.top=(r.bottom+6+h>innerHeight?Math.max(8,r.top-h-6):r.bottom+6)+'px';
  const first=m.querySelector('button');if(first)first.focus({preventScroll:true});}
-async function azFolderAction(action,id){const f=azFolders().find(x=>x.id===id);azCloseFolderMenu();if(!f)return;
+async function azFolderAction(action,id){const f=azFolders().find(x=>x.id===id);azCloseFolderMenu();if(!f)return;if(window.azPermRequire&&!window.azPermRequire('exam',action==='delete'?'admin':'edit',f.id,'thư mục thi này'))return;
  const st=$('az-dash-status');
  if(action==='share'){const url=location.origin+location.pathname+'#giao-bai';const text='Thư mục đề thi “'+f.name+'” — Cổng Học Liệu Số Toán của Thầy Tâm: '+url;
   try{if(navigator.share){await navigator.share({title:f.name,text,url});st.textContent='Đã mở chia sẻ thư mục “'+f.name+'”.';}
@@ -2075,7 +2098,7 @@ function azExamLink(e){try{return location.origin+location.pathname+'#de='+btoa(
 function azExamRows(e){const rows=[];azExamAssignments(e).forEach(a=>{const c=classById(a.classId);targets(a).forEach(st=>rows.push({a,c,st,x:subOf(a.id,st.id)}));});return rows;}
 function azShowExamDetail(html){const d=$('az-exam-detail');d.innerHTML=html+'<div class="row" style="margin-top:12px"><button class="azbtn" type="button" id="az-exam-detail-close">Đóng</button></div>';d.classList.remove('hidden');$('az-exam-detail-close').onclick=()=>d.classList.add('hidden');d.scrollIntoView({behavior:'smooth',block:'center'});return d;}
 async function azCopyText(text,msg){try{await navigator.clipboard.writeText(text);$('az-dash-status').textContent=msg;}catch(err){prompt('Sao chép liên kết:',text);}}
-async function azExamAction(action,id){const e=examById(id);if(action!=='more')azCloseExamMenu();if(!e)return;const st=$('az-dash-status');
+async function azExamAction(action,id){const e=examById(id);if(action!=='more')azCloseExamMenu();if(!e)return;const st=$('az-dash-status');if(window.azPermRequire){const need=(action==='delete'||action==='delete-more')?'admin':(['view','done','preview','stats','ranking','export-csv','download','copy-link','share','share-more','embed'].includes(action)?'view':'edit');if(!window.azPermRequire('exam',need,e.folderId||'*','thư mục thi của đề này'))return;if(action==='scan'&&!window.azPermRequire('scan','edit',e.folderId||'*','thư mục chấm bài'))return;}
  if(action==='more'){const more=$('az-exam-more');more.classList.toggle('hidden');document.querySelector('[data-az-exam-action="more"]').setAttribute('aria-expanded',!more.classList.contains('hidden'));const btn=document.querySelector('[data-az-exam-menu="'+id+'"]');if(btn)azPositionExamMenu(btn);return;}
  if(action==='view'){azShowExamDetail('<h3>ⓘ '+esc(e.title)+'</h3><p>'+esc(e.grade||'')+' · '+e.questions.length+' câu · '+(e.duration?e.duration+' phút':'Không giới hạn giờ')+' · '+(e.published?'Đã xuất bản':'Chưa xuất bản')+'</p>'+(e.questions.length?e.questions.map((q,i)=>'<div class="quiz-q"><h4>Câu '+(i+1)+'. '+esc(q.text)+'</h4>'+q.options.map((op,j)=>'<div class="opt '+(j===q.answer?'correct':'')+'"><b>'+LETTERS[j]+'.</b> '+esc(op)+(j===q.answer?' ✅ đáp án đúng':'')+'</div>').join('')+'</div>').join(''):'<p class="note">Đề này chưa nhập nội dung câu hỏi. Bấm ⋮ → Chỉnh sửa để nhập câu hỏi và đáp án nghen.</p>'));}
  else if(action==='done'){const rows=azExamRows(e);azShowExamDetail('<h3>👥 Danh sách đã làm — '+esc(e.title)+'</h3>'+(rows.length?'<table class="tbl"><tr><th>Học sinh</th><th>Lớp</th><th>Trạng thái</th><th>Điểm</th><th>Thời gian nộp</th></tr>'+rows.map(r=>'<tr><td>'+esc(r.st.name)+'</td><td>'+esc(r.c?r.c.name:'')+'</td><td>'+(r.x?.done?'✅ Đã làm':'⏳ Chưa làm')+'</td><td>'+(r.x?.score!=null?fmtScore(r.x.score):'—')+'</td><td>'+(r.x?.submittedAt?esc(new Date(r.x.submittedAt).toLocaleString('vi-VN')):'—')+'</td></tr>').join('')+'</table>':'<p class="note">Chưa giao đề này cho lớp nào nên chưa có danh sách đã làm.</p>'));}
@@ -2181,7 +2204,7 @@ function azDashRender(){azSeedTo12Phan1();azFillFolderSelects();
  const crumb=$('az-crumb');
  if(crumb){const chain=[];let cur=activeFolder;while(cur){chain.unshift(cur);cur=allFolders.find(f=>f.id===cur.parentId);}
   crumb.innerHTML='<button type="button" data-az-crumb="">Tất cả</button>'+chain.map((f,i)=>'<span class="sep" aria-hidden="true">›</span>'+(i===chain.length-1?'<span class="cur" aria-current="page">'+esc(f.name)+'</span>':'<button type="button" data-az-crumb="'+f.id+'">'+esc(f.name)+'</button>')).join('');
-  crumb.querySelectorAll('[data-az-crumb]').forEach(b=>b.onclick=()=>{azCloseFolderMenu();azDashFolder=b.dataset.azCrumb;azDashRender();});}
+  crumb.querySelectorAll('[data-az-crumb]').forEach(b=>b.onclick=()=>{azCloseFolderMenu();if(b.dataset.azCrumb&&window.azPermRequire&&!window.azPermRequire('exam','view',b.dataset.azCrumb,'thư mục thi này'))return;azDashFolder=b.dataset.azCrumb;azDashRender();});}
  const visibleFolders=allFolders.filter(f=>{
    if(q)return f.name.toLowerCase().includes(q);
    if(!activeFolder)return !f.parentId;
@@ -2217,6 +2240,7 @@ function azDashRender(){azSeedTo12Phan1();azFillFolderSelects();
  const eclip=$('az-exam-clip'),cutExam=examById(gb.cutExamId);
  if(eclip){eclip.classList.toggle('hidden',!cutExam);if(cutExam)$('az-exam-clip-text').textContent='✂ Đã cắt đề “'+cutExam.title+'”.';}
  document.querySelectorAll('[data-az-folder]').forEach(b=>b.onclick=()=>{azCloseFolderMenu();
+  if(window.azPermRequire&&!window.azPermRequire('exam','view',b.dataset.azFolder,'thư mục thi này'))return;
   const target=azFolders().find(x=>x.id===b.dataset.azFolder);
   const hasChildren=target&&azFolders().some(x=>x.parentId===target.id);
   azDashFolder=(azDashFolder===b.dataset.azFolder&&!hasChildren)?'':b.dataset.azFolder;
@@ -2238,12 +2262,12 @@ function azAddFolder(name,parent,grade){name=String(name||'').trim();if(!name)re
  const maxOrder=Math.max(0,...azFolders().map(x=>x.order||0));
  const folder={id:uid(),name:name.toUpperCase(),icon:'📁',filter:name.toLowerCase(),grade:grade||(parent?parent.grade:undefined),parentId:parent?parent.id:undefined,order:maxOrder+10};
  gb.folders.push(folder);return folder;}
-function azCreateFolderNormal(){const name=(prompt('Tên thư mục mới:')||'').trim();if(!name)return;
+function azCreateFolderNormal(){if(window.azPermRequire&&!window.azPermRequire('exam','edit',azDashFolder||'*','thư mục thi'))return;const name=(prompt('Tên thư mục mới:')||'').trim();if(!name)return;
  const parent=azFolders().find(f=>f.id===azDashFolder);
  if(azFolders().some(f=>f.name.toLowerCase()===name.toLowerCase()&&(f.parentId||'')===((parent&&parent.id)||'')))return alert('Thư mục này đã có rồi nghen.');
  const f=azAddFolder(name,parent);gbSave();azDashRender();
  $('az-dash-status').textContent='Đã tạo thư mục thường “'+f.name+'”'+(parent?' trong '+parent.name:'')+'.';}
-async function azCreateFoldersExcel(file){if(!file)return;const st=$('az-dash-status');
+async function azCreateFoldersExcel(file){if(window.azPermRequire&&!window.azPermRequire('exam','edit',azDashFolder||'*','thư mục thi'))return;if(!file)return;const st=$('az-dash-status');
  try{const rows=await azSheetRows(file);if(!rows.length)throw new Error('File trống, chưa đọc được thư mục nào.');
   const norm=v=>String(v||'').trim().toLowerCase();
   let start=0,nameCol=0,parentCol=-1,gradeCol=-1;
@@ -2265,7 +2289,7 @@ async function azCreateFoldersExcel(file){if(!file)return;const st=$('az-dash-st
   gbSave();azDashRender();
   st.textContent='Đã tạo thư mục từ file Excel “'+file.name+'”: tạo mới '+created+' thư mục'+(skipped?', bỏ qua '+skipped+' thư mục đã có':'')+'. Mẫu cột: Tên thư mục | Thư mục cha | Khối.';}
  catch(e){st.textContent='⚠️ '+(e.message||e)+' Mẫu cột: Tên thư mục | Thư mục cha | Khối.';}}
-function azCreateFoldersBook(){const st=$('az-dash-status');
+function azCreateFoldersBook(){if(window.azPermRequire&&!window.azPermRequire('exam','edit','*','thư mục thi'))return;const st=$('az-dash-status');
  const gradeIn=(prompt('Tạo thư mục theo sách — khối (10, 11 hoặc 12):','12')||'').trim();if(!gradeIn)return;
  const gm=gradeIn.match(/1[0-2]/);if(!gm)return alert('Nhập khối 10, 11 hoặc 12 nghen.');
  const grade='Toán '+gm[0];
@@ -2301,9 +2325,9 @@ $('az-back').onclick=()=>{
 };
 $('az-bell').onclick=()=>{const pending=gb.assignments.reduce((n,a)=>n+targets(a).filter(st=>!subOf(a.id,st.id)?.done).length,0);
  alert(pending?('Còn '+pending+' lượt học sinh chưa nộp bài.'): 'Không có thông báo mới. Các bài đã giao đều đã nộp đủ hoặc chưa giao bài nào.');};
-window.azOpenScanOnline=function(examId){window.azScanFromHome=false;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về trang trước';const backBtn0=$('scan-back-top');if(backBtn0){backBtn0.setAttribute('aria-label','Quay về trang trước');backBtn0.title='Quay về trang trước';}azFillFolderSelects();const scanFolder=$('scan-folder');if(scanFolder){const pickedExam=examId?examById(examId):null;scanFolder.value=(pickedExam&&pickedExam.folderId)||azDashFolder||'';scanFolder.dataset.touched='1';if(typeof azRender==='function')azRender();if(window.scanSyncFolderWorkspace)window.scanSyncFolderWorkspace();}const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;sel.dispatchEvent(new Event('change'));const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy bấm Thêm thư mục để tạo/mở thư mục chấm, tải file/thư mục scan vào trong thư mục đó rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}const scanTop=$('scan-back-top')||panel;scanTop.scrollIntoView({behavior:'auto',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
+window.azOpenScanOnline=function(examId){if(window.azPermRequire&&!window.azPermRequire('scan','view',examId&&examById(examId)?(examById(examId).folderId||'*'):'*','chấm bài bằng file scan'))return;window.azScanFromHome=false;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về trang trước';const backBtn0=$('scan-back-top');if(backBtn0){backBtn0.setAttribute('aria-label','Quay về trang trước');backBtn0.title='Quay về trang trước';}azFillFolderSelects();const scanFolder=$('scan-folder');if(scanFolder){const pickedExam=examId?examById(examId):null;scanFolder.value=(pickedExam&&pickedExam.folderId)||azDashFolder||'';scanFolder.dataset.touched='1';if(typeof azRender==='function')azRender();if(window.scanSyncFolderWorkspace)window.scanSyncFolderWorkspace();}const panel=document.getElementById('az-scan-panel');if(window.azShowPanel)window.azShowPanel(panel);if(examId){const sel=document.getElementById('scan-exam');if(sel){sel.value=examId;sel.dispatchEvent(new Event('change'));const e=examById(examId);if(e&&e.questions.length){const key=document.getElementById('scan-key1');if(key)key.value=e.questions.map(q=>LETTERS[q.answer]).join('');const n1=document.getElementById('scan-n1');if(n1&&e.questions.length<=40)n1.value=e.questions.length;const st=document.getElementById('scan-status');if(st)st.innerHTML='Đã chọn đề <b>'+esc(e.title)+'</b> và lấy sẵn đáp án Phần I ('+e.questions.length+' câu). Thầy bấm Thêm thư mục để tạo/mở thư mục chấm, tải file/thư mục scan vào trong thư mục đó rồi căn khung, bấm Nhận dạng & chấm nghen.';}}}const scanTop=$('scan-back-top')||panel;scanTop.scrollIntoView({behavior:'auto',block:'start'});panel.style.outline='3px solid #f59e0b';setTimeout(()=>panel.style.outline='',1800);};
 const azScanBtn=$('az-scan-online-btn');if(azScanBtn)azScanBtn.onclick=()=>window.azOpenScanOnline();
-const homeScanBtn=$('home-scan-btn');if(homeScanBtn)homeScanBtn.onclick=()=>{if(typeof currentTeacher==='function'){const t=currentTeacher();if(t&&(t.role==='view'||t.status==='disabled')){alert('Giáo viên đang dùng quyền Xem nên chưa chấm bài bằng file scan được nghen. Thầy/cô đổi sang quyền Sửa hoặc Quản trị trong mục Giáo viên nhé.');return;}}q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-card').forEach(c=>c.classList.remove('hidden'));history.pushState(null,'','#giao-bai');showView('giao-bai');window.azOpenScanOnline();window.azScanFromHome=true;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về trang chủ';const scanBackBtn=$('scan-back-top');if(scanBackBtn)scanBackBtn.setAttribute('aria-label','Quay về trang chủ');};
+const homeScanBtn=$('home-scan-btn');if(homeScanBtn)homeScanBtn.onclick=()=>{if(window.azPermRequire&&!window.azPermRequire('scan','view','*','chấm bài bằng file scan'))return;q.value='';cards.forEach(c=>c.classList.remove('hidden'));document.querySelectorAll('.home-card,.home-scan-card').forEach(c=>c.classList.remove('hidden'));history.pushState(null,'','#giao-bai');showView('giao-bai');window.azOpenScanOnline();window.azScanFromHome=true;const backLabel=$('scan-back-label');if(backLabel)backLabel.textContent='Quay về trang chủ';const scanBackBtn=$('scan-back-top');if(scanBackBtn)scanBackBtn.setAttribute('aria-label','Quay về trang chủ');};
 const scanBackTop=$('scan-back-top');if(scanBackTop)scanBackTop.onclick=()=>{const b=$('az-back');if(b){b.click();return;}if(window.goBackPage)window.goBackPage();else location.hash='#trang-chu';};
 function azBulkSelected(){return [...document.querySelectorAll('[data-az-check-exam]:checked')].map(c=>examById(c.dataset.azCheckExam)).filter(Boolean);}
 function azBulkRefresh(){const n=azBulkSelected().length,bar=$('az-bulkbar');if(bar)bar.classList.toggle('hidden',!n);const c=$('az-bulk-count');if(c)c.textContent='Đã chọn '+n+' đề';}
@@ -2347,7 +2371,11 @@ azDashRender();azClassDashRender();
 
 // ===== Danh sách lớp (Azota) + tạo nhanh lớp/đề =====
 function azShowDashView(view,keepDetail){
- const v=(view==='classes'||view==='teachers')?view:'exams';
+ let v=(view==='classes'||view==='teachers')?view:'exams';
+ if(window.azPermRequire){
+  if(v==='classes'&&!window.azPermRequire('students','view','*','quản lý học sinh'))v='exams';
+  if(v==='teachers'&&window.azPermIsAdmin&&!window.azPermIsAdmin()){alert('Chỉ chủ trang hoặc giáo viên Quản trị mới mở được mục Giáo viên và phân quyền nghen.');v='exams';}
+ }
  // Bật đúng panel của tab trước tiên để trang không bao giờ trắng,
  // sau đó mới đóng chi tiết lớp / vẽ lại danh sách (lỗi ở bước sau không ẩn được panel).
  if(window.azEnsureDashView)window.azEnsureDashView(v);
@@ -2588,7 +2616,7 @@ function azOpenQuickExam(){
  setTimeout(()=>$('az-qe-title').focus(),250);
 }
 function azClassGroup(c){return ['Toán 10','Toán 11','Toán 12'].includes(c.grade)?c.grade:'Khác';}
-function azManageClass(id){
+function azManageClass(id){if(window.azPermRequire&&!window.azPermRequire('students','view',id,'lớp này'))return;
  const c=classById(id);if(!c)return;
  ['az-cm-class','gb-assign-class','gb-student-class'].forEach(sel=>{const el=$(sel);if(el&&[...el.options].some(o=>o.value===id))el.value=id;});
  if(typeof gbRenderAssignStudents==='function')gbRenderAssignStudents();
@@ -3122,6 +3150,7 @@ function azClassDetailRender(){
  const box=$('az-class-detail'),view=$('az-class-view');
  if(!box||!view||!azDetailClassId)return;
  const c=classById(azDetailClassId);
+ if(c&&window.azPermRequire&&!window.azPermRequire('students','view',c.id,'lớp này')){azCloseClassDetail();return;}
  if(!c){azCloseClassDetail();return;}
  if(!Array.isArray(c.posts))c.posts=[];
  if(!Array.isArray(c.courses))c.courses=[];
@@ -3324,6 +3353,13 @@ function azClassDetailRender(){
   gbSave();gbRender();azToast('Đã thêm khóa học vào lớp '+c.name);
  };
  box.querySelectorAll('[data-az-detail-del-course]').forEach(btn=>btn.onclick=()=>{if(confirm('Xoá khóa học này khỏi lớp?')){c.courses=c.courses.filter(x=>x.id!==btn.dataset.azDetailDelCourse);gbSave();gbRender();}});
+ if(window.azPermCan&&!window.azPermCan('students','edit',c.id)){
+  box.querySelectorAll('button,input,select,textarea').forEach(el=>{
+   if(['az-detail-back','az-detail-share','az-detail-qr','az-detail-export-grades'].includes(el.id))return;
+   if(el.hasAttribute('data-az-detail-tab')||el.hasAttribute('data-az-detail-stats'))return;
+   el.disabled=true;el.title='Quyền Xem hoặc đã hết hạn — không sửa được';
+  });
+ }
 }
 // Hộp Thêm lớp học
 $('az-add-class-x').onclick=azCloseAddClassModal;
@@ -3352,7 +3388,7 @@ document.addEventListener('keydown',e=>{
 $('az-tab-exams').onclick=()=>azShowDashView('exams');
 $('az-tab-classes').onclick=()=>azShowDashView('classes');
 $('az-quick-add-class').onclick=()=>azOpenNewClass('class');
-$('az-add-class-btn').onclick=e=>{
+$('az-add-class-btn').onclick=e=>{if(window.azPermRequire&&!window.azPermRequire('students','edit','*','quản lý học sinh'))return;
  e.stopPropagation();
  const menu=$('az-add-class-menu');
  const willOpen=menu.classList.contains('hidden');
@@ -3500,10 +3536,10 @@ function azClassManager(){const c=classById($('az-cm-class').value);
  $('az-cm-list').innerHTML=c?`<p class="note">Lớp <b>${esc(c.name)}</b> · ${esc(c.grade)} · ${c.students.length} học sinh</p><table class="tbl"><tr><th>#</th><th>Họ tên</th><th>Mã</th><th></th></tr>${c.students.map((st,i)=>`<tr><td>${i+1}</td><td>${esc(st.name)}</td><td>${esc(st.code||'')}</td><td><button class="btn small danger" data-az-del-st="${st.id}">Xoá</button></td></tr>`).join('')}</table>`:'<p class="note">Chưa có lớp. Tạo lớp ở mục 1 nghen.</p>';
  document.querySelectorAll('[data-az-del-st]').forEach(b=>b.onclick=()=>{if(confirm('Xoá học sinh này khỏi lớp?')){c.students=c.students.filter(x=>x.id!==b.dataset.azDelSt);gbSave();gbRender();}});}
 $('az-cm-class').onchange=azClassManager;
-$('az-cm-rename').onclick=()=>{const c=classById($('az-cm-class').value),name=$('az-cm-name').value.trim();if(!c||!name)return alert('Chọn lớp và nhập tên mới nghen.');c.name=name;$('az-cm-name').value='';gbSave();gbRender();};
-$('az-cm-add').onclick=()=>{const c=classById($('az-cm-class').value);if(!c)return alert('Tạo lớp trước nghen.');const add=parseStudents($('az-cm-student').value);if(!add.length)return alert('Nhập họ tên học sinh nghen.');c.students.push(...add);$('az-cm-student').value='';gbSave();gbRender();};
+$('az-cm-rename').onclick=()=>{if(window.azPermRequire&&!window.azPermRequire('students','edit',$('az-cm-class').value,'lớp này'))return;const c=classById($('az-cm-class').value),name=$('az-cm-name').value.trim();if(!c||!name)return alert('Chọn lớp và nhập tên mới nghen.');c.name=name;$('az-cm-name').value='';gbSave();gbRender();};
+$('az-cm-add').onclick=()=>{if(window.azPermRequire&&!window.azPermRequire('students','edit',$('az-cm-class').value,'lớp này'))return;const c=classById($('az-cm-class').value);if(!c)return alert('Tạo lớp trước nghen.');const add=parseStudents($('az-cm-student').value);if(!add.length)return alert('Nhập họ tên học sinh nghen.');c.students.push(...add);$('az-cm-student').value='';gbSave();gbRender();};
 $('az-cm-export').onclick=()=>{const c=classById($('az-cm-class').value);if(!c)return alert('Chưa có lớp.');download('danh-sach-lop-'+c.name+'.csv',csv([['Họ tên','Mã'],...c.students.map(st=>[st.name,st.code||''])]),'text/csv;charset=utf-8');};
-$('az-cm-file').onchange=async e=>{const c=classById($('az-cm-class').value),f=e.target.files[0];if(!c||!f)return;try{const rows=await azSheetRows(f);let start=/họ tên|ho ten|tên/i.test(rows[0].join(' '))?1:0;
+$('az-cm-file').onchange=async e=>{if(window.azPermRequire&&!window.azPermRequire('students','edit',$('az-cm-class').value,'lớp này')){e.target.value='';return;}const c=classById($('az-cm-class').value),f=e.target.files[0];if(!c||!f)return;try{const rows=await azSheetRows(f);let start=/họ tên|ho ten|tên/i.test(rows[0].join(' '))?1:0;
  const add=rows.slice(start).filter(r=>r[0]).map(r=>({id:uid(),name:r[0],code:r[1]||''}));c.students.push(...add);gbSave();gbRender();alert('Đã thêm '+add.length+' học sinh vào lớp '+c.name);}catch(err){alert(err.message);}};
 function azHistoryRows(){return gb.submissions.filter(x=>x.done).map(x=>{const a=gb.assignments.find(y=>y.id===x.assignmentId);const c=a?classById(a.classId):null;const st=c?c.students.find(y=>y.id===x.studentId):null;
  return{x,a,c,st};}).sort((p,q)=>String(q.x.submittedAt||'').localeCompare(String(p.x.submittedAt||'')));}
@@ -3962,14 +3998,13 @@ function scanSyncFolderWorkspace(){
  ['scan-pick-files','scan-pick-folder','scan-add-more','scan-add-folder'].forEach(id=>{const b=sc(id);if(b)b.disabled=!folder;});
 }
 window.scanSyncFolderWorkspace=scanSyncFolderWorkspace;
-function scanOpenFileUpload(){if(!scanRequireGradingFolder())return;sc('scan-files').click();}
-function scanOpenFolderUpload(){if(!scanRequireGradingFolder())return;sc('scan-folder-files').click();}
+function scanOpenFileUpload(){const f=scanRequireGradingFolder();if(!f)return;if(window.azPermRequire&&!window.azPermRequire('scan','edit',f.id,'thư mục chấm này'))return;sc('scan-files').click();}
+function scanOpenFolderUpload(){const f=scanRequireGradingFolder();if(!f)return;if(window.azPermRequire&&!window.azPermRequire('scan','edit',f.id,'thư mục chấm này'))return;sc('scan-folder-files').click();}
 function scanSourceFolderName(file){const rel=String((file&&file.webkitRelativePath)||'');return rel.includes('/')?rel.split('/')[0]:'';}
 function scanCreateGradingFolder(){
  const input=sc('scan-new-folder-name'),name=(input.value||'').trim().replace(/\s+/g,' ');
  if(!name){alert('Nhập tên thư mục chấm trước nghen. Ví dụ: Chấm Toán 12 - CK1.');input.focus();return;}
- const teacher=(gb.teachers||[]).find(t=>t.id===gb.currentTeacherId);
- if(teacher&&(teacher.role==='view'||teacher.status==='disabled'))return alert('Giáo viên đang dùng quyền Xem hoặc đã bị khóa nên chưa thêm được thư mục chấm. Thầy đổi sang quyền Sửa/Quản trị nghen.');
+ if(window.azPermRequire&&!window.azPermRequire('scan','edit',sc('scan-folder').value||'*','thư mục chấm bài'))return;
  const parent=typeof azPickedFolder==='function'?azPickedFolder('scan-folder'):null;
  const parentId=parent?parent.id:'';
  let folder=azFolders().find(f=>(f.parentId||'')===parentId&&f.name.trim().toLowerCase()===name.toLowerCase());
@@ -3991,7 +4026,7 @@ function scanCreateGradingFolder(){
 sc('scan-add-grading-folder').onclick=e=>{e.preventDefault();e.stopPropagation();scanCreateGradingFolder();};
 sc('scan-new-folder-name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scanCreateGradingFolder();}});
 sc('scan-exam').addEventListener('change',()=>{const exam=typeof examById==='function'?examById(sc('scan-exam').value):null;if(!exam)return;const m=exam.subject||scanInferSubject((exam.grade||'')+' '+exam.title);if(m){scanApplySubject(m);scanSheets.forEach(x=>{if(x.state==='ready')x.subject=m;});scanRenderQueue();}});
-sc('scan-folder').addEventListener('change',()=>{scanSyncFolderWorkspace();const folder=scanGradingFolder();scanStatus(folder?'📂 Đã mở thư mục chấm: <b>'+esc(scanFolderLabel(folder))+'</b>. Thầy tải lên file/thư mục scan ngay bên trong thư mục này nghen'+(scanSheets.length?'; <b>phiếu đã tải trước vẫn giữ nguyên thư mục chấm cũ</b>':'')+'.':'Chưa mở thư mục chấm. Thầy bấm <b>📁 Thêm thư mục</b> để tạo thư mục mới, rồi tải scan vào trong thư mục đó nghen.');});
+sc('scan-folder').addEventListener('change',e=>{if(e.target.value&&window.azPermRequire&&!window.azPermRequire('scan','view',e.target.value,'thư mục chấm này')){e.target.value='';}scanSyncFolderWorkspace();const folder=scanGradingFolder();scanStatus(folder?'📂 Đã mở thư mục chấm: <b>'+esc(scanFolderLabel(folder))+'</b>. Thầy tải lên file/thư mục scan ngay bên trong thư mục này nghen'+(scanSheets.length?'; <b>phiếu đã tải trước vẫn giữ nguyên thư mục chấm cũ</b>':'')+'.':'Chưa mở thư mục chấm. Thầy bấm <b>📁 Thêm thư mục</b> để tạo thư mục mới, rồi tải scan vào trong thư mục đó nghen.');});
 let scanBusy=false,scanSeq=0;
 function scanFmtSize(n){if(!n)return'';if(n<1024)return n+' B';if(n<1048576)return Math.round(n/102.4)/10+' KB';return Math.round(n/104857.6)/10+' MB';}
 function scanThumb(canvas){try{const c=document.createElement('canvas');const k=Math.min(1,120/Math.max(canvas.width,canvas.height));c.width=Math.max(1,Math.round(canvas.width*k));c.height=Math.max(1,Math.round(canvas.height*k));c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72);}catch(e){return'';}}
@@ -4822,17 +4857,148 @@ function ensureOwner(){
  if(!gb.currentTeacherId||!list.some(t=>t.id===gb.currentTeacherId))gb.currentTeacherId=(list.find(t=>t.owner)||list[0]).id;
 }
 function currentTeacher(){ensureOwner();return teachers().find(t=>t.id===gb.currentTeacherId)||teachers()[0];}
+
+/* ===== Phân quyền theo phạm vi, có thời hạn ===== */
+const SCOPE={scan:'🗂️ Thư mục chấm bài',exam:'📁 Thư mục thi',students:'👥 Quản lý học sinh'};
+const RANK={view:1,edit:2,admin:3};
+let editingPermId='';
+function grants(){if(!Array.isArray(gb.permissions))gb.permissions=[];return gb.permissions;}
+function permState(g,now){now=now||Date.now();const st=g.startsAt?new Date(g.startsAt).getTime():0,en=g.endsAt?new Date(g.endsAt).getTime():Infinity;if(now<st)return'future';if(now>en)return'expired';return'active';}
+function targetChain(scope,targetId){
+ if(!targetId||targetId==='*')return['*'];
+ if(scope==='students')return['*',targetId];
+ const all=(typeof azFolders==='function'?azFolders():(gb.folders||[])),out=['*'];let cur=all.find(f=>f.id===targetId);
+ while(cur){out.push(cur.id);cur=all.find(f=>f.id===cur.parentId);}
+ if(out.length===1)out.push(targetId);
+ return out;
+}
+function effectiveRole(scope,targetId,teacher){
+ const t=teacher||currentTeacher();if(!t||t.status==='disabled')return'';
+ if(t.owner)return'admin';
+ const chain=targetChain(scope,targetId);
+ const mine=grants().filter(g=>g.teacherId===t.id&&g.scope===scope);
+ const active=mine.filter(g=>permState(g)==='active'&&(g.targetId==='*'||chain.includes(g.targetId)));
+ if(active.length)return active.sort((a,b)=>RANK[b.role]-RANK[a.role])[0].role;
+ /* Đã từng được cấp quyền riêng cho phạm vi này thì hết hạn/xóa là ngưng hẳn, không quay về quyền chung. */
+ if(mine.length||(t.permissionScopes&&t.permissionScopes[scope]))return'';
+ return t.role||'view';
+}
+function can(scope,need,targetId){return (RANK[effectiveRole(scope,targetId)]||0)>=(RANK[need]||99);}
+function anyCan(scope,need){
+ const t=currentTeacher();if(t.owner)return true;
+ if(can(scope,need,'*'))return true;
+ const targets=scope==='students'?(gb.classes||[]).map(c=>c.id):(typeof azFolders==='function'?azFolders():(gb.folders||[])).map(f=>f.id);
+ return targets.some(id=>can(scope,need,id));
+}
+window.azPermRole=effectiveRole;
+window.azPermCan=function(scope,need,targetId){return targetId==='*'?anyCan(scope,need):can(scope,need,targetId);};
+window.azPermIsAdmin=function(){const t=currentTeacher();return !!(t&&(t.owner||t.role==='admin'))&&t.status!=='disabled';};
+window.azPermRequire=function(scope,need,targetId,label){
+ const ok=targetId==='*'?anyCan(scope,need):can(scope,need,targetId);
+ if(ok)return true;
+ const t=currentTeacher();
+ alert('Quyền chưa đủ hoặc đã hết hạn nghen.\n\n'+(t?t.name:'Người dùng')+' cần quyền '+ROLE[need]+' cho '+(label||SCOPE[scope])+'.\nThầy Tâm vào Đề thi · Giao bài → Giáo viên → Thêm quyền theo thư mục / quản lý học sinh để cấp hoặc gia hạn quyền nhé.');
+ return false;
+};
+function targetName(g){
+ if(!g.targetId||g.targetId==='*')return g.scope==='students'?'Tất cả lớp / học sinh':'Tất cả thư mục';
+ if(g.scope==='students'){const c=(gb.classes||[]).find(x=>x.id===g.targetId);return c?('Lớp '+c.name):'Lớp đã xóa ('+g.targetId+')';}
+ const f=(typeof azFolders==='function'?azFolders():(gb.folders||[])).find(x=>x.id===g.targetId);
+ return f?((typeof azFolderPath==='function'?azFolderPath(f):f.name)):'Thư mục đã xóa ('+g.targetId+')';
+}
+function fmtDT(v){if(!v)return'không giới hạn';const d=new Date(v);return isNaN(d)?v:d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function toLocalInput(d){const pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());}
+function fillPermTargets(){
+ const scope=$('az-perm-scope').value,sel=$('az-perm-target'),prev=sel.value;
+ let opts='<option value="*">'+(scope==='students'?'Tất cả lớp / học sinh':'Tất cả thư mục')+'</option>';
+ if(scope==='students')opts+=(gb.classes||[]).map(c=>'<option value="'+esc(c.id)+'">Lớp '+esc(c.name)+(c.grade?' · '+esc(c.grade):'')+'</option>').join('');
+ else opts+=(typeof azFolders==='function'?azFolders():(gb.folders||[])).map(f=>'<option value="'+esc(f.id)+'">📁 '+esc(typeof azFolderPath==='function'?azFolderPath(f):f.name)+'</option>').join('');
+ sel.innerHTML=opts;if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+}
+function clearPermForm(){
+ editingPermId='';$('az-perm-note').value='';$('az-perm-quick').value='';$('az-perm-role').value='edit';
+ const now=new Date();$('az-perm-start').value=toLocalInput(now);
+ const end=new Date(now.getTime()+30*86400000);$('az-perm-end').value=toLocalInput(end);
+ $('az-perm-save').textContent='✓ Thêm quyền';$('az-perm-cancel').classList.add('hidden');fillPermTargets();
+}
+function renderPerms(){
+ const listEl=$('az-perm-list');if(!listEl)return;
+ const card=$('az-perm-card');if(card)card.style.display=window.azPermIsAdmin()?'':'none';
+ ensureOwner();
+ const tsel=$('az-perm-teacher'),prevT=tsel.value;
+ tsel.innerHTML=teachers().filter(t=>!t.owner).map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' — quyền chung '+esc(ROLE[t.role])+'</option>').join('')||'<option value="">Chưa có giáo viên — thêm giáo viên trước</option>';
+ if([...tsel.options].some(o=>o.value===prevT))tsel.value=prevT;
+ fillPermTargets();
+ const filter=$('az-perm-filter').value||'all';
+ const all=grants().slice().sort((a,b)=>String(a.endsAt||'9999').localeCompare(String(b.endsAt||'9999')));
+ const counts={active:0,future:0,expired:0};all.forEach(g=>counts[permState(g)]++);
+ $('az-perm-count').textContent=all.length+' quyền · '+counts.active+' còn hạn · '+counts.future+' chưa bắt đầu · '+counts.expired+' đã hết hạn (tự ngưng)';
+ const shown=all.filter(g=>filter==='all'||permState(g)===filter);
+ listEl.innerHTML=shown.length?shown.map(g=>{
+  const t=teachers().find(x=>x.id===g.teacherId),st=permState(g);
+  const stText=st==='active'?'Còn hạn':st==='future'?'Chưa bắt đầu':'Đã hết hạn — tự ngưng quyền';
+  return '<div class="az-perm-item '+st+'"><div><b>'+esc(t?t.name:'Giáo viên đã xóa')+'</b> <span class="az-badge '+esc(g.role)+'">'+esc(ROLE[g.role]||g.role)+'</span> <span class="az-badge '+st+'">'+stText+'</span>'+
+  '<div class="az-perm-meta">'+esc(SCOPE[g.scope]||g.scope)+' · '+esc(targetName(g))+'<br>⏰ '+esc(fmtDT(g.startsAt))+' → '+esc(fmtDT(g.endsAt))+(g.note?'<br>'+esc(g.note):'')+'</div></div>'+
+  '<div class="az-perm-actions"><button class="azbtn small" type="button" data-perm-extend="'+esc(g.id)+'">⏳ Gia hạn 30 ngày</button><button class="azbtn small" type="button" data-perm-edit="'+esc(g.id)+'">✎ Sửa</button><button class="azbtn small danger" type="button" data-perm-delete="'+esc(g.id)+'">Xóa quyền</button></div></div>';
+ }).join(''):'<div class="az-teacher-empty">Chưa có quyền nào ở mục lọc này. Chọn giáo viên, phạm vi, thư mục/lớp và thời hạn rồi bấm Thêm quyền nghen.</div>';
+ listEl.querySelectorAll('[data-perm-delete]').forEach(b=>b.onclick=()=>{
+  const g=grants().find(x=>x.id===b.dataset.permDelete);if(!g)return;
+  const t=teachers().find(x=>x.id===g.teacherId);
+  if(!confirm('Xóa quyền '+(ROLE[g.role]||g.role)+' của '+(t?t.name:'giáo viên')+' cho '+(SCOPE[g.scope]||g.scope)+' — '+targetName(g)+'? Quyền sẽ ngưng ngay.'))return;
+  gb.permissions=grants().filter(x=>x.id!==g.id);gbSave();render();
+  statusMsg('🗑️ Đã xóa quyền của <b>'+esc(t?t.name:'giáo viên')+'</b> cho '+esc(SCOPE[g.scope]||g.scope)+'. Quyền đã ngưng ngay.');
+ });
+ listEl.querySelectorAll('[data-perm-extend]').forEach(b=>b.onclick=()=>{
+  const g=grants().find(x=>x.id===b.dataset.permExtend);if(!g)return;
+  const base=Math.max(Date.now(),g.endsAt?new Date(g.endsAt).getTime():0);
+  g.endsAt=new Date(base+30*86400000).toISOString();
+  if(g.startsAt&&new Date(g.startsAt).getTime()>Date.now())g.startsAt=new Date().toISOString();
+  g.updatedAt=new Date().toISOString();gbSave();render();
+  statusMsg('⏳ Đã gia hạn quyền thêm 30 ngày, hết hạn mới: <b>'+esc(fmtDT(g.endsAt))+'</b>.');
+ });
+ listEl.querySelectorAll('[data-perm-edit]').forEach(b=>b.onclick=()=>{
+  const g=grants().find(x=>x.id===b.dataset.permEdit);if(!g)return;editingPermId=g.id;
+  $('az-perm-teacher').value=g.teacherId;$('az-perm-scope').value=g.scope;fillPermTargets();$('az-perm-target').value=g.targetId||'*';
+  $('az-perm-role').value=g.role;$('az-perm-note').value=g.note||'';
+  $('az-perm-start').value=g.startsAt?toLocalInput(new Date(g.startsAt)):'';
+  $('az-perm-end').value=g.endsAt?toLocalInput(new Date(g.endsAt)):'';
+  $('az-perm-save').textContent='✓ Lưu quyền / gia hạn';$('az-perm-cancel').classList.remove('hidden');
+  $('az-perm-card').scrollIntoView({behavior:'smooth',block:'center'});
+ });
+}
+function savePerm(){
+ if(!window.azPermIsAdmin())return alert('Chỉ chủ trang hoặc giáo viên Quản trị mới thêm/sửa quyền được nghen.');
+ const teacherId=$('az-perm-teacher').value,scope=$('az-perm-scope').value,targetId=$('az-perm-target').value||'*',role=$('az-perm-role').value;
+ const t=teachers().find(x=>x.id===teacherId);
+ if(!t)return alert('Thêm giáo viên trước rồi mới cấp quyền được nghen.');
+ let startsAt=$('az-perm-start').value?new Date($('az-perm-start').value).toISOString():'';
+ let endsAt=$('az-perm-end').value?new Date($('az-perm-end').value).toISOString():'';
+ const quick=parseInt($('az-perm-quick').value)||0;
+ if(quick){const base=startsAt?new Date(startsAt).getTime():Date.now();if(!startsAt)startsAt=new Date(base).toISOString();endsAt=new Date(base+quick*86400000).toISOString();}
+ if(startsAt&&endsAt&&new Date(endsAt)<=new Date(startsAt))return alert('Thời gian kết thúc phải sau thời gian bắt đầu nghen.');
+ const data={teacherId,scope,targetId,role,startsAt,endsAt,note:$('az-perm-note').value.trim(),updatedAt:new Date().toISOString()};
+ let g;
+ if(editingPermId){g=grants().find(x=>x.id===editingPermId);if(!g)return;Object.assign(g,data);}
+ else{g={id:uid(),createdAt:new Date().toISOString(),...data};grants().push(g);}
+ if(!t.permissionScopes)t.permissionScopes={};t.permissionScopes[scope]=true;
+ const wasEditing=!!editingPermId;gbSave();clearPermForm();render();
+ statusMsg('🔐 Đã '+(wasEditing?'cập nhật':'thêm')+' quyền <b>'+esc(ROLE[role])+'</b> cho <b>'+esc(t.name)+'</b>: '+esc(SCOPE[scope])+' · '+esc(targetName(g))+' · '+esc(fmtDT(g.startsAt))+' → '+esc(fmtDT(g.endsAt))+'. Hết hạn trang tự ngưng quyền.');
+}
+
 function initials(name){return String(name||'GV').trim().split(/\s+/).slice(-2).map(x=>x[0]).join('').toUpperCase()||'GV';}
 function statusMsg(html){const el=$('az-teacher-status');if(el)el.innerHTML=html;}
-function invitePayload(t){return{name:t.name,email:t.email||'',phone:t.phone||'',school:t.school||'',subject:t.subject||'',role:t.role,code:t.inviteCode,from:'Thầy Tâm — Cổng Học Liệu Số Toán'};}
+function invitePayload(t){return{name:t.name,email:t.email||'',phone:t.phone||'',school:t.school||'',subject:t.subject||'',role:t.role,code:t.inviteCode,permissionScopes:t.permissionScopes||{},permissions:grants().filter(g=>g.teacherId===t.id),from:'Thầy Tâm — Cổng Học Liệu Số Toán'};}
 function inviteLink(t){
  const data=btoa(unescape(encodeURIComponent(JSON.stringify(invitePayload(t)))));
  return location.origin+location.pathname+'#moi-giao-vien='+data;
 }
 function applyPermissions(){
  const t=currentTeacher(),dash=$('az-dashboard');if(!dash||!t)return;
- dash.classList.toggle('teacher-view-only',t.role==='view'||t.status==='disabled');
- dash.classList.toggle('teacher-edit-only',t.role==='edit');
+ dash.classList.toggle('teacher-view-only',t.status==='disabled'||(!t.owner&&!anyCan('exam','edit')&&!anyCan('students','edit')&&!anyCan('scan','edit')));
+ dash.classList.toggle('teacher-edit-only',!t.owner&&t.role!=='admin');
+ dash.dataset.permExam=effectiveRole('exam','*')||'none';
+ dash.dataset.permStudents=effectiveRole('students','*')||'none';
+ dash.dataset.permScan=effectiveRole('scan','*')||'none';
  const chip=document.querySelector('.azchip');
  if(chip)chip.innerHTML='<span class="ava">'+esc(initials(t.name))+'</span><span><b>'+esc(t.name)+'</b><span>Giáo viên · '+esc(ROLE[t.role])+'</span></span><span>⌄</span>';
 }
@@ -4867,7 +5033,8 @@ function render(){
  document.querySelectorAll('[data-t-status]').forEach(sel=>sel.onchange=()=>{const t=teachers().find(x=>x.id===sel.dataset.tStatus);if(!t||t.owner)return;t.status=sel.value;t.updatedAt=new Date().toISOString();gbSave();render();statusMsg('✅ Đã đổi trạng thái <b>'+esc(t.name)+'</b>: '+esc(STATUS[t.status])+'.');});
  document.querySelectorAll('[data-t-invite]').forEach(b=>b.onclick=()=>{$('az-invite-teacher').value=b.dataset.tInvite;createInvite();$('az-teacher-invite-card').scrollIntoView({behavior:'smooth',block:'center'});});
  document.querySelectorAll('[data-t-edit]').forEach(b=>b.onclick=()=>startEdit(b.dataset.tEdit));
- document.querySelectorAll('[data-t-delete]').forEach(b=>b.onclick=()=>{const t=teachers().find(x=>x.id===b.dataset.tDelete);if(!t||t.owner)return;if(!confirm('Xóa giáo viên '+t.name+' khỏi danh sách chia sẻ?'))return;gb.teachers=teachers().filter(x=>x.id!==t.id);if(gb.currentTeacherId===t.id)gb.currentTeacherId='';gbSave();render();statusMsg('Đã xóa giáo viên <b>'+esc(t.name)+'</b> khỏi danh sách.');});
+ document.querySelectorAll('[data-t-delete]').forEach(b=>b.onclick=()=>{const t=teachers().find(x=>x.id===b.dataset.tDelete);if(!t||t.owner)return;if(!confirm('Xóa giáo viên '+t.name+' khỏi danh sách chia sẻ?'))return;gb.teachers=teachers().filter(x=>x.id!==t.id);gb.permissions=grants().filter(g=>g.teacherId!==t.id);if(gb.currentTeacherId===t.id)gb.currentTeacherId='';gbSave();render();statusMsg('Đã xóa giáo viên <b>'+esc(t.name)+'</b> khỏi danh sách.');});
+ renderPerms();
  applyPermissions();
 }
 window.azTeacherRender=render;
@@ -4919,6 +5086,7 @@ async function importTeachers(file){
   if(ext==='json'){
    const d=JSON.parse(await file.text());const arr=Array.isArray(d)?d:(d.teachers||[]);
    arr.forEach(raw=>{const r=upsertTeacher(raw);if(r===1)added++;else if(r===2)updated++;});
+   if(d&&Array.isArray(d.permissions)){const byOld={};(d.teachers||[]).forEach(raw=>{const t=teachers().find(x=>(raw.email&&String(x.email||'').toLowerCase()===String(raw.email).toLowerCase())||x.name.toLowerCase()===String(raw.name||'').toLowerCase());if(t&&raw.id)byOld[raw.id]=t.id;});d.permissions.forEach(g=>{const tid=byOld[g.teacherId]||(teachers().some(t=>t.id===g.teacherId)?g.teacherId:'');if(!tid||!SCOPE[g.scope])return;const old=grants().find(x=>x.id===g.id);if(old)Object.assign(old,{...g,teacherId:tid});else grants().push({...g,teacherId:tid});const tt=teachers().find(t=>t.id===tid);if(tt){if(!tt.permissionScopes)tt.permissionScopes={};tt.permissionScopes[g.scope]=true;}});}
   }else{
    const rows=typeof azSheetRows==='function'?await azSheetRows(file):azCsvRows(await file.text());
    if(!rows.length)throw new Error('File trống.');
@@ -4938,7 +5106,8 @@ function acceptInviteFromHash(){
   ensureOwner();
   const r=upsertTeacher({...data,status:'active'});
   const t=teachers().find(x=>(data.email&&String(x.email||'').toLowerCase()===String(data.email).toLowerCase())||x.name.toLowerCase()===String(data.name||'').toLowerCase());
-  if(t)gb.currentTeacherId=t.id;
+  if(t){gb.currentTeacherId=t.id;if(data.permissionScopes)t.permissionScopes=data.permissionScopes;
+   if(Array.isArray(data.permissions)){gb.permissions=grants().filter(g=>g.teacherId!==t.id).concat(data.permissions.map(g=>({...g,teacherId:t.id})));}}
   gbSave();
   history.replaceState(null,'',location.pathname+location.search+'#giao-bai');
   setTimeout(()=>{window.dispatchEvent(new HashChangeEvent('hashchange'));if(typeof azShowDashView==='function')azShowDashView('teachers');render();statusMsg('🎉 Chào <b>'+esc(data.name||'thầy/cô')+'</b>! Thầy Tâm đã chia sẻ Cổng Học Liệu Số Toán cho thầy/cô với quyền <b>'+esc(ROLE[data.role]||'Xem')+'</b>. Danh sách giáo viên trên thiết bị này đã ghi nhận lời mời.');},80);
@@ -4958,9 +5127,16 @@ $('az-invite-copy').onclick=()=>{const link=$('az-invite-link').value||createInv
 $('az-invite-share').onclick=async()=>{const t=selectedInviteTeacher(),link=$('az-invite-link').value||createInvite();if(!t||!link)return;const text='Thầy Tâm mời thầy/cô '+t.name+' dùng Cổng Học Liệu Số Toán với quyền '+ROLE[t.role]+': '+link;if(navigator.share){try{await navigator.share({title:'Mời dùng Cổng Học Liệu Số Toán',text,url:link});statusMsg('✅ Đã mở chia sẻ link mời.');return;}catch(e){}}copyText(text,'Đã sao chép nội dung mời, thầy dán gửi cho giáo viên nghen.');};
 $('az-invite-mail').onclick=()=>{const t=selectedInviteTeacher(),link=$('az-invite-link').value||createInvite();if(!t||!link)return;if(!t.email)return alert('Giáo viên này chưa có email. Thầy bổ sung email hoặc sao chép link gửi qua Zalo nghen.');location.href='mailto:'+encodeURIComponent(t.email)+'?subject='+encodeURIComponent('Mời dùng Cổng Học Liệu Số Toán')+'&body='+encodeURIComponent('Kính gửi thầy/cô '+t.name+',\n\nThầy Tâm mời thầy/cô dùng Cổng Học Liệu Số Toán với quyền '+ROLE[t.role]+'.\nLink mời: '+link+'\n\nTrân trọng.');};
 $('az-teacher-export-csv').onclick=()=>{download('danh-sach-giao-vien.csv',csv(exportRows()),'text/csv;charset=utf-8');statusMsg('✅ Đã xuất danh sách giáo viên CSV.');};
-$('az-teacher-export-json').onclick=()=>{ensureOwner();download('danh-sach-giao-vien.json',JSON.stringify({teachers:teachers()},null,2),'application/json');statusMsg('✅ Đã xuất danh sách giáo viên JSON.');};
+$('az-teacher-export-json').onclick=()=>{ensureOwner();download('danh-sach-giao-vien.json',JSON.stringify({teachers:teachers(),permissions:grants()},null,2),'application/json');statusMsg('✅ Đã xuất danh sách giáo viên JSON.');};
 $('az-teacher-template').onclick=()=>{download('mau-danh-sach-giao-vien.csv',csv([['Họ tên','Email','Số điện thoại','Trường','Môn / khối','Quyền','Trạng thái','Ghi chú'],['Cô Nguyễn Thị A','giaovien@example.com','0900000000','Trường THPT Mai Thanh Thế','Toán 12','Sửa','Đã mời','Tổ Toán'],['Thầy Trần Văn B','','','Trường THPT Mai Thanh Thế','Toán 10','Xem','Đã mời','']]),'text/csv;charset=utf-8');};
 $('az-teacher-import').onchange=e=>{importTeachers(e.target.files[0]);e.target.value='';};
+$('az-perm-scope').onchange=fillPermTargets;
+$('az-perm-quick').onchange=e=>{const days=parseInt(e.target.value)||0;if(!days)return;const start=$('az-perm-start').value?new Date($('az-perm-start').value):new Date();$('az-perm-start').value=toLocalInput(start);$('az-perm-end').value=toLocalInput(new Date(start.getTime()+days*86400000));};
+$('az-perm-save').onclick=savePerm;
+$('az-perm-cancel').onclick=clearPermForm;
+$('az-perm-filter').onchange=renderPerms;
+clearPermForm();
+setInterval(()=>{renderPerms();applyPermissions();},60000);
 ensureOwner();gbSave();render();acceptInviteFromHash();
 })();
 </script>
