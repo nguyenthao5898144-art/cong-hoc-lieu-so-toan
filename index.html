@@ -5972,7 +5972,8 @@ function init(){
    if(!firebase.apps.length)firebase.initializeApp(cfg);
    auth=firebase.auth();db=firebase.firestore();
    status('Đã kết nối Firebase. Đăng nhập bằng Google hoặc email/mật khẩu nghen.');
-   auth.onAuthStateChanged(function(u){
+   auth.getRedirectResult().then(function(r){if(r&&r.user){status('Đăng nhập Google xong nghen!');try{var h=sessionStorage.getItem('auth-return-hash');sessionStorage.removeItem('auth-return-hash');if(h&&location.hash!==h)location.hash=h;}catch(e){}}}).catch(function(e){var m=$('auth-modal');if(m)m.classList.add('open');status('Đăng nhập Google chưa được: '+(e&&e.message?e.message:e)+' ('+(e&&e.code?e.code:'không rõ mã lỗi')+')');});
+    auth.onAuthStateChanged(function(u){
     user=u;authReady=true;renderWho();
     if(!u){myPerms=[];permsReady=true;enforceGate();}
     if(u){
@@ -5992,7 +5993,7 @@ if($('gate-notice-modal'))$('gate-notice-modal').addEventListener('click',functi
 $('auth-open').onclick=function(){$('auth-modal').classList.add('open');};
 $('auth-close').onclick=function(){$('auth-modal').classList.remove('open');};
 $('auth-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
-$('auth-google').onclick=function(){if(!needAuth())return;auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(authErr);};
+$('auth-google').onclick=function(){if(!needAuth())return;try{sessionStorage.setItem('auth-return-hash',location.hash||'');}catch(e){}status('Đang chuyển sang Google để đăng nhập nghen…');var prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});auth.signInWithRedirect(prov).catch(function(e){status('Đăng nhập Google chưa được: '+(e&&e.message?e.message:e)+' ('+(e&&e.code?e.code:'không rõ mã lỗi')+')');});};
 $('auth-login').onclick=function(){if(!needAuth())return;auth.signInWithEmailAndPassword($('auth-email').value.trim(),$('auth-pass').value).catch(authErr);};
 $('auth-create').onclick=function(){if(!needAuth())return;var em=$('auth-email').value.trim(),pw=$('auth-pass').value;if(!em)return status('Nhập email trước nghen.');if(pw.length<6)return status('Mật khẩu ít nhất 6 ký tự nghen.');auth.createUserWithEmailAndPassword(em,pw).then(function(){status('Tạo tài khoản xong, đã tự đăng nhập nghen.');}).catch(authErr);};
 $('auth-reset').onclick=function(){if(!needAuth())return;var em=$('auth-email').value.trim();if(!em)return status('Nhập email trước rồi bấm Quên mật khẩu nghen.');auth.sendPasswordResetEmail(em).then(function(){status('Đã gửi thư đặt lại mật khẩu tới '+em);}).catch(authErr);};
